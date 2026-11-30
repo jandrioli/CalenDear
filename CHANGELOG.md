@@ -4,6 +4,10 @@ All notable changes to Lichtjahr. Versions follow [Semantic Versioning](https://
 
 ## [Unreleased]
 
+## [1.5.0] – 2026-11-30
+
+Fixes for working with frames, layouts with many photos, and photos that remember their crop.
+
 ### Fixed
 - Crop mode works again: after "Edit crop", zooming, rotating or "Fill"/"Show whole", the page and the crop
   toolbar update right away instead of only after the next click. Drawing the crop view failed since 1.2

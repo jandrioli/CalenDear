@@ -5,6 +5,9 @@ All notable changes to Lichtjahr. Versions follow [Semantic Versioning](https://
 ## [Unreleased]
 
 ### Fixed
+- Calendar on the wall with two motifs per month: flipping now shows both, motif A and then motif B of the same
+  month (the sheet turns over), then the next month. Before, it only showed motif A, and motif B was hidden behind
+  a small button.
 - Windows: when two requests touch the same project file at once (for example two heartbeats of the lock), the
   service waits briefly and tries again instead of failing; Windows refuses to replace or open a file while another
   process has it open.

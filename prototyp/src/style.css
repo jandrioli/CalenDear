@@ -517,3 +517,5 @@ body.view-only #editor .selframe, body.view-only #editor [data-block], body.view
 .geo-row { display: inline-flex; align-items: center; gap: 6px; flex-wrap: nowrap; }
 .geo { display: inline-flex; align-items: center; gap: 3px; }
 .geo-in { width: 62px; font-family: var(--font-mono); font-size: 12.5px; text-align: right; padding: 4px 6px; }
+/* Strg bzw. ⌘ gedrückt: Ziehen legt einen neuen Rahmen an */
+#editor.drawmode, #editor.drawmode * { cursor: crosshair !important; }

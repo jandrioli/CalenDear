@@ -529,6 +529,8 @@ body.view-only #editor .selframe, body.view-only #editor [data-block], body.view
 .geo-row { display: inline-flex; align-items: center; gap: 6px; flex-wrap: nowrap; }
 .geo { display: inline-flex; align-items: center; gap: 3px; }
 .geo-in { width: 62px; font-family: var(--font-mono); font-size: 12.5px; text-align: right; padding: 4px 6px; }
+/* Strg bzw. ⌘ gedrückt: Ziehen legt einen neuen Rahmen an */
+#editor.drawmode, #editor.drawmode * { cursor: crosshair !important; }
 </style>
 <header class="bar">
   <div class="brand"><span class="cmyk" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>Lichtjahr</span></div>
@@ -1482,8 +1484,8 @@ Object.assign(EN, {
   'Tippe auf den Rahmen, mit dem getauscht werden soll.': 'Tap the frame to swap with.',
   'Abbrechen': 'Cancel',
   'Foto gewählt: Tippe auf einen Rahmen, um es einzusetzen.': 'Photo selected: tap a frame to place it.',
-  'Rahmen antippen wählt ihn aus. Doppelt tippen bearbeitet den Bildausschnitt. Lange drücken und ziehen verschiebt einen ausgewählten Rahmen oder tauscht Fotos.': 'Tap a frame to select it. Double-tap to edit the crop. Long-press and drag to move a selected frame or swap photos.',
-  'Foto in einen Rahmen ziehen. Rahmen anklicken wählt ihn aus, dann ziehen oder an den Ecken die Größe ändern. Doppelklick bearbeitet den Bildausschnitt. Ein Foto auf einen anderen Rahmen ziehen tauscht die beiden.': 'Drag a photo into a frame. Click a frame to select it, then drag it or resize it by its corners. Double-click to edit the crop. Drag a photo onto another frame to swap the two.',
+  'Rahmen antippen wählt ihn aus. Doppelt tippen bearbeitet den Bildausschnitt. Lange drücken und ziehen verschiebt einen ausgewählten Rahmen oder tauscht Fotos. Doppelt tippen auf eine freie Stelle legt dort einen Rahmen an.': 'Tap a frame to select it. Double-tap to edit the crop. Long-press and drag to move a selected frame or swap photos. Double-tap an empty spot to add a frame there.',
+  'Foto in einen Rahmen ziehen. Rahmen anklicken wählt ihn aus, dann ziehen oder an den Ecken die Größe ändern. Doppelklick bearbeitet den Bildausschnitt. Ein Foto auf einen anderen Rahmen ziehen tauscht die beiden. Neuer Rahmen: Doppelklick auf eine freie Stelle oder mit Strg (Mac: ⌘) aufziehen.': 'Drag a photo into a frame. Click a frame to select it, then drag it or resize it by its corners. Double-click to edit the crop. Drag a photo onto another frame to swap the two. New frame: double-click an empty spot, or drag with Ctrl (Mac: ⌘).',
   'Ausschnitt fertig': 'Done cropping',
   'Ausschnitt bearbeiten': 'Edit crop',
   'Zoom': 'Zoom',
@@ -1834,6 +1836,10 @@ Object.assign(EN, {
   'Rahmen immer ganz füllen': 'Always fill the frame',
   '{page}: Foto füllt einen Rahmen nicht ganz (Hintergrund sichtbar)': '{page}: a photo does not fill its frame (background shows)',
   'Der Nachbarrahmen würde dafür zu klein.': 'The neighboring frame would become too small.',
+  // Rahmen anlegen
+  'Hier ist kein freier Platz für einen neuen Rahmen.': 'There is no free space for a new frame here.',
+  'Hier ist kein freier Platz. Mit Strg (Mac: ⌘) ziehen legt einen Rahmen auch über andere.': 'There is no free space here. Drag with Ctrl (Mac: ⌘) to add a frame on top of others.',
+  'Zu klein für einen Rahmen.': 'Too small for a frame.',
 });
 /* ---------- CMYK-JPEG-Encoder (Baseline, 4 Kanäle, ohne Unterabtastung) ---------- */
 const JPEG = (() => {
@@ -3283,6 +3289,22 @@ function indexItems(p) {
 }
 
 /* ---------- SVG ---------- */
+// Eigener Pastellton je Rahmen (nur im Editor), damit man bei Überlappungen sieht, welcher vorn liegt.
+// Vorlagenrahmen nach Nummer (Goldener Winkel: Nachbarn unterscheiden sich deutlich), freie Rahmen nach Kennung.
+function frameHue(key) {
+  if (typeof key === 'number') return (key * 137.5 + 200) % 360;
+  let h = 0; for (const c of String(key)) h = (h * 31 + c.charCodeAt(0)) % 360;
+  return h;
+}
+const pastel = (key, l = 88) => `hsl(${Math.round(frameHue(key))} 55% ${l}%)`;
+// Rahmen, die sich mit einem anderen überlappen (mehr als 1 mm²)
+function overlappingFrames(items) {
+  const fr = items.filter(i => (i.t === 'img' || i.t === 'empty') && !i.mini), out = new Set();
+  for (let a = 0; a < fr.length; a++) for (let b = a + 1; b < fr.length; b++) {
+    const x = intersect(fr[a].clip, fr[b].clip); if (x && x.w * x.h > 1) { out.add(fr[a].slot); out.add(fr[b].slot); }
+  }
+  return out;
+}
 // Bildschirmfarbe einer Druckfarbe; in der Druckansicht (Softproof) so, wie sie mit dem Druckprofil gedruckt aussieht
 const cRGBraw = (id) => (COLORS[id] || COLORS.black).rgb;
 const cRGB = (id) => (proofOn() && PROOF.colors && PROOF.colors[id]) || cRGBraw(id);
@@ -3344,6 +3366,7 @@ function svgPage(p, o = {}) {
     return ` filter="url(#${fid})"`;
   };
   let live = ed;   // nur die bearbeitete Seite reagiert auf Zeiger, nicht die Partnerseite
+  let overl = new Set();
   const emit = (it, small) => {
     switch (it.t) {
       case 'rect': return `<rect x="${it.x}" y="${it.y}" width="${it.w}" height="${it.h}" fill="${cRGB(it.fill)}"${it.opacity != null && it.opacity < 1 ? ` fill-opacity="${it.opacity}"` : ''}${it.role === 'ovb' && live ? ` data-slot="${it.slot}"` : ''}${it.veil ? ' pointer-events="none"' : ''}/>`;
@@ -3356,15 +3379,16 @@ function svgPage(p, o = {}) {
         const plain = imgTag(want, want === base ? want : stableUrl(`${it.photo}:${sm ? 's' : 'l'}`, want, base), `${imgAttrs(pl)} preserveAspectRatio="none"${adjFilter(it.photo, true)}`);
         // Druckansicht: das Bild vom Dienst liegt über der normalen Vorschau. Solange es gerechnet wird (mit
         // Detailbearbeitung einige Sekunden) oder falls es fehlt, bleibt das Foto sichtbar statt einer leeren Fläche
-        return `<g clip-path="url(#${cid})"${live && !it.mini ? ` data-slot="${it.slot}"${ui.crop === it.slot ? ' class="cropping"' : ui.sel === it.slot ? ' class="selframe"' : ''}` : ''}>${plain}${pu ? imgTag(pu, stableUrl(`${it.photo}:p${sm ? 's' : 'l'}`, pu, ''), `${imgAttrs(pl)} preserveAspectRatio="none"`) : ''}</g>`;
+        const c = it.clip, edge = live && overl.has(it.slot) ? `<rect x="${c.x + .35}" y="${c.y + .35}" width="${Math.max(0, c.w - .7)}" height="${Math.max(0, c.h - .7)}" fill="none" stroke="${pastel(it.slot, 62)}" stroke-width=".7" pointer-events="none"/>` : '';
+        return `<g clip-path="url(#${cid})"${live && !it.mini ? ` data-slot="${it.slot}"${ui.crop === it.slot ? ' class="cropping"' : ui.sel === it.slot ? ' class="selframe"' : ''}` : ''}>${plain}${pu ? imgTag(pu, stableUrl(`${it.photo}:p${sm ? 's' : 'l'}`, pu, ''), `${imgAttrs(pl)} preserveAspectRatio="none"`) : ''}${edge}</g>`;
       }
       case 'empty': {
         const r = it.clip;
         if (!live) return `<rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" fill="#dfe3e7"/>`;
         const vis = intersect(r, { x: 0, y: 0, w: W, h: H }) || r, cx = vis.x + vis.w / 2, cy = vis.y + vis.h / 2, s = Math.min(vis.w, vis.h) * .08;
-        return `<g class="empty${ui.sel === it.slot ? ' selframe' : ''}" data-slot="${it.slot}"><rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" fill="#e3e7eb"/>` +
+        return `<g class="empty${ui.sel === it.slot ? ' selframe' : ''}" data-slot="${it.slot}"><rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" fill="${pastel(it.slot)}"/>` +
           // feine, durchgezogene Kontur des sichtbaren Rahmens; gestrichelt sind nur Beschnitt- und Hilfslinien
-          `<rect x="${vis.x + .3}" y="${vis.y + .3}" width="${Math.max(0, vis.w - .6)}" height="${Math.max(0, vis.h - .6)}" fill="none" stroke="#c3cad2" stroke-width="0.6"/>` +
+          `<rect x="${vis.x + .3}" y="${vis.y + .3}" width="${Math.max(0, vis.w - .6)}" height="${Math.max(0, vis.h - .6)}" fill="none" stroke="${pastel(it.slot, 68)}" stroke-width="0.6"/>` +
           `<path d="M${cx - s} ${cy}h${2 * s}M${cx} ${cy - s}v${2 * s}" stroke="#7d8793" stroke-width="${s * .18}" stroke-linecap="round"/>` +
           (vis.w > 60 ? `<text x="${cx}" y="${cy + s * 2.2}" font-size="${Math.min(5, s * .7)}" fill="#6b7580" text-anchor="middle">${esc(_t('Foto hierher ziehen'))}</text>` : '') + `</g>`;
       }
@@ -3388,6 +3412,7 @@ function svgPage(p, o = {}) {
     vb[1] = Math.min(vb[1], pdy - 4); vb[3] = H + Math.abs(pdy) + 2 * pad + 4;
   }
   const nPartner = body.length;               // die Partnerseite hat ihren eigenen Zuschnitt
+  if (ed) overl = overlappingFrames(items);
   for (const it of items) body.push(emit(it, o.mode === 'thumb'));
 
   // Oben hängende Rückseiten haben die Lochung an ihrer Unterkante
@@ -3813,7 +3838,7 @@ function renderFrameBar() {
   fb.classList.remove('tuning');
   if (ui.swapFrom != null) { fb.innerHTML = `<span>${_t('Tippe auf den Rahmen, mit dem getauscht werden soll.')}</span><button class="btn small" data-act="swapcancel">${_t('Abbrechen')}</button>`; return; }
   if (ui.sel == null || (p.layout === 'index' && !p.bgLayout)) {
-    fb.innerHTML = `<span class="hint">${p.layout === 'index' && !ui.armed ? _t('Das Register wird automatisch aus allen Seiten erstellt. Bildtexte rechts unter „Register“, Fotos dahinter unter „Hintergrund“.') : ui.armed ? _t('Foto gewählt: Tippe auf einen Rahmen, um es einzusetzen.') : (coarse() ? _t('Rahmen antippen wählt ihn aus. Doppelt tippen bearbeitet den Bildausschnitt. Lange drücken und ziehen verschiebt einen ausgewählten Rahmen oder tauscht Fotos.') : _t('Foto in einen Rahmen ziehen. Rahmen anklicken wählt ihn aus, dann ziehen oder an den Ecken die Größe ändern. Doppelklick bearbeitet den Bildausschnitt. Ein Foto auf einen anderen Rahmen ziehen tauscht die beiden.'))}</span>`;
+    fb.innerHTML = `<span class="hint">${p.layout === 'index' && !ui.armed ? _t('Das Register wird automatisch aus allen Seiten erstellt. Bildtexte rechts unter „Register“, Fotos dahinter unter „Hintergrund“.') : ui.armed ? _t('Foto gewählt: Tippe auf einen Rahmen, um es einzusetzen.') : (coarse() ? _t('Rahmen antippen wählt ihn aus. Doppelt tippen bearbeitet den Bildausschnitt. Lange drücken und ziehen verschiebt einen ausgewählten Rahmen oder tauscht Fotos. Doppelt tippen auf eine freie Stelle legt dort einen Rahmen an.') : _t('Foto in einen Rahmen ziehen. Rahmen anklicken wählt ihn aus, dann ziehen oder an den Ecken die Größe ändern. Doppelklick bearbeitet den Bildausschnitt. Ein Foto auf einen anderen Rahmen ziehen tauscht die beiden. Neuer Rahmen: Doppelklick auf eine freie Stelle oder mit Strg (Mac: ⌘) aufziehen.'))}</span>`;
     return;
   }
   const r = rectOf(p, ui.sel), sl = slotOf(p, ui.sel), ph = sl && S.photos[sl.photo];
@@ -4987,6 +5012,38 @@ function showGuides(svg, xs, ys) {
   g.setAttribute('d', xs.map(x => `M${x} ${-b}V${H + b}`).join('') + ys.map(y => `M${-b} ${y}H${W + b}`).join(''));
 }
 const MIN_FRAME = 8;
+/* Freie Fläche um einen Punkt: bis zu den Nachbarn (mit Bildabstand) und zum Seitenrand bzw. Beschnitt. Erst
+   waagerecht, dann senkrecht begrenzen und umgekehrt; die größere Fläche gewinnt. null, wenn dort ein Rahmen liegt. */
+function freeRectAt(p, pt) {
+  const d = S.doc, m = d.margin, g = p.gap ?? d.gap, b = d.bleed, rs = slotRects(p);
+  if (pt.x < 0 || pt.y < 0 || pt.x > d.w || pt.y > d.h) return null;
+  if (rs.some(r => pt.x > r.x && pt.x < r.x + r.w && pt.y > r.y && pt.y < r.y + r.h)) return null;
+  const P = m > 0 ? { x0: m, y0: m, x1: d.w - m, y1: d.h - m } : { x0: -b, y0: -b, x1: d.w + b, y1: d.h + b };
+  // Begrenzen in einer Richtung durch die Rahmen, die quer dazu im Bereich [lo, hi] liegen
+  const limitX = (q, lo, hi) => { for (const r of rs) if (r.y < hi && r.y + r.h > lo) { if (r.x + r.w <= pt.x) q.x0 = Math.max(q.x0, r.x + r.w + g); else if (r.x >= pt.x) q.x1 = Math.min(q.x1, r.x - g); } };
+  const limitY = (q, lo, hi) => { for (const r of rs) if (r.x < hi && r.x + r.w > lo) { if (r.y + r.h <= pt.y) q.y0 = Math.max(q.y0, r.y + r.h + g); else if (r.y >= pt.y) q.y1 = Math.min(q.y1, r.y - g); } };
+  const grow = (xFirst) => {
+    const q = { ...P };
+    if (xFirst) { limitX(q, pt.y - .01, pt.y + .01); limitY(q, q.x0, q.x1); } else { limitY(q, pt.x - .01, pt.x + .01); limitX(q, q.y0, q.y1); }
+    return { x: q.x0, y: q.y0, w: q.x1 - q.x0, h: q.y1 - q.y0 };
+  };
+  const ok = (r) => r.w >= MIN_FRAME && r.h >= MIN_FRAME && !rs.some(x => { const i = intersect(x, r); return i && i.w * i.h > .01; });
+  const c = [grow(true), grow(false)].filter(ok).sort((u, v) => v.w * v.h - u.w * u.h);
+  return c[0] || null;
+}
+// Neuen freien Rahmen anlegen und auswählen; leer, damit man gleich ein Foto hineinzieht
+function createFrame(box, border) {
+  if (viewOnly()) { viewOnlyHint(); return; }
+  const p = curPage(), sl = { ...newSlot(), id: 'f' + uid(), box: { x: box.x, y: box.y, w: box.w, h: box.h }, border };
+  (p.extra ||= []).push(sl);
+  ui.sel = sl.id; ui.crop = null; ui.selBlock = null; commit(); renderStage(); updateThumb();
+  if (ui.tab !== 'photos' && window.innerWidth > 980) { ui.tab = 'photos'; renderPanel(); }
+}
+function addFrameAt(pt) {
+  const r = freeRectAt(curPage(), pt);
+  if (r) createFrame(r, 0);
+  else toast(coarse() ? _t('Hier ist kein freier Platz für einen neuen Rahmen.') : _t('Hier ist kein freier Platz. Mit Strg (Mac: ⌘) ziehen legt einen Rahmen auch über andere.'));
+}
 
 // Bedienung:
 // - Rahmen antippen wählt ihn aus (Eckpunkte erscheinen). Ausgewählten Rahmen ziehen verschiebt ihn.
@@ -5014,7 +5071,9 @@ function bindEditor(svg) {
     const slotEl = e.target.closest('[data-slot]');
     const key = slotEl ? keyOf(slotEl.dataset.slot) : null;
     svg.setPointerCapture(e.pointerId);
-    if (handle) {
+    if ((e.ctrlKey || e.metaKey) && e.pointerType === 'mouse' && !handle) {
+      g = { type: 'draw', start: pt, moved: false };          // Strg-Ziehen: neuen Rahmen aufziehen
+    } else if (handle) {
       const k = keyOf(handle.dataset.slotH);
       g = { type: 'resize', corner: handle.dataset.handle, slot: k, start: pt, r0: { ...rectOf(p, k) }, nb: e.altKey ? [] : neighbours(p, k, handle.dataset.handle) };
     } else if (slotEl && ui.crop != null && key === ui.crop) {
@@ -5096,6 +5155,17 @@ function bindEditor(svg) {
       setBox(p, g.slot, { x: x0, y: y0, w: x1 - x0, h: y1 - y0 });
       renderEditorKeepGesture(svg);
       showGuides(svg, gx, gy);
+    } else if (g.type === 'draw') {
+      const T = snapTargets(p, null), t = tol(), gx = [], gy = [];
+      const snap = (v, list, out) => { const s = nearest([v], list, t); if (s) { out.push(s.t); return s.t; } return v; };
+      const x0 = snap(Math.min(g.start.x, pt.x), T.xs, gx), x1 = snap(Math.max(g.start.x, pt.x), T.xs, gx);
+      const y0 = snap(Math.min(g.start.y, pt.y), T.ys, gy), y1 = snap(Math.max(g.start.y, pt.y), T.ys, gy);
+      g.box = { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
+      let rb = svg.querySelector('#drawframe');
+      if (!rb) { rb = document.createElementNS('http://www.w3.org/2000/svg', 'rect'); rb.id = 'drawframe'; rb.setAttribute('fill', 'rgba(194,24,91,.12)'); rb.setAttribute('stroke', '#c2185b'); rb.setAttribute('stroke-width', '.5'); rb.setAttribute('stroke-dasharray', '2 1.2'); rb.setAttribute('pointer-events', 'none'); svg.appendChild(rb); }
+      for (const k of ['x', 'y']) rb.setAttribute(k, g.box[k]);
+      rb.setAttribute('width', Math.max(0, g.box.w)); rb.setAttribute('height', Math.max(0, g.box.h));
+      showGuides(svg, gx, gy);
     } else if (g.type === 'swapdrag') {
       if (!drag.ghost) {
         const sl = slotOf(p, g.slot), gh = document.createElement('div'); gh.className = 'ghost';
@@ -5132,6 +5202,13 @@ function bindEditor(svg) {
     if (gg.type === 'pendmove') gg.type = 'move';
     if (gg.type === 'pendswap') gg.type = 'tap';
     const cancelled = e.type === 'pointercancel';
+    if (gg.type === 'draw') {
+      const bx = gg.box, ok = gg.moved && !cancelled && bx && bx.w >= MIN_FRAME && bx.h >= MIN_FRAME;
+      if (!ok) { if (gg.moved) { renderEditor(); if (bx) toast(_t('Zu klein für einen Rahmen.')); } return; }
+      const over = slotRects(p).some(r => { const i = intersect(r, bx); return i && i.w * i.h > 1; });
+      createFrame(bx, over ? S.doc.ovBorder : 0);                 // über anderen Rahmen: Einleger mit Rand
+      return;
+    }
     if (gg.type === 'swapdrag' && gg.moved) {
       if (drag.ghost) { drag.ghost.remove(); drag.ghost = null; }
       highlightSlot(null);
@@ -5168,13 +5245,20 @@ function bindEditor(svg) {
       if (!(sl && sl.photo && S.photos[sl.photo]) && ui.tab !== 'photos' && window.innerWidth > 980) { ui.tab = 'photos'; renderPanel(); }
       return;
     }
+    // Doppeltippen (Finger) auf eine freie Stelle legt dort einen Rahmen an
+    if (gg.type === 'none' && e.pointerType !== 'mouse') {
+      const lt = bindEditor._lastFree, near = lt && Math.hypot(lt.x - gg.start.x, lt.y - gg.start.y) < 6;
+      bindEditor._lastFree = { x: gg.start.x, y: gg.start.y, t: now };
+      if (near && now - lt.t < 380 && !viewOnly()) { bindEditor._lastFree = null; addFrameAt(gg.start); return; }
+    }
     if (gg.type === 'none' && (ui.sel != null || ui.selBlock != null || ui.crop != null)) { ui.sel = null; ui.crop = null; ui.selBlock = null; ui.swapFrom = null; renderEditor(); renderFrameBar(); }
   };
   svg.addEventListener('pointerup', end);
   svg.addEventListener('pointercancel', end);
   svg.addEventListener('dblclick', (e) => {
     // Wegen der Zeigerbindung ist das Ziel oft das SVG selbst; daher das Element unter dem Zeiger suchen
-    const hit = document.elementFromPoint(e.clientX, e.clientY), slotEl = hit && hit.closest('#editor [data-slot]'); if (!slotEl) return;
+    const hit = document.elementFromPoint(e.clientX, e.clientY), slotEl = hit && hit.closest('#editor [data-slot]');
+    if (!slotEl) { if (!(hit && hit.closest('#editor [data-block]')) && !viewOnly()) addFrameAt(svgPoint(svg, e)); return; }   // freie Stelle: neuer Rahmen
     setCrop(keyOf(slotEl.dataset.slot));
   });
   svg.addEventListener('wheel', (e) => {
@@ -5194,6 +5278,10 @@ function renderEditorKeepGesture(svg) {
   t.innerHTML = svgPage(curPage(), { mode: 'editor', showBleed: ui.showBleed, showBind: ui.showBind, showGuides: ui.showGuides, partner: ui.showPartner ? partnerOf(ui.page) : null });
   const fresh = t.content.firstElementChild; if (fresh) svg.replaceChildren(...fresh.childNodes);
 }
+
+// Strg bzw. ⌘ gedrückt: Fadenkreuz über der Seite, Ziehen legt einen Rahmen an
+for (const ev of ['keydown', 'keyup']) document.addEventListener(ev, (e) => { const ed = document.getElementById('editor'); if (ed) ed.classList.toggle('drawmode', e.ctrlKey || e.metaKey); });
+window.addEventListener('blur', () => { const ed = document.getElementById('editor'); if (ed) ed.classList.remove('drawmode'); });
 
 /* ---------- Fotos ziehen (Leiste rechts und Monatsübersicht) ---------- */
 const drag = { pend: null, active: false, ghost: null, ids: [], over: null };

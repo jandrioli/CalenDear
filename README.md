@@ -68,7 +68,9 @@ of the picture. A starting point in seconds instead of hours.
 
 ### Place frames freely
 
-23 templates to start with, up to grids of nine and twelve photos, then move frames, scale them by their
+23 templates to start with, up to grids of nine and twelve photos. Double-click an empty spot for a new frame that
+fills the free space up to its neighbors, or drag one out with Ctrl (Mac: ⌘), also on top of other frames. Each frame
+has its own pastel tint in the editor, so overlaps are easy to read. Move frames, scale them by their
 corners, overlap, rotate and duplicate them – snapping to edges, the center and neighboring frames. Deleting a
 frame leaves no hole: its neighbors grow into the space, so you can start with many photos and thin them out.
 **Your own layouts:** split frames side by side or on top of each other, arrange them, and save the page as a

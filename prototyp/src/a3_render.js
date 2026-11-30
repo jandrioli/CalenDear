@@ -534,6 +534,22 @@ function indexItems(p) {
 }
 
 /* ---------- SVG ---------- */
+// Eigener Pastellton je Rahmen (nur im Editor), damit man bei Überlappungen sieht, welcher vorn liegt.
+// Vorlagenrahmen nach Nummer (Goldener Winkel: Nachbarn unterscheiden sich deutlich), freie Rahmen nach Kennung.
+function frameHue(key) {
+  if (typeof key === 'number') return (key * 137.5 + 200) % 360;
+  let h = 0; for (const c of String(key)) h = (h * 31 + c.charCodeAt(0)) % 360;
+  return h;
+}
+const pastel = (key, l = 88) => `hsl(${Math.round(frameHue(key))} 55% ${l}%)`;
+// Rahmen, die sich mit einem anderen überlappen (mehr als 1 mm²)
+function overlappingFrames(items) {
+  const fr = items.filter(i => (i.t === 'img' || i.t === 'empty') && !i.mini), out = new Set();
+  for (let a = 0; a < fr.length; a++) for (let b = a + 1; b < fr.length; b++) {
+    const x = intersect(fr[a].clip, fr[b].clip); if (x && x.w * x.h > 1) { out.add(fr[a].slot); out.add(fr[b].slot); }
+  }
+  return out;
+}
 // Bildschirmfarbe einer Druckfarbe; in der Druckansicht (Softproof) so, wie sie mit dem Druckprofil gedruckt aussieht
 const cRGBraw = (id) => (COLORS[id] || COLORS.black).rgb;
 const cRGB = (id) => (proofOn() && PROOF.colors && PROOF.colors[id]) || cRGBraw(id);
@@ -595,6 +611,7 @@ function svgPage(p, o = {}) {
     return ` filter="url(#${fid})"`;
   };
   let live = ed;   // nur die bearbeitete Seite reagiert auf Zeiger, nicht die Partnerseite
+  let overl = new Set();
   const emit = (it, small) => {
     switch (it.t) {
       case 'rect': return `<rect x="${it.x}" y="${it.y}" width="${it.w}" height="${it.h}" fill="${cRGB(it.fill)}"${it.opacity != null && it.opacity < 1 ? ` fill-opacity="${it.opacity}"` : ''}${it.role === 'ovb' && live ? ` data-slot="${it.slot}"` : ''}${it.veil ? ' pointer-events="none"' : ''}/>`;
@@ -607,15 +624,16 @@ function svgPage(p, o = {}) {
         const plain = imgTag(want, want === base ? want : stableUrl(`${it.photo}:${sm ? 's' : 'l'}`, want, base), `${imgAttrs(pl)} preserveAspectRatio="none"${adjFilter(it.photo, true)}`);
         // Druckansicht: das Bild vom Dienst liegt über der normalen Vorschau. Solange es gerechnet wird (mit
         // Detailbearbeitung einige Sekunden) oder falls es fehlt, bleibt das Foto sichtbar statt einer leeren Fläche
-        return `<g clip-path="url(#${cid})"${live && !it.mini ? ` data-slot="${it.slot}"${ui.crop === it.slot ? ' class="cropping"' : ui.sel === it.slot ? ' class="selframe"' : ''}` : ''}>${plain}${pu ? imgTag(pu, stableUrl(`${it.photo}:p${sm ? 's' : 'l'}`, pu, ''), `${imgAttrs(pl)} preserveAspectRatio="none"`) : ''}</g>`;
+        const c = it.clip, edge = live && overl.has(it.slot) ? `<rect x="${c.x + .35}" y="${c.y + .35}" width="${Math.max(0, c.w - .7)}" height="${Math.max(0, c.h - .7)}" fill="none" stroke="${pastel(it.slot, 62)}" stroke-width=".7" pointer-events="none"/>` : '';
+        return `<g clip-path="url(#${cid})"${live && !it.mini ? ` data-slot="${it.slot}"${ui.crop === it.slot ? ' class="cropping"' : ui.sel === it.slot ? ' class="selframe"' : ''}` : ''}>${plain}${pu ? imgTag(pu, stableUrl(`${it.photo}:p${sm ? 's' : 'l'}`, pu, ''), `${imgAttrs(pl)} preserveAspectRatio="none"`) : ''}${edge}</g>`;
       }
       case 'empty': {
         const r = it.clip;
         if (!live) return `<rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" fill="#dfe3e7"/>`;
         const vis = intersect(r, { x: 0, y: 0, w: W, h: H }) || r, cx = vis.x + vis.w / 2, cy = vis.y + vis.h / 2, s = Math.min(vis.w, vis.h) * .08;
-        return `<g class="empty${ui.sel === it.slot ? ' selframe' : ''}" data-slot="${it.slot}"><rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" fill="#e3e7eb"/>` +
+        return `<g class="empty${ui.sel === it.slot ? ' selframe' : ''}" data-slot="${it.slot}"><rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" fill="${pastel(it.slot)}"/>` +
           // feine, durchgezogene Kontur des sichtbaren Rahmens; gestrichelt sind nur Beschnitt- und Hilfslinien
-          `<rect x="${vis.x + .3}" y="${vis.y + .3}" width="${Math.max(0, vis.w - .6)}" height="${Math.max(0, vis.h - .6)}" fill="none" stroke="#c3cad2" stroke-width="0.6"/>` +
+          `<rect x="${vis.x + .3}" y="${vis.y + .3}" width="${Math.max(0, vis.w - .6)}" height="${Math.max(0, vis.h - .6)}" fill="none" stroke="${pastel(it.slot, 68)}" stroke-width="0.6"/>` +
           `<path d="M${cx - s} ${cy}h${2 * s}M${cx} ${cy - s}v${2 * s}" stroke="#7d8793" stroke-width="${s * .18}" stroke-linecap="round"/>` +
           (vis.w > 60 ? `<text x="${cx}" y="${cy + s * 2.2}" font-size="${Math.min(5, s * .7)}" fill="#6b7580" text-anchor="middle">${esc(_t('Foto hierher ziehen'))}</text>` : '') + `</g>`;
       }
@@ -639,6 +657,7 @@ function svgPage(p, o = {}) {
     vb[1] = Math.min(vb[1], pdy - 4); vb[3] = H + Math.abs(pdy) + 2 * pad + 4;
   }
   const nPartner = body.length;               // die Partnerseite hat ihren eigenen Zuschnitt
+  if (ed) overl = overlappingFrames(items);
   for (const it of items) body.push(emit(it, o.mode === 'thumb'));
 
   // Oben hängende Rückseiten haben die Lochung an ihrer Unterkante

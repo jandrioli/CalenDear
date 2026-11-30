@@ -146,6 +146,17 @@ const confirmDialog = (p, text) => p.evaluate((t) => { const b = [...document.qu
     await A.evaluate(() => undo());
     assert.deepStrictEqual(A.errors, []);
 
+    step('Neuer Rahmen: Doppelklick auf eine freie Stelle füllt die Lücke bis zu den Nachbarn');
+    const added = await A.evaluate(() => {
+      ui.page = 'm8'; renderAll(); ACTIONS.layout({ dataset: { v: 'band' } });
+      const p = curPage(), top = rectOf(p, 0); addFrameAt({ x: 20, y: S.doc.h - 10 });
+      const f = slotRects(p).find(r => r.extra);
+      return f && Math.round((f.y - (top.y + top.h)) * 10) / 10 === (p.gap ?? S.doc.gap) && f.y + f.h > S.doc.h && f.w > S.doc.w;
+    });
+    assert.ok(added, 'kein passender neuer Rahmen');
+    await A.evaluate(() => { undo(); undo(); });
+    assert.deepStrictEqual(A.errors, []);
+
     step('Monat wechseln: Datei wandert, Rückgängig holt sie zurück');
     const id = await A.evaluate(() => Object.values(S.photos).find(x => x.month === 0).id);
     const moving = A.evaluate((i) => moveToMonth([i], 5), id);

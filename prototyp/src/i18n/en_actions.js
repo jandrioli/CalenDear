@@ -109,7 +109,6 @@ Object.assign(EN, {
   '{month} {year}, weiteres Motiv': '{month} {year}, extra photo',
   'Motiv A': 'Photo A',
   'Motiv B': 'Photo B',
-  'Anderes Motiv': 'Other photo',
 
   // Platz automatisch finden
   'oben links': 'at the top left',

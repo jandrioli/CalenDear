@@ -20,6 +20,21 @@ from typing import Iterator
 from .base import AlreadyExists, Conflict, Entry, NotFound, StorageError
 from ..i18n import _t
 
+
+def _patient(fn, *args):
+    """Windows: Ersetzen und Öffnen scheitern kurz mit PermissionError, solange ein anderer Prozess die Datei gerade
+    offen hat (etwa zwei Herzschläge derselben Sitzung auf lock.json). Dann kurz warten und es erneut versuchen,
+    insgesamt etwa zwei Sekunden. Auf anderen Systemen gibt es diesen Fall nicht."""
+    if os.name != "nt":
+        return fn(*args)
+    for attempt in range(40):
+        try:
+            return fn(*args)
+        except PermissionError:
+            if attempt == 39:
+                raise
+            time.sleep(0.01 * (1 + attempt // 8))
+
 try:                                   # Unix: flock; Windows hat kein fcntl, dort sperrt msvcrt ein Byte der Datei
     import fcntl
 except ImportError:                    # pragma: no cover - nur unter Windows
@@ -49,8 +64,10 @@ class LocalStorage:
 
     @staticmethod
     def _read_bytes(p: str) -> bytes:
-        with open(p, "rb") as fh:
-            return fh.read()
+        def read():
+            with open(p, "rb") as fh:
+                return fh.read()
+        return _patient(read)
 
     @contextlib.contextmanager
     def _cas_lock(self):
@@ -85,7 +102,7 @@ class LocalStorage:
                 fh.write(data)
                 fh.flush()
                 os.fsync(fh.fileno())
-            os.replace(tmp, abs_path)
+            _patient(os.replace, tmp, abs_path)
         except BaseException:
             with contextlib.suppress(FileNotFoundError):
                 os.unlink(tmp)
@@ -133,15 +150,14 @@ class LocalStorage:
 
     def read(self, path: str) -> tuple[bytes, str]:
         try:
-            with open(self._abs(path), "rb") as fh:
-                data = fh.read()
+            data = self._read_bytes(self._abs(path))
         except FileNotFoundError as e:
             raise NotFound(path) from e
         return data, etag_of(data)
 
     def open_read(self, path: str):
         try:
-            return open(self._abs(path), "rb")
+            return _patient(open, self._abs(path), "rb")
         except FileNotFoundError as e:
             raise NotFound(path) from e
 

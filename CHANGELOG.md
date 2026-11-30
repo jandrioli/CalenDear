@@ -7,6 +7,12 @@ All notable changes to Lichtjahr. Versions follow [Semantic Versioning](https://
 ## [1.5.1] – 2026-11-30
 
 ### Fixed
+- Calendar on the wall with two motifs per month: flipping now shows both, motif A and then motif B of the same
+  month (the sheet turns over), then the next month. Before, it only showed motif A, and motif B was hidden behind
+  a small button.
+- Windows: when two requests touch the same project file at once (for example two heartbeats of the lock), the
+  service waits briefly and tries again instead of failing; Windows refuses to replace or open a file while another
+  process has it open.
 - The page strip no longer jumps when you change pages with Page Up/Page Down or by clicking a page: only the
   highlight moves, and the strip scrolls (smoothly) only when the current page is out of view. Page Up/Page Down
   no longer scroll the strip as a side effect.

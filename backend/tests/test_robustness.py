@@ -133,3 +133,23 @@ def test_default_command_is_serve():
     assert with_default_command(["--data-dir", "X", "--port", "9000"]) == ["--data-dir", "X", "serve", "--port", "9000"]
     assert with_default_command(["--data-dir=X", "init", "K"]) == ["--data-dir=X", "init", "K"]
     assert with_default_command(["--version"]) == ["--version"]
+
+
+def test_windows_retries_while_another_process_holds_the_file(monkeypatch):
+    """Unter Windows scheitert Ersetzen/Öffnen kurz, solange ein anderer Prozess die Datei offen hat: erneut versuchen."""
+    import lichtjahr.storage.local as local
+    calls = []
+
+    def busy_twice(*args):
+        calls.append(args)
+        if len(calls) < 3:
+            raise PermissionError(13, "Permission denied")
+        return "ok"
+    monkeypatch.setattr(local.os, "name", "nt")
+    monkeypatch.setattr(local.time, "sleep", lambda s: None)
+    assert local._patient(busy_twice, "a", "b") == "ok" and len(calls) == 3
+
+    def always_busy(*args):
+        raise PermissionError(13, "Permission denied")
+    with pytest.raises(PermissionError):
+        local._patient(always_busy)

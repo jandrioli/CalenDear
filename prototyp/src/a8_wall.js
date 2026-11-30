@@ -9,22 +9,24 @@ function wallViews() {
       else if (v.part === 'cover' || v.part === 'blank' || isIndex(k)) out.push({ main: k, upper: null, label: pageLabel(k) });
       continue;
     }
-    if (isBack(k)) continue;                                    // Rückseiten zeigt die Ansicht bei „Zweites Motiv“ per Umschalter
-    out.push({ main: k, upper: null, alt: mode === 'alternative' && v.part === 'front' ? k + '-b' : null,
-      label: v.month == null ? pageLabel(k) : v.part === 'more' ? _t('{month} {year}, weiteres Motiv', { month: MONTHS[v.month], year: S.doc.year }) : `${MONTHS[v.month]} ${S.doc.year}` });
+    if (isBack(k)) continue;
+    const both = mode === 'alternative' && v.part === 'front' && S.pages[k + '-b'], month = `${MONTHS[v.month]} ${S.doc.year}`;
+    out.push({ main: k, upper: null,
+      label: v.month == null ? pageLabel(k) : v.part === 'more' ? _t('{month} {year}, weiteres Motiv', { month: MONTHS[v.month], year: S.doc.year }) : both ? `${month} · ${_t('Motiv A')}` : month });
+    // Zwei Motive je Monat: Blättern zeigt nach Motiv A die Rückseite desselben Blatts (Motiv B), dann den nächsten Monat
+    if (both) out.push({ main: k + '-b', upper: null, turn: k, label: `${month} · ${_t('Motiv B')}` });
   }
   return out;
 }
-const wall = { el: null, i: 0, busy: false, showAlt: false };
+const wall = { el: null, i: 0, busy: false };
 const WALL_SHADOW = '0 14px 28px rgba(0,0,0,.22), 0 2px 4px rgba(0,0,0,.18)', WALL_NO_SHADOW = '0 14px 28px rgba(0,0,0,0), 0 2px 4px rgba(0,0,0,0)';   // wie .wall-sheet
 const reduceMotion = () => window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 function pageSvg(key) { return S.pages[key] ? svgPage(S.pages[key], { mode: 'proof', showBind: true }) : ''; }
 
 function openWall() {
   const views = wallViews(); if (!views.length) return;
-  const i = views.findIndex(v => v.main === ui.page || v.upper === ui.page || v.alt === ui.page);
+  const i = views.findIndex(v => v.main === ui.page || v.upper === ui.page);
   wall.i = i >= 0 ? i : Math.max(0, views.findIndex(v => pageMonth(v.main) != null));
-  wall.showAlt = false;
   const el = document.createElement('div'); el.className = 'wall'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', _t('Kalender an der Wand'));
   el.innerHTML = `<div class="wall-light" aria-hidden="true"></div>
     <button class="wall-close" data-wall="close" aria-label="${esc(_t('Schließen'))}">×</button>
@@ -40,7 +42,7 @@ function openWall() {
   document.documentElement.classList.add('wall-open');
   el.addEventListener('click', (e) => {
     const b = e.target.closest('[data-wall]');
-    if (b) { const a = b.dataset.wall; if (a === 'close') closeWall(); else if (a === 'alt') toggleAlt(); else if (a === 'proof') setProof({ proof: !ui.proof }).then(() => b.setAttribute('aria-pressed', !!ui.proof)); else flip(a === 'next' ? 1 : -1); return; }
+    if (b) { const a = b.dataset.wall; if (a === 'close') closeWall(); else if (a === 'proof') setProof({ proof: !ui.proof }).then(() => b.setAttribute('aria-pressed', !!ui.proof)); else flip(a === 'next' ? 1 : -1); return; }
     if (e.target.closest('.wall-cal') && !wall.swiped) flip(1);
   });
   // Wischen: nach oben oder links blättert weiter, nach unten oder rechts zurück
@@ -77,7 +79,7 @@ function wallSize(two) {
 }
 function wallParts(v) {
   const two = viewModeOf() === 'opened' && v.upper != null;
-  return { two, main: wall.showAlt && v.alt ? v.alt : v.main, upper: v.upper };
+  return { two, main: v.main, upper: v.upper };
 }
 function renderWall() {
   if (!wall.el) return;
@@ -88,8 +90,8 @@ function renderWall() {
   cal.innerHTML = (two ? `<div class="wall-sheet" style="height:${ph}px">${pageSvg(upper)}</div>` : viewModeOf() === 'opened' ? `<div class="wall-sheet ghost" style="height:${ph}px"></div>` : '')
     + `<div class="wall-sheet" id="wallMain" style="height:${ph}px">${pageSvg(main)}</div>`
     + wireSvg(pw, ph, viewModeOf() === 'opened' ? ph : 0);
-  $('#wallLabel').textContent = v.label + (v.alt ? ' · ' + (wall.showAlt ? _t('Motiv B') : _t('Motiv A')) : '');
-  $('#wallCount').innerHTML = ` ${wall.i + 1} / ${views.length}${v.alt ? ` <button class="wall-alt" data-wall="alt">${esc(_t('Anderes Motiv'))}</button>` : ''}`;
+  $('#wallLabel').textContent = v.label;
+  $('#wallCount').textContent = ` ${wall.i + 1} / ${views.length}`;
   wall.el.querySelector('[data-wall="prev"]').disabled = wall.i === 0;
   wall.el.querySelector('[data-wall="next"]').disabled = wall.i === views.length - 1;
 }
@@ -104,16 +106,14 @@ function wireSvg(pw, ph, y0) {
   }
   return s + '</svg>';
 }
-function toggleAlt() {
-  if (wall.busy) return;
-  const main = $('#wallMain');
-  wall.showAlt = !wall.showAlt;
-  if (reduceMotion()) { renderWall(); return; }
+// Motiv A und B liegen auf demselben Blatt: zwischen ihnen wird das Blatt gewendet, nicht umgeblättert
+function turnTo(j) {
+  const main = $('#wallMain'), dir = j > wall.i ? 1 : -1;
   wall.busy = true;
-  main.animate([{ transform: 'rotateY(0)' }, { transform: 'rotateY(90deg)' }], { duration: 260, easing: 'ease-in' }).finished.then(() => {
-    renderWall(); const m2 = $('#wallMain');
-    return m2.animate([{ transform: 'rotateY(-90deg)' }, { transform: 'rotateY(0)' }], { duration: 260, easing: 'ease-out' }).finished;
-  }).finally(() => { wall.busy = false; });
+  main.animate([{ transform: 'rotateY(0)' }, { transform: `rotateY(${90 * dir}deg)` }], { duration: 260, easing: 'ease-in' }).finished.then(() => {
+    wall.i = j; renderWall(); const m2 = $('#wallMain');
+    return m2.animate([{ transform: `rotateY(${-90 * dir}deg)` }, { transform: 'rotateY(0)' }], { duration: 260, easing: 'ease-out' }).finished;
+  }).catch(() => {}).finally(() => { wall.busy = false; if (wall.queued) { const q = wall.queued; wall.queued = 0; flip(q); } });
 }
 // Umblättern: Das Blatt dreht sich um die Bindung nach oben.
 // Aufgeklappt: Die Rückseite der bisherigen Monatsseite wird zum oberen Teil der nächsten Ansicht.
@@ -122,8 +122,8 @@ async function flip(dir) {
   if (wall.busy) { wall.queued = dir; return; }                  // schnelle Klicks nicht verschlucken
   if (j < 0 || j >= views.length) return;
   const cur = views[wall.i], nxt = views[j], opened = viewModeOf() === 'opened';
-  wall.showAlt = false;
   if (reduceMotion()) { wall.i = j; renderWall(); return; }
+  if (cur.turn === nxt.main || nxt.turn === cur.main) { turnTo(j); return; }
   wall.busy = true;
   const { pw, ph } = wallSize(opened), cal = $('#wallCal');
   const a = dir > 0 ? cur : nxt, b = dir > 0 ? nxt : cur;           // a liegt vor b

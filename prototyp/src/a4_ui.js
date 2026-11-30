@@ -207,10 +207,24 @@ function pageWarn(k) {
   const p = S.pages[k];
   return visibleSlots(p).some(s => !s.photo || !S.photos[s.photo]) || pageItems(p, { noBlocks: true }).some(it => it.t === 'img' && dpiOf(S.photos[it.photo], it.place) < DPI_BAD);
 }
+// Seitenleiste neu aufbauen; Scrollstand und Fokus bleiben, damit nichts springt
 function renderStrip() {
-  $('#strip').innerHTML = pageKeys().map(k => `<button class="pg" data-act="page" data-v="${k}" aria-current="${k === ui.page}">
+  const s = $('#strip'), top = s.scrollTop, left = s.scrollLeft, ae = document.activeElement, focus = s.contains(ae) && ae.dataset.v;
+  s.innerHTML = pageKeys().map(k => `<button class="pg" data-act="page" data-v="${k}" aria-current="${k === ui.page}">
     ${svgPage(S.pages[k], { mode: 'thumb' })}<span>${esc(pageShort(k))} ${pageWarn(k) ? `<span class="warnmark" title="${_t('Leere Rahmen')}">•</span>` : ''}</span></button>`).join('');
-  const cur = $('#strip [aria-current="true"]'); if (cur) cur.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  s.scrollTop = top; s.scrollLeft = left;
+  if (focus) { const f = s.querySelector(`[data-v="${focus}"]`); if (f) f.focus({ preventScroll: true }); }
+  showStripPage(false);
+}
+// Aktuelle Seite in der Leiste markieren; scrollen nur, wenn sie nicht ganz zu sehen ist (beim Blättern sanft)
+function showStripPage(smooth = true) {
+  const s = $('#strip'); if (!s) return;
+  for (const b of s.querySelectorAll('.pg')) b.setAttribute('aria-current', b.dataset.v === ui.page);
+  const cur = s.querySelector('[aria-current="true"]'); if (!cur) return;
+  const r = cur.getBoundingClientRect(), sr = s.getBoundingClientRect();
+  if (r.top >= sr.top - 1 && r.bottom <= sr.bottom + 1 && r.left >= sr.left - 1 && r.right <= sr.right + 1) return;
+  const calm = !smooth || (typeof reduceMotion === 'function' && reduceMotion());
+  cur.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: calm ? 'auto' : 'smooth' });
 }
 function updateThumb(k = ui.page) {
   const b = $(`#strip [data-v="${k}"]`); if (!b) return;

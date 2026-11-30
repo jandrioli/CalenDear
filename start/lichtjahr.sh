@@ -5,8 +5,9 @@
 # Weitere Angaben werden an „lichtjahr serve“ durchgereicht, z. B. --host 0.0.0.0 für das Handy.
 HERE=$(cd "$(dirname "$0")" && pwd)
 # Ohne Terminal gestartet (Doppelklick im Dateimanager): in einem Terminalfenster neu starten, damit man die
-# Rückfrage sieht und Lichtjahr durch Schließen des Fensters beenden kann
-if [ ! -t 0 ] && [ -z "${LICHTJAHR_IN_TERMINAL:-}" ]; then
+# Rückfrage sieht und Lichtjahr durch Schließen des Fensters beenden kann. Nur mit grafischer Sitzung: ohne
+# Bildschirm (etwa per SSH oder als Dienst) könnte das Fenster nicht aufgehen, dann läuft Lichtjahr hier weiter.
+if [ ! -t 0 ] && [ -z "${LICHTJAHR_IN_TERMINAL:-}" ] && [ -n "${DISPLAY:-}${WAYLAND_DISPLAY:-}" ]; then
   export LICHTJAHR_IN_TERMINAL=1
   for t in x-terminal-emulator gnome-terminal konsole xfce4-terminal xterm; do
     command -v "$t" >/dev/null 2>&1 || continue

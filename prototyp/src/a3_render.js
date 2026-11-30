@@ -557,7 +557,8 @@ function swapImage(el, url) {
   top.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, easing: 'ease-out', fill: 'forwards' }).finished
     .then(() => { top.style.opacity = ''; el.remove(); }, () => {});
 }
-const imgTag = (want, shown, attrs) => `<image href="${shown || ''}"${shown !== want ? ` data-want="${want}"` : ''} ${attrs}/>`;
+// Adressen maskiert: Adressen vom Dienst enthalten „&“
+const imgTag = (want, shown, attrs) => `<image href="${esc(shown || '')}"${shown !== want ? ` data-want="${esc(want)}"` : ''} ${attrs}/>`;
 let svgN = 0;
 function svgPage(p, o = {}) {
   // o.mode: 'editor' | 'thumb' | 'proof'
@@ -658,7 +659,8 @@ function svgPage(p, o = {}) {
     if (ci) {
       const c = ci.clip, pl = ci.place, gid = `${id}g`;
       defs.push(`<clipPath id="${gid}"><path clip-rule="evenodd" d="M${-pad} ${-pad}h${W + 2 * pad}v${H + 2 * pad}h${-(W + 2 * pad)}zM${c.x} ${c.y}v${c.h}h${c.w}v${-c.h}z"/></clipPath>`);
-      over += `<g clip-path="url(#${gid})" data-slot="${ui.crop}" class="cropghost"><image href="${url(ci.photo)}" ${imgAttrs(pl)} opacity=".38" preserveAspectRatio="none"/></g>`;
+      const gw = plainUrl(ci.photo, false), gb = baseUrl(ci.photo, false);
+      over += `<g clip-path="url(#${gid})" data-slot="${ui.crop}" class="cropghost">${imgTag(gw, gw === gb ? gw : stableUrl(`${ci.photo}:l`, gw, gb), `${imgAttrs(pl)} opacity=".38" preserveAspectRatio="none"`)}</g>`;
     }
     if (ui.selBlock) {
       const bl = items.find(i => i.t === 'block' && i.kind === ui.selBlock);

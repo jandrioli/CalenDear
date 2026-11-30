@@ -214,7 +214,7 @@ Object.assign(EN, {
   'Layout': 'Layout',
   // Gestalten: Layout
   'Seitenlayout': 'Page layout',
-  'Die Vorlage ist der Ausgangspunkt. Danach lassen sich Rahmen frei verschieben, skalieren, überlagern, duplizieren und löschen. Beim Wechsel bleiben die Fotos in ihrer Reihenfolge.': 'The template is the starting point. Afterwards, frames can be freely moved, resized, overlapped, duplicated and deleted. When you switch layouts, the photos keep their order.',
+  'Die Vorlage ist der Ausgangspunkt. Danach lassen sich Rahmen frei verschieben, skalieren, überlagern, duplizieren und löschen; ein gelöschter Rahmen hinterlässt keine Lücke, die Nachbarn wachsen hinein. Beim Wechsel bleiben die Fotos in ihrer Reihenfolge.': 'The template is the starting point. Afterwards, frames can be freely moved, resized, overlapped, duplicated and deleted; a deleted frame leaves no gap, its neighbours grow into the space. When you switch layouts, the photos keep their order.',
   'Rahmen hinzufügen': 'Add frame',
   'Rahmen wie Vorlage': 'Reset frames to template',
   '{n} Rahmen sind von Hand verändert. Abstand und Außenrand ändern sie nicht mehr.': '{n} frames were changed by hand. Gap and outer margin no longer affect them.',

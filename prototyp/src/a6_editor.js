@@ -55,6 +55,32 @@ function swapSlots(a, b) {
 }
 // Rahmen bekommt eine eigene Lage; ab jetzt gilt für ihn die Vorlage nicht mehr
 function setBox(p, key, box) { slotOf(p, key).box = { x: box.x, y: box.y, w: box.w, h: box.h }; }
+/* Gelöschter Rahmen D hinterlässt keine Lücke: Nachbarn, die zusammen genau eine seiner Kanten bedecken (ein einzelner
+   bevorzugt, sonst eine ganze Reihe), wachsen hinein. Einleger bleiben, wie sie sind; findet sich keine passende
+   Kante, bleibt die Lücke (Rückgängig holt den Rahmen in jedem Fall zurück). */
+function closeGap(p, D) {
+  const g = p.gap ?? S.doc.gap, near = (a, b) => Math.abs(a - b) < .6;
+  const rs = slotRects(p).filter(r => !r.overlay);
+  const touches = { w: r => near(r.x + r.w + g, D.x), e: r => near(D.x + D.w + g, r.x), n: r => near(r.y + r.h + g, D.y), s: r => near(D.y + D.h + g, r.y) };
+  let best = null;
+  for (const side of ['w', 'e', 'n', 's']) {
+    const [a, l] = side === 'w' || side === 'e' ? ['y', 'h'] : ['x', 'w'];
+    const ns = rs.filter(r => touches[side](r) && r[a] > D[a] - .6 && r[a] + r[l] < D[a] + D[l] + .6).sort((u, v) => u[a] - v[a]);
+    if (!ns.length || !near(ns[0][a], D[a]) || !near(ns[ns.length - 1][a] + ns[ns.length - 1][l], D[a] + D[l])) continue;
+    if (ns.some((r, i) => i && !near(ns[i - 1][a] + ns[i - 1][l] + g, r[a]))) continue;    // lückenlos aneinander
+    if (!best || ns.length < best.ns.length) best = { side, ns };
+  }
+  if (!best) return false;
+  for (const r of best.ns) {
+    const b = { x: r.x, y: r.y, w: r.w, h: r.h };
+    if (best.side === 'w') b.w = D.x + D.w - b.x;
+    if (best.side === 'e') { b.w += b.x - D.x; b.x = D.x; }
+    if (best.side === 'n') b.h = D.y + D.h - b.y;
+    if (best.side === 's') { b.h += b.y - D.y; b.y = D.y; }
+    setBox(p, r.i, b);
+  }
+  return true;
+}
 
 /* Einrasten an Seitenrändern, Beschnitt, Außenrand, Mitte und an anderen Rahmen (auch mit Bildabstand) */
 function snapTargets(p, key) {
@@ -279,10 +305,12 @@ function bindEditor(svg) {
     clearTimeout(bindEditor._w); bindEditor._w = setTimeout(() => { commit(); renderEditor(); renderFrameBar(); updateThumb(); }, 350);
   }, { passive: false });
 }
-// Während einer Geste neu zeichnen, ohne die Zeigerbindung am SVG zu verlieren
+// Während einer Geste neu zeichnen, ohne die Zeigerbindung am SVG zu verlieren. Gelesen wird wie bei renderEditor
+// als HTML: Der XML-Leser bricht bei einem einzigen unmaskierten Zeichen ab, und die Seite wäre beim Ziehen leer.
 function renderEditorKeepGesture(svg) {
-  const fresh = new DOMParser().parseFromString(svgPage(curPage(), { mode: 'editor', showBleed: ui.showBleed, showBind: ui.showBind, showGuides: ui.showGuides, partner: ui.showPartner ? partnerOf(ui.page) : null }), 'image/svg+xml').documentElement;
-  svg.innerHTML = fresh.innerHTML;
+  const t = document.createElement('template');
+  t.innerHTML = svgPage(curPage(), { mode: 'editor', showBleed: ui.showBleed, showBind: ui.showBind, showGuides: ui.showGuides, partner: ui.showPartner ? partnerOf(ui.page) : null });
+  const fresh = t.content.firstElementChild; if (fresh) svg.replaceChildren(...fresh.childNodes);
 }
 
 /* ---------- Fotos ziehen (Leiste rechts und Monatsübersicht) ---------- */
@@ -336,7 +364,7 @@ function highlightSlot(key, photoId, mode = 'place') {
   const NS = 'http://www.w3.org/2000/svg', gEl = document.createElementNS(NS, 'g');
   gEl.id = 'drophl'; gEl.setAttribute('pointer-events', 'none');
   let h = `<clipPath id="drophlc"><rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}"/></clipPath>`;
-  if (ph) h += `<g clip-path="url(#drophlc)"><image href="${RT.prev[ph.id] || RT.thumb[ph.id]}" ${imgAttrs(placeImage(r, ph, newSlot()))} preserveAspectRatio="none" opacity=".9"/></g>`;
+  if (ph) h += `<g clip-path="url(#drophlc)"><image href="${esc(RT.prev[ph.id] || RT.thumb[ph.id])}" ${imgAttrs(placeImage(r, ph, newSlot()))} preserveAspectRatio="none" opacity=".9"/></g>`;
   h += `<rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" fill="none" stroke="#c2185b" stroke-width="1.4"/>`;
   const vis = intersect(r, { x: 0, y: 0, w: S.doc.w, h: S.doc.h }) || r, fs = Math.max(3.5, Math.min(7, vis.w / 14));
   const label = esc(mode === 'swap' ? _t('Fotos tauschen') : replaces ? _t('Ersetzt das Foto') : _t('Hier einsetzen'));

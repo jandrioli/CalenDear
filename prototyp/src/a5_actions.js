@@ -189,9 +189,10 @@ const ACTIONS = {
   front: () => { const p = curPage(), zs = slotRects(p).map(r => r.z); slotOf(p, ui.sel).z = Math.max(...zs) + 1; commit(); renderEditor(); updateThumb(); },
   back: () => { const p = curPage(), zs = slotRects(p).map(r => r.z); slotOf(p, ui.sel).z = Math.min(...zs) - 1; commit(); renderEditor(); updateThumb(); },
   delframe: () => {
-    const p = curPage(), k = ui.sel;
+    const p = curPage(), k = ui.sel, D = rectOf(p, k);
     if (typeof k === 'number') Object.assign(p.slots[k], newSlot(), { hidden: true });
     else p.extra = p.extra.filter(s => s.id !== k);
+    if (D && !D.overlay) closeGap(p, D);
     ui.sel = null; ui.crop = null; commit(); renderStage(); updateThumb(); renderPanelKeepScroll();
   },
   rot90: () => { const sl = slotOf(curPage(), ui.sel); sl.rot = (((sl.rot || 0) + 90 + 180) % 360) - 180; commit(); refresh(); },

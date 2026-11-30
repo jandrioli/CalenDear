@@ -72,6 +72,10 @@ jobs:
         run: |
           node -e "const h=require('fs').readFileSync('prototyp/dist/kalenderwerkstatt.html','utf8');require('fs').writeFileSync('/tmp/app.js',h.match(/<script>([\s\S]*)<\/script>/)[1])"
           node --check /tmp/app.js
+      - name: Keine undefinierten Namen
+        run: |
+          mkdir -p /tmp/lint && cp tools/eslint.config.cjs /tmp/app.js /tmp/lint/
+          cd /tmp/lint && npm install --silent --no-save --no-package-lock eslint@9.39.1 globals@16.5.0 && npx eslint app.js
       - name: Übersetzungen vollständig
         run: node tools/i18n-keys.cjs
       - name: Gebaute Dateien sind aktuell

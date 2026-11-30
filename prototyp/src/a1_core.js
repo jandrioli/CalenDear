@@ -91,6 +91,8 @@ function holidays(year, region) {
 const daysIn = (y, m) => new Date(y, m + 1, 0).getDate();
 
 /* ---------- Seitenlayouts (normiert auf die Bildfläche, x y b h) ---------- */
+// Raster mit c Spalten und r Zeilen, zeilenweise von oben links
+const gridSlots = (c, r) => Array.from({ length: c * r }, (_, i) => [(i % c) / c, Math.floor(i / c) / r, 1 / c, 1 / r]);
 const LAYOUTS = [
   { id: 'full',    name: 'Vollbild',                slots: [[0, 0, 1, 1]] },
   { id: 'band',    name: 'Bild + Leiste unten',     slots: [[0, 0, 1, .8]] },
@@ -104,6 +106,14 @@ const LAYOUTS = [
   { id: 'cols3',   name: 'Drei Spalten',            slots: [[0, 0, 1 / 3, 1], [1 / 3, 0, 1 / 3, 1], [2 / 3, 0, 1 / 3, 1]] },
   { id: 'top3',    name: 'Groß oben, drei unten',   slots: [[0, 0, 1, .64], [0, .64, 1 / 3, .36], [1 / 3, .64, 1 / 3, .36], [2 / 3, .64, 1 / 3, .36]] },
   { id: 'grid4',   name: 'Vier im Raster',          slots: [[0, 0, .5, .5], [.5, 0, .5, .5], [0, .5, .5, .5], [.5, .5, .5, .5]] },
+  // Viele Rahmen zum Ausdünnen: Wird einer gelöscht, schließen die Nachbarn die Lücke (closeGap in a6_editor.js)
+  { id: 'top4',    name: 'Groß oben, vier unten',   slots: [[0, 0, 1, .6], [0, .6, .25, .4], [.25, .6, .25, .4], [.5, .6, .25, .4], [.75, .6, .25, .4]] },
+  { id: 'bigL4',   name: 'Groß links, vier rechts', slots: [[0, 0, .5, 1], [.5, 0, .25, .5], [.75, 0, .25, .5], [.5, .5, .25, .5], [.75, .5, .25, .5]] },
+  { id: 'mosaic6', name: 'Mosaik aus sechs',        slots: [[0, 0, 2 / 3, 2 / 3], [2 / 3, 0, 1 / 3, 1 / 3], [2 / 3, 1 / 3, 1 / 3, 1 / 3], [0, 2 / 3, 1 / 3, 1 / 3], [1 / 3, 2 / 3, 1 / 3, 1 / 3], [2 / 3, 2 / 3, 1 / 3, 1 / 3]] },
+  { id: 'grid6',   name: 'Sechs im Raster',         slots: gridSlots(3, 2) },
+  { id: 'grid8',   name: 'Acht im Raster',          slots: gridSlots(4, 2) },
+  { id: 'grid9',   name: 'Neun im Raster',          slots: gridSlots(3, 3) },
+  { id: 'grid12',  name: 'Zwölf im Raster',         slots: gridSlots(4, 3) },
   { id: 'fullin',  name: 'Vollbild + Einleger',     slots: [[0, 0, 1, 1]], ov: [[.06, .5, .34, .38]] },
   { id: 'cols2in', name: 'Zwei + Einleger',         slots: [[0, 0, .5, 1], [.5, 0, .5, 1]], ov: [[.34, .27, .32, .42]] },
   { id: 'rows2in', name: 'Übereinander + Einleger', slots: [[0, 0, 1, .5], [0, .5, 1, .5]], ov: [[.6, .28, .32, .44]] },

@@ -68,9 +68,11 @@ Ein Ausgangspunkt in Sekunden statt in Stunden.
 
 ### Rahmen frei setzen
 
-16 Vorlagen als Start, dann Rahmen verschieben, an den Ecken skalieren, überlagern, drehen und
-duplizieren – mit Einrasten an Rändern, Mitte und Nachbarrahmen. Doppelklick öffnet den
-Bildausschnitt: Foto unter dem Rahmen schieben, zoomen, „Füllen“ oder „Ganz zeigen“.
+23 Vorlagen als Start, bis zu Rastern mit neun und zwölf Fotos, dann Rahmen verschieben, an den Ecken
+skalieren, überlagern, drehen und duplizieren – mit Einrasten an Rändern, Mitte und Nachbarrahmen. Ein
+gelöschter Rahmen hinterlässt kein Loch: Die Nachbarn wachsen hinein, so kann man mit vielen Fotos anfangen und
+ausdünnen. Doppelklick öffnet den Bildausschnitt: Foto unter dem Rahmen schieben, zoomen, „Füllen“ oder
+„Ganz zeigen“.
 
 </td>
 <td><img src="docs/images/de/rahmen.webp" alt="Ausgewählter Rahmen mit Griffen und Werkzeugleiste"></td>

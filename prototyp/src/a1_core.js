@@ -262,7 +262,7 @@ function pageShort(key) {
 }
 // Ein Rahmen: Foto mit Ausschnitt (zoom, cx/cy = Bildpunkt in der Rahmenmitte, rot = Bilddrehung, fit).
 // Optional: box (eigene Lage in mm, dann gilt die Vorlage nicht mehr), z (Ebene), border (Rand in mm), hidden.
-function newSlot() { return { photo: null, zoom: 1, cx: .5, cy: .5, rot: 0, fit: 'cover' }; }
+function newSlot() { return { photo: null, zoom: 1, cx: .5, cy: .5, rot: 0, fit: 'cover', lock: false }; }
 // Vorlagenrahmen haben Zahlen als Schlüssel, zusätzliche Rahmen eine feste ID
 const keyOf = (v) => /^\d+$/.test(String(v)) ? +v : String(v);
 function slotOf(p, key) { return typeof key === 'number' ? p.slots[key] : (p.extra || []).find(s => s.id === key); }

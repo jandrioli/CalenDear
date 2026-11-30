@@ -34,8 +34,25 @@ function onBind(el, final) {
     else refresh();
   } else refresh();
 }
+// Wert neben einem Regler anzeigen: in <output> oder im Zahlenfeld (das folgt dem Regler, solange man nicht darin tippt)
+function showVal(el, text) { const o = el.parentElement.querySelector('output'); if (o) o.textContent = text; }
+function syncNumIn(rg) {
+  const n = rg.parentElement && rg.parentElement.querySelector('.num-in');
+  if (n && document.activeElement !== n) n.value = fmt1(parseFloat(rg.value) * (+rg.dataset.scale || 1));
+}
+// Getippte Zahl: wie ein Zug am Regler, aber ohne dessen Schrittweite (2,3 mm bleibt 2,3 mm)
+function numInChange(el) {
+  const rg = el.parentElement.querySelector('input[type=range]'), sc = +rg.dataset.scale || 1;
+  let v = parseFloat(String(el.value).replace(',', '.')) / sc;
+  if (isNaN(v)) { el.value = fmt1(parseFloat(rg.value) * sc); return; }
+  v = clamp(v, +rg.min, +rg.max);
+  rg.step = 'any'; rg.value = v; el.value = fmt1(v * sc);
+  rg.dispatchEvent(new Event('input', { bubbles: true })); rg.dispatchEvent(new Event('change', { bubbles: true }));
+}
 document.addEventListener('input', (e) => {
   const el = e.target;
+  if (el.type === 'range') syncNumIn(el);
+  if (el.classList.contains('num-in') || el.dataset.geo) return;     // erst beim Bestätigen (change)
   if (el.dataset.bind) { if (el.type === 'range' || el.type === 'text' || el.tagName === 'TEXTAREA') onBind(el, false); return; }
   if (el.dataset.bd) { birthdayInput(el); return; }
   if (el.dataset.pageCap) {
@@ -51,53 +68,64 @@ document.addEventListener('input', (e) => {
     const p = curPage(), sl = slotOf(p, ui.sel), r = rectOf(p, ui.sel), ph = S.photos[sl.photo];
     const c = { x: r.x + r.w / 2, y: r.y + r.h / 2 };
     zoomAt(r, ph, sl, parseFloat(el.value), c);
-    el.parentElement.querySelector('output').textContent = Math.round(sl.zoom * 100) + ' %';
+    showVal(el, Math.round(sl.zoom * 100) + ' %');
     const pill = $('#dpiPill'); if (pill) pill.outerHTML = dpiPill(ph, r, sl);
     renderEditor(); clearTimeout(onBind._z); onBind._z = setTimeout(() => { commit(); updateThumb(); renderFrameBarMeta(); }, 400);
   }
   if (act === 'rot') {
     const sl = slotOf(curPage(), ui.sel); sl.rot = parseFloat(el.value);
-    el.parentElement.querySelector('output').textContent = fmt1(sl.rot) + '°';
+    showVal(el, fmt1(sl.rot) + '°');
     renderEditor(); clearTimeout(onBind._r); onBind._r = setTimeout(() => { commit(); updateThumb(); }, 400);
   }
   if (act === 'border') {
     const sl = slotOf(curPage(), ui.sel); sl.border = parseFloat(el.value);
-    el.parentElement.querySelector('output').textContent = fmt1(sl.border) + ' mm';
+    showVal(el, fmt1(sl.border) + ' mm');
     renderEditor(); clearTimeout(onBind._b); onBind._b = setTimeout(() => { commit(); updateThumb(); }, 400);
   }
   if (act === 'adj') {
     const k = el.dataset.k, loc = localTone() && LOCAL_KEYS.includes(k);
     if (loc) ui.toneDrag = el.dataset.photo;        // beim Ziehen globale Näherung, örtlich erst beim Loslassen
     setAdjust(el.dataset.photo, { [k]: parseFloat(el.value) });
-    el.parentElement.querySelector('output').textContent = adjFmt(parseFloat(el.value));
+    showVal(el, adjFmt(parseFloat(el.value)));
     if (!SERVICE_KEYS.includes(k)) renderEditor(); clearTimeout(onBind._a); onBind._a = setTimeout(() => { commit(); updateThumb(); const b = $('[data-act="adjreset"]'); if (b) b.disabled = !adjOf(el.dataset.photo); }, 400);
   }
-  if (act === 'adjdetail') el.parentElement.querySelector('output').textContent = Math.round(parseFloat(el.value) * 100) + ' %';
+  if (act === 'adjdetail') showVal(el, Math.round(parseFloat(el.value) * 100) + ' %');
   if (act === 'ixveilamt') {
     const v = parseFloat(el.value);
     for (const k of pageKeys().filter(isIndex)) { const p = S.pages[k]; if (p) p.veil = { ...(p.veil || {}), opacity: v }; }
-    el.parentElement.querySelector('output').textContent = Math.round(v * 100) + ' %';
+    showVal(el, Math.round(v * 100) + ' %');
     renderEditor(); clearTimeout(onBind._v); onBind._v = setTimeout(() => { commit(); renderStrip(); renderPanelKeepScroll(); }, 400);
   }
   if (act === 'adjlookamt') {
     setAdjust(el.dataset.photo, { lookAmt: parseFloat(el.value) });
-    el.parentElement.querySelector('output').textContent = Math.round(parseFloat(el.value) * 100) + ' %';
+    showVal(el, Math.round(parseFloat(el.value) * 100) + ' %');
     renderEditor(); clearTimeout(onBind._l); onBind._l = setTimeout(() => { commit(); updateThumb(); }, 400);
   }
   if (act === 'adjstrength') {
     setAdjust(el.dataset.photo, { strength: parseFloat(el.value) });
-    el.parentElement.querySelector('output').textContent = Math.round(parseFloat(el.value) * 100) + ' %';
+    showVal(el, Math.round(parseFloat(el.value) * 100) + ' %');
     renderEditor(); clearTimeout(onBind._s); onBind._s = setTimeout(() => { commit(); updateThumb(); }, 400);
   }
   if (act === 'pagegap') {
     curPage().gap = parseFloat(el.value);
-    el.parentElement.querySelector('output').textContent = fmt1(curPage().gap) + ' mm';
+    showVal(el, fmt1(curPage().gap) + ' mm');
     renderEditor(); clearTimeout(onBind._g); onBind._g = setTimeout(() => { commit(); updateThumb(); }, 400);
   }
 });
+// Breite, Höhe oder Lage eines Rahmens als Zahl
+function geoChange(el) {
+  const v = parseFloat(String(el.value).replace(',', '.')), p = curPage();
+  if (isNaN(v) || ui.sel == null || !rectOf(p, ui.sel)) { renderFrameBar(); return; }
+  if (!setFrameGeometry(p, ui.sel, el.dataset.geo, v)) toast(_t('Der Nachbarrahmen würde dafür zu klein.'));
+  else commit();
+  renderEditor(); renderFrameBar(); updateThumb(); renderPanelKeepScroll();
+  const next = $(`#frameBar [data-geo="${el.dataset.geo}"]`); if (next && document.activeElement === document.body) next.focus();
+}
 function renderFrameBarMeta() { const fb = $('#frameBar'); if (fb && document.activeElement && fb.contains(document.activeElement)) return; renderFrameBar(); }
 document.addEventListener('change', (e) => {
   const el = e.target;
+  if (el.classList.contains('num-in')) { numInChange(el); return; }
+  if (el.dataset.geo) { geoChange(el); return; }
   if (el.dataset.bind) { onBind(el, true); return; }
   const act = el.dataset.actChange;
   if (act === 'pool') { ui.pool = el.value; renderPanel(); }
@@ -243,6 +271,13 @@ const ACTIONS = {
   },
   rot90: () => { const sl = slotOf(curPage(), ui.sel); sl.rot = (((sl.rot || 0) + 90 + 180) % 360) - 180; commit(); refresh(); },
   fitmode: (el) => { const sl = slotOf(curPage(), ui.sel); sl.fit = el.dataset.v; sl.zoom = 1; sl.cx = .5; sl.cy = .5; commit(); refresh(); },
+  // Festhalten: Zoom und Lage sofort in die Grenzen holen (placeImage rechnet die Lage ein)
+  croplock: (el) => {
+    const p = curPage(), sl = slotOf(p, ui.sel), ph = S.photos[sl.photo]; sl.lock = el.checked;
+    sl.zoom = clamp(sl.zoom || 1, ...zoomRange(sl));
+    if (ph) { const c = placeImage(rectOf(p, ui.sel), ph, sl); sl.cx = c.cx; sl.cy = c.cy; }
+    commit(); refresh();
+  },
   pagegapon: () => { const p = curPage(); if (p.gap == null) p.gap = S.doc.gap; else delete p.gap; commit(); refresh(); renderPanelKeepScroll(); },
   autofill: () => { const n = autoFill(ui.page); commit(); renderDesign(); toast(n > 1 ? _t('{n} Fotos eingesetzt.', { n }) : n ? _t('1 Foto eingesetzt.') : _t('Keine passenden freien Fotos für diesen Monat.')); },
   clearpage: () => { const p = curPage(); for (const r of slotRects(p)) vacate(p, r.i); ui.sel = null; ui.crop = null; commit(); renderDesign(); },

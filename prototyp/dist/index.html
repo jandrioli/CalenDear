@@ -186,7 +186,7 @@ input[type=checkbox] { accent-color: var(--accent); width: 16px; height: 16px; }
 .framebar { background: var(--surface); border-top: 1px solid var(--line); padding: 8px 12px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; min-height: 52px; }
 .framebar img { width: 36px; height: 36px; object-fit: cover; border-radius: 4px; }
 .framebar .range { min-width: 160px; flex: 1; max-width: 260px; }
-.framebar input[type=text] { flex: 1; min-width: 140px; }
+.framebar input[type=text]:not(.num-in):not(.geo-in) { flex: 1; min-width: 140px; }
 .fb-sep { width: 1px; align-self: stretch; background: var(--line); }
 .framebar .meta { display: grid; font-size: 12px; line-height: 1.3; min-width: 0; max-width: 200px; }
 .framebar .meta b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -523,6 +523,12 @@ body.view-only #editor .selframe, body.view-only #editor [data-block], body.view
 @media (max-width: 680px) { .font-body { grid-template-columns: 1fr; } .font-right { order: -1; grid-template-columns: 120px 1fr; align-items: center; } .font-list { max-height: 36vh; } .font-sample { font-size: 16px; } }
 .font-pairs { display: flex; flex-wrap: wrap; gap: 6px; }
 .font-pairs .btn[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 30%, transparent); }
+/* Zahlenfeld neben Reglern und Maße eines Rahmens */
+.range .num-in { width: 58px; flex: none; font-family: var(--font-mono); font-size: 12.5px; text-align: right; padding: 4px 6px; }
+.range .unit { font-family: var(--font-mono); font-size: 12.5px; color: var(--muted); min-width: 1.4em; }
+.geo-row { display: inline-flex; align-items: center; gap: 6px; flex-wrap: nowrap; }
+.geo { display: inline-flex; align-items: center; gap: 3px; }
+.geo-in { width: 62px; font-family: var(--font-mono); font-size: 12.5px; text-align: right; padding: 4px 6px; }
 </style>
 <header class="bar">
   <div class="brand"><span class="cmyk" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>Lichtjahr</span></div>
@@ -1816,6 +1822,18 @@ Object.assign(EN, {
   'Layout „{name}“ löschen?': 'Delete layout “{name}”?',
   'Es verschwindet aus der Auswahl. Die {n} Seiten, die es benutzen, behalten ihre Rahmen.': 'It disappears from the choice. The {n} pages that use it keep their frames.',
   'Es verschwindet aus der Auswahl. Diese Seite behält ihre Rahmen.': 'It disappears from the choice. This page keeps its frames.',
+  // Zoom festhalten, Maße als Zahlen
+  'B': 'W',
+  'Breite in mm': 'Width in mm',
+  'H': 'H',
+  'Höhe in mm': 'Height in mm',
+  'Abstand vom linken Rand in mm': 'Distance from the left edge in mm',
+  'Abstand vom oberen Rand in mm': 'Distance from the top edge in mm',
+  'Beim Zoomen und Verschieben festhalten': 'Hold while zooming and moving',
+  'Foto immer ganz zeigen': 'Always show the whole photo',
+  'Rahmen immer ganz füllen': 'Always fill the frame',
+  '{page}: Foto füllt einen Rahmen nicht ganz (Hintergrund sichtbar)': '{page}: a photo does not fill its frame (background shows)',
+  'Der Nachbarrahmen würde dafür zu klein.': 'The neighboring frame would become too small.',
 });
 /* ---------- CMYK-JPEG-Encoder (Baseline, 4 Kanäle, ohne Unterabtastung) ---------- */
 const JPEG = (() => {
@@ -2295,7 +2313,7 @@ function pageShort(key) {
 }
 // Ein Rahmen: Foto mit Ausschnitt (zoom, cx/cy = Bildpunkt in der Rahmenmitte, rot = Bilddrehung, fit).
 // Optional: box (eigene Lage in mm, dann gilt die Vorlage nicht mehr), z (Ebene), border (Rand in mm), hidden.
-function newSlot() { return { photo: null, zoom: 1, cx: .5, cy: .5, rot: 0, fit: 'cover' }; }
+function newSlot() { return { photo: null, zoom: 1, cx: .5, cy: .5, rot: 0, fit: 'cover', lock: false }; }
 // Vorlagenrahmen haben Zahlen als Schlüssel, zusätzliche Rahmen eine feste ID
 const keyOf = (v) => /^\d+$/.test(String(v)) ? +v : String(v);
 function slotOf(p, key) { return typeof key === 'number' ? p.slots[key] : (p.extra || []).find(s => s.id === key); }
@@ -2763,8 +2781,9 @@ function slotRects(p, doc = S.doc) {
 const rectOf = (p, key) => slotRects(p).find(r => r.i === key);
 // Rahmen, die die Fläche aufteilen (keine Einleger): Vorlagenrahmen und freie Rahmen ohne Rand, etwa aus „Teilen“
 const isTile = (r) => !r.overlay || (r.extra && !r.border);
-// Lage des Fotos im Rahmen. Füllen (cover): das gedrehte Foto deckt den Rahmen immer ganz ab.
-// Ganz zeigen (contain): das Foto passt hinein, der Rest zeigt den Hintergrund.
+// Lage des Fotos im Rahmen. 100 % heißt bei Füllen (cover): das gedrehte Foto deckt den Rahmen ab, bei Ganz zeigen
+// (contain): das Foto passt hinein. Ohne sl.lock lässt es sich frei zoomen (auch kleiner) und verschieben, solange
+// die Rahmenmitte auf dem Foto liegt. Mit sl.lock bleibt der Rahmen gefüllt bzw. das Foto ganz zu sehen.
 function placeImage(r, ph, sl) {
   const rot = sl.rot || 0, th = rot * Math.PI / 180, c = Math.abs(Math.cos(th)), s = Math.abs(Math.sin(th));
   const bw = r.w * c + r.h * s, bh = r.w * s + r.h * c;   // Rahmen, gesehen im Koordinatensystem des Fotos
@@ -2772,7 +2791,8 @@ function placeImage(r, ph, sl) {
   const k = (contain ? Math.min(r.w / ph.w, r.h / ph.h) : Math.max(bw / ph.w, bh / ph.h)) * (sl.zoom || 1);
   const dw = ph.w * k, dh = ph.h * k;
   let cx = sl.cx ?? .5, cy = sl.cy ?? .5;
-  if (contain) { cx = clamp(cx, 0, 1); cy = clamp(cy, 0, 1); }
+  if (!sl.lock) { cx = clamp(cx, 0, 1); cy = clamp(cy, 0, 1); }
+  else if (contain) { const ex = Math.min(.5, r.w / 2 / dw), ey = Math.min(.5, r.h / 2 / dh); cx = clamp(cx, 1 - ex, ex); cy = clamp(cy, 1 - ey, ey); }
   else { const ex = Math.min(.5, bw / 2 / dw), ey = Math.min(.5, bh / 2 / dh); cx = clamp(cx, ex, 1 - ex); cy = clamp(cy, ey, 1 - ey); }
   const fx = r.x + r.w / 2, fy = r.y + r.h / 2;
   return { x: fx - cx * dw, y: fy - cy * dh, w: dw, h: dh, fx, fy, cx, cy, rot };
@@ -3098,6 +3118,15 @@ function pageItems(p, opt = {}) {
     const t = titleBlock(p); if (t) items.push(t);
   }
   return items;
+}
+// Lässt das Foto im sichtbaren Teil des Rahmens eine Lücke? Rahmenecken ins (gedrehte) Foto umrechnen
+function photoLeavesGap(it) {
+  const c = intersect(it.clip, { x: 0, y: 0, w: S.doc.w, h: S.doc.h }); if (!c) return false;
+  const pl = it.place, t = -(pl.rot || 0) * Math.PI / 180, co = Math.cos(t), si = Math.sin(t), e = .3;
+  return [[c.x, c.y], [c.x + c.w, c.y], [c.x, c.y + c.h], [c.x + c.w, c.y + c.h]].some(([x, y]) => {
+    const dx = x - pl.fx, dy = y - pl.fy, u = pl.fx + dx * co - dy * si, v = pl.fy + dx * si + dy * co;
+    return u < pl.x - e || u > pl.x + pl.w + e || v < pl.y - e || v > pl.y + pl.h + e;
+  });
 }
 function intersect(a, b) {
   const x = Math.max(a.x, b.x), y = Math.max(a.y, b.y), x2 = Math.min(a.x + a.w, b.x + b.w), y2 = Math.min(a.y + a.h, b.y + b.h);
@@ -3527,7 +3556,9 @@ function richBlackHint() {
 const swatches = (ids, cur, act) => `<div class="swatches">${ids.map(c => `<button class="swatch" style="background:${COLORS[c].rgb}" title="${COLORS[c].name}" aria-label="${COLORS[c].name}" aria-pressed="${c === cur}" data-act="${act}" data-v="${c}"></button>`).join('')}</div>`;
 const seg = (opts, cur, act) => `<div class="seg">${opts.map(([v, l]) => `<button aria-pressed="${v === cur}" data-act="${act}" data-v="${v}">${l}</button>`).join('')}</div>`;
 const range = (id, bind, val, min, max, step, unit, label, scale = 1) =>
-  `<div class="field"><label for="${id}">${label}</label><div class="range"><input type="range" id="${id}" data-bind="${bind}" data-unit="${unit}" data-scale="${scale}" min="${min}" max="${max}" step="${step}" value="${val}"><output>${fmt1(val * scale)}${unit}</output></div></div>`;
+  `<div class="field"><label for="${id}">${label}</label><div class="range"><input type="range" id="${id}" data-bind="${bind}" data-unit="${unit}" data-scale="${scale}" min="${min}" max="${max}" step="${step}" value="${val}">${numIn(val * scale, unit, label)}</div></div>`;
+// Zahlenfeld neben einem Regler: zeigt den Wert und nimmt eine getippte Zahl an (beim Bestätigen, siehe numInChange)
+const numIn = (v, unit, label) => `<input class="num-in" type="text" inputmode="decimal" aria-label="${esc(label)}" value="${fmt1(v)}"><span class="unit">${esc(String(unit).trim())}</span>`;
 
 /* ----- Projekt ----- */
 // Datum aus der Quellenangabe (TT.MM.JJJJ) in der Sprache der Oberfläche
@@ -3771,6 +3802,12 @@ function seriesCard() {
     <p class="hint">${_t('Lichtjahr schlägt je Serie das beste Foto vor; die übrigen {n} lassen sich mit einem Klick aussortieren.', { n: extra })}</p></div>
     <button class="btn primary" data-act="series">${_t('Vergleichen')}</button></section>`;
 }
+// Lage und Größe eines Rahmens als Zahlen, bezogen aufs Endformat (der Teil im Beschnitt zählt nicht mit)
+function geoFields(r) {
+  const W = S.doc.w, H = S.doc.h, x0 = Math.max(0, r.x), y0 = Math.max(0, r.y), x1 = Math.min(W, r.x + r.w), y1 = Math.min(H, r.y + r.h);
+  const f = (k, l, v, t) => `<label class="geo" title="${esc(t)}"><span class="small muted">${l}</span><input class="geo-in" type="text" inputmode="decimal" data-geo="${k}" aria-label="${esc(t)}" value="${fmt1(v)}"></label>`;
+  return `<span class="geo-row">${f('w', _t('B'), x1 - x0, _t('Breite in mm'))}${f('h', _t('H'), y1 - y0, _t('Höhe in mm'))}${f('x', 'X', x0, _t('Abstand vom linken Rand in mm'))}${f('y', 'Y', y0, _t('Abstand vom oberen Rand in mm'))}<span class="small muted">mm</span></span>`;
+}
 function renderFrameBar() {
   const fb = $('#frameBar'), p = curPage();
   fb.classList.remove('tuning');
@@ -3789,21 +3826,22 @@ function renderFrameBar() {
       <button class="btn small ${crop ? 'primary' : ''}" data-act="crop" aria-pressed="${!!crop}">${crop ? _t('Ausschnitt fertig') : _t('Ausschnitt bearbeiten')}</button>
       ${crop ? '' : `<button class="btn small" data-act="tune">${adjOf(ph.id) ? _t('Bild verbessert ✓') : _t('Bild verbessern')}</button>`}
       ${!crop && loupeAvailable(ph) ? loupeButton() : ''}`;
-    if (crop) h += `<div class="range"><span class="small muted">${_t('Zoom')}</span><input type="range" id="zm" aria-label="${_t('Zoom')}" min="1" max="5" step="0.01" value="${sl.zoom || 1}" data-act-input="zoom"><output>${Math.round((sl.zoom || 1) * 100)} %</output></div>
-      <div class="range"><span class="small muted">${_t('Drehen')}</span><input type="range" id="rt" aria-label="${_t('Foto drehen')}" min="-180" max="180" step="0.5" value="${sl.rot || 0}" data-act-input="rot"><output>${fmt1(sl.rot || 0)}°</output></div>
+    if (crop) h += `<div class="range"><span class="small muted">${_t('Zoom')}</span><input type="range" id="zm" aria-label="${_t('Zoom')}" min="${zoomRange(sl)[0]}" max="${Math.min(5, zoomRange(sl)[1])}" step="0.01" value="${sl.zoom || 1}" data-act-input="zoom" data-scale="100">${numIn((sl.zoom || 1) * 100, '%', _t('Zoom'))}</div>
+      <div class="range"><span class="small muted">${_t('Drehen')}</span><input type="range" id="rt" aria-label="${_t('Foto drehen')}" min="-180" max="180" step="0.5" value="${sl.rot || 0}" data-act-input="rot">${numIn(sl.rot || 0, '°', _t('Foto drehen'))}</div>
       <button class="btn small" data-act="rot90" title="${_t('Um 90° drehen')}">↻ 90°</button>
       ${seg([['cover', _t('Füllen')], ['contain', _t('Ganz zeigen')]], sl.fit || 'cover', 'fitmode')}
+      <label class="check" title="${_t('Beim Zoomen und Verschieben festhalten')}"><input type="checkbox" data-act="croplock" ${sl.lock ? 'checked' : ''}><span>${sl.fit === 'contain' ? _t('Foto immer ganz zeigen') : _t('Rahmen immer ganz füllen')}</span></label>
       <button class="btn small" data-act="fit">${_t('Einpassen')}</button>
       <span class="hint">${coarse() ? _t('Foto ziehen, mit zwei Fingern zoomen.') : _t('Foto ziehen, mit dem Mausrad zoomen. Esc beendet.')}</span>`;
     else h += `<input type="text" id="capi" data-photo-cap="${ph.id}" value="${esc(ph.caption)}" placeholder="${_t('Bildtext fürs Register')}">
       <button class="btn small" data-act="swap">${_t('Tauschen')}</button>
       <button class="btn small danger" data-act="unslot">${_t('Foto entfernen')}</button>`;
   } else h += `<span class="hint">${coarse() ? _t('Leerer Rahmen: Foto unten in der Liste antippen, dann landet es hier.') : _t('Leerer Rahmen: Foto aus der Liste rechts hineinziehen oder anklicken.')}</span>`;
-  if (!crop) h += `<span class="fb-sep" aria-hidden="true"></span><span class="small muted num">${fmt1(r.w)} × ${fmt1(r.h)} mm${r.custom ? '' : ' · ' + _t('Vorlage')}</span>
+  if (!crop) h += `<span class="fb-sep" aria-hidden="true"></span>${geoFields(r)}<span class="small muted">${r.custom ? '' : _t('Vorlage')}</span>
     <button class="btn small" data-act="split" data-v="v" title="${_t('In zwei Rahmen nebeneinander teilen')}">${_t('Teilen ◫')}</button><button class="btn small" data-act="split" data-v="h" title="${_t('In zwei Rahmen übereinander teilen')}">${_t('Teilen ⊟')}</button>
     <button class="btn small" data-act="dupframe">${_t('Duplizieren')}</button>
     <button class="btn small" data-act="front" title="${_t('Nach vorn')}">${_t('Nach vorn')}</button><button class="btn small" data-act="back" title="${_t('Nach hinten')}">${_t('Nach hinten')}</button>
-    <div class="range" style="max-width:190px"><span class="small muted">${_t('Rand')}</span><input type="range" id="bd" aria-label="${_t('Rand um den Rahmen')}" min="0" max="8" step="0.5" value="${r.border}" data-act-input="border"><output>${fmt1(r.border)} mm</output></div>
+    <div class="range" style="max-width:190px"><span class="small muted">${_t('Rand')}</span><input type="range" id="bd" aria-label="${_t('Rand um den Rahmen')}" min="0" max="8" step="0.1" value="${r.border}" data-act-input="border">${numIn(r.border, 'mm', _t('Rand um den Rahmen'))}</div>
     <button class="btn small danger" data-act="delframe">${_t('Rahmen löschen')}</button>`;
   fb.innerHTML = h;
 }
@@ -3841,10 +3879,10 @@ function panelLayout(p) {
     <div class="field"><div class="row"><button class="btn" data-act="savelayout">${_t('Als eigenes Layout speichern')}</button></div>
       <p class="hint">${_t('Eigenes Layout: Rahmen hier auf der Seite anordnen – teilen, verschieben, Größe ändern, löschen – und speichern. Es steht dann auf allen Seiten zur Auswahl.')}</p></div>
     ${changed ? `<p class="hint">${_t(changed > 1 ? '{n} Rahmen sind von Hand verändert. Abstand und Außenrand ändern sie nicht mehr.' : '{n} Rahmen ist von Hand verändert. Abstand und Außenrand ändern ihn nicht mehr.', { n: changed })}</p>` : ''}
-    ${range('gp2', 'doc.gap', S.doc.gap, 0, 5, .5, ' mm', _t('Abstand zwischen Bildern (alle Seiten)'))}
+    ${range('gp2', 'doc.gap', S.doc.gap, 0, 10, .1, ' mm', _t('Abstand zwischen Bildern (alle Seiten)'))}
     <label class="check"><input type="checkbox" id="pgo" data-act="pagegapon" ${p.gap != null ? 'checked' : ''}><span>${_t('Eigener Abstand nur für diese Seite')}</span></label>
-    ${p.gap != null ? `<div class="field"><label for="pg">${_t('Abstand auf dieser Seite')}</label><div class="range"><input type="range" id="pg" min="0" max="5" step="0.5" value="${p.gap}" data-act-input="pagegap"><output>${fmt1(p.gap)} mm</output></div></div>` : ''}
-    ${range('mg2', 'doc.margin', S.doc.margin, 0, 20, 1, ' mm', _t('Außenrand (alle Seiten)'))}
+    ${p.gap != null ? `<div class="field"><label for="pg">${_t('Abstand auf dieser Seite')}</label><div class="range"><input type="range" id="pg" min="0" max="10" step="0.1" value="${p.gap}" data-act-input="pagegap">${numIn(p.gap, 'mm', _t('Abstand auf dieser Seite'))}</div></div>` : ''}
+    ${range('mg2', 'doc.margin', S.doc.margin, 0, 30, .5, ' mm', _t('Außenrand (alle Seiten)'))}
     <div class="row"><button class="btn" data-act="autofill">${_t('Leere Rahmen füllen')}</button><button class="btn" data-act="clearpage">${_t('Seite leeren')}</button></div>
     ${sheetTools(p)}`;
 }
@@ -3987,6 +4025,8 @@ function checks() {
     for (const it of items) if (it.t === 'img') {
       if (S.photos[it.photo].missing) { out.push(['bad', _t('{page}: Foto „{name}“ fehlt im Projektordner (verschoben oder gelöscht?)', { page: pageLabel(k), name: S.photos[it.photo].name }), k]); continue; }
       const dpi = dpiOf(S.photos[it.photo], it.place);
+      const sl = slotOf(p, it.slot);
+      if (!it.mini && sl && sl.fit !== 'contain' && photoLeavesGap(it)) out.push(['warn', _t('{page}: Foto füllt einen Rahmen nicht ganz (Hintergrund sichtbar)', { page: pageLabel(k) }), k]);
       if (dpi < DPI_BAD) { tiny++; out.push(['bad', _t('{page}: Foto mit nur {dpi} dpi wird unscharf', { page: pageLabel(k), dpi: Math.round(dpi) }), k]); }
       else if (dpi < DPI_WARN) { low++; out.push(['warn', _t('{page}: Foto mit {dpi} dpi ist knapp', { page: pageLabel(k), dpi: Math.round(dpi) }), k]); }
     }
@@ -4137,8 +4177,25 @@ function onBind(el, final) {
     else refresh();
   } else refresh();
 }
+// Wert neben einem Regler anzeigen: in <output> oder im Zahlenfeld (das folgt dem Regler, solange man nicht darin tippt)
+function showVal(el, text) { const o = el.parentElement.querySelector('output'); if (o) o.textContent = text; }
+function syncNumIn(rg) {
+  const n = rg.parentElement && rg.parentElement.querySelector('.num-in');
+  if (n && document.activeElement !== n) n.value = fmt1(parseFloat(rg.value) * (+rg.dataset.scale || 1));
+}
+// Getippte Zahl: wie ein Zug am Regler, aber ohne dessen Schrittweite (2,3 mm bleibt 2,3 mm)
+function numInChange(el) {
+  const rg = el.parentElement.querySelector('input[type=range]'), sc = +rg.dataset.scale || 1;
+  let v = parseFloat(String(el.value).replace(',', '.')) / sc;
+  if (isNaN(v)) { el.value = fmt1(parseFloat(rg.value) * sc); return; }
+  v = clamp(v, +rg.min, +rg.max);
+  rg.step = 'any'; rg.value = v; el.value = fmt1(v * sc);
+  rg.dispatchEvent(new Event('input', { bubbles: true })); rg.dispatchEvent(new Event('change', { bubbles: true }));
+}
 document.addEventListener('input', (e) => {
   const el = e.target;
+  if (el.type === 'range') syncNumIn(el);
+  if (el.classList.contains('num-in') || el.dataset.geo) return;     // erst beim Bestätigen (change)
   if (el.dataset.bind) { if (el.type === 'range' || el.type === 'text' || el.tagName === 'TEXTAREA') onBind(el, false); return; }
   if (el.dataset.bd) { birthdayInput(el); return; }
   if (el.dataset.pageCap) {
@@ -4154,53 +4211,64 @@ document.addEventListener('input', (e) => {
     const p = curPage(), sl = slotOf(p, ui.sel), r = rectOf(p, ui.sel), ph = S.photos[sl.photo];
     const c = { x: r.x + r.w / 2, y: r.y + r.h / 2 };
     zoomAt(r, ph, sl, parseFloat(el.value), c);
-    el.parentElement.querySelector('output').textContent = Math.round(sl.zoom * 100) + ' %';
+    showVal(el, Math.round(sl.zoom * 100) + ' %');
     const pill = $('#dpiPill'); if (pill) pill.outerHTML = dpiPill(ph, r, sl);
     renderEditor(); clearTimeout(onBind._z); onBind._z = setTimeout(() => { commit(); updateThumb(); renderFrameBarMeta(); }, 400);
   }
   if (act === 'rot') {
     const sl = slotOf(curPage(), ui.sel); sl.rot = parseFloat(el.value);
-    el.parentElement.querySelector('output').textContent = fmt1(sl.rot) + '°';
+    showVal(el, fmt1(sl.rot) + '°');
     renderEditor(); clearTimeout(onBind._r); onBind._r = setTimeout(() => { commit(); updateThumb(); }, 400);
   }
   if (act === 'border') {
     const sl = slotOf(curPage(), ui.sel); sl.border = parseFloat(el.value);
-    el.parentElement.querySelector('output').textContent = fmt1(sl.border) + ' mm';
+    showVal(el, fmt1(sl.border) + ' mm');
     renderEditor(); clearTimeout(onBind._b); onBind._b = setTimeout(() => { commit(); updateThumb(); }, 400);
   }
   if (act === 'adj') {
     const k = el.dataset.k, loc = localTone() && LOCAL_KEYS.includes(k);
     if (loc) ui.toneDrag = el.dataset.photo;        // beim Ziehen globale Näherung, örtlich erst beim Loslassen
     setAdjust(el.dataset.photo, { [k]: parseFloat(el.value) });
-    el.parentElement.querySelector('output').textContent = adjFmt(parseFloat(el.value));
+    showVal(el, adjFmt(parseFloat(el.value)));
     if (!SERVICE_KEYS.includes(k)) renderEditor(); clearTimeout(onBind._a); onBind._a = setTimeout(() => { commit(); updateThumb(); const b = $('[data-act="adjreset"]'); if (b) b.disabled = !adjOf(el.dataset.photo); }, 400);
   }
-  if (act === 'adjdetail') el.parentElement.querySelector('output').textContent = Math.round(parseFloat(el.value) * 100) + ' %';
+  if (act === 'adjdetail') showVal(el, Math.round(parseFloat(el.value) * 100) + ' %');
   if (act === 'ixveilamt') {
     const v = parseFloat(el.value);
     for (const k of pageKeys().filter(isIndex)) { const p = S.pages[k]; if (p) p.veil = { ...(p.veil || {}), opacity: v }; }
-    el.parentElement.querySelector('output').textContent = Math.round(v * 100) + ' %';
+    showVal(el, Math.round(v * 100) + ' %');
     renderEditor(); clearTimeout(onBind._v); onBind._v = setTimeout(() => { commit(); renderStrip(); renderPanelKeepScroll(); }, 400);
   }
   if (act === 'adjlookamt') {
     setAdjust(el.dataset.photo, { lookAmt: parseFloat(el.value) });
-    el.parentElement.querySelector('output').textContent = Math.round(parseFloat(el.value) * 100) + ' %';
+    showVal(el, Math.round(parseFloat(el.value) * 100) + ' %');
     renderEditor(); clearTimeout(onBind._l); onBind._l = setTimeout(() => { commit(); updateThumb(); }, 400);
   }
   if (act === 'adjstrength') {
     setAdjust(el.dataset.photo, { strength: parseFloat(el.value) });
-    el.parentElement.querySelector('output').textContent = Math.round(parseFloat(el.value) * 100) + ' %';
+    showVal(el, Math.round(parseFloat(el.value) * 100) + ' %');
     renderEditor(); clearTimeout(onBind._s); onBind._s = setTimeout(() => { commit(); updateThumb(); }, 400);
   }
   if (act === 'pagegap') {
     curPage().gap = parseFloat(el.value);
-    el.parentElement.querySelector('output').textContent = fmt1(curPage().gap) + ' mm';
+    showVal(el, fmt1(curPage().gap) + ' mm');
     renderEditor(); clearTimeout(onBind._g); onBind._g = setTimeout(() => { commit(); updateThumb(); }, 400);
   }
 });
+// Breite, Höhe oder Lage eines Rahmens als Zahl
+function geoChange(el) {
+  const v = parseFloat(String(el.value).replace(',', '.')), p = curPage();
+  if (isNaN(v) || ui.sel == null || !rectOf(p, ui.sel)) { renderFrameBar(); return; }
+  if (!setFrameGeometry(p, ui.sel, el.dataset.geo, v)) toast(_t('Der Nachbarrahmen würde dafür zu klein.'));
+  else commit();
+  renderEditor(); renderFrameBar(); updateThumb(); renderPanelKeepScroll();
+  const next = $(`#frameBar [data-geo="${el.dataset.geo}"]`); if (next && document.activeElement === document.body) next.focus();
+}
 function renderFrameBarMeta() { const fb = $('#frameBar'); if (fb && document.activeElement && fb.contains(document.activeElement)) return; renderFrameBar(); }
 document.addEventListener('change', (e) => {
   const el = e.target;
+  if (el.classList.contains('num-in')) { numInChange(el); return; }
+  if (el.dataset.geo) { geoChange(el); return; }
   if (el.dataset.bind) { onBind(el, true); return; }
   const act = el.dataset.actChange;
   if (act === 'pool') { ui.pool = el.value; renderPanel(); }
@@ -4346,6 +4414,13 @@ const ACTIONS = {
   },
   rot90: () => { const sl = slotOf(curPage(), ui.sel); sl.rot = (((sl.rot || 0) + 90 + 180) % 360) - 180; commit(); refresh(); },
   fitmode: (el) => { const sl = slotOf(curPage(), ui.sel); sl.fit = el.dataset.v; sl.zoom = 1; sl.cx = .5; sl.cy = .5; commit(); refresh(); },
+  // Festhalten: Zoom und Lage sofort in die Grenzen holen (placeImage rechnet die Lage ein)
+  croplock: (el) => {
+    const p = curPage(), sl = slotOf(p, ui.sel), ph = S.photos[sl.photo]; sl.lock = el.checked;
+    sl.zoom = clamp(sl.zoom || 1, ...zoomRange(sl));
+    if (ph) { const c = placeImage(rectOf(p, ui.sel), ph, sl); sl.cx = c.cx; sl.cy = c.cy; }
+    commit(); refresh();
+  },
   pagegapon: () => { const p = curPage(); if (p.gap == null) p.gap = S.doc.gap; else delete p.gap; commit(); refresh(); renderPanelKeepScroll(); },
   autofill: () => { const n = autoFill(ui.page); commit(); renderDesign(); toast(n > 1 ? _t('{n} Fotos eingesetzt.', { n }) : n ? _t('1 Foto eingesetzt.') : _t('Keine passenden freien Fotos für diesen Monat.')); },
   clearpage: () => { const p = curPage(); for (const r of slotRects(p)) vacate(p, r.i); ui.sel = null; ui.crop = null; commit(); renderDesign(); },
@@ -4750,11 +4825,13 @@ function unrotate(dx, dy, rot) {
 function zoomAt(r, ph, sl, z, at) {
   const old = placeImage(r, ph, sl), d = unrotate(at.x - old.fx, at.y - old.fy, old.rot);
   const u = old.cx + d.x / old.w, v = old.cy + d.y / old.h;
-  sl.zoom = clamp(z, 1, 6);
+  sl.zoom = clamp(z, ...zoomRange(sl));
   const nw = placeImage(r, ph, { ...sl, cx: .5, cy: .5 });
   sl.cx = u - d.x / nw.w; sl.cy = v - d.y / nw.h;
   const pl = placeImage(r, ph, sl); sl.cx = pl.cx; sl.cy = pl.cy;
 }
+// Zoomgrenzen: frei von 20 % bis 600 %; festgehalten bei Füllen nicht unter 100 %, bei Ganz zeigen nicht darüber
+const zoomRange = (sl) => !sl.lock ? [.2, 6] : sl.fit === 'contain' ? [.2, 1] : [1, 6];
 function liveImage(svg, key) {
   const p = curPage(), r = rectOf(p, key), sl = slotOf(p, key), ph = S.photos[sl.photo];
   const pl = placeImage(r, ph, sl);
@@ -4773,7 +4850,7 @@ function setCrop(i) {
   if (ui.crop != null) { ui.sel = i; ui.selBlock = null; }
   renderEditor(); renderFrameBar();
 }
-const fitReset = { zoom: 1, cx: .5, cy: .5, rot: 0, fit: 'cover' };
+const fitReset = { zoom: 1, cx: .5, cy: .5, rot: 0, fit: 'cover', lock: false };
 /* Ausschnitt je Foto merken (S.doc.crops): Verlässt ein Foto einen Rahmen (ersetzen, tauschen, entfernen), bleibt
    sein Ausschnitt gespeichert; kommt es wieder in einen Rahmen, gilt er wieder. Drehung und Füllen/Ganz zeigen
    immer, Zoom und Lage nur bei ähnlichem Seitenverhältnis des Rahmens – sonst passt die Mitte (oder die Gesichter)
@@ -4783,14 +4860,14 @@ function rememberCrop(p, key) {
   const crops = (S.doc.crops ||= {}), old = crops[sl.photo];
   // In einem anders geformten Rahmen nur gedreht, nicht verschoben oder gezoomt: Zoom und Lage des anderen bleiben
   const moved = (sl.zoom || 1) !== 1 || (sl.cx ?? .5) !== .5 || (sl.cy ?? .5) !== .5;
-  if (old && !moved && Math.abs(Math.log(r.w / r.h / old.ar)) >= .15) Object.assign(old, { rot: sl.rot || 0, fit: sl.fit || 'cover' });
+  if (old && !moved && Math.abs(Math.log(r.w / r.h / old.ar)) >= .15) Object.assign(old, { rot: sl.rot || 0, fit: sl.fit || 'cover', lock: !!sl.lock });
   else if (defaultCrop(sl)) delete crops[sl.photo];
-  else crops[sl.photo] = { zoom: sl.zoom || 1, cx: sl.cx ?? .5, cy: sl.cy ?? .5, rot: sl.rot || 0, fit: sl.fit || 'cover', ar: r.w / r.h };
+  else crops[sl.photo] = { zoom: sl.zoom || 1, cx: sl.cx ?? .5, cy: sl.cy ?? .5, rot: sl.rot || 0, fit: sl.fit || 'cover', lock: !!sl.lock, ar: r.w / r.h };
 }
 function recallCrop(p, key) {
   const sl = slotOf(p, key), m = sl && sl.photo && (S.doc.crops || {})[sl.photo], r = m && rectOf(p, key);
   if (!r) return false;
-  Object.assign(sl, fitReset, { rot: m.rot, fit: m.fit });
+  Object.assign(sl, fitReset, { rot: m.rot, fit: m.fit, lock: !!m.lock });
   if (Math.abs(Math.log(r.w / r.h / m.ar)) < .15) Object.assign(sl, { zoom: m.zoom, cx: m.cx, cy: m.cy });
   return true;
 }
@@ -4843,6 +4920,35 @@ function closeGap(p, D) {
     if (best.side === 's') { b.h += b.y - D.y; b.y = D.y; }
     setBox(p, r.i, b);
   }
+  return true;
+}
+/* Rahmen per Zahl setzen (field: w, h, x, y; mm im Endformat). Breite und Höhe verschieben die rechte bzw. untere
+   Kante – außer sie liegt am Seitenrand, dann die andere. Nachbarn an dieser Kante gehen mit, der Bildabstand bleibt;
+   würde ein Nachbar zu klein, ändert sich nichts (false). Kanten am Seitenrand laufen wie in der Vorlage in den Beschnitt. */
+function setFrameGeometry(p, key, field, v) {
+  const d = S.doc, b = d.bleed, r = rectOf(p, key), gap = p.gap ?? d.gap, horiz = field === 'w' || field === 'x';
+  const P = horiz ? 'x' : 'y', L = horiz ? 'w' : 'h', full = horiz ? d.w : d.h;
+  let a0 = Math.max(0, r[P]), a1 = Math.min(full, r[P] + r[L]), edge = null;
+  if (field === 'x' || field === 'y') { const size = a1 - a0; a0 = clamp(v, 0, full - size); a1 = a0 + size; }
+  else {
+    v = clamp(v, MIN_FRAME, full);
+    if (a1 >= full - .01 && a0 > .01) { a0 = a1 - v; edge = horiz ? 'w' : 'n'; }
+    else { a1 = Math.min(full, a0 + v); edge = horiz ? 'e' : 's'; }
+  }
+  const lo = a0 <= .01 ? -b : a0, hi = a1 >= full - .01 ? full + b : a1;
+  const box = { x: r.x, y: r.y, w: r.w, h: r.h }; box[P] = lo; box[L] = hi - lo;
+  const moves = [];
+  if (edge) for (const n of neighbours(p, key, edge)) {
+    const nb = { ...n.r };
+    if (edge === 'e') { const end = nb.x + nb.w; nb.x = hi + gap; nb.w = end - nb.x; }
+    if (edge === 'w') nb.w = lo - gap - nb.x;
+    if (edge === 's') { const end = nb.y + nb.h; nb.y = hi + gap; nb.h = end - nb.y; }
+    if (edge === 'n') nb.h = lo - gap - nb.y;
+    if (nb.w < MIN_FRAME || nb.h < MIN_FRAME) return false;
+    moves.push([n.key, nb]);
+  }
+  for (const [k, nb] of moves) setBox(p, k, nb);
+  setBox(p, key, box);
   return true;
 }
 /* Rahmen dieser Seite als Layout: Kanten am Rand werden 0 bzw. 1, innere Kanten werden um den halben Bildabstand
@@ -5203,9 +5309,9 @@ document.addEventListener('keydown', (e) => {
 // Rahmen, die an der gezogenen Kante im Bildabstand anliegen (nur Rahmen, die nicht über anderen liegen)
 function neighbours(p, key, corner) {
   const r0 = rectOf(p, key), gap = p.gap ?? S.doc.gap, out = [], tol = .8;
-  if (r0.overlay) return out;
+  if (!isTile(r0)) return out;
   for (const r of slotRects(p)) {
-    if (r.i === key || r.overlay) continue;
+    if (r.i === key || !isTile(r)) continue;
     const vov = r.y < r0.y + r0.h - .5 && r.y + r.h > r0.y + .5, hov = r.x < r0.x + r0.w - .5 && r.x + r.w > r0.x + .5;
     if (corner.includes('e') && vov && Math.abs(r.x - (r0.x + r0.w) - gap) < tol) out.push({ key: r.i, r: { ...r }, edge: 'e' });
     if (corner.includes('w') && vov && Math.abs(r0.x - (r.x + r.w) - gap) < tol) out.push({ key: r.i, r: { ...r }, edge: 'w' });
@@ -6041,7 +6147,7 @@ const VIEW_CHANGES = new Set(['pool', 'myname', 'proof', 'proofpaper', 'proofgam
 function editsCalendar(el) {
   const d = el.dataset || {};
   if (!el.closest || el.closest('[role="dialog"]')) return false;
-  return !!(d.bind || d.bd || d.pageCap || d.photoCap || d.actInput || (d.actChange && !VIEW_CHANGES.has(d.actChange)));
+  return !!(d.bind || d.bd || d.pageCap || d.photoCap || d.actInput || d.geo || el.classList.contains('num-in') || (d.actChange && !VIEW_CHANGES.has(d.actChange)));
 }
 function resetControl(el) {
   if (el.type === 'checkbox' || el.type === 'radio') el.checked = el.defaultChecked;

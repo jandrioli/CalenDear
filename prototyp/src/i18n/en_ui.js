@@ -523,4 +523,16 @@ Object.assign(EN, {
   'Layout „{name}“ löschen?': 'Delete layout “{name}”?',
   'Es verschwindet aus der Auswahl. Die {n} Seiten, die es benutzen, behalten ihre Rahmen.': 'It disappears from the choice. The {n} pages that use it keep their frames.',
   'Es verschwindet aus der Auswahl. Diese Seite behält ihre Rahmen.': 'It disappears from the choice. This page keeps its frames.',
+  // Zoom festhalten, Maße als Zahlen
+  'B': 'W',
+  'Breite in mm': 'Width in mm',
+  'H': 'H',
+  'Höhe in mm': 'Height in mm',
+  'Abstand vom linken Rand in mm': 'Distance from the left edge in mm',
+  'Abstand vom oberen Rand in mm': 'Distance from the top edge in mm',
+  'Beim Zoomen und Verschieben festhalten': 'Hold while zooming and moving',
+  'Foto immer ganz zeigen': 'Always show the whole photo',
+  'Rahmen immer ganz füllen': 'Always fill the frame',
+  '{page}: Foto füllt einen Rahmen nicht ganz (Hintergrund sichtbar)': '{page}: a photo does not fill its frame (background shows)',
+  'Der Nachbarrahmen würde dafür zu klein.': 'The neighboring frame would become too small.',
 });

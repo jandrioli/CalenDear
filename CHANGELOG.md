@@ -4,6 +4,8 @@ All notable changes to Lichtjahr. Versions follow [Semantic Versioning](https://
 
 ## [Unreleased]
 
+## [1.5.1] – 2026-11-30
+
 ### Fixed
 - The page strip no longer jumps when you change pages with Page Up/Page Down or by clicking a page: only the
   highlight moves, and the strip scrolls (smoothly) only when the current page is out of view. Page Up/Page Down

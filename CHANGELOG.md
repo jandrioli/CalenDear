@@ -33,6 +33,11 @@ All notable changes to Lichtjahr. Versions follow [Semantic Versioning](https://
 - Numbers in mm: width, height and position of the selected frame can be typed in; with a new width or height
   the neighbors on that edge follow so the gap stays exact. Every slider (gaps, margin, border, zoom, rotation and
   more) has a number field next to it; typed values are not rounded to the slider's steps.
+- New frames where you want them: double-click (or double-tap) an empty spot and a frame fills the free space up to
+  the neighboring frames, with the usual gap; drag with Ctrl (Mac: ⌘) to draw a frame anywhere, snapping to edges
+  and frames. Drawn over other frames it becomes an inset with a border.
+- Each frame has its own pastel tint in the editor: empty frames are filled with it, and overlapping frames get an
+  outline in their color, so you can see which one is in front. Print and PDF are unchanged.
 
 ## [1.4.1] – 2026-10-11
 

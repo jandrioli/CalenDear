@@ -174,6 +174,38 @@ function showGuides(svg, xs, ys) {
   g.setAttribute('d', xs.map(x => `M${x} ${-b}V${H + b}`).join('') + ys.map(y => `M${-b} ${y}H${W + b}`).join(''));
 }
 const MIN_FRAME = 8;
+/* Freie Fläche um einen Punkt: bis zu den Nachbarn (mit Bildabstand) und zum Seitenrand bzw. Beschnitt. Erst
+   waagerecht, dann senkrecht begrenzen und umgekehrt; die größere Fläche gewinnt. null, wenn dort ein Rahmen liegt. */
+function freeRectAt(p, pt) {
+  const d = S.doc, m = d.margin, g = p.gap ?? d.gap, b = d.bleed, rs = slotRects(p);
+  if (pt.x < 0 || pt.y < 0 || pt.x > d.w || pt.y > d.h) return null;
+  if (rs.some(r => pt.x > r.x && pt.x < r.x + r.w && pt.y > r.y && pt.y < r.y + r.h)) return null;
+  const P = m > 0 ? { x0: m, y0: m, x1: d.w - m, y1: d.h - m } : { x0: -b, y0: -b, x1: d.w + b, y1: d.h + b };
+  // Begrenzen in einer Richtung durch die Rahmen, die quer dazu im Bereich [lo, hi] liegen
+  const limitX = (q, lo, hi) => { for (const r of rs) if (r.y < hi && r.y + r.h > lo) { if (r.x + r.w <= pt.x) q.x0 = Math.max(q.x0, r.x + r.w + g); else if (r.x >= pt.x) q.x1 = Math.min(q.x1, r.x - g); } };
+  const limitY = (q, lo, hi) => { for (const r of rs) if (r.x < hi && r.x + r.w > lo) { if (r.y + r.h <= pt.y) q.y0 = Math.max(q.y0, r.y + r.h + g); else if (r.y >= pt.y) q.y1 = Math.min(q.y1, r.y - g); } };
+  const grow = (xFirst) => {
+    const q = { ...P };
+    if (xFirst) { limitX(q, pt.y - .01, pt.y + .01); limitY(q, q.x0, q.x1); } else { limitY(q, pt.x - .01, pt.x + .01); limitX(q, q.y0, q.y1); }
+    return { x: q.x0, y: q.y0, w: q.x1 - q.x0, h: q.y1 - q.y0 };
+  };
+  const ok = (r) => r.w >= MIN_FRAME && r.h >= MIN_FRAME && !rs.some(x => { const i = intersect(x, r); return i && i.w * i.h > .01; });
+  const c = [grow(true), grow(false)].filter(ok).sort((u, v) => v.w * v.h - u.w * u.h);
+  return c[0] || null;
+}
+// Neuen freien Rahmen anlegen und auswählen; leer, damit man gleich ein Foto hineinzieht
+function createFrame(box, border) {
+  if (viewOnly()) { viewOnlyHint(); return; }
+  const p = curPage(), sl = { ...newSlot(), id: 'f' + uid(), box: { x: box.x, y: box.y, w: box.w, h: box.h }, border };
+  (p.extra ||= []).push(sl);
+  ui.sel = sl.id; ui.crop = null; ui.selBlock = null; commit(); renderStage(); updateThumb();
+  if (ui.tab !== 'photos' && window.innerWidth > 980) { ui.tab = 'photos'; renderPanel(); }
+}
+function addFrameAt(pt) {
+  const r = freeRectAt(curPage(), pt);
+  if (r) createFrame(r, 0);
+  else toast(coarse() ? _t('Hier ist kein freier Platz für einen neuen Rahmen.') : _t('Hier ist kein freier Platz. Mit Strg (Mac: ⌘) ziehen legt einen Rahmen auch über andere.'));
+}
 
 // Bedienung:
 // - Rahmen antippen wählt ihn aus (Eckpunkte erscheinen). Ausgewählten Rahmen ziehen verschiebt ihn.
@@ -201,7 +233,9 @@ function bindEditor(svg) {
     const slotEl = e.target.closest('[data-slot]');
     const key = slotEl ? keyOf(slotEl.dataset.slot) : null;
     svg.setPointerCapture(e.pointerId);
-    if (handle) {
+    if ((e.ctrlKey || e.metaKey) && e.pointerType === 'mouse' && !handle) {
+      g = { type: 'draw', start: pt, moved: false };          // Strg-Ziehen: neuen Rahmen aufziehen
+    } else if (handle) {
       const k = keyOf(handle.dataset.slotH);
       g = { type: 'resize', corner: handle.dataset.handle, slot: k, start: pt, r0: { ...rectOf(p, k) }, nb: e.altKey ? [] : neighbours(p, k, handle.dataset.handle) };
     } else if (slotEl && ui.crop != null && key === ui.crop) {
@@ -283,6 +317,17 @@ function bindEditor(svg) {
       setBox(p, g.slot, { x: x0, y: y0, w: x1 - x0, h: y1 - y0 });
       renderEditorKeepGesture(svg);
       showGuides(svg, gx, gy);
+    } else if (g.type === 'draw') {
+      const T = snapTargets(p, null), t = tol(), gx = [], gy = [];
+      const snap = (v, list, out) => { const s = nearest([v], list, t); if (s) { out.push(s.t); return s.t; } return v; };
+      const x0 = snap(Math.min(g.start.x, pt.x), T.xs, gx), x1 = snap(Math.max(g.start.x, pt.x), T.xs, gx);
+      const y0 = snap(Math.min(g.start.y, pt.y), T.ys, gy), y1 = snap(Math.max(g.start.y, pt.y), T.ys, gy);
+      g.box = { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
+      let rb = svg.querySelector('#drawframe');
+      if (!rb) { rb = document.createElementNS('http://www.w3.org/2000/svg', 'rect'); rb.id = 'drawframe'; rb.setAttribute('fill', 'rgba(194,24,91,.12)'); rb.setAttribute('stroke', '#c2185b'); rb.setAttribute('stroke-width', '.5'); rb.setAttribute('stroke-dasharray', '2 1.2'); rb.setAttribute('pointer-events', 'none'); svg.appendChild(rb); }
+      for (const k of ['x', 'y']) rb.setAttribute(k, g.box[k]);
+      rb.setAttribute('width', Math.max(0, g.box.w)); rb.setAttribute('height', Math.max(0, g.box.h));
+      showGuides(svg, gx, gy);
     } else if (g.type === 'swapdrag') {
       if (!drag.ghost) {
         const sl = slotOf(p, g.slot), gh = document.createElement('div'); gh.className = 'ghost';
@@ -319,6 +364,13 @@ function bindEditor(svg) {
     if (gg.type === 'pendmove') gg.type = 'move';
     if (gg.type === 'pendswap') gg.type = 'tap';
     const cancelled = e.type === 'pointercancel';
+    if (gg.type === 'draw') {
+      const bx = gg.box, ok = gg.moved && !cancelled && bx && bx.w >= MIN_FRAME && bx.h >= MIN_FRAME;
+      if (!ok) { if (gg.moved) { renderEditor(); if (bx) toast(_t('Zu klein für einen Rahmen.')); } return; }
+      const over = slotRects(p).some(r => { const i = intersect(r, bx); return i && i.w * i.h > 1; });
+      createFrame(bx, over ? S.doc.ovBorder : 0);                 // über anderen Rahmen: Einleger mit Rand
+      return;
+    }
     if (gg.type === 'swapdrag' && gg.moved) {
       if (drag.ghost) { drag.ghost.remove(); drag.ghost = null; }
       highlightSlot(null);
@@ -355,13 +407,20 @@ function bindEditor(svg) {
       if (!(sl && sl.photo && S.photos[sl.photo]) && ui.tab !== 'photos' && window.innerWidth > 980) { ui.tab = 'photos'; renderPanel(); }
       return;
     }
+    // Doppeltippen (Finger) auf eine freie Stelle legt dort einen Rahmen an
+    if (gg.type === 'none' && e.pointerType !== 'mouse') {
+      const lt = bindEditor._lastFree, near = lt && Math.hypot(lt.x - gg.start.x, lt.y - gg.start.y) < 6;
+      bindEditor._lastFree = { x: gg.start.x, y: gg.start.y, t: now };
+      if (near && now - lt.t < 380 && !viewOnly()) { bindEditor._lastFree = null; addFrameAt(gg.start); return; }
+    }
     if (gg.type === 'none' && (ui.sel != null || ui.selBlock != null || ui.crop != null)) { ui.sel = null; ui.crop = null; ui.selBlock = null; ui.swapFrom = null; renderEditor(); renderFrameBar(); }
   };
   svg.addEventListener('pointerup', end);
   svg.addEventListener('pointercancel', end);
   svg.addEventListener('dblclick', (e) => {
     // Wegen der Zeigerbindung ist das Ziel oft das SVG selbst; daher das Element unter dem Zeiger suchen
-    const hit = document.elementFromPoint(e.clientX, e.clientY), slotEl = hit && hit.closest('#editor [data-slot]'); if (!slotEl) return;
+    const hit = document.elementFromPoint(e.clientX, e.clientY), slotEl = hit && hit.closest('#editor [data-slot]');
+    if (!slotEl) { if (!(hit && hit.closest('#editor [data-block]')) && !viewOnly()) addFrameAt(svgPoint(svg, e)); return; }   // freie Stelle: neuer Rahmen
     setCrop(keyOf(slotEl.dataset.slot));
   });
   svg.addEventListener('wheel', (e) => {
@@ -381,6 +440,10 @@ function renderEditorKeepGesture(svg) {
   t.innerHTML = svgPage(curPage(), { mode: 'editor', showBleed: ui.showBleed, showBind: ui.showBind, showGuides: ui.showGuides, partner: ui.showPartner ? partnerOf(ui.page) : null });
   const fresh = t.content.firstElementChild; if (fresh) svg.replaceChildren(...fresh.childNodes);
 }
+
+// Strg bzw. ⌘ gedrückt: Fadenkreuz über der Seite, Ziehen legt einen Rahmen an
+for (const ev of ['keydown', 'keyup']) document.addEventListener(ev, (e) => { const ed = document.getElementById('editor'); if (ed) ed.classList.toggle('drawmode', e.ctrlKey || e.metaKey); });
+window.addEventListener('blur', () => { const ed = document.getElementById('editor'); if (ed) ed.classList.remove('drawmode'); });
 
 /* ---------- Fotos ziehen (Leiste rechts und Monatsübersicht) ---------- */
 const drag = { pend: null, active: false, ghost: null, ids: [], over: null };

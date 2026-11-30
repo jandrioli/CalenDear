@@ -131,6 +131,21 @@ const confirmDialog = (p, text) => p.evaluate((t) => { const b = [...document.qu
     await waitFor(async () => { const M = await manifest(), L = (M.editor.doc.layouts || [])[0]; return L && L.name === 'E2E' && L.slots.length === 2 && M.editor.pages.m6.layout === L.id; });
     assert.deepStrictEqual(A.errors, []);
 
+    step('Freier Zoom mit Hinweis in der Prüfliste, Rahmenmaße als Zahlen mit mitgehendem Nachbarn');
+    const free = await A.evaluate(() => {
+      ui.page = 'm2'; renderAll(); setCrop(0);
+      const p = curPage(), sl = p.slots[0], r = rectOf(p, 0);
+      zoomAt(r, S.photos[sl.photo], sl, .5, { x: r.x + r.w / 2, y: r.y + r.h / 2 });
+      const warned = checks().some(c => c[2] === 'm2' && /füllt/.test(c[1]));
+      sl.lock = true; sl.zoom = 1; const ok = !checks().some(c => c[2] === 'm2' && /füllt/.test(c[1]));
+      setCrop(null); ACTIONS.layout({ dataset: { v: 'cols2' } });
+      setFrameGeometry(p, 0, 'w', 120); const [a, b] = slotRects(p);
+      return { zoom: sl.zoom, warned, ok, w: Math.round((a.x + a.w) * 10) / 10, gap: Math.round((b.x - a.x - a.w) * 10) / 10 };
+    });
+    assert.deepStrictEqual(free, { zoom: 1, warned: true, ok: true, w: 120, gap: 3 });
+    await A.evaluate(() => undo());
+    assert.deepStrictEqual(A.errors, []);
+
     step('Monat wechseln: Datei wandert, Rückgängig holt sie zurück');
     const id = await A.evaluate(() => Object.values(S.photos).find(x => x.month === 0).id);
     const moving = A.evaluate((i) => moveToMonth([i], 5), id);

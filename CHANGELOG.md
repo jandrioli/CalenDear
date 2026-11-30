@@ -6,8 +6,9 @@ All notable changes to Lichtjahr. Versions follow [Semantic Versioning](https://
 
 ## [1.5.0] – 2026-11-30
 
-Your own layouts, free zoom and exact sizes in mm: layouts with many photos, a layout creator, photos that
-remember their crop, numbers for frames and gaps, and fixes for crop mode and dragging frames.
+Your own layouts, free zoom and exact sizes in mm: layouts with many photos, a layout creator, new frames by
+double-click or Ctrl-drag, pastel tints for overlapping frames, photos that remember their crop, numbers for frames
+and gaps, and fixes for crop mode and dragging frames.
 
 ### Fixed
 - Crop mode works again: after "Edit crop", zooming, rotating or "Fill"/"Show whole", the page and the crop

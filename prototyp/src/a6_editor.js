@@ -36,20 +36,46 @@ function setCrop(i) {
   renderEditor(); renderFrameBar();
 }
 const fitReset = { zoom: 1, cx: .5, cy: .5, rot: 0, fit: 'cover' };
+/* Ausschnitt je Foto merken (S.doc.crops): Verlässt ein Foto einen Rahmen (ersetzen, tauschen, entfernen), bleibt
+   sein Ausschnitt gespeichert; kommt es wieder in einen Rahmen, gilt er wieder. Drehung und Füllen/Ganz zeigen
+   immer, Zoom und Lage nur bei ähnlichem Seitenverhältnis des Rahmens – sonst passt die Mitte (oder die Gesichter)
+   besser. Ein unveränderter Ausschnitt löscht den gemerkten, dann richtet sich das Foto wieder nach Gesichtern. */
+function rememberCrop(p, key) {
+  const sl = slotOf(p, key), r = sl && sl.photo && rectOf(p, key); if (!r) return;
+  const crops = (S.doc.crops ||= {}), old = crops[sl.photo];
+  // In einem anders geformten Rahmen nur gedreht, nicht verschoben oder gezoomt: Zoom und Lage des anderen bleiben
+  const moved = (sl.zoom || 1) !== 1 || (sl.cx ?? .5) !== .5 || (sl.cy ?? .5) !== .5;
+  if (old && !moved && Math.abs(Math.log(r.w / r.h / old.ar)) >= .15) Object.assign(old, { rot: sl.rot || 0, fit: sl.fit || 'cover' });
+  else if (defaultCrop(sl)) delete crops[sl.photo];
+  else crops[sl.photo] = { zoom: sl.zoom || 1, cx: sl.cx ?? .5, cy: sl.cy ?? .5, rot: sl.rot || 0, fit: sl.fit || 'cover', ar: r.w / r.h };
+}
+function recallCrop(p, key) {
+  const sl = slotOf(p, key), m = sl && sl.photo && (S.doc.crops || {})[sl.photo], r = m && rectOf(p, key);
+  if (!r) return false;
+  Object.assign(sl, fitReset, { rot: m.rot, fit: m.fit });
+  if (Math.abs(Math.log(r.w / r.h / m.ar)) < .15) Object.assign(sl, { zoom: m.zoom, cx: m.cx, cy: m.cy });
+  return true;
+}
+// Foto aus einem Rahmen nehmen, Ausschnitt vorher merken
+function vacate(p, key, extra = {}) { rememberCrop(p, key); Object.assign(slotOf(p, key), newSlot(), extra); }
 function assignPhoto(slot, id) {
   const p = curPage();
+  rememberCrop(p, slot);
   Object.assign(slotOf(p, slot), { photo: id, ...fitReset });
-  const later = !applyFaces(p, slot);
+  const later = !recallCrop(p, slot) && !applyFaces(p, slot);
   ui.sel = slot; ui.armed = null;
   $('#toast').classList.remove('on');
   commit(); renderEditor(); renderFrameBar(); updateThumb(); renderPanelKeepScroll();
   if (later) applyFacesLater(p.key, slot);
 }
-// Fotos zweier Rahmen tauschen; der Ausschnitt wird neu eingepasst (Rückgängig stellt ihn wieder her)
+// Fotos zweier Rahmen tauschen; jedes Foto nimmt seinen Ausschnitt mit, soweit er in den anderen Rahmen passt
 function swapSlots(a, b) {
   const p = curPage(), A = slotOf(p, a), B = slotOf(p, b);
+  rememberCrop(p, a); rememberCrop(p, b);
   [A.photo, B.photo] = [B.photo, A.photo];
-  Object.assign(A, fitReset); Object.assign(B, fitReset); applyFaces(p, a); applyFaces(p, b);
+  Object.assign(A, fitReset); Object.assign(B, fitReset);
+  if (!recallCrop(p, a)) applyFaces(p, a);
+  if (!recallCrop(p, b)) applyFaces(p, b);
   ui.sel = b; ui.swapFrom = null; ui.crop = null;
   commit(); renderEditor(); renderFrameBar(); updateThumb();
 }

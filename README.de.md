@@ -72,7 +72,8 @@ Ein Ausgangspunkt in Sekunden statt in Stunden.
 skalieren, überlagern, drehen und duplizieren – mit Einrasten an Rändern, Mitte und Nachbarrahmen. Ein
 gelöschter Rahmen hinterlässt kein Loch: Die Nachbarn wachsen hinein, so kann man mit vielen Fotos anfangen und
 ausdünnen. Doppelklick öffnet den Bildausschnitt: Foto unter dem Rahmen schieben, zoomen, „Füllen“ oder
-„Ganz zeigen“.
+„Ganz zeigen“. Jedes Foto merkt sich Ausschnitt und Drehung: ersetzt, getauscht oder herausgenommen, sieht es beim
+Zurückholen wieder so aus wie vorher.
 
 </td>
 <td><img src="docs/images/de/rahmen.webp" alt="Ausgewählter Rahmen mit Griffen und Werkzeugleiste"></td>

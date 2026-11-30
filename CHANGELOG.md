@@ -17,6 +17,10 @@ All notable changes to Lichtjahr. Versions follow [Semantic Versioning](https://
   six and grids of six, eight, nine and twelve.
 - Deleting a frame closes the gap: neighbors that together cover one of its edges grow into the space (a single
   neighbor first, otherwise a whole row). Start with many photos and thin them out; Undo brings the frame back.
+- Each photo remembers its crop: when it leaves a frame (replaced, swapped, removed, frame deleted), its rotation,
+  "Fill"/"Show whole", zoom and position are kept with the project. Put it back, by hand or with automatic design,
+  and it looks as before. In a frame of a different shape only rotation and fit carry over (zoom and position stay
+  remembered for the original shape). The memory is saved in the project, so it survives reloading.
 
 ## [1.4.1] – 2026-10-11
 

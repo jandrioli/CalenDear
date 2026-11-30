@@ -73,8 +73,8 @@ skalieren, überlagern, drehen und duplizieren – mit Einrasten an Rändern, Mi
 gelöschter Rahmen hinterlässt kein Loch: Die Nachbarn wachsen hinein, so kann man mit vielen Fotos anfangen und
 ausdünnen. **Eigene Layouts:** Rahmen nebeneinander oder übereinander teilen, anordnen und die Seite als Layout
 speichern. Es steht dann auf allen Seiten zur Auswahl und lässt sich auf alle Monate auf einmal anwenden; es liegt im
-Projekt und passt sich anderen Formaten, Abständen und Außenrändern an. Doppelklick öffnet den Bildausschnitt: Foto unter dem Rahmen schieben, zoomen, „Füllen“ oder
-„Ganz zeigen“. Jedes Foto merkt sich Ausschnitt und Drehung: ersetzt, getauscht oder herausgenommen, sieht es beim
+Projekt und passt sich anderen Formaten, Abständen und Außenrändern an. Doppelklick öffnet den Bildausschnitt:
+Foto unter dem Rahmen schieben, zoomen, „Füllen“ oder „Ganz zeigen“. Jedes Foto merkt sich Ausschnitt und Drehung: ersetzt, getauscht oder herausgenommen, sieht es beim
 Zurückholen wieder so aus wie vorher.
 
 </td>

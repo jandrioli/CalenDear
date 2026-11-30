@@ -57,7 +57,9 @@ function richBlackHint() {
 const swatches = (ids, cur, act) => `<div class="swatches">${ids.map(c => `<button class="swatch" style="background:${COLORS[c].rgb}" title="${COLORS[c].name}" aria-label="${COLORS[c].name}" aria-pressed="${c === cur}" data-act="${act}" data-v="${c}"></button>`).join('')}</div>`;
 const seg = (opts, cur, act) => `<div class="seg">${opts.map(([v, l]) => `<button aria-pressed="${v === cur}" data-act="${act}" data-v="${v}">${l}</button>`).join('')}</div>`;
 const range = (id, bind, val, min, max, step, unit, label, scale = 1) =>
-  `<div class="field"><label for="${id}">${label}</label><div class="range"><input type="range" id="${id}" data-bind="${bind}" data-unit="${unit}" data-scale="${scale}" min="${min}" max="${max}" step="${step}" value="${val}"><output>${fmt1(val * scale)}${unit}</output></div></div>`;
+  `<div class="field"><label for="${id}">${label}</label><div class="range"><input type="range" id="${id}" data-bind="${bind}" data-unit="${unit}" data-scale="${scale}" min="${min}" max="${max}" step="${step}" value="${val}">${numIn(val * scale, unit, label)}</div></div>`;
+// Zahlenfeld neben einem Regler: zeigt den Wert und nimmt eine getippte Zahl an (beim Bestätigen, siehe numInChange)
+const numIn = (v, unit, label) => `<input class="num-in" type="text" inputmode="decimal" aria-label="${esc(label)}" value="${fmt1(v)}"><span class="unit">${esc(String(unit).trim())}</span>`;
 
 /* ----- Projekt ----- */
 // Datum aus der Quellenangabe (TT.MM.JJJJ) in der Sprache der Oberfläche
@@ -301,6 +303,12 @@ function seriesCard() {
     <p class="hint">${_t('Lichtjahr schlägt je Serie das beste Foto vor; die übrigen {n} lassen sich mit einem Klick aussortieren.', { n: extra })}</p></div>
     <button class="btn primary" data-act="series">${_t('Vergleichen')}</button></section>`;
 }
+// Lage und Größe eines Rahmens als Zahlen, bezogen aufs Endformat (der Teil im Beschnitt zählt nicht mit)
+function geoFields(r) {
+  const W = S.doc.w, H = S.doc.h, x0 = Math.max(0, r.x), y0 = Math.max(0, r.y), x1 = Math.min(W, r.x + r.w), y1 = Math.min(H, r.y + r.h);
+  const f = (k, l, v, t) => `<label class="geo" title="${esc(t)}"><span class="small muted">${l}</span><input class="geo-in" type="text" inputmode="decimal" data-geo="${k}" aria-label="${esc(t)}" value="${fmt1(v)}"></label>`;
+  return `<span class="geo-row">${f('w', _t('B'), x1 - x0, _t('Breite in mm'))}${f('h', _t('H'), y1 - y0, _t('Höhe in mm'))}${f('x', 'X', x0, _t('Abstand vom linken Rand in mm'))}${f('y', 'Y', y0, _t('Abstand vom oberen Rand in mm'))}<span class="small muted">mm</span></span>`;
+}
 function renderFrameBar() {
   const fb = $('#frameBar'), p = curPage();
   fb.classList.remove('tuning');
@@ -319,20 +327,22 @@ function renderFrameBar() {
       <button class="btn small ${crop ? 'primary' : ''}" data-act="crop" aria-pressed="${!!crop}">${crop ? _t('Ausschnitt fertig') : _t('Ausschnitt bearbeiten')}</button>
       ${crop ? '' : `<button class="btn small" data-act="tune">${adjOf(ph.id) ? _t('Bild verbessert ✓') : _t('Bild verbessern')}</button>`}
       ${!crop && loupeAvailable(ph) ? loupeButton() : ''}`;
-    if (crop) h += `<div class="range"><span class="small muted">${_t('Zoom')}</span><input type="range" id="zm" aria-label="${_t('Zoom')}" min="1" max="5" step="0.01" value="${sl.zoom || 1}" data-act-input="zoom"><output>${Math.round((sl.zoom || 1) * 100)} %</output></div>
-      <div class="range"><span class="small muted">${_t('Drehen')}</span><input type="range" id="rt" aria-label="${_t('Foto drehen')}" min="-180" max="180" step="0.5" value="${sl.rot || 0}" data-act-input="rot"><output>${fmt1(sl.rot || 0)}°</output></div>
+    if (crop) h += `<div class="range"><span class="small muted">${_t('Zoom')}</span><input type="range" id="zm" aria-label="${_t('Zoom')}" min="${zoomRange(sl)[0]}" max="${Math.min(5, zoomRange(sl)[1])}" step="0.01" value="${sl.zoom || 1}" data-act-input="zoom" data-scale="100">${numIn((sl.zoom || 1) * 100, '%', _t('Zoom'))}</div>
+      <div class="range"><span class="small muted">${_t('Drehen')}</span><input type="range" id="rt" aria-label="${_t('Foto drehen')}" min="-180" max="180" step="0.5" value="${sl.rot || 0}" data-act-input="rot">${numIn(sl.rot || 0, '°', _t('Foto drehen'))}</div>
       <button class="btn small" data-act="rot90" title="${_t('Um 90° drehen')}">↻ 90°</button>
       ${seg([['cover', _t('Füllen')], ['contain', _t('Ganz zeigen')]], sl.fit || 'cover', 'fitmode')}
+      <label class="check" title="${_t('Beim Zoomen und Verschieben festhalten')}"><input type="checkbox" data-act="croplock" ${sl.lock ? 'checked' : ''}><span>${sl.fit === 'contain' ? _t('Foto immer ganz zeigen') : _t('Rahmen immer ganz füllen')}</span></label>
       <button class="btn small" data-act="fit">${_t('Einpassen')}</button>
       <span class="hint">${coarse() ? _t('Foto ziehen, mit zwei Fingern zoomen.') : _t('Foto ziehen, mit dem Mausrad zoomen. Esc beendet.')}</span>`;
     else h += `<input type="text" id="capi" data-photo-cap="${ph.id}" value="${esc(ph.caption)}" placeholder="${_t('Bildtext fürs Register')}">
       <button class="btn small" data-act="swap">${_t('Tauschen')}</button>
       <button class="btn small danger" data-act="unslot">${_t('Foto entfernen')}</button>`;
   } else h += `<span class="hint">${coarse() ? _t('Leerer Rahmen: Foto unten in der Liste antippen, dann landet es hier.') : _t('Leerer Rahmen: Foto aus der Liste rechts hineinziehen oder anklicken.')}</span>`;
-  if (!crop) h += `<span class="fb-sep" aria-hidden="true"></span><span class="small muted num">${fmt1(r.w)} × ${fmt1(r.h)} mm${r.custom ? '' : ' · ' + _t('Vorlage')}</span>
+  if (!crop) h += `<span class="fb-sep" aria-hidden="true"></span>${geoFields(r)}<span class="small muted">${r.custom ? '' : _t('Vorlage')}</span>
+    <button class="btn small" data-act="split" data-v="v" title="${_t('In zwei Rahmen nebeneinander teilen')}">${_t('Teilen ◫')}</button><button class="btn small" data-act="split" data-v="h" title="${_t('In zwei Rahmen übereinander teilen')}">${_t('Teilen ⊟')}</button>
     <button class="btn small" data-act="dupframe">${_t('Duplizieren')}</button>
     <button class="btn small" data-act="front" title="${_t('Nach vorn')}">${_t('Nach vorn')}</button><button class="btn small" data-act="back" title="${_t('Nach hinten')}">${_t('Nach hinten')}</button>
-    <div class="range" style="max-width:190px"><span class="small muted">${_t('Rand')}</span><input type="range" id="bd" aria-label="${_t('Rand um den Rahmen')}" min="0" max="8" step="0.5" value="${r.border}" data-act-input="border"><output>${fmt1(r.border)} mm</output></div>
+    <div class="range" style="max-width:190px"><span class="small muted">${_t('Rand')}</span><input type="range" id="bd" aria-label="${_t('Rand um den Rahmen')}" min="0" max="8" step="0.1" value="${r.border}" data-act-input="border">${numIn(r.border, 'mm', _t('Rand um den Rahmen'))}</div>
     <button class="btn small danger" data-act="delframe">${_t('Rahmen löschen')}</button>`;
   fb.innerHTML = h;
 }
@@ -360,22 +370,28 @@ function layoutIcon(l) {
 }
 function panelLayout(p) {
   const changed = visibleSlots(p).filter(s => s.box).length + p.slots.slice(0, slotCount(p.layout)).filter(s => s.hidden).length;
-  return `<div class="field"><span class="lbl">${_t('Seitenlayout')}</span><div class="layouts">${LAYOUTS.map(l => `<button class="lay" data-act="layout" data-v="${l.id}" aria-pressed="${p.layout === l.id}">${layoutIcon(l)}<span>${l.name}</span></button>`).join('')}</div>
+  const tile = (l) => `<button class="lay" data-act="layout" data-v="${l.id}" aria-pressed="${p.layout === l.id}">${layoutIcon(l)}<span>${esc(l.name)}</span></button>`;
+  const own = userLayouts(), mine = isUserLayout(p.layout);
+  return `${own.length ? `<div class="field"><span class="lbl">${_t('Eigene Layouts')}</span><div class="layouts">${own.map(tile).join('')}</div>
+      ${mine ? `<div class="row"><button class="btn small" data-act="layoutall">${_t('Für alle Monate')}</button><button class="btn small" data-act="renamelayout">${_t('Umbenennen')}</button><button class="btn small danger" data-act="dellayout">${_t('Löschen')}</button></div>` : ''}</div>` : ''}
+    <div class="field"><span class="lbl">${_t('Seitenlayout')}</span><div class="layouts">${LAYOUTS.map(tile).join('')}</div>
     <p class="hint">${_t('Die Vorlage ist der Ausgangspunkt. Danach lassen sich Rahmen frei verschieben, skalieren, überlagern, duplizieren und löschen; ein gelöschter Rahmen hinterlässt keine Lücke, die Nachbarn wachsen hinein. Beim Wechsel bleiben die Fotos in ihrer Reihenfolge.')}</p></div>
     <div class="row"><button class="btn" data-act="addframe">${_t('Rahmen hinzufügen')}</button>${changed || (p.extra || []).length ? `<button class="btn" data-act="resetframes">${_t('Rahmen wie Vorlage')}</button>` : ''}</div>
+    <div class="field"><div class="row"><button class="btn" data-act="savelayout">${_t('Als eigenes Layout speichern')}</button></div>
+      <p class="hint">${_t('Eigenes Layout: Rahmen hier auf der Seite anordnen – teilen, verschieben, Größe ändern, löschen – und speichern. Es steht dann auf allen Seiten zur Auswahl.')}</p></div>
     ${changed ? `<p class="hint">${_t(changed > 1 ? '{n} Rahmen sind von Hand verändert. Abstand und Außenrand ändern sie nicht mehr.' : '{n} Rahmen ist von Hand verändert. Abstand und Außenrand ändern ihn nicht mehr.', { n: changed })}</p>` : ''}
-    ${range('gp2', 'doc.gap', S.doc.gap, 0, 5, .5, ' mm', _t('Abstand zwischen Bildern (alle Seiten)'))}
+    ${range('gp2', 'doc.gap', S.doc.gap, 0, 10, .1, ' mm', _t('Abstand zwischen Bildern (alle Seiten)'))}
     <label class="check"><input type="checkbox" id="pgo" data-act="pagegapon" ${p.gap != null ? 'checked' : ''}><span>${_t('Eigener Abstand nur für diese Seite')}</span></label>
-    ${p.gap != null ? `<div class="field"><label for="pg">${_t('Abstand auf dieser Seite')}</label><div class="range"><input type="range" id="pg" min="0" max="5" step="0.5" value="${p.gap}" data-act-input="pagegap"><output>${fmt1(p.gap)} mm</output></div></div>` : ''}
-    ${range('mg2', 'doc.margin', S.doc.margin, 0, 20, 1, ' mm', _t('Außenrand (alle Seiten)'))}
+    ${p.gap != null ? `<div class="field"><label for="pg">${_t('Abstand auf dieser Seite')}</label><div class="range"><input type="range" id="pg" min="0" max="10" step="0.1" value="${p.gap}" data-act-input="pagegap">${numIn(p.gap, 'mm', _t('Abstand auf dieser Seite'))}</div></div>` : ''}
+    ${range('mg2', 'doc.margin', S.doc.margin, 0, 30, .5, ' mm', _t('Außenrand (alle Seiten)'))}
     <div class="row"><button class="btn" data-act="autofill">${_t('Leere Rahmen füllen')}</button><button class="btn" data-act="clearpage">${_t('Seite leeren')}</button></div>
     ${sheetTools(p)}`;
 }
 // Hintergrund des Registers: Fotos in einer Seitenvorlage hinter dem Text, darüber ein Schleier für die Lesbarkeit
 function panelIndexBg(p) {
   const v = p.veil || {}, tone = v.tone ?? 'light', op = v.opacity ?? .78;
-  const lays = [layoutById('blank'), ...LAYOUTS.filter(l => l.slots.length)];
-  return `<div class="field"><span class="lbl">${_t('Hintergrund des Registers')}</span><div class="layouts">${lays.map(l => `<button class="lay" data-act="ixbg" data-v="${l.id === 'blank' ? '' : l.id}" aria-pressed="${(p.bgLayout || 'blank') === l.id}">${layoutIcon(l)}<span>${l.id === 'blank' ? _t('Ohne Fotos') : l.name}</span></button>`).join('')}</div>
+  const lays = [layoutById('blank'), ...userLayouts().filter(l => l.slots.length), ...LAYOUTS.filter(l => l.slots.length)];
+  return `<div class="field"><span class="lbl">${_t('Hintergrund des Registers')}</span><div class="layouts">${lays.map(l => `<button class="lay" data-act="ixbg" data-v="${l.id === 'blank' ? '' : l.id}" aria-pressed="${(p.bgLayout || 'blank') === l.id}">${layoutIcon(l)}<span>${l.id === 'blank' ? _t('Ohne Fotos') : esc(l.name)}</span></button>`).join('')}</div>
     <p class="hint">${_t('Fotos liegen hinter dem Text des Registers. Das Layout gilt für alle Registerseiten, die Fotos wählt man je Seite.')}</p></div>
     ${p.bgLayout ? `<div class="field"><span class="lbl">${_t('Schleier über den Fotos')}</span>${seg([['light', _t('Hell')], ['dark', _t('Dunkel')], ['none', _t('Keiner')]], tone, 'ixveil')}
       ${tone !== 'none' ? `<div class="range"><input type="range" id="ixva" aria-label="${esc(_t('Stärke des Schleiers'))}" min="0.3" max="0.95" step="0.05" value="${op}" data-act-input="ixveilamt"><output>${Math.round(op * 100)} %</output></div>
@@ -510,6 +526,8 @@ function checks() {
     for (const it of items) if (it.t === 'img') {
       if (S.photos[it.photo].missing) { out.push(['bad', _t('{page}: Foto „{name}“ fehlt im Projektordner (verschoben oder gelöscht?)', { page: pageLabel(k), name: S.photos[it.photo].name }), k]); continue; }
       const dpi = dpiOf(S.photos[it.photo], it.place);
+      const sl = slotOf(p, it.slot);
+      if (!it.mini && sl && sl.fit !== 'contain' && photoLeavesGap(it)) out.push(['warn', _t('{page}: Foto füllt einen Rahmen nicht ganz (Hintergrund sichtbar)', { page: pageLabel(k) }), k]);
       if (dpi < DPI_BAD) { tiny++; out.push(['bad', _t('{page}: Foto mit nur {dpi} dpi wird unscharf', { page: pageLabel(k), dpi: Math.round(dpi) }), k]); }
       else if (dpi < DPI_WARN) { low++; out.push(['warn', _t('{page}: Foto mit {dpi} dpi ist knapp', { page: pageLabel(k), dpi: Math.round(dpi) }), k]); }
     }

@@ -30,8 +30,11 @@ function slotRects(p, doc = S.doc) {
   return out.sort((a, b) => a.z - b.z);
 }
 const rectOf = (p, key) => slotRects(p).find(r => r.i === key);
-// Lage des Fotos im Rahmen. Füllen (cover): das gedrehte Foto deckt den Rahmen immer ganz ab.
-// Ganz zeigen (contain): das Foto passt hinein, der Rest zeigt den Hintergrund.
+// Rahmen, die die Fläche aufteilen (keine Einleger): Vorlagenrahmen und freie Rahmen ohne Rand, etwa aus „Teilen“
+const isTile = (r) => !r.overlay || (r.extra && !r.border);
+// Lage des Fotos im Rahmen. 100 % heißt bei Füllen (cover): das gedrehte Foto deckt den Rahmen ab, bei Ganz zeigen
+// (contain): das Foto passt hinein. Ohne sl.lock lässt es sich frei zoomen (auch kleiner) und verschieben, solange
+// die Rahmenmitte auf dem Foto liegt. Mit sl.lock bleibt der Rahmen gefüllt bzw. das Foto ganz zu sehen.
 function placeImage(r, ph, sl) {
   const rot = sl.rot || 0, th = rot * Math.PI / 180, c = Math.abs(Math.cos(th)), s = Math.abs(Math.sin(th));
   const bw = r.w * c + r.h * s, bh = r.w * s + r.h * c;   // Rahmen, gesehen im Koordinatensystem des Fotos
@@ -39,7 +42,8 @@ function placeImage(r, ph, sl) {
   const k = (contain ? Math.min(r.w / ph.w, r.h / ph.h) : Math.max(bw / ph.w, bh / ph.h)) * (sl.zoom || 1);
   const dw = ph.w * k, dh = ph.h * k;
   let cx = sl.cx ?? .5, cy = sl.cy ?? .5;
-  if (contain) { cx = clamp(cx, 0, 1); cy = clamp(cy, 0, 1); }
+  if (!sl.lock) { cx = clamp(cx, 0, 1); cy = clamp(cy, 0, 1); }
+  else if (contain) { const ex = Math.min(.5, r.w / 2 / dw), ey = Math.min(.5, r.h / 2 / dh); cx = clamp(cx, 1 - ex, ex); cy = clamp(cy, 1 - ey, ey); }
   else { const ex = Math.min(.5, bw / 2 / dw), ey = Math.min(.5, bh / 2 / dh); cx = clamp(cx, ex, 1 - ex); cy = clamp(cy, ey, 1 - ey); }
   const fx = r.x + r.w / 2, fy = r.y + r.h / 2;
   return { x: fx - cx * dw, y: fy - cy * dh, w: dw, h: dh, fx, fy, cx, cy, rot };
@@ -365,6 +369,15 @@ function pageItems(p, opt = {}) {
     const t = titleBlock(p); if (t) items.push(t);
   }
   return items;
+}
+// Lässt das Foto im sichtbaren Teil des Rahmens eine Lücke? Rahmenecken ins (gedrehte) Foto umrechnen
+function photoLeavesGap(it) {
+  const c = intersect(it.clip, { x: 0, y: 0, w: S.doc.w, h: S.doc.h }); if (!c) return false;
+  const pl = it.place, t = -(pl.rot || 0) * Math.PI / 180, co = Math.cos(t), si = Math.sin(t), e = .3;
+  return [[c.x, c.y], [c.x + c.w, c.y], [c.x, c.y + c.h], [c.x + c.w, c.y + c.h]].some(([x, y]) => {
+    const dx = x - pl.fx, dy = y - pl.fy, u = pl.fx + dx * co - dy * si, v = pl.fy + dx * si + dy * co;
+    return u < pl.x - e || u > pl.x + pl.w + e || v < pl.y - e || v > pl.y + pl.h + e;
+  });
 }
 function intersect(a, b) {
   const x = Math.max(a.x, b.x), y = Math.max(a.y, b.y), x2 = Math.min(a.x + a.w, b.x + b.w), y2 = Math.min(a.y + a.h, b.y + b.h);

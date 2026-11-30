@@ -12,11 +12,13 @@ function unrotate(dx, dy, rot) {
 function zoomAt(r, ph, sl, z, at) {
   const old = placeImage(r, ph, sl), d = unrotate(at.x - old.fx, at.y - old.fy, old.rot);
   const u = old.cx + d.x / old.w, v = old.cy + d.y / old.h;
-  sl.zoom = clamp(z, 1, 6);
+  sl.zoom = clamp(z, ...zoomRange(sl));
   const nw = placeImage(r, ph, { ...sl, cx: .5, cy: .5 });
   sl.cx = u - d.x / nw.w; sl.cy = v - d.y / nw.h;
   const pl = placeImage(r, ph, sl); sl.cx = pl.cx; sl.cy = pl.cy;
 }
+// Zoomgrenzen: frei von 20 % bis 600 %; festgehalten bei Füllen nicht unter 100 %, bei Ganz zeigen nicht darüber
+const zoomRange = (sl) => !sl.lock ? [.2, 6] : sl.fit === 'contain' ? [.2, 1] : [1, 6];
 function liveImage(svg, key) {
   const p = curPage(), r = rectOf(p, key), sl = slotOf(p, key), ph = S.photos[sl.photo];
   const pl = placeImage(r, ph, sl);
@@ -35,7 +37,7 @@ function setCrop(i) {
   if (ui.crop != null) { ui.sel = i; ui.selBlock = null; }
   renderEditor(); renderFrameBar();
 }
-const fitReset = { zoom: 1, cx: .5, cy: .5, rot: 0, fit: 'cover' };
+const fitReset = { zoom: 1, cx: .5, cy: .5, rot: 0, fit: 'cover', lock: false };
 /* Ausschnitt je Foto merken (S.doc.crops): Verlässt ein Foto einen Rahmen (ersetzen, tauschen, entfernen), bleibt
    sein Ausschnitt gespeichert; kommt es wieder in einen Rahmen, gilt er wieder. Drehung und Füllen/Ganz zeigen
    immer, Zoom und Lage nur bei ähnlichem Seitenverhältnis des Rahmens – sonst passt die Mitte (oder die Gesichter)
@@ -45,14 +47,14 @@ function rememberCrop(p, key) {
   const crops = (S.doc.crops ||= {}), old = crops[sl.photo];
   // In einem anders geformten Rahmen nur gedreht, nicht verschoben oder gezoomt: Zoom und Lage des anderen bleiben
   const moved = (sl.zoom || 1) !== 1 || (sl.cx ?? .5) !== .5 || (sl.cy ?? .5) !== .5;
-  if (old && !moved && Math.abs(Math.log(r.w / r.h / old.ar)) >= .15) Object.assign(old, { rot: sl.rot || 0, fit: sl.fit || 'cover' });
+  if (old && !moved && Math.abs(Math.log(r.w / r.h / old.ar)) >= .15) Object.assign(old, { rot: sl.rot || 0, fit: sl.fit || 'cover', lock: !!sl.lock });
   else if (defaultCrop(sl)) delete crops[sl.photo];
-  else crops[sl.photo] = { zoom: sl.zoom || 1, cx: sl.cx ?? .5, cy: sl.cy ?? .5, rot: sl.rot || 0, fit: sl.fit || 'cover', ar: r.w / r.h };
+  else crops[sl.photo] = { zoom: sl.zoom || 1, cx: sl.cx ?? .5, cy: sl.cy ?? .5, rot: sl.rot || 0, fit: sl.fit || 'cover', lock: !!sl.lock, ar: r.w / r.h };
 }
 function recallCrop(p, key) {
   const sl = slotOf(p, key), m = sl && sl.photo && (S.doc.crops || {})[sl.photo], r = m && rectOf(p, key);
   if (!r) return false;
-  Object.assign(sl, fitReset, { rot: m.rot, fit: m.fit });
+  Object.assign(sl, fitReset, { rot: m.rot, fit: m.fit, lock: !!m.lock });
   if (Math.abs(Math.log(r.w / r.h / m.ar)) < .15) Object.assign(sl, { zoom: m.zoom, cx: m.cx, cy: m.cy });
   return true;
 }
@@ -86,7 +88,7 @@ function setBox(p, key, box) { slotOf(p, key).box = { x: box.x, y: box.y, w: box
    Kante, bleibt die Lücke (Rückgängig holt den Rahmen in jedem Fall zurück). */
 function closeGap(p, D) {
   const g = p.gap ?? S.doc.gap, near = (a, b) => Math.abs(a - b) < .6;
-  const rs = slotRects(p).filter(r => !r.overlay);
+  const rs = slotRects(p).filter(isTile);
   const touches = { w: r => near(r.x + r.w + g, D.x), e: r => near(D.x + D.w + g, r.x), n: r => near(r.y + r.h + g, D.y), s: r => near(D.y + D.h + g, r.y) };
   let best = null;
   for (const side of ['w', 'e', 'n', 's']) {
@@ -106,6 +108,47 @@ function closeGap(p, D) {
     setBox(p, r.i, b);
   }
   return true;
+}
+/* Rahmen per Zahl setzen (field: w, h, x, y; mm im Endformat). Breite und Höhe verschieben die rechte bzw. untere
+   Kante – außer sie liegt am Seitenrand, dann die andere. Nachbarn an dieser Kante gehen mit, der Bildabstand bleibt;
+   würde ein Nachbar zu klein, ändert sich nichts (false). Kanten am Seitenrand laufen wie in der Vorlage in den Beschnitt. */
+function setFrameGeometry(p, key, field, v) {
+  const d = S.doc, b = d.bleed, r = rectOf(p, key), gap = p.gap ?? d.gap, horiz = field === 'w' || field === 'x';
+  const P = horiz ? 'x' : 'y', L = horiz ? 'w' : 'h', full = horiz ? d.w : d.h;
+  let a0 = Math.max(0, r[P]), a1 = Math.min(full, r[P] + r[L]), edge = null;
+  if (field === 'x' || field === 'y') { const size = a1 - a0; a0 = clamp(v, 0, full - size); a1 = a0 + size; }
+  else {
+    v = clamp(v, MIN_FRAME, full);
+    if (a1 >= full - .01 && a0 > .01) { a0 = a1 - v; edge = horiz ? 'w' : 'n'; }
+    else { a1 = Math.min(full, a0 + v); edge = horiz ? 'e' : 's'; }
+  }
+  const lo = a0 <= .01 ? -b : a0, hi = a1 >= full - .01 ? full + b : a1;
+  const box = { x: r.x, y: r.y, w: r.w, h: r.h }; box[P] = lo; box[L] = hi - lo;
+  const moves = [];
+  if (edge) for (const n of neighbours(p, key, edge)) {
+    const nb = { ...n.r };
+    if (edge === 'e') { const end = nb.x + nb.w; nb.x = hi + gap; nb.w = end - nb.x; }
+    if (edge === 'w') nb.w = lo - gap - nb.x;
+    if (edge === 's') { const end = nb.y + nb.h; nb.y = hi + gap; nb.h = end - nb.y; }
+    if (edge === 'n') nb.h = lo - gap - nb.y;
+    if (nb.w < MIN_FRAME || nb.h < MIN_FRAME) return false;
+    moves.push([n.key, nb]);
+  }
+  for (const [k, nb] of moves) setBox(p, k, nb);
+  setBox(p, key, box);
+  return true;
+}
+/* Rahmen dieser Seite als Layout: Kanten am Rand werden 0 bzw. 1, innere Kanten werden um den halben Bildabstand
+   zurückgerechnet, damit das Layout auch mit anderem Abstand, Außenrand oder Format passt. Einleger bleiben Einleger. */
+function layoutFromPage(p) {
+  const d = S.doc, m = d.margin, g = p.gap ?? d.gap, cw = d.w - 2 * m, ch = d.h - 2 * m;
+  const r4 = (v) => Math.round(v * 1e4) / 1e4;
+  const lo = (v, size) => v <= m + .5 ? 0 : r4((v - g / 2 - m) / size);
+  const hi = (v, full, size) => v >= full - m - .5 ? 1 : r4((v + g / 2 - m) / size);
+  const rs = slotRects(p), tiles = rs.filter(isTile), ovs = rs.filter(r => !isTile(r));
+  const slots = tiles.map(r => { const x0 = lo(r.x, cw), y0 = lo(r.y, ch), x1 = hi(r.x + r.w, d.w, cw), y1 = hi(r.y + r.h, d.h, ch); return [x0, y0, x1 - x0, y1 - y0]; });
+  const ov = ovs.map(r => [r4((r.x - m) / cw), r4((r.y - m) / ch), r4(r.w / cw), r4(r.h / ch)]);
+  return { slots, ov, order: [...tiles, ...ovs] };
 }
 
 /* Einrasten an Seitenrändern, Beschnitt, Außenrand, Mitte und an anderen Rahmen (auch mit Bildabstand) */
@@ -453,9 +496,9 @@ document.addEventListener('keydown', (e) => {
 // Rahmen, die an der gezogenen Kante im Bildabstand anliegen (nur Rahmen, die nicht über anderen liegen)
 function neighbours(p, key, corner) {
   const r0 = rectOf(p, key), gap = p.gap ?? S.doc.gap, out = [], tol = .8;
-  if (r0.overlay) return out;
+  if (!isTile(r0)) return out;
   for (const r of slotRects(p)) {
-    if (r.i === key || r.overlay) continue;
+    if (r.i === key || !isTile(r)) continue;
     const vov = r.y < r0.y + r0.h - .5 && r.y + r.h > r0.y + .5, hov = r.x < r0.x + r0.w - .5 && r.x + r.w > r0.x + .5;
     if (corner.includes('e') && vov && Math.abs(r.x - (r0.x + r0.w) - gap) < tol) out.push({ key: r.i, r: { ...r }, edge: 'e' });
     if (corner.includes('w') && vov && Math.abs(r0.x - (r.x + r.w) - gap) < tol) out.push({ key: r.i, r: { ...r }, edge: 'w' });

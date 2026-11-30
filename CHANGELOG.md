@@ -25,6 +25,18 @@ Fixes for working with frames, layouts with many photos, and photos that remembe
   "Fill"/"Show whole", zoom and position are kept with the project. Put it back, by hand or with automatic design,
   and it looks as before. In a frame of a different shape only rotation and fit carry over (zoom and position stay
   remembered for the original shape). The memory is saved in the project, so it survives reloading.
+- Layout creator: split a frame into two (side by side or on top of each other), arrange the frames, and save the
+  page with "Save as your own layout". Your layouts appear above the built-in ones on every page, can be applied
+  to all months at once, renamed and deleted (pages that use a deleted layout keep their frames). They are saved
+  in the project, normalized to the picture area, so they adapt to other formats, gaps and margins; they can also
+  be used as the photo index background.
+- Free zoom in crop mode: zoom out below the frame size (down to 20 %) and move the photo freely. "Fill" and
+  "Show whole" set the photo with one click; the checkbox "Always fill the frame" (or "Always show the whole
+  photo") keeps it there while zooming and moving, as before. The check list warns when a photo leaves part of
+  its frame empty.
+- Numbers in mm: width, height and position of the selected frame can be typed in; with a new width or height
+  the neighbors on that edge follow so the gap stays exact. Every slider (gaps, margin, border, zoom, rotation and
+  more) has a number field next to it; typed values are not rounded to the slider's steps.
 
 ## [1.4.1] – 2026-10-11
 

@@ -358,7 +358,7 @@ const VIEW_CHANGES = new Set(['pool', 'myname', 'proof', 'proofpaper', 'proofgam
 function editsCalendar(el) {
   const d = el.dataset || {};
   if (!el.closest || el.closest('[role="dialog"]')) return false;
-  return !!(d.bind || d.bd || d.pageCap || d.photoCap || d.actInput || (d.actChange && !VIEW_CHANGES.has(d.actChange)));
+  return !!(d.bind || d.bd || d.pageCap || d.photoCap || d.actInput || d.geo || el.classList.contains('num-in') || (d.actChange && !VIEW_CHANGES.has(d.actChange)));
 }
 function resetControl(el) {
   if (el.type === 'checkbox' || el.type === 'radio') el.checked = el.defaultChecked;

@@ -162,7 +162,11 @@ const ACTIONS = {
   bg: (el) => { S.doc.bg = el.dataset.v; commit(); renderAll(); },
   defstyle: (el) => { S.doc.cal.style = el.dataset.v; commit(); renderAll(); },
   defhi: (el) => { S.doc.cal.hi = el.dataset.v; commit(); renderAll(); },
-  page: (el) => { ui.page = el.dataset.v; ui.sel = null; ui.crop = null; ui.selBlock = null; ui.swapFrom = null; ui.pool = null; renderDesign(); },
+  page: (el) => {
+    ui.page = el.dataset.v; ui.sel = null; ui.crop = null; ui.selBlock = null; ui.swapFrom = null; ui.pool = null;
+    // Leiste nicht neu bauen, nur die Markierung umsetzen: schneller, und nichts springt
+    if (ui.view === 'design' && $('#strip .pg')) { showStripPage(); renderStage(); renderPanel(); } else renderDesign();
+  },
   prevpage: () => { const k = pageKeys(), i = k.indexOf(ui.page); if (i > 0) ACTIONS.page({ dataset: { v: k[i - 1] } }); },
   nextpage: () => { const k = pageKeys(), i = k.indexOf(ui.page); if (i < k.length - 1) ACTIONS.page({ dataset: { v: k[i + 1] } }); },
   jump: (el) => { ui.page = el.dataset.v; setView('design'); },

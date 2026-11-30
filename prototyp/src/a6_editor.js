@@ -552,8 +552,9 @@ document.addEventListener('keydown', (e) => {
     setBox(p, ui.sel, { x: r.x + dx, y: r.y + dy, w: r.w, h: r.h });
     renderEditor(); clearTimeout(bindEditor._k); bindEditor._k = setTimeout(() => { commit(); updateThumb(); renderFrameBar(); }, 400);
   }
-  if (e.key === 'PageDown' || (e.key === 'ArrowRight' && e.altKey)) ACTIONS.nextpage();
-  if (e.key === 'PageUp' || (e.key === 'ArrowLeft' && e.altKey)) ACTIONS.prevpage();
+  // Blättern; die Taste scrollt dabei nicht noch nebenbei die Seitenleiste oder die Seite
+  if (e.key === 'PageDown' || (e.key === 'ArrowRight' && e.altKey)) { e.preventDefault(); ACTIONS.nextpage(); }
+  if (e.key === 'PageUp' || (e.key === 'ArrowLeft' && e.altKey)) { e.preventDefault(); ACTIONS.prevpage(); }
 });
 
 // Rahmen, die an der gezogenen Kante im Bildabstand anliegen (nur Rahmen, die nicht über anderen liegen)

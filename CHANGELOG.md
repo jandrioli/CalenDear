@@ -4,6 +4,13 @@ All notable changes to Lichtjahr. Versions follow [Semantic Versioning](https://
 
 ## [Unreleased]
 
+### Fixed
+- The page strip no longer jumps when you change pages with Page Up/Page Down or by clicking a page: only the
+  highlight moves, and the strip scrolls (smoothly) only when the current page is out of view. Page Up/Page Down
+  no longer scroll the strip as a side effect.
+- Start script on Linux: started without a terminal and without a graphical session (for example over SSH), it no
+  longer tries to open a terminal window, which could not appear, and runs right there instead.
+
 ## [1.5.0] – 2026-11-30
 
 Your own layouts, free zoom and exact sizes in mm: layouts with many photos, a layout creator, new frames by

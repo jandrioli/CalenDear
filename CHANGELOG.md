@@ -4,6 +4,24 @@ All notable changes to Lichtjahr. Versions follow [Semantic Versioning](https://
 
 ## [Unreleased]
 
+### Fixed
+- Crop mode works again: after "Edit crop", zooming, rotating or "Fill"/"Show whole", the page and the crop
+  toolbar update right away instead of only after the next click. Drawing the crop view failed since 1.2
+  because of a leftover name from a refactoring.
+- With the local service, dragging a frame edge or moving a frame no longer blanks the page while dragging. The
+  photo addresses from the service contain "&", which broke the redraw during the gesture.
+- CI checks the built interface for undefined names, which would have caught the crop-mode error.
+
+### Design
+- Seven more page layouts with many photos: large top with four below, large left with four right, a mosaic of
+  six and grids of six, eight, nine and twelve.
+- Deleting a frame closes the gap: neighbors that together cover one of its edges grow into the space (a single
+  neighbor first, otherwise a whole row). Start with many photos and thin them out; Undo brings the frame back.
+- Each photo remembers its crop: when it leaves a frame (replaced, swapped, removed, frame deleted), its rotation,
+  "Fill"/"Show whole", zoom and position are kept with the project. Put it back, by hand or with automatic design,
+  and it looks as before. In a frame of a different shape only rotation and fit carry over (zoom and position stay
+  remembered for the original shape). The memory is saved in the project, so it survives reloading.
+
 ## [1.4.1] – 2026-10-11
 
 ### Design

@@ -68,9 +68,11 @@ of the picture. A starting point in seconds instead of hours.
 
 ### Place frames freely
 
-16 templates to start with, then move frames, scale them by their corners, overlap, rotate and duplicate
-them – snapping to edges, the center and neighboring frames. Double-click to adjust the crop: slide the
-photo under the frame, zoom, "Fill" or "Show whole".
+23 templates to start with, up to grids of nine and twelve photos, then move frames, scale them by their
+corners, overlap, rotate and duplicate them – snapping to edges, the center and neighboring frames. Deleting a
+frame leaves no hole: its neighbors grow into the space, so you can start with many photos and thin them out.
+Double-click to adjust the crop: slide the photo under the frame, zoom, "Fill" or "Show whole". Each photo
+remembers its crop and rotation: replace it, swap it or take it out, and when it comes back it looks as before.
 
 </td>
 <td><img src="docs/images/rahmen.webp" alt="Selected frame with handles and toolbar"></td>

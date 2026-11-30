@@ -189,16 +189,17 @@ const ACTIONS = {
   front: () => { const p = curPage(), zs = slotRects(p).map(r => r.z); slotOf(p, ui.sel).z = Math.max(...zs) + 1; commit(); renderEditor(); updateThumb(); },
   back: () => { const p = curPage(), zs = slotRects(p).map(r => r.z); slotOf(p, ui.sel).z = Math.min(...zs) - 1; commit(); renderEditor(); updateThumb(); },
   delframe: () => {
-    const p = curPage(), k = ui.sel;
-    if (typeof k === 'number') Object.assign(p.slots[k], newSlot(), { hidden: true });
-    else p.extra = p.extra.filter(s => s.id !== k);
+    const p = curPage(), k = ui.sel, D = rectOf(p, k);
+    if (typeof k === 'number') vacate(p, k, { hidden: true });
+    else { rememberCrop(p, k); p.extra = p.extra.filter(s => s.id !== k); }
+    if (D && !D.overlay) closeGap(p, D);
     ui.sel = null; ui.crop = null; commit(); renderStage(); updateThumb(); renderPanelKeepScroll();
   },
   rot90: () => { const sl = slotOf(curPage(), ui.sel); sl.rot = (((sl.rot || 0) + 90 + 180) % 360) - 180; commit(); refresh(); },
   fitmode: (el) => { const sl = slotOf(curPage(), ui.sel); sl.fit = el.dataset.v; sl.zoom = 1; sl.cx = .5; sl.cy = .5; commit(); refresh(); },
   pagegapon: () => { const p = curPage(); if (p.gap == null) p.gap = S.doc.gap; else delete p.gap; commit(); refresh(); renderPanelKeepScroll(); },
   autofill: () => { const n = autoFill(ui.page); commit(); renderDesign(); toast(n > 1 ? _t('{n} Fotos eingesetzt.', { n }) : n ? _t('1 Foto eingesetzt.') : _t('Keine passenden freien Fotos für diesen Monat.')); },
-  clearpage: () => { for (const s of visibleSlots(curPage())) Object.assign(s, newSlot()); ui.sel = null; ui.crop = null; commit(); renderDesign(); },
+  clearpage: () => { const p = curPage(); for (const r of slotRects(p)) vacate(p, r.i); ui.sel = null; ui.crop = null; commit(); renderDesign(); },
   calstyle: (el) => { (curPage().cal ||= {}).style = el.dataset.v; commit(); refresh(); renderPanel(); },
   calcolor: (el) => { curPage().cal.color = el.dataset.v; commit(); refresh(); renderPanel(); },
   calpanel: (el) => { curPage().cal.panel = el.dataset.v; commit(); refresh(); renderPanel(); },
@@ -225,7 +226,7 @@ const ACTIONS = {
   titlecolor: (el) => { curPage().title.color = el.dataset.v; commit(); refresh(); renderPanel(); },
   titlepanel: (el) => { curPage().title.panel = el.dataset.v; commit(); refresh(); renderPanel(); },
   fit: () => { const sl = slotOf(curPage(), ui.sel); Object.assign(sl, { zoom: 1, cx: .5, cy: .5, rot: 0 }); commit(); refresh(); },
-  unslot: () => { Object.assign(slotOf(curPage(), ui.sel), newSlot()); ui.crop = null; commit(); refresh(); renderPanelKeepScroll(); },
+  unslot: () => { vacate(curPage(), ui.sel); ui.crop = null; commit(); refresh(); renderPanelKeepScroll(); },
   swap: () => { ui.swapFrom = ui.sel; renderEditor(); renderFrameBar(); },
   swapcancel: () => { ui.swapFrom = null; renderEditor(); renderFrameBar(); },
   addfiles: () => $('#fileIn').click(),
@@ -251,7 +252,7 @@ const ACTIONS = {
       text: (onPages ? onPages + ' ' : '') + files,
       buttons: [{ label: _t('Entfernen'), value: true, primary: true }, { label: _t('Abbrechen'), value: false }] });
     if (!ok) return;
-    for (const id of ids) delete S.photos[id];
+    for (const id of ids) { delete S.photos[id]; if (S.doc.crops) delete S.doc.crops[id]; }
     for (const p of Object.values(S.pages)) for (const s of [...(p.slots || []), ...(p.extra || [])]) if (s.photo && !S.photos[s.photo]) Object.assign(s, newSlot());
     ui.photoSel.clear(); commit(); renderPhotos();
   },
@@ -408,7 +409,7 @@ function autoFill(key, used = null) {
     cand.sort((a, b) => score(b, r) - score(a, r));
     const ph = cand.shift(); used.add(ph.id);
     Object.assign(slotOf(p, r.i), { photo: ph.id, zoom: 1, cx: .5, cy: .5, rot: 0, fit: 'cover' }); n++;
-    applyFaces(p, r.i);                                              // Gesichter im Ausschnitt halten (wenn schon bekannt)
+    if (!recallCrop(p, r.i)) applyFaces(p, r.i);                    // gemerkter Ausschnitt, sonst Gesichter im Ausschnitt halten
   }
   return n;
 }
@@ -448,7 +449,7 @@ function ask({ title, text, buttons, timeout }) {
 // Seiten anderer Monate, auf denen das Foto steht (Titel und Register zählen nicht)
 const usedInOtherMonths = (id, m) => (usage()[id] || []).filter(k => pageMonth(k) != null && pageMonth(k) !== m);
 function clearPhotoFrom(id, keys) {
-  for (const k of keys) for (const s of visibleSlots(S.pages[k])) if (s.photo === id) Object.assign(s, newSlot());
+  for (const k of keys) for (const r of slotRects(S.pages[k])) if (slotOf(S.pages[k], r.i).photo === id) vacate(S.pages[k], r.i);
 }
 function copyPhoto(id, m) {
   const ph = S.photos[id], nid = uid();

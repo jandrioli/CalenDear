@@ -36,25 +36,77 @@ function setCrop(i) {
   renderEditor(); renderFrameBar();
 }
 const fitReset = { zoom: 1, cx: .5, cy: .5, rot: 0, fit: 'cover' };
+/* Ausschnitt je Foto merken (S.doc.crops): Verlässt ein Foto einen Rahmen (ersetzen, tauschen, entfernen), bleibt
+   sein Ausschnitt gespeichert; kommt es wieder in einen Rahmen, gilt er wieder. Drehung und Füllen/Ganz zeigen
+   immer, Zoom und Lage nur bei ähnlichem Seitenverhältnis des Rahmens – sonst passt die Mitte (oder die Gesichter)
+   besser. Ein unveränderter Ausschnitt löscht den gemerkten, dann richtet sich das Foto wieder nach Gesichtern. */
+function rememberCrop(p, key) {
+  const sl = slotOf(p, key), r = sl && sl.photo && rectOf(p, key); if (!r) return;
+  const crops = (S.doc.crops ||= {}), old = crops[sl.photo];
+  // In einem anders geformten Rahmen nur gedreht, nicht verschoben oder gezoomt: Zoom und Lage des anderen bleiben
+  const moved = (sl.zoom || 1) !== 1 || (sl.cx ?? .5) !== .5 || (sl.cy ?? .5) !== .5;
+  if (old && !moved && Math.abs(Math.log(r.w / r.h / old.ar)) >= .15) Object.assign(old, { rot: sl.rot || 0, fit: sl.fit || 'cover' });
+  else if (defaultCrop(sl)) delete crops[sl.photo];
+  else crops[sl.photo] = { zoom: sl.zoom || 1, cx: sl.cx ?? .5, cy: sl.cy ?? .5, rot: sl.rot || 0, fit: sl.fit || 'cover', ar: r.w / r.h };
+}
+function recallCrop(p, key) {
+  const sl = slotOf(p, key), m = sl && sl.photo && (S.doc.crops || {})[sl.photo], r = m && rectOf(p, key);
+  if (!r) return false;
+  Object.assign(sl, fitReset, { rot: m.rot, fit: m.fit });
+  if (Math.abs(Math.log(r.w / r.h / m.ar)) < .15) Object.assign(sl, { zoom: m.zoom, cx: m.cx, cy: m.cy });
+  return true;
+}
+// Foto aus einem Rahmen nehmen, Ausschnitt vorher merken
+function vacate(p, key, extra = {}) { rememberCrop(p, key); Object.assign(slotOf(p, key), newSlot(), extra); }
 function assignPhoto(slot, id) {
   const p = curPage();
+  rememberCrop(p, slot);
   Object.assign(slotOf(p, slot), { photo: id, ...fitReset });
-  const later = !applyFaces(p, slot);
+  const later = !recallCrop(p, slot) && !applyFaces(p, slot);
   ui.sel = slot; ui.armed = null;
   $('#toast').classList.remove('on');
   commit(); renderEditor(); renderFrameBar(); updateThumb(); renderPanelKeepScroll();
   if (later) applyFacesLater(p.key, slot);
 }
-// Fotos zweier Rahmen tauschen; der Ausschnitt wird neu eingepasst (Rückgängig stellt ihn wieder her)
+// Fotos zweier Rahmen tauschen; jedes Foto nimmt seinen Ausschnitt mit, soweit er in den anderen Rahmen passt
 function swapSlots(a, b) {
   const p = curPage(), A = slotOf(p, a), B = slotOf(p, b);
+  rememberCrop(p, a); rememberCrop(p, b);
   [A.photo, B.photo] = [B.photo, A.photo];
-  Object.assign(A, fitReset); Object.assign(B, fitReset); applyFaces(p, a); applyFaces(p, b);
+  Object.assign(A, fitReset); Object.assign(B, fitReset);
+  if (!recallCrop(p, a)) applyFaces(p, a);
+  if (!recallCrop(p, b)) applyFaces(p, b);
   ui.sel = b; ui.swapFrom = null; ui.crop = null;
   commit(); renderEditor(); renderFrameBar(); updateThumb();
 }
 // Rahmen bekommt eine eigene Lage; ab jetzt gilt für ihn die Vorlage nicht mehr
 function setBox(p, key, box) { slotOf(p, key).box = { x: box.x, y: box.y, w: box.w, h: box.h }; }
+/* Gelöschter Rahmen D hinterlässt keine Lücke: Nachbarn, die zusammen genau eine seiner Kanten bedecken (ein einzelner
+   bevorzugt, sonst eine ganze Reihe), wachsen hinein. Einleger bleiben, wie sie sind; findet sich keine passende
+   Kante, bleibt die Lücke (Rückgängig holt den Rahmen in jedem Fall zurück). */
+function closeGap(p, D) {
+  const g = p.gap ?? S.doc.gap, near = (a, b) => Math.abs(a - b) < .6;
+  const rs = slotRects(p).filter(r => !r.overlay);
+  const touches = { w: r => near(r.x + r.w + g, D.x), e: r => near(D.x + D.w + g, r.x), n: r => near(r.y + r.h + g, D.y), s: r => near(D.y + D.h + g, r.y) };
+  let best = null;
+  for (const side of ['w', 'e', 'n', 's']) {
+    const [a, l] = side === 'w' || side === 'e' ? ['y', 'h'] : ['x', 'w'];
+    const ns = rs.filter(r => touches[side](r) && r[a] > D[a] - .6 && r[a] + r[l] < D[a] + D[l] + .6).sort((u, v) => u[a] - v[a]);
+    if (!ns.length || !near(ns[0][a], D[a]) || !near(ns[ns.length - 1][a] + ns[ns.length - 1][l], D[a] + D[l])) continue;
+    if (ns.some((r, i) => i && !near(ns[i - 1][a] + ns[i - 1][l] + g, r[a]))) continue;    // lückenlos aneinander
+    if (!best || ns.length < best.ns.length) best = { side, ns };
+  }
+  if (!best) return false;
+  for (const r of best.ns) {
+    const b = { x: r.x, y: r.y, w: r.w, h: r.h };
+    if (best.side === 'w') b.w = D.x + D.w - b.x;
+    if (best.side === 'e') { b.w += b.x - D.x; b.x = D.x; }
+    if (best.side === 'n') b.h = D.y + D.h - b.y;
+    if (best.side === 's') { b.h += b.y - D.y; b.y = D.y; }
+    setBox(p, r.i, b);
+  }
+  return true;
+}
 
 /* Einrasten an Seitenrändern, Beschnitt, Außenrand, Mitte und an anderen Rahmen (auch mit Bildabstand) */
 function snapTargets(p, key) {
@@ -279,10 +331,12 @@ function bindEditor(svg) {
     clearTimeout(bindEditor._w); bindEditor._w = setTimeout(() => { commit(); renderEditor(); renderFrameBar(); updateThumb(); }, 350);
   }, { passive: false });
 }
-// Während einer Geste neu zeichnen, ohne die Zeigerbindung am SVG zu verlieren
+// Während einer Geste neu zeichnen, ohne die Zeigerbindung am SVG zu verlieren. Gelesen wird wie bei renderEditor
+// als HTML: Der XML-Leser bricht bei einem einzigen unmaskierten Zeichen ab, und die Seite wäre beim Ziehen leer.
 function renderEditorKeepGesture(svg) {
-  const fresh = new DOMParser().parseFromString(svgPage(curPage(), { mode: 'editor', showBleed: ui.showBleed, showBind: ui.showBind, showGuides: ui.showGuides, partner: ui.showPartner ? partnerOf(ui.page) : null }), 'image/svg+xml').documentElement;
-  svg.innerHTML = fresh.innerHTML;
+  const t = document.createElement('template');
+  t.innerHTML = svgPage(curPage(), { mode: 'editor', showBleed: ui.showBleed, showBind: ui.showBind, showGuides: ui.showGuides, partner: ui.showPartner ? partnerOf(ui.page) : null });
+  const fresh = t.content.firstElementChild; if (fresh) svg.replaceChildren(...fresh.childNodes);
 }
 
 /* ---------- Fotos ziehen (Leiste rechts und Monatsübersicht) ---------- */
@@ -336,7 +390,7 @@ function highlightSlot(key, photoId, mode = 'place') {
   const NS = 'http://www.w3.org/2000/svg', gEl = document.createElementNS(NS, 'g');
   gEl.id = 'drophl'; gEl.setAttribute('pointer-events', 'none');
   let h = `<clipPath id="drophlc"><rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}"/></clipPath>`;
-  if (ph) h += `<g clip-path="url(#drophlc)"><image href="${RT.prev[ph.id] || RT.thumb[ph.id]}" ${imgAttrs(placeImage(r, ph, newSlot()))} preserveAspectRatio="none" opacity=".9"/></g>`;
+  if (ph) h += `<g clip-path="url(#drophlc)"><image href="${esc(RT.prev[ph.id] || RT.thumb[ph.id])}" ${imgAttrs(placeImage(r, ph, newSlot()))} preserveAspectRatio="none" opacity=".9"/></g>`;
   h += `<rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" fill="none" stroke="#c2185b" stroke-width="1.4"/>`;
   const vis = intersect(r, { x: 0, y: 0, w: S.doc.w, h: S.doc.h }) || r, fs = Math.max(3.5, Math.min(7, vis.w / 14));
   const label = esc(mode === 'swap' ? _t('Fotos tauschen') : replaces ? _t('Ersetzt das Foto') : _t('Hier einsetzen'));

@@ -111,6 +111,18 @@ const confirmDialog = (p, text) => p.evaluate((t) => { const b = [...document.qu
     await A.evaluate(async () => { setView('design'); await autoDesign(); });
     await waitFor(async () => { const M = await manifest(); return M.editor.pages && M.editor.pages.m3 && M.editor.pages.m3.slots[0].photo; });
 
+    step('Rahmen ziehen und Ausschnitt: Fotos bleiben sichtbar, das Menü kommt sofort');
+    await A.evaluate(() => { ui.page = 'm2'; renderAll(); selectSlot(0); });
+    const hd = await A.evaluate(() => { const r = document.querySelector('#editor [data-handle]').getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; });
+    await A.mouse.move(hd.x, hd.y); await A.mouse.down(); await A.mouse.move(hd.x + 20, hd.y + 20, { steps: 5 });
+    assert.ok(await A.evaluate(() => document.querySelectorAll('#editor g[data-slot] image').length >= 2), 'Fotos verschwinden beim Ziehen');
+    await A.mouse.up();
+    await A.evaluate(() => undo());
+    await A.evaluate(() => setCrop(0));
+    assert.ok(await A.evaluate(() => ui.crop === 0 && !!document.querySelector('#frameBar [data-act="crop"][aria-pressed="true"]')), 'Ausschnitt-Menü fehlt');
+    await A.evaluate(() => setCrop(null));
+    assert.deepStrictEqual(A.errors, []);
+
     step('Monat wechseln: Datei wandert, Rückgängig holt sie zurück');
     const id = await A.evaluate(() => Object.values(S.photos).find(x => x.month === 0).id);
     const moving = A.evaluate((i) => moveToMonth([i], 5), id);

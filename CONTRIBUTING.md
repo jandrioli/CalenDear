@@ -101,7 +101,9 @@ pytest
   (views that need the local service) regenerate the README images in English and German
   (these scripts need Playwright with Chromium and Python with Pillow; `i18n-check.cjs` needs Playwright).
 
-CI on GitHub runs the tests and the build automatically for every pull request.
+CI on GitHub runs the tests and the build automatically for every pull request. For the interface it also checks
+the JavaScript syntax, the translations and, with ESLint (`tools/eslint.config.cjs`), that no undefined names are
+used: such an error only shows up at runtime, in the one flow that needs the name.
 
 ## Pull requests
 

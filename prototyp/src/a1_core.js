@@ -119,7 +119,11 @@ const LAYOUTS = [
   { id: 'rows2in', name: 'Übereinander + Einleger', slots: [[0, 0, 1, .5], [0, .5, 1, .5]], ov: [[.6, .28, .32, .44]] },
   { id: 'blank',   name: 'Leere Seite',             slots: [] },
 ].map(l => localized(l, 'name'));
-const layoutById = (id) => LAYOUTS.find(l => l.id === id) || LAYOUTS[0];
+// Eigene Layouts des Projekts (S.doc.layouts), gleicher Aufbau wie LAYOUTS. Gelöschte, die noch auf Seiten stehen,
+// bleiben mit gone: true erhalten, damit diese Seiten ihre Rahmen behalten; in der Auswahl fehlen sie.
+const userLayouts = () => (S.doc.layouts || []).filter(l => !l.gone);
+const layoutById = (id) => LAYOUTS.find(l => l.id === id) || (S.doc.layouts || []).find(l => l.id === id) || LAYOUTS[0];
+const isUserLayout = (id) => (S.doc.layouts || []).some(l => l.id === id && !l.gone);
 const slotCount = (id) => { const l = layoutById(id); return l.slots.length + (l.ov ? l.ov.length : 0); };
 
 /* ---------- Zustand ---------- */

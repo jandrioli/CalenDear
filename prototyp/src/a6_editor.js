@@ -86,7 +86,7 @@ function setBox(p, key, box) { slotOf(p, key).box = { x: box.x, y: box.y, w: box
    Kante, bleibt die Lücke (Rückgängig holt den Rahmen in jedem Fall zurück). */
 function closeGap(p, D) {
   const g = p.gap ?? S.doc.gap, near = (a, b) => Math.abs(a - b) < .6;
-  const rs = slotRects(p).filter(r => !r.overlay);
+  const rs = slotRects(p).filter(isTile);
   const touches = { w: r => near(r.x + r.w + g, D.x), e: r => near(D.x + D.w + g, r.x), n: r => near(r.y + r.h + g, D.y), s: r => near(D.y + D.h + g, r.y) };
   let best = null;
   for (const side of ['w', 'e', 'n', 's']) {
@@ -106,6 +106,18 @@ function closeGap(p, D) {
     setBox(p, r.i, b);
   }
   return true;
+}
+/* Rahmen dieser Seite als Layout: Kanten am Rand werden 0 bzw. 1, innere Kanten werden um den halben Bildabstand
+   zurückgerechnet, damit das Layout auch mit anderem Abstand, Außenrand oder Format passt. Einleger bleiben Einleger. */
+function layoutFromPage(p) {
+  const d = S.doc, m = d.margin, g = p.gap ?? d.gap, cw = d.w - 2 * m, ch = d.h - 2 * m;
+  const r4 = (v) => Math.round(v * 1e4) / 1e4;
+  const lo = (v, size) => v <= m + .5 ? 0 : r4((v - g / 2 - m) / size);
+  const hi = (v, full, size) => v >= full - m - .5 ? 1 : r4((v + g / 2 - m) / size);
+  const rs = slotRects(p), tiles = rs.filter(isTile), ovs = rs.filter(r => !isTile(r));
+  const slots = tiles.map(r => { const x0 = lo(r.x, cw), y0 = lo(r.y, ch), x1 = hi(r.x + r.w, d.w, cw), y1 = hi(r.y + r.h, d.h, ch); return [x0, y0, x1 - x0, y1 - y0]; });
+  const ov = ovs.map(r => [r4((r.x - m) / cw), r4((r.y - m) / ch), r4(r.w / cw), r4(r.h / ch)]);
+  return { slots, ov, order: [...tiles, ...ovs] };
 }
 
 /* Einrasten an Seitenrändern, Beschnitt, Außenrand, Mitte und an anderen Rahmen (auch mit Bildabstand) */

@@ -123,6 +123,14 @@ const confirmDialog = (p, text) => p.evaluate((t) => { const b = [...document.qu
     await A.evaluate(() => setCrop(null));
     assert.deepStrictEqual(A.errors, []);
 
+    step('Eigenes Layout: Rahmen teilen, speichern, auf einer anderen Seite anwenden, im Projekt gespeichert');
+    await A.evaluate(() => { ui.page = 'm4'; ui.tab = 'layout'; renderAll(); ACTIONS.layout({ dataset: { v: 'full' } }); selectSlot(0); ACTIONS.split({ dataset: { v: 'v' } }); });
+    const saving = A.evaluate(() => ACTIONS.savelayout());
+    await A.waitForSelector('#asktext'); await A.fill('#asktext', 'E2E'); await A.keyboard.press('Enter'); await saving;
+    await A.evaluate(() => { ui.page = 'm6'; renderAll(); ACTIONS.layout({ dataset: { v: S.doc.layouts[0].id } }); });
+    await waitFor(async () => { const M = await manifest(), L = (M.editor.doc.layouts || [])[0]; return L && L.name === 'E2E' && L.slots.length === 2 && M.editor.pages.m6.layout === L.id; });
+    assert.deepStrictEqual(A.errors, []);
+
     step('Monat wechseln: Datei wandert, Rückgängig holt sie zurück');
     const id = await A.evaluate(() => Object.values(S.photos).find(x => x.month === 0).id);
     const moving = A.evaluate((i) => moveToMonth([i], 5), id);

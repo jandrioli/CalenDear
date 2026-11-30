@@ -330,6 +330,7 @@ function renderFrameBar() {
       <button class="btn small danger" data-act="unslot">${_t('Foto entfernen')}</button>`;
   } else h += `<span class="hint">${coarse() ? _t('Leerer Rahmen: Foto unten in der Liste antippen, dann landet es hier.') : _t('Leerer Rahmen: Foto aus der Liste rechts hineinziehen oder anklicken.')}</span>`;
   if (!crop) h += `<span class="fb-sep" aria-hidden="true"></span><span class="small muted num">${fmt1(r.w)} × ${fmt1(r.h)} mm${r.custom ? '' : ' · ' + _t('Vorlage')}</span>
+    <button class="btn small" data-act="split" data-v="v" title="${_t('In zwei Rahmen nebeneinander teilen')}">${_t('Teilen ◫')}</button><button class="btn small" data-act="split" data-v="h" title="${_t('In zwei Rahmen übereinander teilen')}">${_t('Teilen ⊟')}</button>
     <button class="btn small" data-act="dupframe">${_t('Duplizieren')}</button>
     <button class="btn small" data-act="front" title="${_t('Nach vorn')}">${_t('Nach vorn')}</button><button class="btn small" data-act="back" title="${_t('Nach hinten')}">${_t('Nach hinten')}</button>
     <div class="range" style="max-width:190px"><span class="small muted">${_t('Rand')}</span><input type="range" id="bd" aria-label="${_t('Rand um den Rahmen')}" min="0" max="8" step="0.5" value="${r.border}" data-act-input="border"><output>${fmt1(r.border)} mm</output></div>
@@ -360,9 +361,15 @@ function layoutIcon(l) {
 }
 function panelLayout(p) {
   const changed = visibleSlots(p).filter(s => s.box).length + p.slots.slice(0, slotCount(p.layout)).filter(s => s.hidden).length;
-  return `<div class="field"><span class="lbl">${_t('Seitenlayout')}</span><div class="layouts">${LAYOUTS.map(l => `<button class="lay" data-act="layout" data-v="${l.id}" aria-pressed="${p.layout === l.id}">${layoutIcon(l)}<span>${l.name}</span></button>`).join('')}</div>
+  const tile = (l) => `<button class="lay" data-act="layout" data-v="${l.id}" aria-pressed="${p.layout === l.id}">${layoutIcon(l)}<span>${esc(l.name)}</span></button>`;
+  const own = userLayouts(), mine = isUserLayout(p.layout);
+  return `${own.length ? `<div class="field"><span class="lbl">${_t('Eigene Layouts')}</span><div class="layouts">${own.map(tile).join('')}</div>
+      ${mine ? `<div class="row"><button class="btn small" data-act="layoutall">${_t('Für alle Monate')}</button><button class="btn small" data-act="renamelayout">${_t('Umbenennen')}</button><button class="btn small danger" data-act="dellayout">${_t('Löschen')}</button></div>` : ''}</div>` : ''}
+    <div class="field"><span class="lbl">${_t('Seitenlayout')}</span><div class="layouts">${LAYOUTS.map(tile).join('')}</div>
     <p class="hint">${_t('Die Vorlage ist der Ausgangspunkt. Danach lassen sich Rahmen frei verschieben, skalieren, überlagern, duplizieren und löschen; ein gelöschter Rahmen hinterlässt keine Lücke, die Nachbarn wachsen hinein. Beim Wechsel bleiben die Fotos in ihrer Reihenfolge.')}</p></div>
     <div class="row"><button class="btn" data-act="addframe">${_t('Rahmen hinzufügen')}</button>${changed || (p.extra || []).length ? `<button class="btn" data-act="resetframes">${_t('Rahmen wie Vorlage')}</button>` : ''}</div>
+    <div class="field"><div class="row"><button class="btn" data-act="savelayout">${_t('Als eigenes Layout speichern')}</button></div>
+      <p class="hint">${_t('Eigenes Layout: Rahmen hier auf der Seite anordnen – teilen, verschieben, Größe ändern, löschen – und speichern. Es steht dann auf allen Seiten zur Auswahl.')}</p></div>
     ${changed ? `<p class="hint">${_t(changed > 1 ? '{n} Rahmen sind von Hand verändert. Abstand und Außenrand ändern sie nicht mehr.' : '{n} Rahmen ist von Hand verändert. Abstand und Außenrand ändern ihn nicht mehr.', { n: changed })}</p>` : ''}
     ${range('gp2', 'doc.gap', S.doc.gap, 0, 5, .5, ' mm', _t('Abstand zwischen Bildern (alle Seiten)'))}
     <label class="check"><input type="checkbox" id="pgo" data-act="pagegapon" ${p.gap != null ? 'checked' : ''}><span>${_t('Eigener Abstand nur für diese Seite')}</span></label>
@@ -374,8 +381,8 @@ function panelLayout(p) {
 // Hintergrund des Registers: Fotos in einer Seitenvorlage hinter dem Text, darüber ein Schleier für die Lesbarkeit
 function panelIndexBg(p) {
   const v = p.veil || {}, tone = v.tone ?? 'light', op = v.opacity ?? .78;
-  const lays = [layoutById('blank'), ...LAYOUTS.filter(l => l.slots.length)];
-  return `<div class="field"><span class="lbl">${_t('Hintergrund des Registers')}</span><div class="layouts">${lays.map(l => `<button class="lay" data-act="ixbg" data-v="${l.id === 'blank' ? '' : l.id}" aria-pressed="${(p.bgLayout || 'blank') === l.id}">${layoutIcon(l)}<span>${l.id === 'blank' ? _t('Ohne Fotos') : l.name}</span></button>`).join('')}</div>
+  const lays = [layoutById('blank'), ...userLayouts().filter(l => l.slots.length), ...LAYOUTS.filter(l => l.slots.length)];
+  return `<div class="field"><span class="lbl">${_t('Hintergrund des Registers')}</span><div class="layouts">${lays.map(l => `<button class="lay" data-act="ixbg" data-v="${l.id === 'blank' ? '' : l.id}" aria-pressed="${(p.bgLayout || 'blank') === l.id}">${layoutIcon(l)}<span>${l.id === 'blank' ? _t('Ohne Fotos') : esc(l.name)}</span></button>`).join('')}</div>
     <p class="hint">${_t('Fotos liegen hinter dem Text des Registers. Das Layout gilt für alle Registerseiten, die Fotos wählt man je Seite.')}</p></div>
     ${p.bgLayout ? `<div class="field"><span class="lbl">${_t('Schleier über den Fotos')}</span>${seg([['light', _t('Hell')], ['dark', _t('Dunkel')], ['none', _t('Keiner')]], tone, 'ixveil')}
       ${tone !== 'none' ? `<div class="range"><input type="range" id="ixva" aria-label="${esc(_t('Stärke des Schleiers'))}" min="0.3" max="0.95" step="0.05" value="${op}" data-act-input="ixveilamt"><output>${Math.round(op * 100)} %</output></div>

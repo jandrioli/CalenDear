@@ -30,6 +30,8 @@ function slotRects(p, doc = S.doc) {
   return out.sort((a, b) => a.z - b.z);
 }
 const rectOf = (p, key) => slotRects(p).find(r => r.i === key);
+// Rahmen, die die Fläche aufteilen (keine Einleger): Vorlagenrahmen und freie Rahmen ohne Rand, etwa aus „Teilen“
+const isTile = (r) => !r.overlay || (r.extra && !r.border);
 // Lage des Fotos im Rahmen. Füllen (cover): das gedrehte Foto deckt den Rahmen immer ganz ab.
 // Ganz zeigen (contain): das Foto passt hinein, der Rest zeigt den Hintergrund.
 function placeImage(r, ph, sl) {

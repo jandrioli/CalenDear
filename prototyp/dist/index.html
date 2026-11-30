@@ -1791,6 +1791,31 @@ Object.assign(EN, {
   'Schriften werden geladen': 'Loading fonts',
   'Schriften: {head} für Überschriften, {text} für Kalendarium und Texte.': 'Fonts: {head} for headings, {text} for the calendar grid and texts.',
   'Wieder Jost für alles.': 'Back to Jost for everything.',
+  // Eigene Layouts
+  'In zwei Rahmen nebeneinander teilen': 'Split into two frames side by side',
+  'Teilen ◫': 'Split ◫',
+  'In zwei Rahmen übereinander teilen': 'Split into two frames on top of each other',
+  'Teilen ⊟': 'Split ⊟',
+  'Eigene Layouts': 'Your layouts',
+  'Umbenennen': 'Rename',
+  'Löschen': 'Delete',
+  'Als eigenes Layout speichern': 'Save as your own layout',
+  'Eigenes Layout: Rahmen hier auf der Seite anordnen – teilen, verschieben, Größe ändern, löschen – und speichern. Es steht dann auf allen Seiten zur Auswahl.': 'Your own layout: arrange the frames on this page – split, move, resize, delete – and save. It is then available on every page.',
+  'Der Rahmen ist zu klein zum Teilen.': 'The frame is too small to split.',
+  'Auf dieser Seite sind keine Rahmen.': 'There are no frames on this page.',
+  'Name des Layouts': 'Layout name',
+  'Speichern': 'Save',
+  'Die Rahmen dieser Seite werden zur Vorlage. Sie steht dann auf allen Seiten in der Layout-Auswahl, auch für andere Formate und Abstände.': 'The frames on this page become a template. It then appears in the layout choice on every page, and also works with other formats and gaps.',
+  'Eigenes Layout {n}': 'My layout {n}',
+  'Layout „{name}“ gespeichert. Es steht jetzt auf allen Seiten zur Auswahl.': 'Layout “{name}” saved. It is now available on every page.',
+  '„{name}“ für alle Monate?': 'Use “{name}” for all months?',
+  '{n} weitere Monatsseiten bekommen dieses Layout. Fotos bleiben in ihrer Reihenfolge, leere Rahmen werden mit freien Fotos des Monats gefüllt. Rückgängig ist möglich.': '{n} more month pages get this layout. Photos keep their order, empty frames are filled with unused photos of the month. You can undo this.',
+  'Anwenden': 'Apply',
+  '„{name}“ gilt jetzt für {n} weitere Seiten.': '“{name}” now applies to {n} more pages.',
+  'Layout umbenennen': 'Rename layout',
+  'Layout „{name}“ löschen?': 'Delete layout “{name}”?',
+  'Es verschwindet aus der Auswahl. Die {n} Seiten, die es benutzen, behalten ihre Rahmen.': 'It disappears from the choice. The {n} pages that use it keep their frames.',
+  'Es verschwindet aus der Auswahl. Diese Seite behält ihre Rahmen.': 'It disappears from the choice. This page keeps its frames.',
 });
 /* ---------- CMYK-JPEG-Encoder (Baseline, 4 Kanäle, ohne Unterabtastung) ---------- */
 const JPEG = (() => {
@@ -2127,7 +2152,11 @@ const LAYOUTS = [
   { id: 'rows2in', name: 'Übereinander + Einleger', slots: [[0, 0, 1, .5], [0, .5, 1, .5]], ov: [[.6, .28, .32, .44]] },
   { id: 'blank',   name: 'Leere Seite',             slots: [] },
 ].map(l => localized(l, 'name'));
-const layoutById = (id) => LAYOUTS.find(l => l.id === id) || LAYOUTS[0];
+// Eigene Layouts des Projekts (S.doc.layouts), gleicher Aufbau wie LAYOUTS. Gelöschte, die noch auf Seiten stehen,
+// bleiben mit gone: true erhalten, damit diese Seiten ihre Rahmen behalten; in der Auswahl fehlen sie.
+const userLayouts = () => (S.doc.layouts || []).filter(l => !l.gone);
+const layoutById = (id) => LAYOUTS.find(l => l.id === id) || (S.doc.layouts || []).find(l => l.id === id) || LAYOUTS[0];
+const isUserLayout = (id) => (S.doc.layouts || []).some(l => l.id === id && !l.gone);
 const slotCount = (id) => { const l = layoutById(id); return l.slots.length + (l.ov ? l.ov.length : 0); };
 
 /* ---------- Zustand ---------- */
@@ -2732,6 +2761,8 @@ function slotRects(p, doc = S.doc) {
   return out.sort((a, b) => a.z - b.z);
 }
 const rectOf = (p, key) => slotRects(p).find(r => r.i === key);
+// Rahmen, die die Fläche aufteilen (keine Einleger): Vorlagenrahmen und freie Rahmen ohne Rand, etwa aus „Teilen“
+const isTile = (r) => !r.overlay || (r.extra && !r.border);
 // Lage des Fotos im Rahmen. Füllen (cover): das gedrehte Foto deckt den Rahmen immer ganz ab.
 // Ganz zeigen (contain): das Foto passt hinein, der Rest zeigt den Hintergrund.
 function placeImage(r, ph, sl) {
@@ -3769,6 +3800,7 @@ function renderFrameBar() {
       <button class="btn small danger" data-act="unslot">${_t('Foto entfernen')}</button>`;
   } else h += `<span class="hint">${coarse() ? _t('Leerer Rahmen: Foto unten in der Liste antippen, dann landet es hier.') : _t('Leerer Rahmen: Foto aus der Liste rechts hineinziehen oder anklicken.')}</span>`;
   if (!crop) h += `<span class="fb-sep" aria-hidden="true"></span><span class="small muted num">${fmt1(r.w)} × ${fmt1(r.h)} mm${r.custom ? '' : ' · ' + _t('Vorlage')}</span>
+    <button class="btn small" data-act="split" data-v="v" title="${_t('In zwei Rahmen nebeneinander teilen')}">${_t('Teilen ◫')}</button><button class="btn small" data-act="split" data-v="h" title="${_t('In zwei Rahmen übereinander teilen')}">${_t('Teilen ⊟')}</button>
     <button class="btn small" data-act="dupframe">${_t('Duplizieren')}</button>
     <button class="btn small" data-act="front" title="${_t('Nach vorn')}">${_t('Nach vorn')}</button><button class="btn small" data-act="back" title="${_t('Nach hinten')}">${_t('Nach hinten')}</button>
     <div class="range" style="max-width:190px"><span class="small muted">${_t('Rand')}</span><input type="range" id="bd" aria-label="${_t('Rand um den Rahmen')}" min="0" max="8" step="0.5" value="${r.border}" data-act-input="border"><output>${fmt1(r.border)} mm</output></div>
@@ -3799,9 +3831,15 @@ function layoutIcon(l) {
 }
 function panelLayout(p) {
   const changed = visibleSlots(p).filter(s => s.box).length + p.slots.slice(0, slotCount(p.layout)).filter(s => s.hidden).length;
-  return `<div class="field"><span class="lbl">${_t('Seitenlayout')}</span><div class="layouts">${LAYOUTS.map(l => `<button class="lay" data-act="layout" data-v="${l.id}" aria-pressed="${p.layout === l.id}">${layoutIcon(l)}<span>${l.name}</span></button>`).join('')}</div>
+  const tile = (l) => `<button class="lay" data-act="layout" data-v="${l.id}" aria-pressed="${p.layout === l.id}">${layoutIcon(l)}<span>${esc(l.name)}</span></button>`;
+  const own = userLayouts(), mine = isUserLayout(p.layout);
+  return `${own.length ? `<div class="field"><span class="lbl">${_t('Eigene Layouts')}</span><div class="layouts">${own.map(tile).join('')}</div>
+      ${mine ? `<div class="row"><button class="btn small" data-act="layoutall">${_t('Für alle Monate')}</button><button class="btn small" data-act="renamelayout">${_t('Umbenennen')}</button><button class="btn small danger" data-act="dellayout">${_t('Löschen')}</button></div>` : ''}</div>` : ''}
+    <div class="field"><span class="lbl">${_t('Seitenlayout')}</span><div class="layouts">${LAYOUTS.map(tile).join('')}</div>
     <p class="hint">${_t('Die Vorlage ist der Ausgangspunkt. Danach lassen sich Rahmen frei verschieben, skalieren, überlagern, duplizieren und löschen; ein gelöschter Rahmen hinterlässt keine Lücke, die Nachbarn wachsen hinein. Beim Wechsel bleiben die Fotos in ihrer Reihenfolge.')}</p></div>
     <div class="row"><button class="btn" data-act="addframe">${_t('Rahmen hinzufügen')}</button>${changed || (p.extra || []).length ? `<button class="btn" data-act="resetframes">${_t('Rahmen wie Vorlage')}</button>` : ''}</div>
+    <div class="field"><div class="row"><button class="btn" data-act="savelayout">${_t('Als eigenes Layout speichern')}</button></div>
+      <p class="hint">${_t('Eigenes Layout: Rahmen hier auf der Seite anordnen – teilen, verschieben, Größe ändern, löschen – und speichern. Es steht dann auf allen Seiten zur Auswahl.')}</p></div>
     ${changed ? `<p class="hint">${_t(changed > 1 ? '{n} Rahmen sind von Hand verändert. Abstand und Außenrand ändern sie nicht mehr.' : '{n} Rahmen ist von Hand verändert. Abstand und Außenrand ändern ihn nicht mehr.', { n: changed })}</p>` : ''}
     ${range('gp2', 'doc.gap', S.doc.gap, 0, 5, .5, ' mm', _t('Abstand zwischen Bildern (alle Seiten)'))}
     <label class="check"><input type="checkbox" id="pgo" data-act="pagegapon" ${p.gap != null ? 'checked' : ''}><span>${_t('Eigener Abstand nur für diese Seite')}</span></label>
@@ -3813,8 +3851,8 @@ function panelLayout(p) {
 // Hintergrund des Registers: Fotos in einer Seitenvorlage hinter dem Text, darüber ein Schleier für die Lesbarkeit
 function panelIndexBg(p) {
   const v = p.veil || {}, tone = v.tone ?? 'light', op = v.opacity ?? .78;
-  const lays = [layoutById('blank'), ...LAYOUTS.filter(l => l.slots.length)];
-  return `<div class="field"><span class="lbl">${_t('Hintergrund des Registers')}</span><div class="layouts">${lays.map(l => `<button class="lay" data-act="ixbg" data-v="${l.id === 'blank' ? '' : l.id}" aria-pressed="${(p.bgLayout || 'blank') === l.id}">${layoutIcon(l)}<span>${l.id === 'blank' ? _t('Ohne Fotos') : l.name}</span></button>`).join('')}</div>
+  const lays = [layoutById('blank'), ...userLayouts().filter(l => l.slots.length), ...LAYOUTS.filter(l => l.slots.length)];
+  return `<div class="field"><span class="lbl">${_t('Hintergrund des Registers')}</span><div class="layouts">${lays.map(l => `<button class="lay" data-act="ixbg" data-v="${l.id === 'blank' ? '' : l.id}" aria-pressed="${(p.bgLayout || 'blank') === l.id}">${layoutIcon(l)}<span>${l.id === 'blank' ? _t('Ohne Fotos') : esc(l.name)}</span></button>`).join('')}</div>
     <p class="hint">${_t('Fotos liegen hinter dem Text des Registers. Das Layout gilt für alle Registerseiten, die Fotos wählt man je Seite.')}</p></div>
     ${p.bgLayout ? `<div class="field"><span class="lbl">${_t('Schleier über den Fotos')}</span>${seg([['light', _t('Hell')], ['dark', _t('Dunkel')], ['none', _t('Keiner')]], tone, 'ixveil')}
       ${tone !== 'none' ? `<div class="range"><input type="range" id="ixva" aria-label="${esc(_t('Stärke des Schleiers'))}" min="0.3" max="0.95" step="0.05" value="${op}" data-act-input="ixveilamt"><output>${Math.round(op * 100)} %</output></div>
@@ -4206,17 +4244,9 @@ const ACTIONS = {
   tg: (el) => { ui[el.dataset.v] = !ui[el.dataset.v]; renderStage(); },
   tab: (el) => { ui.tab = el.dataset.v; renderPanel(); },
   layout: (el) => {
-    // neue leere Rahmen gleich mit freien Fotos des Monats füllen (siehe autoFill unten)
-    // Neue Vorlage: eigene Lagen der Vorlagenrahmen entfallen, Fotos und Ausschnitte bleiben in ihrer Reihenfolge
-    const p = curPage(), before = visibleSlots(p).filter(s => s.photo && S.photos[s.photo]).length;
-    p.layout = el.dataset.v; delete p.ov;
-    while (p.slots.length < slotCount(p.layout)) p.slots.push(newSlot());
-    for (const s of p.slots) { delete s.box; delete s.hidden; delete s.z; delete s.border; }
-    const after = visibleSlots(p).filter(s => s.photo && S.photos[s.photo]).length;
-    const filled = autoFill(p.key);
+    const p = curPage(), { filled, lost } = applyLayout(p, el.dataset.v);
     ui.sel = null; ui.crop = null; commit(); renderStage(); renderPanel(); updateThumb();
     if (filled) toast(filled > 1 ? _t('{n} freie Fotos des Monats eingesetzt.', { n: filled }) : _t('1 freies Foto des Monats eingesetzt.'));
-    const lost = before - after;
     if (lost > 0) toast(lost > 1 ? _t('{n} Fotos haben im neuen Layout keinen Rahmen. Ein Wechsel zurück holt sie wieder.', { n: lost }) : _t('1 Foto hat im neuen Layout keinen Rahmen. Ein Wechsel zurück holt es wieder.'), 5000);
   },
   // Hintergrund des Registers: Layout und Schleier für alle Registerseiten, Fotos je Seite
@@ -4251,13 +4281,67 @@ const ACTIONS = {
     (p.extra ||= []).push(sl);
     ui.sel = sl.id; commit(); renderStage(); updateThumb(); toast(_t('Leere Kopie des Rahmens angelegt.'));
   },
+  // Rahmen in zwei gleich große teilen (v: nebeneinander, h: übereinander); das Foto bleibt im ersten
+  split: (el) => {
+    const p = curPage(), k = ui.sel, r = rectOf(p, k), g = p.gap ?? S.doc.gap, side = el.dataset.v === 'v';
+    const a = { x: r.x, y: r.y, w: r.w, h: r.h }, b = { ...a };
+    if (side) { a.w = b.w = (r.w - g) / 2; b.x = r.x + a.w + g; } else { a.h = b.h = (r.h - g) / 2; b.y = r.y + a.h + g; }
+    if (Math.min(a.w, a.h) < MIN_FRAME) { toast(_t('Der Rahmen ist zu klein zum Teilen.')); return; }
+    setBox(p, k, a);
+    (p.extra ||= []).push({ ...newSlot(), id: 'f' + uid(), box: b, border: r.border });
+    commit(); renderStage(); updateThumb(); renderPanelKeepScroll();
+  },
+  savelayout: async () => {
+    const p = curPage(), L = layoutFromPage(p);
+    if (!L.order.length) { toast(_t('Auf dieser Seite sind keine Rahmen.')); return; }
+    const name = await askText({ title: _t('Als eigenes Layout speichern'), label: _t('Name des Layouts'), ok: _t('Speichern'),
+      text: _t('Die Rahmen dieser Seite werden zur Vorlage. Sie steht dann auf allen Seiten in der Layout-Auswahl, auch für andere Formate und Abstände.'),
+      value: _t('Eigenes Layout {n}', { n: (S.doc.layouts || []).length + 1 }) });
+    if (!name) return;
+    const id = 'u' + uid();
+    (S.doc.layouts ||= []).push({ id, name, slots: L.slots, ...(L.ov.length ? { ov: L.ov } : {}) });
+    // Diese Seite benutzt ab jetzt das neue Layout: gleiche Rahmen, gleiche Fotos und Ausschnitte, nichts mehr „von Hand verändert“
+    const moved = L.order.map(r => { const s = { ...slotOf(p, r.i) }; for (const x of ['box', 'hidden', 'z', 'id']) delete s[x]; if (isTile(r)) delete s.border; return s; });
+    const rest = p.slots.filter((s, i) => s.photo && !L.order.some(r => r.i === i));
+    p.layout = id; p.slots = [...moved, ...rest]; p.extra = []; delete p.ov;
+    ui.sel = null; ui.crop = null; commit(); renderStage(); renderPanel(); updateThumb();
+    toast(_t('Layout „{name}“ gespeichert. Es steht jetzt auf allen Seiten zur Auswahl.', { name }), 5000);
+  },
+  layoutall: async () => {
+    const id = curPage().layout, L = layoutById(id);
+    const keys = pageKeys().filter(k => k !== ui.page && pageMonth(k) != null && S.pages[k] && !isIndex(k));
+    if (!keys.length) return;
+    const ok = await ask({ title: _t('„{name}“ für alle Monate?', { name: L.name }),
+      text: _t('{n} weitere Monatsseiten bekommen dieses Layout. Fotos bleiben in ihrer Reihenfolge, leere Rahmen werden mit freien Fotos des Monats gefüllt. Rückgängig ist möglich.', { n: keys.length }),
+      buttons: [{ label: _t('Anwenden'), value: true, primary: true }, { label: _t('Abbrechen'), value: false }] });
+    if (!ok) return;
+    let lost = 0;
+    for (const k of keys) lost += Math.max(0, applyLayout(S.pages[k], id).lost);
+    commit(); renderDesign();
+    toast(_t('„{name}“ gilt jetzt für {n} weitere Seiten.', { name: L.name, n: keys.length }) + (lost > 1 ? ' ' + _t('{n} Fotos haben im neuen Layout keinen Rahmen. Ein Wechsel zurück holt sie wieder.', { n: lost }) : lost ? ' ' + _t('1 Foto hat im neuen Layout keinen Rahmen. Ein Wechsel zurück holt es wieder.') : ''), 6000);
+  },
+  renamelayout: async () => {
+    const L = layoutById(curPage().layout); if (!isUserLayout(L.id)) return;
+    const name = await askText({ title: _t('Layout umbenennen'), label: _t('Name des Layouts'), ok: _t('Umbenennen'), value: L.name });
+    if (!name) return;
+    L.name = name; commit(); renderPanel();
+  },
+  dellayout: async () => {
+    const L = layoutById(curPage().layout); if (!isUserLayout(L.id)) return;
+    const n = pageKeys().filter(k => S.pages[k] && slotLayout(S.pages[k]) === L.id).length;
+    const ok = await ask({ title: _t('Layout „{name}“ löschen?', { name: L.name }),
+      text: n > 1 ? _t('Es verschwindet aus der Auswahl. Die {n} Seiten, die es benutzen, behalten ihre Rahmen.', { n }) : _t('Es verschwindet aus der Auswahl. Diese Seite behält ihre Rahmen.'),
+      buttons: [{ label: _t('Löschen'), value: true, primary: true }, { label: _t('Abbrechen'), value: false }] });
+    if (!ok) return;
+    L.gone = true; commit(); renderPanel();
+  },
   front: () => { const p = curPage(), zs = slotRects(p).map(r => r.z); slotOf(p, ui.sel).z = Math.max(...zs) + 1; commit(); renderEditor(); updateThumb(); },
   back: () => { const p = curPage(), zs = slotRects(p).map(r => r.z); slotOf(p, ui.sel).z = Math.min(...zs) - 1; commit(); renderEditor(); updateThumb(); },
   delframe: () => {
-    const p = curPage(), k = ui.sel, D = rectOf(p, k);
+    const p = curPage(), k = ui.sel, D = rectOf(p, k), tile = D && isTile(D);
     if (typeof k === 'number') vacate(p, k, { hidden: true });
     else { rememberCrop(p, k); p.extra = p.extra.filter(s => s.id !== k); }
-    if (D && !D.overlay) closeGap(p, D);
+    if (tile) closeGap(p, D);
     ui.sel = null; ui.crop = null; commit(); renderStage(); updateThumb(); renderPanelKeepScroll();
   },
   rot90: () => { const sl = slotOf(curPage(), ui.sel); sl.rot = (((sl.rot || 0) + 90 + 180) % 360) - 180; commit(); refresh(); },
@@ -4495,6 +4579,32 @@ async function setupDemo() {
 
 /* ---------- Rückfragen (statt confirm(), das im Artefakt nicht erscheint) ---------- */
 // timeout: { ms, value, when }: nach ms mit value schließen, wenn when() dann noch zutrifft (z. B. niemand am Rechner)
+// Neue Vorlage auf eine Seite: eigene Lagen der Vorlagenrahmen entfallen, Fotos und Ausschnitte bleiben in ihrer
+// Reihenfolge, neue leere Rahmen werden gleich mit freien Fotos des Monats gefüllt (siehe autoFill)
+function applyLayout(p, id) {
+  const count = () => visibleSlots(p).filter(s => s.photo && S.photos[s.photo]).length, before = count();
+  p.layout = id; delete p.ov;
+  while (p.slots.length < slotCount(p.layout)) p.slots.push(newSlot());
+  for (const s of p.slots) { delete s.box; delete s.hidden; delete s.z; delete s.border; }
+  const lost = before - count();
+  return { filled: autoFill(p.key), lost };
+}
+// Rückfrage mit Texteingabe; null bei Abbrechen
+function askText({ title, text, label, value = '', ok }) {
+  return new Promise((resolve) => {
+    const el = document.createElement('div'); el.className = 'busy'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true');
+    el.innerHTML = `<form class="card"><h2>${esc(title)}</h2>${text ? `<p class="hint">${esc(text)}</p>` : ''}
+      <div class="field"><label for="asktext">${esc(label)}</label><input id="asktext" required maxlength="60" value="${esc(value)}"></div>
+      <div class="row"><button class="btn primary" type="submit">${esc(ok)}</button><button class="btn" type="button" data-cancel>${esc(_t('Abbrechen'))}</button></div></form>`;
+    const key = (e) => { if (e.key === 'Escape') { e.stopPropagation(); done(null); } };
+    const done = (v) => { document.removeEventListener('keydown', key, true); el.remove(); resolve(v); };
+    document.addEventListener('keydown', key, true);
+    el.querySelector('form').addEventListener('submit', (e) => { e.preventDefault(); const v = el.querySelector('#asktext').value.trim(); if (v) done(v); });
+    el.querySelector('[data-cancel]').addEventListener('click', () => done(null));
+    document.body.appendChild(el);
+    const inp = el.querySelector('#asktext'); inp.focus(); inp.select();
+  });
+}
 function ask({ title, text, buttons, timeout }) {
   return new Promise((resolve) => {
     const el = document.createElement('div'); el.className = 'busy'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true');
@@ -4714,7 +4824,7 @@ function setBox(p, key, box) { slotOf(p, key).box = { x: box.x, y: box.y, w: box
    Kante, bleibt die Lücke (Rückgängig holt den Rahmen in jedem Fall zurück). */
 function closeGap(p, D) {
   const g = p.gap ?? S.doc.gap, near = (a, b) => Math.abs(a - b) < .6;
-  const rs = slotRects(p).filter(r => !r.overlay);
+  const rs = slotRects(p).filter(isTile);
   const touches = { w: r => near(r.x + r.w + g, D.x), e: r => near(D.x + D.w + g, r.x), n: r => near(r.y + r.h + g, D.y), s: r => near(D.y + D.h + g, r.y) };
   let best = null;
   for (const side of ['w', 'e', 'n', 's']) {
@@ -4734,6 +4844,18 @@ function closeGap(p, D) {
     setBox(p, r.i, b);
   }
   return true;
+}
+/* Rahmen dieser Seite als Layout: Kanten am Rand werden 0 bzw. 1, innere Kanten werden um den halben Bildabstand
+   zurückgerechnet, damit das Layout auch mit anderem Abstand, Außenrand oder Format passt. Einleger bleiben Einleger. */
+function layoutFromPage(p) {
+  const d = S.doc, m = d.margin, g = p.gap ?? d.gap, cw = d.w - 2 * m, ch = d.h - 2 * m;
+  const r4 = (v) => Math.round(v * 1e4) / 1e4;
+  const lo = (v, size) => v <= m + .5 ? 0 : r4((v - g / 2 - m) / size);
+  const hi = (v, full, size) => v >= full - m - .5 ? 1 : r4((v + g / 2 - m) / size);
+  const rs = slotRects(p), tiles = rs.filter(isTile), ovs = rs.filter(r => !isTile(r));
+  const slots = tiles.map(r => { const x0 = lo(r.x, cw), y0 = lo(r.y, ch), x1 = hi(r.x + r.w, d.w, cw), y1 = hi(r.y + r.h, d.h, ch); return [x0, y0, x1 - x0, y1 - y0]; });
+  const ov = ovs.map(r => [r4((r.x - m) / cw), r4((r.y - m) / ch), r4(r.w / cw), r4(r.h / ch)]);
+  return { slots, ov, order: [...tiles, ...ovs] };
 }
 
 /* Einrasten an Seitenrändern, Beschnitt, Außenrand, Mitte und an anderen Rahmen (auch mit Bildabstand) */

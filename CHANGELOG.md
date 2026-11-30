@@ -4,6 +4,8 @@ All notable changes to Lichtjahr. Versions follow [Semantic Versioning](https://
 
 ## [Unreleased]
 
+## [1.5.1] – 2026-11-30
+
 ### Fixed
 - Calendar on the wall with two motifs per month: flipping now shows both, motif A and then motif B of the same
   month (the sheet turns over), then the next month. Before, it only showed motif A, and motif B was hidden behind

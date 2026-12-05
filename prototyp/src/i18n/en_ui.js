@@ -596,6 +596,8 @@ Object.assign(EN, {
   'Größe der Miniaturen': 'Thumbnail size',
   'Schriftgröße': 'Text size',
   'Abstand zwischen den Einträgen': 'Space between entries',
+  'Abstand zum Seitenrand': 'Margin to the page edge',
+  'Oben bleiben {mm} mm frei, damit nichts in die Lochung der Bindung rutscht.': 'The top keeps {mm} mm clear so nothing runs into the binding holes.',
   'Seiten fürs Register': 'Pages for the index',
   'Nach Bedarf': 'As needed',
   'Bildregister: 1 Seite ganz ohne Text': 'Photo index: 1 page without any text',

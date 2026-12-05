@@ -12,6 +12,10 @@ All notable changes to Lichtjahr. Versions follow [Semantic Versioning](https://
 - Photos fill their frame again by default ("Always fill the frame" is ticked); untick it to zoom out freely. Photos
   placed with 1.5 or 1.6 that fill their frame get the tick back once; photos deliberately zoomed out stay as they are.
 
+### Photo index
+- Adjustable margin to the page edge, for both kinds of index (photos and texts, free text). The top margin never
+  goes into the binding holes; the panel says so when it keeps more space there.
+
 ## [1.6.0] – 2026-12-05
 
 Rearrange the year and keep the overview: move or swap months, view photos large and sort them, roll page variants

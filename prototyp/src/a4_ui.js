@@ -527,8 +527,12 @@ function panelIndex() {
   const d = S.doc, mode = indexMode();
   const head = `<div class="field"><span class="lbl">${_t('Art des Registers')}</span>${seg([['photos', _t('Bilder und Texte')], ['text', _t('Freier Text')]], mode, 'ixmode')}</div>
     <div class="field"><label for="ixt">${_t('Überschrift')}</label><input type="text" id="ixt" data-bind="doc.indexTitle" value="${esc(d.indexTitle)}"></div>`;
+  // Abstand zum Seitenrand, für beide Arten; oben hält die Bindung den Inhalt aus der Lochung
+  const M = indexMargins();
+  const margin = range('ixmg', 'doc.indexMargin', Math.round(M.mg * 2) / 2, 5, 40, .5, ' mm', _t('Abstand zum Seitenrand'))
+    + (M.mt > M.mg + .05 ? `<p class="hint">${_t('Oben bleiben {mm} mm frei, damit nichts in die Lochung der Bindung rutscht.', { mm: fmt1(M.mt) })}</p>` : '');
   if (mode === 'text') return head + `<div class="field"><label for="ixtx">${_t('Text')}</label><textarea id="ixtx" rows="16" data-bind="doc.indexText" placeholder="${_t('Hier frei schreiben.&#10;&#10;Eine Leerzeile beginnt einen neuen Absatz.&#10;## am Zeilenanfang macht eine Zwischenüberschrift.')}">${esc(d.indexText || '')}</textarea></div>
-      <p class="hint">${_t('Der Text verteilt sich auf Spalten und, wenn nötig, auf weitere Registerseiten.')}</p>`;
+      <p class="hint">${_t('Der Text verteilt sich auf Spalten und, wenn nötig, auf weitere Registerseiten.')}</p>${margin}`;
   const o = indexOpts(), L = entryLayout(), g = L.geom, n = L.length;
   const check = (id, bind, on, label) => `<label class="check"><input type="checkbox" id="${id}" data-bind="${bind}" ${on ? 'checked' : ''}><span>${label}</span></label>`;
   const fitInfo = !o.fit ? _t(n === 1 ? 'Das Register hat jetzt 1 Seite. Mit einer festen Seitenzahl passt Lichtjahr Miniaturen, Schrift und Abstände so an, dass das Register sie genau füllt.' : 'Das Register hat jetzt {n} Seiten. Mit einer festen Seitenzahl passt Lichtjahr Miniaturen, Schrift und Abstände so an, dass das Register sie genau füllt.', { n })
@@ -552,6 +556,7 @@ function panelIndex() {
     ${o.thumbs ? range('ixms', 'doc.indexThumbSize', o.thumb, .4, 2, .05, ' %', _t('Größe der Miniaturen'), 100) : ''}
     ${range('ixfs', 'doc.indexTextSize', o.text, .7, 1.6, .05, ' %', _t('Schriftgröße'), 100)}
     ${range('ixgp', 'doc.indexGap', o.gap, 0, 3, .1, ' %', _t('Abstand zwischen den Einträgen'), 100)}
+    ${margin}
     <div class="field"><span class="lbl">${_t('Seiten fürs Register')}</span>${seg([['0', _t('Nach Bedarf')], ['1', '1'], ['2', '2'], ['3', '3'], ['4', '4']], String(o.fit), 'ixfit')}
       <p class="hint ${o.fit && !g.fitted ? 'bad-text' : ''}">${fitInfo}</p></div>
     <div class="caplist">${rows || `<p class="empty-note">${_t('Noch keine Fotos auf den Seiten.')}</p>`}</div>`;

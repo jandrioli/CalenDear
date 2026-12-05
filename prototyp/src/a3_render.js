@@ -421,7 +421,14 @@ function indexOpts(doc = S.doc) {
     thumbs: doc.indexThumbs !== false, nums: doc.indexNums !== false,
     cols: +doc.indexCols || 0, pos: doc.indexThumbPos === 'top' ? 'top' : 'side',
     thumb: doc.indexThumbSize ?? 1, text: doc.indexTextSize ?? 1, gap: doc.indexGap ?? 1, fit: +doc.indexFit || 0,
+    margin: doc.indexMargin ?? null,
   };
+}
+// Rand des Registers in mm: seitlich und unten wie eingestellt (sonst passend zum Format), oben mindestens bis
+// unter die Lochung der Bindung
+function indexMargins(doc = S.doc) {
+  const f = Math.min(doc.w, doc.h) / 300, mg = doc.indexMargin != null ? Math.max(0, +doc.indexMargin) : 16 * f;
+  return { f, mg, mt: Math.max(mg, bindZoneDepth()) };
 }
 function indexEntries() {
   const o = indexOpts();
@@ -435,7 +442,7 @@ function indexLayout() { return indexMode() === 'text' ? textLayout() : entryLay
 const IXL = { sig: null, L: null };
 function entryLayout() {
   const o = indexOpts(), keys = indexEntries();
-  const sig = JSON.stringify([o, S.doc.w, S.doc.h, fontSig(), calLang(), S.doc.indexBirthdays && birthdayLines(), keys.map(k => {
+  const sig = JSON.stringify([o, S.doc.w, S.doc.h, bindZoneDepth(), fontSig(), calLang(), S.doc.indexBirthdays && birthdayLines(), keys.map(k => {
     const p = S.pages[k]; return [k, p.caption || '', slotRects(p).map(r => { const sl = slotOf(p, r.i); return sl && sl.photo && S.photos[sl.photo] ? [S.photos[sl.photo].caption || '', Math.round(r.x), Math.round(r.y), Math.round(r.w), Math.round(r.h)] : null; })];
   })]);
   if (IXL.sig === sig) return IXL.L;
@@ -455,7 +462,7 @@ function entryLayout() {
   return L;
 }
 function entryLayoutAt(o, keys, k) {
-  const doc = S.doc, W = doc.w, H = doc.h, f = Math.min(W, H) / 300, mg = 16 * f, thumbs = o.thumbs, top = thumbs && o.pos === 'top';
+  const doc = S.doc, W = doc.w, H = doc.h, { f, mg, mt } = indexMargins(doc), thumbs = o.thumbs, top = thumbs && o.pos === 'top';
   const cols = o.cols || (W / H > 1.15 ? (thumbs ? 4 : 3) : (thumbs ? 3 : 2));
   const gx = 7 * f * o.gap * Math.min(k, 1.4), gy = 6 * f * o.gap * Math.min(k, 1.4);
   const cellW = (W - 2 * mg - (cols - 1) * gx) / cols;
@@ -479,22 +486,22 @@ function entryLayoutAt(o, keys, k) {
   if (bl.length) { const lines = bl.flatMap(l => wrap(l, 'regular', ls, cellW)).map(l => [null, l, 0]); entries.push({ k: null, label: _tc('Geburtstage'), caps: [], lines, h: labelH + lines.length * lh + f }); }
   // Zeilen auf Seiten verteilen; beim Einpassen gleichmäßig (nicht die erste Seite voll, die letzte fast leer)
   const rows = []; for (let i = 0; i < entries.length; i += cols) rows.push(entries.slice(i, i + cols));
-  const pages = []; let cur = [], y = mg + 20 * f, onPage = 0;
+  const pages = []; let cur = [], y = mt + 20 * f, onPage = 0;
   rows.forEach((row, i) => {
     const rh = Math.max(...row.map(e => e.h)), left = o.fit - pages.length;
     const share = o.fit && left > 1 ? Math.ceil((rows.length - i + onPage) / left) : Infinity;
-    if (cur.length && (y + rh > H - mg || onPage >= share)) { pages.push(cur); cur = []; y = mg + 12 * f; onPage = 0; }
+    if (cur.length && (y + rh > H - mg || onPage >= share)) { pages.push(cur); cur = []; y = mt + 12 * f; onPage = 0; }
     row.forEach((e, j) => cur.push({ ...e, x: mg + j * (cellW + gx), y }));
     y += rh + gy; onPage++;
   });
   pages.push(cur);
-  pages.geom = { f, mg, mw, mh, ls, lh, hs, thumbs, top, scale: k, cols };
+  pages.geom = { f, mg, mt, mw, mh, ls, lh, hs, thumbs, top, scale: k, cols };
   return pages;
 }
 // Freier Text: Absätze durch Leerzeilen, „## “ am Zeilenanfang macht eine Zwischenüberschrift.
 // Spalten mit gut lesbarer Zeilenlänge, dann weiter auf der nächsten Seite.
 function textLayout() {
-  const doc = S.doc, W = doc.w, H = doc.h, f = Math.min(W, H) / 300, mg = 16 * f;
+  const doc = S.doc, W = doc.w, H = doc.h, { f, mg, mt } = indexMargins(doc);
   const cols = W / H > 1.15 ? 3 : 2, gx = 9 * f, colW = (W - 2 * mg - (cols - 1) * gx) / cols;
   const bs = 3.2 * f, hs = 4.2 * f, blh = bs * 1.45;
   const blocks = [];
@@ -508,8 +515,8 @@ function textLayout() {
   }
   const bl = birthdayLines();
   if (bl.length) { blocks.push({ head: true, lines: [_tc('Geburtstage')] }); for (const l of bl) blocks.push({ head: false, lines: wrap(l, 'regular', bs, colW) }); }
-  const pages = []; let cur = [], col = 0, top = mg + 20 * f, y = top;
-  const nextCol = () => { col++; if (col >= cols) { pages.push(cur); cur = []; col = 0; top = mg + 12 * f; } y = top; };
+  const pages = []; let cur = [], col = 0, top = mt + 20 * f, y = top;
+  const nextCol = () => { col++; if (col >= cols) { pages.push(cur); cur = []; col = 0; top = mt + 12 * f; } y = top; };
   for (const b of blocks) {
     if (b.gap) { y += blh * .55; continue; }
     const lh = b.head ? hs * 1.35 : blh;
@@ -522,7 +529,7 @@ function textLayout() {
     }
   }
   pages.push(cur);
-  pages.geom = { f, mg, text: true };
+  pages.geom = { f, mg, mt, text: true };
   return pages;
 }
 // Quellenangabe der Schulferien (ODbL) in der Sprache des Kalenders; Datum im Englischen ausgeschrieben
@@ -540,15 +547,15 @@ function indexVeil(p) {
   return color ? { color, opacity: v.opacity ?? .78, tone: v.tone ?? 'light' } : null;
 }
 function indexItems(p) {
-  const doc = S.doc, W = doc.w, items = [], L = indexLayout(), g = L.geom, { f, mg } = g, veil = indexVeil(p);
+  const doc = S.doc, W = doc.w, items = [], L = indexLayout(), g = L.geom, { f, mg, mt } = g, veil = indexVeil(p);
   const col = veil && veil.opacity >= .5 ? (veil.tone === 'dark' ? 'white' : 'black') : doc.bg === 'white' || doc.bg === 'sand' ? 'black' : 'white';
   const n = indexNo(p.key), list = L[n - 1] || [];
   if (n === 1) {
-    items.push(T(mg, mg + 9 * f * .74, doc.indexTitle || _tc('Bildregister'), 'hbold', 9 * f, col));
-    items.push(T(mg, mg + 9 * f * .74 + 6 * f, _tc('Familienkalender {year}', { year: doc.year }), 'hregular', 3.2 * f, col));
+    items.push(T(mg, mt + 9 * f * .74, doc.indexTitle || _tc('Bildregister'), 'hbold', 9 * f, col));
+    items.push(T(mg, mt + 9 * f * .74 + 6 * f, _tc('Familienkalender {year}', { year: doc.year }), 'hregular', 3.2 * f, col));
     // Hinweis auf leerer Seite richtet sich an die Bearbeiter, daher in der Sprache der Oberfläche
-    if (!list.length) { items.push(T(mg, mg + 30 * f, g.text ? _t('Noch kein Text. Rechts unter „Register“ schreiben.') : _t('Noch keine Fotos auf den Seiten.'), 'regular', 3.5 * f, col)); return items; }
-  } else items.push(T(mg, mg + 6 * f * .74, _tc('{title} (Fortsetzung)', { title: doc.indexTitle || _tc('Bildregister') }), 'hbold', 6 * f, col));
+    if (!list.length) { items.push(T(mg, mt + 30 * f, g.text ? _t('Noch kein Text. Rechts unter „Register“ schreiben.') : _t('Noch keine Fotos auf den Seiten.'), 'regular', 3.5 * f, col)); return items; }
+  } else items.push(T(mg, mt + 6 * f * .74, _tc('{title} (Fortsetzung)', { title: doc.indexTitle || _tc('Bildregister') }), 'hbold', 6 * f, col));
   // Quellenhinweis zu den Schulferien auf der letzten Registerseite
   if (n === L.length && S.doc.cal.school && hasSchoolData()) items.push(T(mg, doc.h - mg * .55, schoolSourceNote(), 'regular', 2 * f, col));
   if (g.text) { for (const it of list) items.push({ ...it, fill: col }); return items; }

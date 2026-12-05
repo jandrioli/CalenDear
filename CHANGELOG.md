@@ -4,6 +4,12 @@ All notable changes to Lichtjahr. Versions follow [Semantic Versioning](https://
 
 ## [Unreleased]
 
+## [1.6.1] – 2026-12-05
+
+Finer control over the details: edge handles and dividing lines for frames, gaps that also reach freely placed
+frames, photos that fill their frame by default again, an adjustable margin for the photo index, and switches for
+holiday names and the birthday dot.
+
 ### Design
 - Frames have handles in the middle of each edge, to make them wider or taller in just one direction (neighbors
   move along, as with the corners).

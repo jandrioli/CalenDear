@@ -561,6 +561,9 @@ body.view-only #editor .selframe, body.view-only #editor [data-block], body.view
 .lb-tools .btn { color: var(--ink); background: #fff; }
 .lb-tools .btn.primary { color: var(--accent-ink); background: var(--accent); }
 .lb-tools .btn:disabled { opacity: .45; }
+/* Register: Schalter untereinander, Text zur Seite über den Bildtexten */
+.checks-col { display: grid; gap: 6px; }
+.caplist textarea { width: 100%; box-sizing: border-box; margin: 4px 0 6px; resize: vertical; }
 </style>
 <header class="bar">
   <div class="brand"><span class="cmyk" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>Lichtjahr</span></div>
@@ -1929,6 +1932,33 @@ Object.assign(EN, {
   'Das Foto steht im Kalender; erst dort herausnehmen.': 'The photo is in the calendar; take it out there first.',
   '„{name}“ aussortiert.': '“{name}” set aside.',
   'noch nicht im Kalender': 'not in the calendar yet',
+  // Register gestalten
+  'Bilder und Texte': 'Photos and texts',
+  'Eingepasst: Darstellung {pct} % der Grundgröße, Schrift {pt} pt.': 'Fitted: {pct} % of the base size, text {pt} pt.',
+  'Passt nicht auf {fit} Seiten, auch mit 6 pt Schrift nicht. Nötig sind mindestens {n}; weniger Text, mehr Spalten oder Miniaturen oben helfen.': 'Does not fit on {fit} pages, not even with 6 pt text. At least {n} are needed; less text, more columns or thumbnails above the text help.',
+  'Text zur Seite {page}': 'Text for page {page}',
+  'Text zur Seite (wahlweise)': 'Text for the page (optional)',
+  'Bildtext (wahlweise)': 'Caption (optional)',
+  'Texte': 'Texts',
+  'Text zur Seite': 'Text for the page',
+  'Bildtexte': 'Captions',
+  'Nummern an den Fotos mit Bildtext': 'Numbers on photos with a caption',
+  'Jede Kombination geht: nur ein Text zur Seite, nur Bildtexte, nur für eines der Bilder oder beides. Leere Felder erscheinen nicht.': 'Any combination works: only a text for the page, only captions, a caption for just one of the photos, or both. Empty fields do not appear.',
+  'Anordnung': 'Arrangement',
+  'Spalten': 'Columns',
+  'Miniatur': 'Thumbnail',
+  'Links vom Text': 'Left of the text',
+  'Über dem Text': 'Above the text',
+  'Größe der Miniaturen': 'Thumbnail size',
+  'Schriftgröße': 'Text size',
+  'Abstand zwischen den Einträgen': 'Space between entries',
+  'Seiten fürs Register': 'Pages for the index',
+  'Nach Bedarf': 'As needed',
+  'Bildregister: 1 Seite ganz ohne Text': 'Photo index: 1 page without any text',
+  'Bildregister: {n} Seiten ganz ohne Text': 'Photo index: {n} pages without any text',
+  'Bildregister passt nicht auf {fit} Seiten; es werden {n}.': 'The photo index does not fit on {fit} pages; it will have {n}.',
+  'Das Register hat jetzt 1 Seite. Mit einer festen Seitenzahl passt Lichtjahr Miniaturen, Schrift und Abstände so an, dass das Register sie genau füllt.': 'The index now has 1 page. With a fixed number of pages, Lichtjahr adjusts thumbnails, text and spacing so the index fills exactly that.',
+  'Das Register hat jetzt {n} Seiten. Mit einer festen Seitenzahl passt Lichtjahr Miniaturen, Schrift und Abstände so an, dass das Register sie genau füllt.': 'The index now has {n} pages. With a fixed number of pages, Lichtjahr adjusts thumbnails, text and spacing so the index fills exactly that.',
 });
 /* ---------- CMYK-JPEG-Encoder (Baseline, 4 Kanäle, ohne Unterabtastung) ---------- */
 const JPEG = (() => {
@@ -3249,49 +3279,90 @@ function birthdayLines() {
       return age > 0 ? _tc('{d}. {month}: {name} (wird {age})', v) : _tc('{d}. {month}: {name}', v);
     });
 }
-// Register in drei Arten (doc.indexMode):
-//   'photos' – je Seite die Fotos mit Bildtext (Nummern und Miniaturen optional)
-//   'pages'  – je Seite ein freier Text (Miniatur optional)
-//   'text'   – frei geschriebene Textseite(n)
-// Alles fließt über so viele Seiten wie nötig, Text wird nicht abgeschnitten.
-const indexMode = () => S.doc.indexMode || 'photos';
+/* Register (doc.indexMode):
+   'photos' – „Bilder und Texte“: je Seite des Kalenders ein Eintrag mit Miniatur, optionalem Text zur Seite und
+              optionalen Bildtexten. Jede Kombination geht: nur Seitentext, nur Bildtexte, nur eines der Bilder, beides.
+              Nummern stehen nur an Fotos mit Bildtext. ('pages' aus älteren Projekten zeigt nur die Seitentexte.)
+   'text'   – frei geschriebene Textseite(n)
+   Alles fließt über so viele Seiten wie nötig, Text wird nicht abgeschnitten. Anordnung (indexOpts): Spalten,
+   Miniatur links oder oben, Größe von Miniatur, Schrift und Abstand – oder „auf n Seiten einpassen“: dann sucht
+   die App die größte Darstellung, die genau darauf passt. Schrift nie unter 6 pt. */
+const indexMode = () => S.doc.indexMode === 'text' ? 'text' : 'photos';
+const IX_MIN_TEXT = 6 * 25.4 / 72;                       // 6 pt in mm: kleiner wird gedruckter Text nicht
+function indexOpts(doc = S.doc) {
+  return {
+    pageText: doc.indexPageText ?? true, photoText: doc.indexPhotoText ?? doc.indexMode !== 'pages',
+    thumbs: doc.indexThumbs !== false, nums: doc.indexNums !== false,
+    cols: +doc.indexCols || 0, pos: doc.indexThumbPos === 'top' ? 'top' : 'side',
+    thumb: doc.indexThumbSize ?? 1, text: doc.indexTextSize ?? 1, gap: doc.indexGap ?? 1, fit: +doc.indexFit || 0,
+  };
+}
 function indexEntries() {
-  const mode = indexMode();
+  const o = indexOpts();
   return baseKeys().filter(k => {
     const p = S.pages[k]; if (!p) return false;
-    const hasPhoto = visibleSlots(p).some(s => s.photo && S.photos[s.photo]);
-    return mode === 'pages' ? hasPhoto || !!(p.caption || '').trim() : hasPhoto;
+    return visibleSlots(p).some(s => s.photo && S.photos[s.photo]) || (o.pageText && !!(p.caption || '').trim());
   });
 }
 function indexLayout() { return indexMode() === 'text' ? textLayout() : entryLayout(); }
+// Das Einpassen rechnet viele Varianten; das Ergebnis bleibt, bis sich Inhalt oder Einstellungen ändern
+const IXL = { sig: null, L: null };
 function entryLayout() {
-  const doc = S.doc, W = doc.w, H = doc.h, f = Math.min(W, H) / 300, mg = 16 * f, mode = indexMode();
-  const thumbs = doc.indexThumbs !== false, nums = mode === 'photos' && doc.indexNums !== false;
-  const cols = W / H > 1.15 ? (thumbs ? 4 : 3) : (thumbs ? 3 : 2), gx = 7 * f, gy = 6 * f;
-  const cellW = (W - 2 * mg - (cols - 1) * gx) / cols, mw = thumbs ? cellW * .45 : 0, mh = mw * H / W, tw = cellW - (thumbs ? mw + 4 * f : 0);
-  const ls = (thumbs ? 2.35 : 2.8) * f, lh = ls * 1.4, labelH = 3.1 * f * .74 + f, ind = nums ? 4 * f : 0;
-  const entries = indexEntries().map(k => {
-    const pg = S.pages[k], caps = []; let num = 0;
-    for (const r of slotRects(pg)) {
-      const sl = slotOf(pg, r.i); if (!sl || !sl.photo || !S.photos[sl.photo]) continue;
-      caps.push([++num, S.photos[sl.photo].caption, r]);
+  const o = indexOpts(), keys = indexEntries();
+  const sig = JSON.stringify([o, S.doc.w, S.doc.h, fontSig(), calLang(), S.doc.indexBirthdays && birthdayLines(), keys.map(k => {
+    const p = S.pages[k]; return [k, p.caption || '', slotRects(p).map(r => { const sl = slotOf(p, r.i); return sl && sl.photo && S.photos[sl.photo] ? [S.photos[sl.photo].caption || '', Math.round(r.x), Math.round(r.y), Math.round(r.w), Math.round(r.h)] : null; })];
+  })]);
+  if (IXL.sig === sig) return IXL.L;
+  let L;
+  if (!o.fit) L = entryLayoutAt(o, keys, 1);
+  else {
+    // größter Maßstab, der auf o.fit Seiten passt (Intervallhalbierung)
+    let lo = .4, hi = 2.2, best = null;
+    for (let i = 0; i < 16; i++) {
+      const k = (lo + hi) / 2, t = entryLayoutAt(o, keys, k);
+      if (t.length <= o.fit) { best = t; lo = k; } else hi = k;
     }
-    let lines;
-    if (mode === 'pages') lines = String(pg.caption || '').split(/\n/).flatMap(par => par.trim() ? wrap(par, 'regular', ls, tw) : []).map(l => [null, l]);
-    else lines = caps.flatMap(([i, cap]) => cap ? wrap(cap, 'regular', ls, tw - ind).map((l, j) => [j === 0 && nums ? i : null, l]) : []);
-    return { k, caps: nums ? caps : [], lines, h: Math.max(mh, labelH + lines.length * lh + f) };
+    L = best || entryLayoutAt(o, keys, .4);
+    L.geom.fitted = !!best;
+  }
+  IXL.sig = sig; IXL.L = L;
+  return L;
+}
+function entryLayoutAt(o, keys, k) {
+  const doc = S.doc, W = doc.w, H = doc.h, f = Math.min(W, H) / 300, mg = 16 * f, thumbs = o.thumbs, top = thumbs && o.pos === 'top';
+  const cols = o.cols || (W / H > 1.15 ? (thumbs ? 4 : 3) : (thumbs ? 3 : 2));
+  const gx = 7 * f * o.gap * Math.min(k, 1.4), gy = 6 * f * o.gap * Math.min(k, 1.4);
+  const cellW = (W - 2 * mg - (cols - 1) * gx) / cols;
+  const mw = !thumbs ? 0 : Math.min(cellW * (top ? .98 : .7), cellW * (top ? .8 : .45) * o.thumb * k), mh = mw * H / W;
+  const tw = top || !thumbs ? cellW : cellW - mw - 4 * f;
+  const ls = Math.max(IX_MIN_TEXT, Math.min(4.5 * f, (thumbs ? 2.35 : 2.8) * f * o.text * Math.min(k, 1.5))), lh = ls * 1.4;
+  const hs = Math.max(IX_MIN_TEXT * 1.1, ls * 1.32), labelH = hs * .74 + f, ind = ls * 1.7;
+  const entries = keys.map(key => {
+    const pg = S.pages[key], caps = [], shots = slotRects(pg).filter(r => { const sl = slotOf(pg, r.i); return sl && sl.photo && S.photos[sl.photo]; });
+    // Nummern nur an Fotos mit Bildtext (und nur, wenn es auf der Seite mehrere Fotos gibt)
+    const numbered = o.nums && o.photoText && shots.length > 1;
+    let num = 0;
+    for (const r of shots) { const cap = o.photoText ? (S.photos[slotOf(pg, r.i).photo].caption || '').trim() : ''; if (cap) caps.push([numbered ? ++num : null, cap, r]); }
+    const pageLines = o.pageText ? String(pg.caption || '').split(/\n/).flatMap(par => par.trim() ? wrap(par, 'regular', ls, tw) : []).map(l => [null, l, 0]) : [];
+    const capLines = caps.flatMap(([n, cap]) => wrap(cap, 'regular', ls, tw - (n != null ? ind : 0)).map((l, j) => [j === 0 ? n : null, l, n != null ? ind : 0]));
+    const lines = pageLines.concat(pageLines.length && capLines.length ? [[null, '', 0, true]] : [], capLines);   // kleiner Abstand zwischen Seiten- und Bildtexten
+    const textH = labelH + lines.reduce((a, l) => a + (l[3] ? lh * .4 : lh), 0) + f;
+    return { k: key, caps: caps.filter(c => c[0] != null), lines, h: top ? mh + 2 * f + textH : Math.max(mh, textH) };
   });
   const bl = birthdayLines();
-  if (bl.length) { const lines = bl.flatMap(l => wrap(l, 'regular', ls, tw)).map(l => [null, l]); entries.push({ k: null, label: _tc('Geburtstage'), caps: [], lines, h: labelH + lines.length * lh + f }); }
-  const pages = []; let cur = [], y = mg + 20 * f;
-  for (let i = 0; i < entries.length; i += cols) {
-    const row = entries.slice(i, i + cols), rh = Math.max(...row.map(e => e.h));
-    if (cur.length && y + rh > H - mg) { pages.push(cur); cur = []; y = mg + 12 * f; }
+  if (bl.length) { const lines = bl.flatMap(l => wrap(l, 'regular', ls, cellW)).map(l => [null, l, 0]); entries.push({ k: null, label: _tc('Geburtstage'), caps: [], lines, h: labelH + lines.length * lh + f }); }
+  // Zeilen auf Seiten verteilen; beim Einpassen gleichmäßig (nicht die erste Seite voll, die letzte fast leer)
+  const rows = []; for (let i = 0; i < entries.length; i += cols) rows.push(entries.slice(i, i + cols));
+  const pages = []; let cur = [], y = mg + 20 * f, onPage = 0;
+  rows.forEach((row, i) => {
+    const rh = Math.max(...row.map(e => e.h)), left = o.fit - pages.length;
+    const share = o.fit && left > 1 ? Math.ceil((rows.length - i + onPage) / left) : Infinity;
+    if (cur.length && (y + rh > H - mg || onPage >= share)) { pages.push(cur); cur = []; y = mg + 12 * f; onPage = 0; }
     row.forEach((e, j) => cur.push({ ...e, x: mg + j * (cellW + gx), y }));
-    y += rh + gy;
-  }
+    y += rh + gy; onPage++;
+  });
   pages.push(cur);
-  pages.geom = { f, mg, mw, mh, ls, lh, ind, thumbs };
+  pages.geom = { f, mg, mw, mh, ls, lh, hs, thumbs, top, scale: k, cols };
   return pages;
 }
 // Freier Text: Absätze durch Leerzeilen, „## “ am Zeilenanfang macht eine Zwischenüberschrift.
@@ -3355,7 +3426,7 @@ function indexItems(p) {
   // Quellenhinweis zu den Schulferien auf der letzten Registerseite
   if (n === L.length && S.doc.cal.school && hasSchoolData()) items.push(T(mg, doc.h - mg * .55, schoolSourceNote(), 'regular', 2 * f, col));
   if (g.text) { for (const it of list) items.push({ ...it, fill: col }); return items; }
-  const { mw, ls, lh, ind, thumbs } = g;
+  const { mw, mh, ls, lh, hs, thumbs, top } = g;
   for (const e of list) {
     const s = mw / W, mini = thumbs && e.k;
     if (mini) {
@@ -3366,9 +3437,10 @@ function indexItems(p) {
         items.push(T(bx, by + br * .42, String(num), 'bold', br * 1.15, 'black', 'middle'));
       }
     }
-    const tx = e.x + (mini ? mw + 4 * f : 0); let y = e.y + 3.1 * f * .74;
-    items.push(T(tx, y, e.label || pageLabelCal(e.k), 'bold', 3.1 * f, col)); y += f;
-    for (const [num, l] of e.lines) {
+    const tx = e.x + (mini && !top ? mw + 4 * f : 0); let y = e.y + (mini && top ? mh + 2 * f : 0) + hs * .74;
+    items.push(T(tx, y, e.label || pageLabelCal(e.k), 'bold', hs, col)); y += f;
+    for (const [num, l, ind, spacer] of e.lines) {
+      if (spacer) { y += lh * .4; continue; }
       y += lh;
       if (num != null) items.push(T(tx, y, String(num), 'bold', ls, col));
       items.push(T(tx + ind, y, l, 'regular', ls, col));
@@ -4138,27 +4210,36 @@ function panelTitle(p) {
 }
 function panelIndex() {
   const d = S.doc, mode = indexMode();
-  let body = '';
-  if (mode === 'photos') {
-    const rows = [];
-    for (const k of baseKeys()) {
-      const ps = visibleSlots(S.pages[k]).map(s => s.photo && S.photos[s.photo]).filter(Boolean);
-      if (!ps.length) continue;
-      rows.push(`<div class="cap-month">${esc(pageLabel(k))}</div>` + ps.map((ph, i) => `<div class="caprow"><img src="${RT.thumb[ph.id]}" alt=""><input type="text" id="cap-${ph.id}" aria-label="${_t('Bildtext {n}', { n: i + 1 })}" data-photo-cap="${ph.id}" value="${esc(ph.caption)}" placeholder="${_t('{n}. Bildtext', { n: i + 1 })}"></div>`).join(''));
-    }
-    body = `<div class="caplist">${rows.join('') || `<p class="empty-note">${_t('Noch keine Fotos auf den Seiten.')}</p>`}</div>`;
-  } else if (mode === 'pages') {
-    body = `<div class="caplist">${baseKeys().map(k => `<div class="field"><label for="pc-${k}">${esc(pageLabel(k))}</label><textarea id="pc-${k}" rows="2" data-page-cap="${k}" placeholder="${_t('Was auf dieser Seite zu sehen ist')}">${esc(S.pages[k].caption || '')}</textarea></div>`).join('')}</div>
-      <p class="hint">${_t('Seiten ohne Foto und ohne Text erscheinen nicht im Register.')}</p>`;
-  } else {
-    body = `<div class="field"><label for="ixtx">${_t('Text')}</label><textarea id="ixtx" rows="16" data-bind="doc.indexText" placeholder="${_t('Hier frei schreiben.&#10;&#10;Eine Leerzeile beginnt einen neuen Absatz.&#10;## am Zeilenanfang macht eine Zwischenüberschrift.')}">${esc(d.indexText || '')}</textarea></div>
+  const head = `<div class="field"><span class="lbl">${_t('Art des Registers')}</span>${seg([['photos', _t('Bilder und Texte')], ['text', _t('Freier Text')]], mode, 'ixmode')}</div>
+    <div class="field"><label for="ixt">${_t('Überschrift')}</label><input type="text" id="ixt" data-bind="doc.indexTitle" value="${esc(d.indexTitle)}"></div>`;
+  if (mode === 'text') return head + `<div class="field"><label for="ixtx">${_t('Text')}</label><textarea id="ixtx" rows="16" data-bind="doc.indexText" placeholder="${_t('Hier frei schreiben.&#10;&#10;Eine Leerzeile beginnt einen neuen Absatz.&#10;## am Zeilenanfang macht eine Zwischenüberschrift.')}">${esc(d.indexText || '')}</textarea></div>
       <p class="hint">${_t('Der Text verteilt sich auf Spalten und, wenn nötig, auf weitere Registerseiten.')}</p>`;
-  }
-  return `<div class="field"><span class="lbl">${_t('Art des Registers')}</span>${seg([['photos', _t('Bilder je Seite')], ['pages', _t('Text je Seite')], ['text', _t('Freier Text')]], mode, 'ixmode')}</div>
-    <div class="field"><label for="ixt">${_t('Überschrift')}</label><input type="text" id="ixt" data-bind="doc.indexTitle" value="${esc(d.indexTitle)}"></div>
-    ${mode !== 'text' ? `<div class="row"><label class="check"><input type="checkbox" id="ixth" data-bind="doc.indexThumbs" ${d.indexThumbs !== false ? 'checked' : ''}><span>${_t('Miniaturen der Seiten')}</span></label>
-      ${mode === 'photos' ? `<label class="check"><input type="checkbox" id="ixnu" data-bind="doc.indexNums" ${d.indexNums !== false ? 'checked' : ''}><span>${_t('Nummern')}</span></label>` : ''}</div>` : ''}
-    ${body}`;
+  const o = indexOpts(), L = entryLayout(), g = L.geom, n = L.length;
+  const check = (id, bind, on, label) => `<label class="check"><input type="checkbox" id="${id}" data-bind="${bind}" ${on ? 'checked' : ''}><span>${label}</span></label>`;
+  const fitInfo = !o.fit ? _t(n === 1 ? 'Das Register hat jetzt 1 Seite. Mit einer festen Seitenzahl passt Lichtjahr Miniaturen, Schrift und Abstände so an, dass das Register sie genau füllt.' : 'Das Register hat jetzt {n} Seiten. Mit einer festen Seitenzahl passt Lichtjahr Miniaturen, Schrift und Abstände so an, dass das Register sie genau füllt.', { n })
+    : g.fitted ? _t('Eingepasst: Darstellung {pct} % der Grundgröße, Schrift {pt} pt.', { pct: Math.round(g.scale * 100), pt: fmt1(g.ls * 72 / 25.4) })
+    : _t('Passt nicht auf {fit} Seiten, auch mit 6 pt Schrift nicht. Nötig sind mindestens {n}; weniger Text, mehr Spalten oder Miniaturen oben helfen.', { fit: o.fit, n });
+  // je Seite: Text zur Seite und Bildtexte, beides wahlweise
+  const rows = baseKeys().map(k => {
+    const pg = S.pages[k], ps = visibleSlots(pg).map(sl => sl.photo && S.photos[sl.photo]).filter(Boolean);
+    if (!ps.length && !(pg.caption || '').trim()) return '';
+    return `<div class="cap-month">${esc(pageLabel(k))}</div>
+      ${o.pageText ? `<textarea id="pc-${k}" rows="2" data-page-cap="${k}" aria-label="${esc(_t('Text zur Seite {page}', { page: pageLabel(k) }))}" placeholder="${_t('Text zur Seite (wahlweise)')}">${esc(pg.caption || '')}</textarea>` : ''}
+      ${o.photoText ? ps.map((ph, i) => `<div class="caprow"><img src="${RT.thumb[ph.id]}" alt=""><input type="text" id="cap-${ph.id}" aria-label="${_t('Bildtext {n}', { n: i + 1 })}" data-photo-cap="${ph.id}" value="${esc(ph.caption)}" placeholder="${_t('Bildtext (wahlweise)')}"></div>`).join('') : ''}`;
+  }).join('');
+  return head + `<div class="field"><span class="lbl">${_t('Texte')}</span>
+      <div class="checks-col">${check('ixpt', 'doc.indexPageText', o.pageText, _t('Text zur Seite'))}${check('ixft', 'doc.indexPhotoText', o.photoText, _t('Bildtexte'))}
+      ${o.photoText ? check('ixnu', 'doc.indexNums', o.nums, _t('Nummern an den Fotos mit Bildtext')) : ''}${check('ixth', 'doc.indexThumbs', o.thumbs, _t('Miniaturen der Seiten'))}</div>
+      <p class="hint">${_t('Jede Kombination geht: nur ein Text zur Seite, nur Bildtexte, nur für eines der Bilder oder beides. Leere Felder erscheinen nicht.')}</p></div>
+    <div class="field"><span class="lbl">${_t('Anordnung')}</span>
+      <span class="small muted">${_t('Spalten')}</span>${seg([['0', _t('Auto')], ['1', '1'], ['2', '2'], ['3', '3'], ['4', '4'], ['5', '5']], String(o.cols), 'ixcols')}
+      ${o.thumbs ? `<span class="small muted">${_t('Miniatur')}</span>${seg([['side', _t('Links vom Text')], ['top', _t('Über dem Text')]], o.pos, 'ixpos')}` : ''}</div>
+    ${o.thumbs ? range('ixms', 'doc.indexThumbSize', o.thumb, .4, 2, .05, ' %', _t('Größe der Miniaturen'), 100) : ''}
+    ${range('ixfs', 'doc.indexTextSize', o.text, .7, 1.6, .05, ' %', _t('Schriftgröße'), 100)}
+    ${range('ixgp', 'doc.indexGap', o.gap, 0, 3, .1, ' %', _t('Abstand zwischen den Einträgen'), 100)}
+    <div class="field"><span class="lbl">${_t('Seiten fürs Register')}</span>${seg([['0', _t('Nach Bedarf')], ['1', '1'], ['2', '2'], ['3', '3'], ['4', '4']], String(o.fit), 'ixfit')}
+      <p class="hint ${o.fit && !g.fitted ? 'bad-text' : ''}">${fitInfo}</p></div>
+    <div class="caplist">${rows || `<p class="empty-note">${_t('Noch keine Fotos auf den Seiten.')}</p>`}</div>`;
 }
 /* ----- Druck ----- */
 function checks() {
@@ -4195,13 +4276,13 @@ function checks() {
   out.push(...peopleChecks());
   out.push(...detailChecks());
   if (d.index) {
-    const mode = indexMode();
+    const mode = indexMode(), o = indexOpts();
     if (mode === 'photos') {
-      const missing = baseKeys().flatMap(k => visibleSlots(S.pages[k])).filter(s => s.photo && S.photos[s.photo] && !S.photos[s.photo].caption).length;
-      if (missing) out.push(['warn', _t('Bildregister: {n} Fotos ohne Bildtext', { n: missing }), 'index']);
-    } else if (mode === 'pages') {
-      const missing = indexEntries().filter(k => !(S.pages[k].caption || '').trim()).length;
-      if (missing) out.push(['warn', _t('Bildregister: {n} Seiten ohne Text', { n: missing }), 'index']);
+      // Seiten ganz ohne Text (weder zur Seite noch zu einem Bild); einzelne Fotos ohne Text sind gewollt möglich
+      const bare = indexEntries().filter(k => !(o.pageText && (S.pages[k].caption || '').trim()) && !(o.photoText && visibleSlots(S.pages[k]).some(sl => sl.photo && S.photos[sl.photo] && (S.photos[sl.photo].caption || '').trim()))).length;
+      if (bare) out.push(['warn', bare === 1 ? _t('Bildregister: 1 Seite ganz ohne Text') : _t('Bildregister: {n} Seiten ganz ohne Text', { n: bare }), 'index']);
+      const L = entryLayout();
+      if (o.fit && !L.geom.fitted) out.push(['warn', _t('Bildregister passt nicht auf {fit} Seiten; es werden {n}.', { fit: o.fit, n: L.length }), 'index']);
     } else if (!(d.indexText || '').trim()) out.push(['warn', _t('Bildregister: noch kein Text'), 'index']);
   }
   // Jedes Foto gehört zu genau einem Monat; Mehrfachnutzung sichtbar machen
@@ -4691,6 +4772,9 @@ const ACTIONS = {
   vzoom: (el) => { ui.viewZoom = el.dataset.v === 'fit' ? 1 : clamp(ui.viewZoom * (el.dataset.v === 'in' ? 1.5 : 1 / 1.5), 1, 6); renderStage(); },
   savepdf: () => savePdf(),
   ixmode: (el) => { S.doc.indexMode = el.dataset.v; commit(); renderDesign(); },
+  ixcols: (el) => { S.doc.indexCols = +el.dataset.v; ensurePages(); commit(); renderDesign(); },
+  ixpos: (el) => { S.doc.indexThumbPos = el.dataset.v; ensurePages(); commit(); renderDesign(); },
+  ixfit: (el) => { S.doc.indexFit = +el.dataset.v; ensurePages(); commit(); renderDesign(); },
   duplex: (el) => { S.doc.duplex = el.dataset.v === 'double'; ensurePages(); commit(); renderAll(); },
   viewmode: (el) => { S.doc.viewMode = el.dataset.v; ensurePages(); commit(); renderAll(); },
   movemonth: async () => {

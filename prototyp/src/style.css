@@ -248,11 +248,12 @@ input[type=checkbox] { accent-color: var(--accent); width: 16px; height: 16px; }
 .wall-leaf .face svg { width: 100%; height: 100%; display: block; }
 .wall-leaf .paper-back { width: 100%; height: 100%; background: #f3f3f1; }
 .wall-leaf .shade { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0,0,0,.55), rgba(0,0,0,.1)); opacity: 0; pointer-events: none; }
-.wall-nav { position: relative; display: flex; align-items: center; gap: 18px; margin-top: 18px; }
+/* Knöpfe an fester Stelle, egal wie lang die Beschriftung ist: man klickt weiter, ohne hinzusehen */
+.wall-nav { position: relative; display: grid; grid-template-columns: 46px min(340px, calc(100vw - 32px - 128px)) 46px; align-items: center; gap: 18px; margin-top: 18px; }
 .wall-btn { width: 46px; height: 46px; border-radius: 50%; border: 0; background: rgba(255,255,255,.85); color: #222; font-size: 26px; line-height: 1; box-shadow: 0 2px 8px rgba(0,0,0,.15); }
 .wall-btn:disabled { opacity: .35; }
-.wall-label { display: grid; justify-items: center; font-family: var(--font-display); min-width: 180px; text-align: center; }
-.wall-label b { font-size: 1.25rem; font-weight: 600; }
+.wall-label { display: grid; justify-items: center; font-family: var(--font-display); min-width: 0; text-align: center; }
+.wall-label b { font-size: 1.25rem; font-weight: 600; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .wall-label span { font-size: 12.5px; color: #555b60; font-family: var(--font-ui); display: flex; gap: 8px; align-items: center; }
 .wall-hint { position: relative; font-size: 12px; color: #61676c; margin-top: 8px; text-align: center; }
 .wall-close { position: absolute; top: calc(12px + env(safe-area-inset-top, 0px)); right: 14px; width: 40px; height: 40px; border-radius: 50%; border: 0; background: rgba(255,255,255,.8); font-size: 24px; line-height: 1; z-index: 5; color: #222; }

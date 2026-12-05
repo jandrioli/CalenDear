@@ -184,7 +184,7 @@ Object.assign(EN, {
   'Abbrechen': 'Cancel',
   'Foto gewählt: Tippe auf einen Rahmen, um es einzusetzen.': 'Photo selected: tap a frame to place it.',
   'Rahmen antippen wählt ihn aus. Doppelt tippen bearbeitet den Bildausschnitt. Lange drücken und ziehen verschiebt einen ausgewählten Rahmen oder tauscht Fotos. Doppelt tippen auf eine freie Stelle legt dort einen Rahmen an.': 'Tap a frame to select it. Double-tap to edit the crop. Long-press and drag to move a selected frame or swap photos. Double-tap an empty spot to add a frame there.',
-  'Foto in einen Rahmen ziehen. Rahmen anklicken wählt ihn aus, dann ziehen oder an den Ecken die Größe ändern. Doppelklick bearbeitet den Bildausschnitt. Ein Foto auf einen anderen Rahmen ziehen tauscht die beiden. Neuer Rahmen: Doppelklick auf eine freie Stelle oder mit Strg (Mac: ⌘) aufziehen.': 'Drag a photo into a frame. Click a frame to select it, then drag it or resize it by its corners. Double-click to edit the crop. Drag a photo onto another frame to swap the two. New frame: double-click an empty spot, or drag with Ctrl (Mac: ⌘).',
+  'Foto in einen Rahmen ziehen. Rahmen anklicken wählt ihn aus, dann ziehen oder an Ecken und Kanten die Größe ändern. Doppelklick bearbeitet den Bildausschnitt. Ein Foto auf einen anderen Rahmen ziehen tauscht die beiden. Neuer Rahmen: Doppelklick auf eine freie Stelle oder mit Strg (Mac: ⌘) aufziehen.': 'Drag a photo into a frame. Click a frame to select it, then drag it or resize it by its corners and edges. Double-click to edit the crop. Drag a photo onto another frame to swap the two. New frame: double-click an empty spot, or drag with Ctrl (Mac: ⌘).',
   'Ausschnitt fertig': 'Done cropping',
   'Ausschnitt bearbeiten': 'Edit crop',
   'Zoom': 'Zoom',

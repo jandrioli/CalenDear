@@ -296,7 +296,7 @@ async function init() {
   const hv = Object.keys(VIEW_HASH).find(k => '#' + VIEW_HASH[k] === location.hash); if (hv) ui.view = hv;   // Direktlink auf einen Schritt
   try { history.replaceState({ view: ui.view }, '', '#' + VIEW_HASH[ui.view]); } catch (e) { /* egal */ }
   renderAll();
-  window.addEventListener('resize', () => { if (ui.view === 'design') renderEditor(); });
+  window.addEventListener('resize', () => { if (ui.view === 'design') { renderFrameBar(); renderEditor(); } });
 }
 
 // Geburtstage aus Kontakten (vCard) oder Kalenderdateien (iCalendar) übernehmen

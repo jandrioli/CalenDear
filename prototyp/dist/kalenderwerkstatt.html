@@ -251,11 +251,12 @@ input[type=checkbox] { accent-color: var(--accent); width: 16px; height: 16px; }
 .wall-leaf .face svg { width: 100%; height: 100%; display: block; }
 .wall-leaf .paper-back { width: 100%; height: 100%; background: #f3f3f1; }
 .wall-leaf .shade { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0,0,0,.55), rgba(0,0,0,.1)); opacity: 0; pointer-events: none; }
-.wall-nav { position: relative; display: flex; align-items: center; gap: 18px; margin-top: 18px; }
+/* Knöpfe an fester Stelle, egal wie lang die Beschriftung ist: man klickt weiter, ohne hinzusehen */
+.wall-nav { position: relative; display: grid; grid-template-columns: 46px min(340px, calc(100vw - 32px - 128px)) 46px; align-items: center; gap: 18px; margin-top: 18px; }
 .wall-btn { width: 46px; height: 46px; border-radius: 50%; border: 0; background: rgba(255,255,255,.85); color: #222; font-size: 26px; line-height: 1; box-shadow: 0 2px 8px rgba(0,0,0,.15); }
 .wall-btn:disabled { opacity: .35; }
-.wall-label { display: grid; justify-items: center; font-family: var(--font-display); min-width: 180px; text-align: center; }
-.wall-label b { font-size: 1.25rem; font-weight: 600; }
+.wall-label { display: grid; justify-items: center; font-family: var(--font-display); min-width: 0; text-align: center; }
+.wall-label b { font-size: 1.25rem; font-weight: 600; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .wall-label span { font-size: 12.5px; color: #555b60; font-family: var(--font-ui); display: flex; gap: 8px; align-items: center; }
 .wall-hint { position: relative; font-size: 12px; color: #61676c; margin-top: 8px; text-align: center; }
 .wall-close { position: absolute; top: calc(12px + env(safe-area-inset-top, 0px)); right: 14px; width: 40px; height: 40px; border-radius: 50%; border: 0; background: rgba(255,255,255,.8); font-size: 24px; line-height: 1; z-index: 5; color: #222; }
@@ -1532,7 +1533,7 @@ Object.assign(EN, {
   'Abbrechen': 'Cancel',
   'Foto gewählt: Tippe auf einen Rahmen, um es einzusetzen.': 'Photo selected: tap a frame to place it.',
   'Rahmen antippen wählt ihn aus. Doppelt tippen bearbeitet den Bildausschnitt. Lange drücken und ziehen verschiebt einen ausgewählten Rahmen oder tauscht Fotos. Doppelt tippen auf eine freie Stelle legt dort einen Rahmen an.': 'Tap a frame to select it. Double-tap to edit the crop. Long-press and drag to move a selected frame or swap photos. Double-tap an empty spot to add a frame there.',
-  'Foto in einen Rahmen ziehen. Rahmen anklicken wählt ihn aus, dann ziehen oder an den Ecken die Größe ändern. Doppelklick bearbeitet den Bildausschnitt. Ein Foto auf einen anderen Rahmen ziehen tauscht die beiden. Neuer Rahmen: Doppelklick auf eine freie Stelle oder mit Strg (Mac: ⌘) aufziehen.': 'Drag a photo into a frame. Click a frame to select it, then drag it or resize it by its corners. Double-click to edit the crop. Drag a photo onto another frame to swap the two. New frame: double-click an empty spot, or drag with Ctrl (Mac: ⌘).',
+  'Foto in einen Rahmen ziehen. Rahmen anklicken wählt ihn aus, dann ziehen oder an Ecken und Kanten die Größe ändern. Doppelklick bearbeitet den Bildausschnitt. Ein Foto auf einen anderen Rahmen ziehen tauscht die beiden. Neuer Rahmen: Doppelklick auf eine freie Stelle oder mit Strg (Mac: ⌘) aufziehen.': 'Drag a photo into a frame. Click a frame to select it, then drag it or resize it by its corners and edges. Double-click to edit the crop. Drag a photo onto another frame to swap the two. New frame: double-click an empty spot, or drag with Ctrl (Mac: ⌘).',
   'Ausschnitt fertig': 'Done cropping',
   'Ausschnitt bearbeiten': 'Edit crop',
   'Zoom': 'Zoom',
@@ -3652,12 +3653,21 @@ function svgPage(p, o = {}) {
         over += `<rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" fill="none" stroke="var(--accent)" stroke-width="1.1"${ui.crop === r.i ? ' stroke-dasharray="3 2"' : ''} pointer-events="none"/>`;
         if (ui.swapFrom != null) over += `<rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" fill="var(--accent)" fill-opacity=".18" pointer-events="none"/>`;
         if (ui.crop == null && ui.swapFrom == null) {
-          // Eckpunkte zum Ändern der Größe; ziehen im Rahmen verschiebt ihn
+          // Eckpunkte zum Ändern der Größe, Griffe in der Mitte der Kanten für nur eine Richtung; ziehen im Rahmen verschiebt ihn
           const hs = Math.max(2.4, Math.min(W, H) * .011);
+          // Unsichtbare Trefferfläche von etwa 40 Bildschirmpixeln, damit Ecke und Kante auch mit dem Daumen greifbar sind
+          const hit = Math.min(Math.max(2 * hs, 40 / (ui.pxmm || 2)), Math.min(r.w, r.h) / 2.2);
+          for (const [h, x, y] of [['n', r.x + r.w / 2, r.y], ['s', r.x + r.w / 2, r.y + r.h], ['w', r.x, r.y + r.h / 2], ['e', r.x + r.w, r.y + r.h / 2]]) {
+            // Platz zwischen den Trefferflächen der Ecken (die reichen je hit/2 hinein)
+            const across = h === 'n' || h === 's', len = across ? r.w : r.h, along = Math.min(len - hit, hit * 1.6);
+            if (along < 3.4 * hs) continue;                         // zu kleiner Rahmen: nur die Ecken
+            const cur = `cursor:${across ? 'ns' : 'ew'}-resize`, bw = across ? 3.2 * hs : 1.2 * hs, bh = across ? 1.2 * hs : 3.2 * hs;
+            over += `<rect data-handle="${h}" data-slot-h="${r.i}" x="${x - (across ? along : hit) / 2}" y="${y - (across ? hit : along) / 2}" width="${across ? along : hit}" height="${across ? hit : along}" fill="transparent" style="${cur}"/>`;
+            over += `<rect data-handle="${h}" data-slot-h="${r.i}" x="${x - bw / 2}" y="${y - bh / 2}" width="${bw}" height="${bh}" rx="${hs * .6}" fill="#fff" stroke="var(--accent)" stroke-width="${hs * .35}" style="${cur}"/>`;
+          }
           for (const [h, x, y] of [['nw', r.x, r.y], ['ne', r.x + r.w, r.y], ['sw', r.x, r.y + r.h], ['se', r.x + r.w, r.y + r.h]])
           {
-            // Unsichtbare Trefferfläche von etwa 40 Bildschirmpixeln, damit die Ecke auch mit dem Daumen greifbar ist
-            const hit = Math.min(Math.max(2 * hs, 40 / (ui.pxmm || 2)), Math.min(r.w, r.h) / 2.2), cur = `cursor:${h === 'nw' || h === 'se' ? 'nwse' : 'nesw'}-resize`;
+            const cur = `cursor:${h === 'nw' || h === 'se' ? 'nwse' : 'nesw'}-resize`;
             over += `<rect data-handle="${h}" data-slot-h="${r.i}" x="${x - hit / 2}" y="${y - hit / 2}" width="${hit}" height="${hit}" fill="transparent" style="${cur}"/>`;
             over += `<rect data-handle="${h}" data-slot-h="${r.i}" x="${x - hs}" y="${y - hs}" width="${2 * hs}" height="${2 * hs}" rx="${hs * .3}" fill="#fff" stroke="var(--accent)" stroke-width="${hs * .35}" style="${cur}"/>`;
           }
@@ -4044,18 +4054,46 @@ function geoFields(r) {
   return `<span class="geo-row">${f('w', _t('B'), x1 - x0, _t('Breite in mm'))}${f('h', _t('H'), y1 - y0, _t('Höhe in mm'))}${f('x', 'X', x0, _t('Abstand vom linken Rand in mm'))}${f('y', 'Y', y0, _t('Abstand vom oberen Rand in mm'))}<span class="small muted">mm</span></span>`;
 }
 function renderFrameBar() {
-  const fb = $('#frameBar'), p = curPage();
-  fb.classList.remove('tuning');
-  if (ui.swapFrom != null) { fb.innerHTML = `<span>${_t('Tippe auf den Rahmen, mit dem getauscht werden soll.')}</span><button class="btn small" data-act="swapcancel">${_t('Abbrechen')}</button>`; return; }
+  const fb = $('#frameBar'), p = curPage(), { html, tuning } = frameBarHtml(p);
+  fb.classList.toggle('tuning', !!tuning); fb.innerHTML = html;
+  reserveFrameBar(fb, p);
+}
+/* Die Leiste unter der Seite hält so viel Platz frei, wie ihr größter gewöhnlicher Zustand bei dieser Breite braucht
+   (Foto gewählt, Ausschnitt, leerer Rahmen). Sonst wäre die Seite beim Anklicken eines Fotos kleiner geworden, weil
+   die Leiste umbricht. „Bild verbessern“ mit seinen Reglern darf größer werden. Auf dem Handy ist die Leiste einzeilig. */
+const FBR = { key: '', h: 0 };
+function reserveFrameBar(fb, p) {
+  if (window.innerWidth <= 980) { fb.style.minHeight = ''; return; }
+  const key = [fb.clientWidth, LANG, p.key, !!SVC.pid, Object.keys(S.photos).length > 0].join('|');
+  if (FBR.key !== key) {
+    const probe = document.createElement('div'); probe.className = 'framebar';
+    probe.style.cssText = `position:absolute;visibility:hidden;left:0;top:0;width:${fb.offsetWidth}px`;
+    document.body.appendChild(probe);
+    const save = { sel: ui.sel, crop: ui.crop, tune: ui.tune, swapFrom: ui.swapFrom }, r = slotRects(p)[0];
+    let h = 0;
+    if (r) {
+      const sl = slotOf(p, r.i), had = sl ? sl.photo : null, any = had || Object.keys(S.photos).find(id => RT.thumb[id]);
+      Object.assign(ui, { sel: r.i, crop: null, tune: null, swapFrom: null });
+      const states = [() => {}, () => { if (sl && any) sl.photo = any; }, () => { ui.crop = r.i; }];
+      try {
+        for (const st of states) { st(); probe.innerHTML = frameBarHtml(p).html; h = Math.max(h, probe.offsetHeight); }
+      } finally { if (sl) sl.photo = had; Object.assign(ui, save); }
+    }
+    probe.remove();
+    FBR.key = key; FBR.h = h;
+  }
+  fb.style.minHeight = FBR.h ? FBR.h + 'px' : '';
+}
+function frameBarHtml(p) {
+  if (ui.swapFrom != null) return { html: `<span>${_t('Tippe auf den Rahmen, mit dem getauscht werden soll.')}</span><button class="btn small" data-act="swapcancel">${_t('Abbrechen')}</button>` };
   if (ui.sel == null || (p.layout === 'index' && !p.bgLayout)) {
-    fb.innerHTML = `<span class="hint">${p.layout === 'index' && !ui.armed ? _t('Das Register wird automatisch aus allen Seiten erstellt. Bildtexte rechts unter „Register“, Fotos dahinter unter „Hintergrund“.') : ui.armed ? _t('Foto gewählt: Tippe auf einen Rahmen, um es einzusetzen.') : (coarse() ? _t('Rahmen antippen wählt ihn aus. Doppelt tippen bearbeitet den Bildausschnitt. Lange drücken und ziehen verschiebt einen ausgewählten Rahmen oder tauscht Fotos. Doppelt tippen auf eine freie Stelle legt dort einen Rahmen an.') : _t('Foto in einen Rahmen ziehen. Rahmen anklicken wählt ihn aus, dann ziehen oder an den Ecken die Größe ändern. Doppelklick bearbeitet den Bildausschnitt. Ein Foto auf einen anderen Rahmen ziehen tauscht die beiden. Neuer Rahmen: Doppelklick auf eine freie Stelle oder mit Strg (Mac: ⌘) aufziehen.'))}</span>`;
-    return;
+    return { html: `<span class="hint">${p.layout === 'index' && !ui.armed ? _t('Das Register wird automatisch aus allen Seiten erstellt. Bildtexte rechts unter „Register“, Fotos dahinter unter „Hintergrund“.') : ui.armed ? _t('Foto gewählt: Tippe auf einen Rahmen, um es einzusetzen.') : (coarse() ? _t('Rahmen antippen wählt ihn aus. Doppelt tippen bearbeitet den Bildausschnitt. Lange drücken und ziehen verschiebt einen ausgewählten Rahmen oder tauscht Fotos. Doppelt tippen auf eine freie Stelle legt dort einen Rahmen an.') : _t('Foto in einen Rahmen ziehen. Rahmen anklicken wählt ihn aus, dann ziehen oder an Ecken und Kanten die Größe ändern. Doppelklick bearbeitet den Bildausschnitt. Ein Foto auf einen anderen Rahmen ziehen tauscht die beiden. Neuer Rahmen: Doppelklick auf eine freie Stelle oder mit Strg (Mac: ⌘) aufziehen.'))}</span>` };
   }
   const r = rectOf(p, ui.sel), sl = slotOf(p, ui.sel), ph = sl && S.photos[sl.photo];
-  if (!r) { fb.innerHTML = ''; return; }
+  if (!r) return { html: '' };
   const crop = ui.crop === ui.sel && ph, tune = ui.tune === ui.sel && ph && !crop;
   let h = '';
-  if (tune) { fb.classList.add('tuning'); fb.innerHTML = tuneBar(ph); return; }
+  if (tune) return { html: tuneBar(ph), tuning: true };
   if (ph) {
     h += `<img src="${RT.thumb[ph.id]}" alt=""><div class="meta"><b>${esc(ph.caption || ph.name)}</b>${dpiPill(ph, r, sl)}</div>
       <button class="btn small ${crop ? 'primary' : ''}" data-act="crop" aria-pressed="${!!crop}">${crop ? _t('Ausschnitt fertig') : _t('Ausschnitt bearbeiten')}</button>
@@ -4079,7 +4117,7 @@ function renderFrameBar() {
     <button class="btn small" data-act="front" title="${_t('Nach vorn')}">${_t('Nach vorn')}</button><button class="btn small" data-act="back" title="${_t('Nach hinten')}">${_t('Nach hinten')}</button>
     <div class="range" style="max-width:190px"><span class="small muted">${_t('Rand')}</span><input type="range" id="bd" aria-label="${_t('Rand um den Rahmen')}" min="0" max="8" step="0.1" value="${r.border}" data-act-input="border">${numIn(r.border, 'mm', _t('Rand um den Rahmen'))}</div>
     <button class="btn small danger" data-act="delframe">${_t('Rahmen löschen')}</button>`;
-  fb.innerHTML = h;
+  return { html: h };
 }
 function renderPanel() {
   const p = curPage();
@@ -5440,11 +5478,18 @@ function setFrameGeometry(p, key, field, v) {
   const box = { x: r.x, y: r.y, w: r.w, h: r.h }; box[P] = lo; box[L] = hi - lo;
   const moves = [];
   if (edge) for (const n of neighbours(p, key, edge)) {
-    const nb = { ...n.r };
-    if (edge === 'e') { const end = nb.x + nb.w; nb.x = hi + gap; nb.w = end - nb.x; }
-    if (edge === 'w') nb.w = lo - gap - nb.x;
-    if (edge === 's') { const end = nb.y + nb.h; nb.y = hi + gap; nb.h = end - nb.y; }
-    if (edge === 'n') nb.h = lo - gap - nb.y;
+    const nb = { ...n.r }, R = nb.x + nb.w, B = nb.y + nb.h;
+    if (n.with) {                                            // gleiche Kante auf derselben Linie: geht mit
+      if (edge === 'e') nb.w = hi - nb.x;
+      if (edge === 'w') { nb.x = lo; nb.w = R - lo; }
+      if (edge === 's') nb.h = hi - nb.y;
+      if (edge === 'n') { nb.y = lo; nb.h = B - lo; }
+    } else {
+      if (edge === 'e') { nb.x = hi + gap; nb.w = R - nb.x; }
+      if (edge === 'w') nb.w = lo - gap - nb.x;
+      if (edge === 's') { nb.y = hi + gap; nb.h = B - nb.y; }
+      if (edge === 'n') nb.h = lo - gap - nb.y;
+    }
     if (nb.w < MIN_FRAME || nb.h < MIN_FRAME) return false;
     moves.push([n.key, nb]);
   }
@@ -5619,15 +5664,24 @@ function bindEditor(svg) {
       if (c.includes('n')) { y0 = Math.min(y1 - MIN_FRAME, y0 + dy); const s = nearest([y0], T.ys, t); if (s && y1 - s.t >= MIN_FRAME) { y0 = s.t; gy.push(s.t); } }
       if (c.includes('s')) { y1 = Math.max(y0 + MIN_FRAME, y1 + dy); const s = nearest([y1], T.ys, t); if (s && s.t - y0 >= MIN_FRAME) { y1 = s.t; gy.push(s.t); } }
       // Nachbarn an gemeinsamen Kanten gehen mit, der Bildabstand bleibt gleich (Alt: allein ändern)
+      // erst so begrenzen, dass jeder Rahmen an der Linie seine Mindestgröße behält, dann alle setzen
       const gap = p.gap ?? S.doc.gap;
-      for (const n of g.nb) {
-        const b = { ...n.r };
-        if (n.edge === 'e') { x1 = Math.min(x1, b.x + b.w - MIN_FRAME - gap); b.w = b.x + b.w - (x1 + gap); b.x = x1 + gap; }
-        if (n.edge === 'w') { x0 = Math.max(x0, b.x + MIN_FRAME + gap); b.w = x0 - gap - b.x; }
-        if (n.edge === 's') { y1 = Math.min(y1, b.y + b.h - MIN_FRAME - gap); b.h = b.y + b.h - (y1 + gap); b.y = y1 + gap; }
-        if (n.edge === 'n') { y0 = Math.max(y0, b.y + MIN_FRAME + gap); b.h = y0 - gap - b.y; }
-        setBox(p, n.key, b);
+      for (const { r: b, edge: e, with: w } of g.nb) {
+        if (e === 'e') x1 = w ? Math.max(x1, b.x + MIN_FRAME) : Math.min(x1, b.x + b.w - MIN_FRAME - gap);
+        if (e === 'w') x0 = w ? Math.min(x0, b.x + b.w - MIN_FRAME) : Math.max(x0, b.x + MIN_FRAME + gap);
+        if (e === 's') y1 = w ? Math.max(y1, b.y + MIN_FRAME) : Math.min(y1, b.y + b.h - MIN_FRAME - gap);
+        if (e === 'n') y0 = w ? Math.min(y0, b.y + b.h - MIN_FRAME) : Math.max(y0, b.y + MIN_FRAME + gap);
       }
+      const boxes = new Map();
+      for (const n of g.nb) {
+        const b = boxes.get(n.key) || { ...n.r }, R = b.x + b.w, B = b.y + b.h;
+        if (n.edge === 'e') { if (n.with) b.w = x1 - b.x; else { b.x = x1 + gap; b.w = R - b.x; } }
+        if (n.edge === 'w') { if (n.with) { b.x = x0; b.w = R - x0; } else b.w = x0 - gap - b.x; }
+        if (n.edge === 's') { if (n.with) b.h = y1 - b.y; else { b.y = y1 + gap; b.h = B - b.y; } }
+        if (n.edge === 'n') { if (n.with) { b.y = y0; b.h = B - y0; } else b.h = y0 - gap - b.y; }
+        boxes.set(n.key, b);
+      }
+      for (const [k, b] of boxes) setBox(p, k, b);
       setBox(p, g.slot, { x: x0, y: y0, w: x1 - x0, h: y1 - y0 });
       renderEditorKeepGesture(svg);
       showGuides(svg, gx, gy);
@@ -5928,16 +5982,31 @@ document.addEventListener('keydown', (e) => {
 });
 
 // Rahmen, die an der gezogenen Kante im Bildabstand anliegen (nur Rahmen, die nicht über anderen liegen)
+/* Nachbarn beim Ändern der Größe: Die gezogene Kante wirkt wie eine Trennlinie. Rahmen jenseits der Linie (im Abstand
+   des Bildabstands) und Rahmen, deren Kante auf derselben Linie liegt, gehen mit – auch über Eck (links ein hoher
+   Rahmen, rechts zwei übereinander). So entstehen weder Überlappungen noch Lücken. edge: Seite der Linie,
+   with: true für Rahmen auf derselben Seite wie der gezogene. */
 function neighbours(p, key, corner) {
   const r0 = rectOf(p, key), gap = p.gap ?? S.doc.gap, out = [], tol = .8;
   if (!isTile(r0)) return out;
-  for (const r of slotRects(p)) {
-    if (r.i === key || !isTile(r)) continue;
-    const vov = r.y < r0.y + r0.h - .5 && r.y + r.h > r0.y + .5, hov = r.x < r0.x + r0.w - .5 && r.x + r.w > r0.x + .5;
-    if (corner.includes('e') && vov && Math.abs(r.x - (r0.x + r0.w) - gap) < tol) out.push({ key: r.i, r: { ...r }, edge: 'e' });
-    if (corner.includes('w') && vov && Math.abs(r0.x - (r.x + r.w) - gap) < tol) out.push({ key: r.i, r: { ...r }, edge: 'w' });
-    if (corner.includes('s') && hov && Math.abs(r.y - (r0.y + r0.h) - gap) < tol) out.push({ key: r.i, r: { ...r }, edge: 's' });
-    if (corner.includes('n') && hov && Math.abs(r0.y - (r.y + r.h) - gap) < tol) out.push({ key: r.i, r: { ...r }, edge: 'n' });
+  const all = slotRects(p).filter(r => r.i !== key && isTile(r));
+  const vov = (a, b) => a.y < b.y + b.h - .5 && a.y + a.h > b.y + .5, hov = (a, b) => a.x < b.x + b.w - .5 && a.x + a.w > b.x + .5;
+  const edge = { e: r => r.x + r.w, w: r => r.x, s: r => r.y + r.h, n: r => r.y }, opp = { e: 'w', w: 'e', s: 'n', n: 's' };
+  for (const side of ['e', 'w', 's', 'n']) {
+    if (!corner.includes(side)) continue;
+    const ov = side === 'e' || side === 'w' ? vov : hov, L = edge[side](r0), M = L + (side === 'e' || side === 's' ? gap : -gap);
+    const same = [r0], other = [];
+    for (let grew = true; grew;) {
+      grew = false;
+      for (const r of all) {
+        if (same.includes(r) || other.includes(r)) continue;
+        if (Math.abs(edge[opp[side]](r) - M) < tol && same.some(x => ov(r, x))) { other.push(r); grew = true; }
+        else if (Math.abs(edge[side](r) - L) < tol && other.some(x => ov(r, x))) { same.push(r); grew = true; }
+      }
+    }
+    // ohne Nachbarn jenseits der Linie bleibt es beim gezogenen Rahmen allein
+    for (const r of other) out.push({ key: r.i, r: { ...r }, edge: side });
+    for (const r of same.slice(1)) out.push({ key: r.i, r: { ...r }, edge: side, with: true });
   }
   return out;
 }
@@ -6239,7 +6308,7 @@ async function init() {
   const hv = Object.keys(VIEW_HASH).find(k => '#' + VIEW_HASH[k] === location.hash); if (hv) ui.view = hv;   // Direktlink auf einen Schritt
   try { history.replaceState({ view: ui.view }, '', '#' + VIEW_HASH[ui.view]); } catch (e) { /* egal */ }
   renderAll();
-  window.addEventListener('resize', () => { if (ui.view === 'design') renderEditor(); });
+  window.addEventListener('resize', () => { if (ui.view === 'design') { renderFrameBar(); renderEditor(); } });
 }
 
 // Geburtstage aus Kontakten (vCard) oder Kalenderdateien (iCalendar) übernehmen
@@ -8999,7 +9068,7 @@ function renderWall() {
   cal.innerHTML = (two ? `<div class="wall-sheet" style="height:${ph}px">${pageSvg(upper)}</div>` : viewModeOf() === 'opened' ? `<div class="wall-sheet ghost" style="height:${ph}px"></div>` : '')
     + `<div class="wall-sheet" id="wallMain" style="height:${ph}px">${pageSvg(main)}</div>`
     + wireSvg(pw, ph, viewModeOf() === 'opened' ? ph : 0);
-  $('#wallLabel').textContent = v.label;
+  { const l = $('#wallLabel'); l.textContent = v.label; l.title = v.label; }       // lange Namen gekürzt, ganz im Tooltip
   $('#wallCount').textContent = ` ${wall.i + 1} / ${views.length}`;
   wall.el.querySelector('[data-wall="prev"]').disabled = wall.i === 0;
   wall.el.querySelector('[data-wall="next"]').disabled = wall.i === views.length - 1;

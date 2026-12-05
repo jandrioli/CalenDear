@@ -88,6 +88,7 @@ textarea { width: 100%; resize: vertical; line-height: 1.45; }
 input[type=checkbox] { accent-color: var(--accent); width: 16px; height: 16px; }
 .check { display: flex; gap: 10px; align-items: flex-start; }
 .check span { display: grid; }
+.check.sub { margin-left: 26px; }
 .seg { display: inline-flex; border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; flex-wrap: wrap; }
 .seg button { border: 0; background: var(--surface); padding: 7px 12px; border-right: 1px solid var(--line); }
 .seg button:last-child { border-right: 0; }

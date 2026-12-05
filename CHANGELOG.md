@@ -4,6 +4,13 @@ All notable changes to Lichtjahr. Versions follow [Semantic Versioning](https://
 
 ## [Unreleased]
 
+### Calendar grid
+- School holidays can be just underlined: the new option "Name the school holidays" turns their names below the grid
+  off. Projects without the setting keep following "Show holiday names".
+- Birthdays "With names" can do without the dot at the day number ("Also a dot at the day number").
+- "Show holiday names" now only switches public holiday names. Birthday names follow the birthday setting alone;
+  before, they disappeared when holiday names were off.
+
 ### Design
 - Gap between photos and inset border now also reach freely placed frames (moved, split, set by numbers or grown
   into a gap): after a change, Lichtjahr asks how far it should go – also frames with the previous value (the

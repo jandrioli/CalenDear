@@ -105,6 +105,7 @@ function renderProject() {
         <label class="check"><input type="checkbox" id="hn" data-bind="doc.cal.names" ${d.cal.names ? 'checked' : ''}><span>${_t('Feiertage beim Namen nennen')}</span></label>
         <div class="field"><span class="lbl">${_t('Sonn- und Feiertage')}</span>${seg([['red', _t('Rot')], ['bold', _t('Fett')], ['none', _t('Normal')]], d.cal.hi, 'defhi')}</div>
         <label class="check"><input type="checkbox" id="sch" data-bind="doc.cal.school" ${d.cal.school ? 'checked' : ''} ${hasSchoolData() ? '' : 'disabled'}><span>${_t('Schulferien markieren')}<span class="hint">${hasSchoolData() ? _t('Feiner Strich unter den Ferientagen. Daten: {source} ({license}), Stand {date}, 2025–2028. Vor dem Druck mit dem Kultusministerium abgleichen.', { source: SCHOOL_SOURCE.name, license: SCHOOL_SOURCE.license, date: fmtSourceDate(SCHOOL_SOURCE.fetched) }) : _t('Dafür oben ein Bundesland wählen.')}</span></span></label>
+        ${d.cal.school && hasSchoolData() ? `<label class="check sub"><input type="checkbox" id="schn" data-bind="doc.cal.schoolNames" ${d.cal.schoolNames ?? d.cal.names ? 'checked' : ''}><span>${_t('Ferien beim Namen nennen')}<span class="hint">${_t('Sonst sind die Ferientage nur unterstrichen.')}</span></span></label>` : ''}
         <label class="check"><input type="checkbox" id="kw" data-bind="doc.cal.kw" ${d.cal.kw ? 'checked' : ''}><span>${_t('Kalenderwochen')}</span></label>
       </section>
       <section class="card"><header><h2>${_t('Geburtstage')}</h2><p>${_t('Erscheinen dezent im Kalendarium und mit Namen im Register.')}</p></header>
@@ -116,6 +117,7 @@ function renderProject() {
           <button class="icon-btn" data-act="delbd" data-v="${b.id}" aria-label="${_t('Geburtstag von {name} entfernen', { name: esc(b.name || _t('ohne Namen')) })}">×</button></div>`).join('') || `<p class="empty-note">${_t('Noch keine Geburtstage.')}</p>`}</div>
         <div class="row"><button class="btn small" data-act="addbd">${_t('Geburtstag hinzufügen')}</button><button class="btn small" data-act="vcf">${_t('Aus Kontakten importieren (.vcf)')}</button></div>
         <div class="field"><span class="lbl">${_t('Im Kalendarium')}</span>${seg([['dot', _t('Punkt')], ['names', _t('Mit Namen')], ['off', _t('Nicht zeigen')]], d.cal.bd || 'dot', 'bdmode')}</div>
+        ${d.cal.bd === 'names' ? `<label class="check sub"><input type="checkbox" id="bddot" data-bind="doc.cal.bdDot" ${d.cal.bdDot !== false ? 'checked' : ''}><span>${_t('Zusätzlich Punkt an der Tageszahl')}</span></label>` : ''}
         <label class="check"><input type="checkbox" id="ixbd" data-bind="doc.indexBirthdays" ${d.indexBirthdays !== false ? 'checked' : ''}><span>${_t('Im Register aufführen')}<span class="hint">${_t('Mit Alter, wenn ein Geburtsjahr angegeben ist.')}</span></span></label>
       </section>
       <section class="card"><header><h2>${_t('Bindung und Beschnitt')}</h2><p>${_t('Wird nur angezeigt, nicht gedruckt. Die Vorgaben sind allgemeine Richtwerte, nicht aus einem Datenblatt einer Druckerei.')}</p></header>

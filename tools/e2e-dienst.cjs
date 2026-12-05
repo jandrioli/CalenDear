@@ -165,6 +165,20 @@ const confirmDialog = (p, text) => p.evaluate((t) => { const b = [...document.qu
     await waitFor(async () => (await manifest()).assets.find(a => a.id === novPhoto.id).path.startsWith('Fotos/11 November/'));
     assert.deepStrictEqual(A.errors, []);
 
+    step('Würfeln mit Fotos aus einem anderen Monat; große Ansicht mit Favorit');
+    const dice = await A.evaluate(async () => {
+      ui.page = 'm11'; setView('design'); ACTIONS.clearpage();          // Dezember-Fotos frei machen
+      ui.page = 'm1'; renderAll(); const p = curPage();
+      p.diceFrom = '11'; await dicePage();
+      const ids = visibleSlots(p).map(s => s.photo).filter(Boolean);
+      const moved = ids.filter(id => S.photos[id].diceFrom === 11).length, inFeb = ids.every(id => S.photos[id].month === 1);
+      openLightbox(ids[0]); lbAct('fav'); const fav = S.photos[ids[0]].fav; closeLightbox();
+      undo(); undo(); undo();
+      return { n: ids.length > 0, moved: moved > 0, inFeb, fav, back: ids.every(id => S.photos[id].month !== 1 || !S.photos[id].diceFrom) };
+    });
+    assert.deepStrictEqual(dice, { n: true, moved: true, inFeb: true, fav: true, back: true });
+    assert.deepStrictEqual(A.errors, []);
+
     step('Monat wechseln: Datei wandert, Rückgängig holt sie zurück');
     const id = await A.evaluate(() => Object.values(S.photos).find(x => x.month === 0).id);
     const moving = A.evaluate((i) => moveToMonth([i], 5), id);

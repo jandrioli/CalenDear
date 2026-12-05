@@ -448,9 +448,12 @@ window.addEventListener('blur', () => { const ed = document.getElementById('edit
 /* ---------- Fotos ziehen (Leiste rechts und Monatsübersicht) ---------- */
 const drag = { pend: null, active: false, ghost: null, ids: [], over: null };
 document.addEventListener('pointerdown', (e) => {
-  const t = e.target.closest('.thumb[data-photo]'); if (!t || e.button > 0) return;
+  const t = e.target.closest('.thumb[data-photo]'); if (!t || e.button > 0 || e.target.closest('[data-lb]')) return;
   const id = t.dataset.photo;
   drag.pend = { x: e.clientX, y: e.clientY, id, el: t, type: e.pointerType, t0: Date.now(), pid: e.pointerId };
+  clearTimeout(drag.lb);
+  // Maus lange gedrückt halten, ohne zu ziehen: Foto groß ansehen (Finger: lange drücken zieht, dafür gibt es die Lupe)
+  if (e.pointerType === 'mouse') drag.lb = setTimeout(() => { if (drag.pend && drag.pend.id === id && !drag.active) { drag.pend = null; openLightbox(id, t); } }, 550);
   if (e.pointerType !== 'mouse') {
     clearTimeout(drag.lp);
     drag.lp = setTimeout(() => { if (drag.pend && drag.pend.id === id) startDrag(e.clientX, e.clientY); }, 380);
@@ -458,6 +461,7 @@ document.addEventListener('pointerdown', (e) => {
 });
 document.addEventListener('pointermove', (e) => {
   if (drag.active) { moveDrag(e.clientX, e.clientY); return; }
+  if (drag.pend && Math.hypot(e.clientX - drag.pend.x, e.clientY - drag.pend.y) > 6) clearTimeout(drag.lb);
   const p = drag.pend; if (!p) return;
   const d = Math.hypot(e.clientX - p.x, e.clientY - p.y);
   if (p.type === 'mouse' && d > 6) startDrag(e.clientX, e.clientY);
@@ -504,7 +508,7 @@ function highlightSlot(key, photoId, mode = 'place') {
   gEl.innerHTML = h; svg.appendChild(gEl);
 }
 document.addEventListener('pointerup', (e) => {
-  clearTimeout(drag.lp);
+  clearTimeout(drag.lp); clearTimeout(drag.lb);
   if (drag.active) {
     const tgt = drag.over;
     drag.ghost.remove(); drag.ghost = null; drag.active = false; drag.hl = null;

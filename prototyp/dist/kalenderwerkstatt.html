@@ -528,6 +528,30 @@ body.view-only #editor .selframe, body.view-only #editor [data-block], body.view
 .pg.pg-dragging { opacity: .4; }
 .pg.pg-drop { outline: 3px solid var(--accent); outline-offset: 1px; }
 .mm-modes { display: grid; gap: 6px; margin: 4px 0 10px; }
+.dice-row { flex-wrap: wrap; }
+.dice-row select { flex: 1 1 100%; min-width: 0; }
+.dice-btn { font-size: 18px; }
+/* Lupe am Vorschaubild und große Ansicht */
+.thumb .b.zoom { bottom: 4px; left: 4px; padding: 4px; display: grid; place-items: center; cursor: zoom-in; opacity: 0; transition: opacity .15s; }
+.thumb:hover .b.zoom, .thumb:focus-visible .b.zoom { opacity: 1; }
+@media (pointer: coarse) { .thumb .b.zoom { opacity: .85; padding: 6px; } }
+.lightbox { position: fixed; inset: 0; z-index: 90; background: rgba(12,15,19,.94); display: grid; grid-template-columns: 64px 1fr 64px; grid-template-rows: 1fr auto; align-items: center; color: #fff; }
+.lb-fig { grid-column: 2; grid-row: 1; margin: 0; height: 100%; display: grid; place-items: center; padding: 24px 0 8px; min-height: 0; }
+.lb-img { max-width: 100%; max-height: calc(100vh - 120px); object-fit: contain; box-shadow: 0 10px 40px rgba(0,0,0,.5); background: #222; }
+.lb-nav { grid-row: 1; justify-self: center; width: 48px; height: 64px; border: 0; border-radius: 10px; background: rgba(255,255,255,.1); color: #fff; font-size: 34px; cursor: pointer; }
+.lb-nav:hover:not(:disabled) { background: rgba(255,255,255,.2); }
+.lb-nav:disabled { opacity: .25; cursor: default; }
+.lb-nav.prev { grid-column: 1; } .lb-nav.next { grid-column: 3; }
+.lb-close { position: absolute; top: 10px; right: 14px; width: 40px; height: 40px; border: 0; border-radius: 50%; background: rgba(255,255,255,.12); color: #fff; font-size: 26px; cursor: pointer; z-index: 1; }
+.lb-bar { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; justify-content: space-between; padding: 10px 20px 16px; }
+.lb-info { display: grid; gap: 2px; min-width: 0; }
+.lb-info span { color: rgba(255,255,255,.7); font-size: 13px; }
+.lb-tools { display: flex; gap: 8px; align-items: center; }
+.lb-tools .muted { color: rgba(255,255,255,.6); font-family: var(--font-mono); font-size: 12.5px; margin-right: 6px; }
+@media (max-width: 600px) { .lightbox { grid-template-columns: 1fr; } .lb-fig { grid-column: 1; padding: 60px 0 8px; } .lb-nav { position: absolute; top: 42%; width: 36px; height: 52px; font-size: 28px; background: rgba(0,0,0,.35); z-index: 1; } .lb-nav.prev { left: 6px; } .lb-nav.next { right: 6px; } .lb-img { max-height: calc(100vh - 190px); } }
+.lb-tools .btn { color: var(--ink); background: #fff; }
+.lb-tools .btn.primary { color: var(--accent-ink); background: var(--accent); }
+.lb-tools .btn:disabled { opacity: .45; }
 </style>
 <header class="bar">
   <div class="brand"><span class="cmyk" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>Lichtjahr</span></div>
@@ -1853,6 +1877,26 @@ Object.assign(EN, {
   'Verschieben': 'Move',
   '{a} und {b} wechseln die Plätze.': '{a} and {b} change places.',
   '{a} kommt in den {b}; {range} rücken einen Monat {dir}.': '{a} moves to {b}; {range} move one month {dir}.',
+  // Würfeln und große Ansicht
+  'Neue Variante für diese Seite würfeln': 'Roll a new variant for this page',
+  'Eigener Monat ({month})': 'Own month ({month})',
+  'Diese Seite automatisch': 'This page automatically',
+  '🎲 Neue Variante': '🎲 New variant',
+  'Jeder Wurf: anderes Layout, andere Fotos, Kalendarium an einer ruhigen Stelle. Favoriten kommen öfter dran; Rückgängig holt die vorige Variante zurück. In Klammern: freie Fotos.': 'Every roll: another layout, other photos, the calendar grid in a calm spot. Favorites come up more often; Undo brings back the previous variant. In brackets: free photos.',
+  'Keine freien Fotos in der gewählten Quelle. Unter „Fotos aus“ eine andere wählen.': 'No free photos in the chosen source. Pick another one next to the dice.',
+  'Groß ansehen (Leertaste)': 'View large (space bar)',
+  'Foto groß ansehen': 'View photo large',
+  'Voriges Foto': 'Previous photo',
+  'Nächstes Foto': 'Next photo',
+  'ohne Monat': 'no month',
+  'auf {pages}': 'on {pages}',
+  'Taste F': 'Key F',
+  '☆ Favorit': '☆ Favorite',
+  'Taste X': 'Key X',
+  'Aussortieren': 'Set aside',
+  'Das Foto steht im Kalender; erst dort herausnehmen.': 'The photo is in the calendar; take it out there first.',
+  '„{name}“ aussortiert.': '“{name}” set aside.',
+  'noch nicht im Kalender': 'not in the calendar yet',
 });
 /* ---------- CMYK-JPEG-Encoder (Baseline, 4 Kanäle, ohne Unterabtastung) ---------- */
 const JPEG = (() => {
@@ -3685,7 +3729,7 @@ function photoThumb(ph, u, extra = '') {
   return `<button class="thumb ${ui.photoSel.has(ph.id) ? 'sel' : ''} ${ui.armed === ph.id ? 'armed' : ''}" data-photo="${ph.id}" ${extra} title="${esc(ph.name)}${ph.caption ? ' – ' + esc(ph.caption) : ''}">
     <img src="${RT.thumb[ph.id] || ''}" alt="" loading="lazy">
     ${ph.fav ? '<span class="b fav">★</span>' : ''}${ph.missing ? `<span class="b lo" title="${_t('Die Datei fehlt im Projektordner')}">${_t('fehlt')}</span>` : lo ? `<span class="b lo" title="${_t('Geringe Auflösung')}">${_t('klein')}</span>` : ''}
-    ${pages ? `<span class="b use">${pages.map(pageShort).join(', ')}</span>` : ''}</button>`;
+    ${pages ? `<span class="b use">${pages.map(pageShort).join(', ')}</span>` : ''}${lbButton(ph.id)}</button>`;
 }
 function renderPhotos() {
   const u = usage(), pf = ui.personFilter, all = Object.values(S.photos).filter(ph => !pf || pf.has(ph.id));
@@ -3775,6 +3819,7 @@ function renderStage() {
     <button class="icon-btn" data-act="nextpage" aria-label="${_t('Nächste Seite')}" ${i >= keys.length - 1 ? 'disabled' : ''}>${ICON.right}</button>
     <span class="row vz" style="gap:4px"><button class="icon-btn" data-act="vzoom" data-v="out" aria-label="${_t('Ansicht verkleinern')}" ${ui.viewZoom <= 1 ? 'disabled' : ''}>−</button><button class="btn small" data-act="vzoom" data-v="fit" title="${_t('Ansicht einpassen')}">${Math.round(ui.viewZoom * 100)} %</button><button class="icon-btn" data-act="vzoom" data-v="in" aria-label="${_t('Ansicht vergrößern')}" ${ui.viewZoom >= 6 ? 'disabled' : ''}>+</button></span>
     <button class="btn small primary" data-act="autodesign" title="${_t('Leere Seiten mit Layouts und Fotos ihres Monats füllen, Kalendarien an ruhige Stellen setzen')}">${_t('Automatisch gestalten')}</button>
+    ${isIndex(ui.page) ? '' : `<button class="icon-btn dice-btn" data-act="dice" title="${esc(_t('Neue Variante für diese Seite würfeln'))}" aria-label="${esc(_t('Neue Variante für diese Seite würfeln'))}">🎲</button>`}
     <button class="btn small mobile-only" data-act="wall">${_t('An der Wand')}</button>
     <button class="toggle" data-act="tg" data-v="showBleed" aria-pressed="${ui.showBleed}">${_t('Beschnitt')}</button>
     <button class="toggle" data-act="tg" data-v="showBind" aria-pressed="${ui.showBind}">${_t('Bindung')}</button>
@@ -3921,11 +3966,26 @@ function layoutIcon(l) {
   (l.ov || []).forEach(([x, y, ww, hh]) => r += `<rect x="${x * w}" y="${y * h}" width="${ww * w}" height="${hh * h}" fill="var(--accent)" stroke="var(--surface)" stroke-width="1.5"/>`);
   return r + '</svg>';
 }
+// Würfeln: Fotoquelle wählen und eine neue Variante der Seite erzeugen
+function diceField(p) {
+  const m = pageMonth(p.key), src = diceSource(p), u = usage();
+  const free = (f) => Object.values(S.photos).filter(ph => f(ph) && !(u[ph.id] || []).some(k => k !== p.key)).length;
+  const opt = (v, label, n) => `<option value="${v}" ${String(src) === String(v) ? 'selected' : ''}>${esc(label)} (${n})</option>`;
+  const own = m != null ? _t('Eigener Monat ({month})', { month: MONTHS[m] }) : _t('Favoriten');
+  return `<div class="field"><span class="lbl">${_t('Diese Seite automatisch')}</span>
+    <label class="small muted" for="dicefrom">${_t('Fotos aus')}</label>
+    <div class="row dice-row"><select id="dicefrom" data-act-change="dicefrom">
+      ${opt('own', own, free(ph => m != null ? ph.month === m : ph.fav))}
+      ${MONTHS.map((n, i) => i === m ? '' : opt(i, n, free(ph => ph.month === i))).join('')}
+      ${m != null ? opt('fav', _t('Favoriten'), free(ph => ph.fav)) : ''}${opt('all', _t('Alle Fotos'), free(() => true))}</select>
+      <button class="btn small primary" data-act="dice">${_t('🎲 Neue Variante')}</button></div>
+    <p class="hint">${_t('Jeder Wurf: anderes Layout, andere Fotos, Kalendarium an einer ruhigen Stelle. Favoriten kommen öfter dran; Rückgängig holt die vorige Variante zurück. In Klammern: freie Fotos.')}</p></div>`;
+}
 function panelLayout(p) {
   const changed = visibleSlots(p).filter(s => s.box).length + p.slots.slice(0, slotCount(p.layout)).filter(s => s.hidden).length;
   const tile = (l) => `<button class="lay" data-act="layout" data-v="${l.id}" aria-pressed="${p.layout === l.id}">${layoutIcon(l)}<span>${esc(l.name)}</span></button>`;
   const own = userLayouts(), mine = isUserLayout(p.layout);
-  return `${own.length ? `<div class="field"><span class="lbl">${_t('Eigene Layouts')}</span><div class="layouts">${own.map(tile).join('')}</div>
+  return `${diceField(p)}${own.length ? `<div class="field"><span class="lbl">${_t('Eigene Layouts')}</span><div class="layouts">${own.map(tile).join('')}</div>
       ${mine ? `<div class="row"><button class="btn small" data-act="layoutall">${_t('Für alle Monate')}</button><button class="btn small" data-act="renamelayout">${_t('Umbenennen')}</button><button class="btn small danger" data-act="dellayout">${_t('Löschen')}</button></div>` : ''}</div>` : ''}
     <div class="field"><span class="lbl">${_t('Seitenlayout')}</span><div class="layouts">${LAYOUTS.map(tile).join('')}</div>
     <p class="hint">${_t('Die Vorlage ist der Ausgangspunkt. Danach lassen sich Rahmen frei verschieben, skalieren, überlagern, duplizieren und löschen; ein gelöschter Rahmen hinterlässt keine Lücke, die Nachbarn wachsen hinein. Beim Wechsel bleiben die Fotos in ihrer Reihenfolge.')}</p></div>
@@ -4333,6 +4393,7 @@ document.addEventListener('change', (e) => {
 });
 
 const CHANGE_ACTIONS = {   // weitere Auswahlfelder (z. B. Druckprofil), von anderen Teilen ergänzt
+  dicefrom: (el) => { const p = curPage(); if (el.value === 'own') delete p.diceFrom; else p.diceFrom = el.value; commit(); renderPanelKeepScroll(); },
   // Gegenlicht/Rauschen: erst beim Loslassen, der Dienst rechnet das Vorschaubild neu
   adjtone: () => { ui.toneDrag = null; commit(); renderEditor(); updateThumb(); },
   adjdetail: (el) => {
@@ -4640,6 +4701,7 @@ const ACTIONS = {
   hidebanner: () => { ui.banner = false; renderAll(); },
   bannerphotos: () => { $('#fileIn').click(); },                 // öffnet direkt die Dateiauswahl
   autodesign: () => autoDesign(),
+  dice: () => dicePage(),
   clearerr: () => { ui.importErrors = []; renderPhotos(); },
   bdquick: (el) => {
     const n = $('#bdqn').value.trim(), d = +$('#bdqd').value;
@@ -4807,6 +4869,66 @@ async function moveToMonth(ids, m) {
   const to = m < 0 ? _t('„Ohne Monat“') : MONTHS[m];
   toast(ids.length > 1 ? _t('{n} Fotos nach {to} verschoben.', { n: ids.length, to }) : _t('1 Foto nach {to} verschoben.', { to }));
   return true;
+}
+
+/* ---------- Würfeln: eine Seite neu gestalten ----------
+   Jeder Wurf wählt ein anderes Layout und andere Fotos aus der Fotoquelle der Seite (p.diceFrom: eigener Monat,
+   ein anderer Monat, Favoriten oder alle), setzt Ausschnitte und das Kalendarium an eine ruhige Stelle. Favoriten
+   und gut aufgelöste Fotos kommen öfter dran. Fotos aus einem anderen Monat gehören danach zum Monat der Seite;
+   fallen sie bei einem späteren Wurf wieder heraus, kehren sie in ihren alten Monat zurück (ph.diceFrom). */
+const diceSource = (p) => p.diceFrom ?? 'own';
+function diceCandidates(p) {
+  const src = diceSource(p), m = pageMonth(p.key), mine = new Set(visibleSlots(p).map(s => s.photo));
+  const used = usage(), other = (id) => (used[id] || []).some(k => k !== p.key);
+  return Object.values(S.photos).filter(ph => !ph.missing && ph.w * ph.h > 1.5e6 && (!other(ph.id) || mine.has(ph.id)) &&
+    (src === 'own' ? (m == null ? ph.fav : ph.month === m) : src === 'fav' ? ph.fav : src === 'all' ? true : ph.month === +src));
+}
+// Gewichtete Stichprobe ohne Zurücklegen
+function pickWeighted(list, k, weight) {
+  const pool = list.map(x => ({ x, w: weight(x) })), out = [];
+  while (out.length < k && pool.length) {
+    let r = Math.random() * pool.reduce((a, b) => a + b.w, 0), i = 0;
+    while (i < pool.length - 1 && (r -= pool[i].w) > 0) i++;
+    out.push(pool.splice(i, 1)[0].x);
+  }
+  return out;
+}
+async function dicePage() {
+  const p = curPage(), m = pageMonth(p.key); if (!p || isIndex(p.key)) return;
+  const cand = diceCandidates(p);
+  if (!cand.length) { toast(_t('Keine freien Fotos in der gewählten Quelle. Unter „Fotos aus“ eine andere wählen.'), 6000); return; }
+  const before = JSON.stringify([p.layout, visibleSlots(p).map(s => s.photo)]);
+  const layouts = [...userLayouts(), ...LAYOUTS].filter(l => { const n = slotCount(l.id); return n >= 1 && n <= Math.min(cand.length, 9); });
+  let plan = null;
+  for (let tries = 0; tries < 12 && !plan; tries++) {
+    // Zwei bis vier Fotos am häufigsten, ein großes Bild und volle Raster seltener
+    const L = pickWeighted(layouts, 1, l => { const n = slotCount(l.id); return (n >= 2 && n <= 4 ? 3 : 1) * (l.id === p.layout ? .3 : 1); })[0];
+    const photos = pickWeighted(cand, slotCount(L.id), ph => (ph.fav ? 3 : 1) * (ph.w * ph.h > 6e6 ? 1.5 : 1));
+    if (photos.length < slotCount(L.id)) continue;
+    if (JSON.stringify([L.id, photos.map(x => x.id)]) !== before || tries > 10) plan = { L, photos };
+  }
+  if (!plan) return;
+  const was = new Set(visibleSlots(p).map(s => s.photo).filter(Boolean));
+  for (const r of slotRects(p)) rememberCrop(p, r.i);
+  p.layout = plan.L.id; delete p.ov; p.extra = []; p.slots = [];
+  fillSlots(p);
+  // größte Rahmen zuerst; je Rahmen das Foto mit dem passendsten Seitenverhältnis
+  const rest = [...plan.photos], rects = slotRects(p).sort((a, b) => b.w * b.h - a.w * a.h);
+  for (const r of rects) {
+    rest.sort((a, b) => Math.abs(Math.log(a.w / a.h * r.h / r.w)) - Math.abs(Math.log(b.w / b.h * r.h / r.w)));
+    const ph = rest.shift(); if (!ph) break;
+    Object.assign(slotOf(p, r.i), { photo: ph.id, zoom: 1, cx: .5, cy: .5, rot: 0, fit: 'cover', lock: false });
+    if (!recallCrop(p, r.i)) applyFaces(p, r.i);
+  }
+  // Monatszugehörigkeit: Fotos aus anderen Monaten gehören jetzt hierher, herausgefallene kehren zurück
+  if (m != null) {
+    const now = new Set(plan.photos.map(x => x.id)), u = usage();
+    for (const ph of plan.photos) if (ph.month !== m) { ph.diceFrom ??= ph.month; ph.month = m; ph.src = 'von Hand'; }
+    for (const id of was) { const ph = S.photos[id]; if (ph && !now.has(id) && ph.diceFrom != null && !u[id]) { ph.month = ph.diceFrom; delete ph.diceFrom; } }
+  }
+  ui.sel = null; ui.crop = null; ui.selBlock = null;
+  if (m != null && calSettings(p).style !== 'off') { const s = await suggestPlacement(p.key, { tryStyles: false }); if (s) applyPlacement(p, s); }
+  commit(); renderStage(); updateThumb(); renderPanelKeepScroll();
 }
 
 /* ---------- Monate verschieben oder tauschen ----------
@@ -5406,9 +5528,12 @@ window.addEventListener('blur', () => { const ed = document.getElementById('edit
 /* ---------- Fotos ziehen (Leiste rechts und Monatsübersicht) ---------- */
 const drag = { pend: null, active: false, ghost: null, ids: [], over: null };
 document.addEventListener('pointerdown', (e) => {
-  const t = e.target.closest('.thumb[data-photo]'); if (!t || e.button > 0) return;
+  const t = e.target.closest('.thumb[data-photo]'); if (!t || e.button > 0 || e.target.closest('[data-lb]')) return;
   const id = t.dataset.photo;
   drag.pend = { x: e.clientX, y: e.clientY, id, el: t, type: e.pointerType, t0: Date.now(), pid: e.pointerId };
+  clearTimeout(drag.lb);
+  // Maus lange gedrückt halten, ohne zu ziehen: Foto groß ansehen (Finger: lange drücken zieht, dafür gibt es die Lupe)
+  if (e.pointerType === 'mouse') drag.lb = setTimeout(() => { if (drag.pend && drag.pend.id === id && !drag.active) { drag.pend = null; openLightbox(id, t); } }, 550);
   if (e.pointerType !== 'mouse') {
     clearTimeout(drag.lp);
     drag.lp = setTimeout(() => { if (drag.pend && drag.pend.id === id) startDrag(e.clientX, e.clientY); }, 380);
@@ -5416,6 +5541,7 @@ document.addEventListener('pointerdown', (e) => {
 });
 document.addEventListener('pointermove', (e) => {
   if (drag.active) { moveDrag(e.clientX, e.clientY); return; }
+  if (drag.pend && Math.hypot(e.clientX - drag.pend.x, e.clientY - drag.pend.y) > 6) clearTimeout(drag.lb);
   const p = drag.pend; if (!p) return;
   const d = Math.hypot(e.clientX - p.x, e.clientY - p.y);
   if (p.type === 'mouse' && d > 6) startDrag(e.clientX, e.clientY);
@@ -5462,7 +5588,7 @@ function highlightSlot(key, photoId, mode = 'place') {
   gEl.innerHTML = h; svg.appendChild(gEl);
 }
 document.addEventListener('pointerup', (e) => {
-  clearTimeout(drag.lp);
+  clearTimeout(drag.lp); clearTimeout(drag.lb);
   if (drag.active) {
     const tgt = drag.over;
     drag.ghost.remove(); drag.ghost = null; drag.active = false; drag.hl = null;
@@ -8454,6 +8580,96 @@ ACTIONS.fontpair = async (el) => {
   commit(); await ensureFonts(); renderAll();
   toast(h ? _t('Schriften: {head} für Überschriften, {text} für Kalendarium und Texte.', { head: h, text: t }) : _t('Wieder Jost für alles.'));
 };
+/* ---------- Große Ansicht eines Fotos ----------
+   Öffnen: Lupe am Vorschaubild, mit der Maus lange drücken oder Leertaste auf einem Vorschaubild.
+   ←/→ blättert durch die Fotos derselben Liste, F merkt als Favorit, X sortiert aus (Rückgängig möglich),
+   Esc oder Leertaste schließt. So lässt sich ein voller Monat zügig sichten; Würfel und Automatik bevorzugen Favoriten. */
+const LB = { el: null, ids: [], i: 0, ret: null };
+const LB_ZOOM = '<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><circle cx="6.5" cy="6.5" r="4.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 10l4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+const lbButton = (id) => `<span class="b zoom" data-lb="${id}" title="${esc(_t('Groß ansehen (Leertaste)'))}">${LB_ZOOM}</span>`;
+
+function openLightbox(id, from) {
+  const scope = (from && from.closest('#v-photos, #tabBody, [role="dialog"]')) || document.body;
+  const ids = [...new Set([...scope.querySelectorAll('.thumb[data-photo]')].map(t => t.dataset.photo))].filter(x => S.photos[x]);
+  LB.ids = ids.includes(id) ? ids : [id]; LB.i = LB.ids.indexOf(id);
+  if (!LB.el) {
+    const el = document.createElement('div'); el.className = 'lightbox'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', _t('Foto groß ansehen'));
+    el.innerHTML = `<button class="lb-close" data-lb-act="close" aria-label="${esc(_t('Schließen'))}">×</button>
+      <button class="lb-nav prev" data-lb-act="prev" aria-label="${esc(_t('Voriges Foto'))}">‹</button>
+      <figure class="lb-fig"><img class="lb-img" alt=""></figure>
+      <button class="lb-nav next" data-lb-act="next" aria-label="${esc(_t('Nächstes Foto'))}">›</button>
+      <div class="lb-bar"></div>`;
+    el.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-lb-act]');
+      if (b) { lbAct(b.dataset.lbAct); return; }
+      if (e.target === el || e.target.classList.contains('lb-fig')) closeLightbox();   // daneben klicken schließt
+    });
+    let sx = null;
+    el.addEventListener('pointerdown', (e) => { sx = e.pointerType === 'mouse' ? null : e.clientX; });
+    el.addEventListener('pointerup', (e) => { if (sx != null && Math.abs(e.clientX - sx) > 50) lbAct(e.clientX < sx ? 'next' : 'prev'); sx = null; });
+    LB.ret = document.activeElement;
+    document.body.appendChild(el); LB.el = el;
+    document.addEventListener('keydown', lbKey, true);
+  }
+  drawLightbox();
+  LB.el.querySelector('[data-lb-act="next"]').focus();
+}
+function drawLightbox() {
+  const id = LB.ids[LB.i], ph = S.photos[id]; if (!ph) { closeLightbox(); return; }
+  const img = LB.el.querySelector('.lb-img'), big = RT.prev[id] || RT.thumb[id] || '';
+  // erst das kleine Bild (sofort da), dann das große, sobald es geladen ist
+  if (img.dataset.id !== id) { img.src = RT.thumb[id] || big; img.dataset.id = id; }
+  if (big && img.src !== big) { const im = new Image(); im.onload = () => { if (img.dataset.id === id) img.src = big; }; im.src = big; }
+  const pages = usage()[id] || [], date = ph.date ? localDate(ph.date).toLocaleDateString(locale()) : '';
+  const facts = [ph.month >= 0 ? MONTHS[ph.month] : _t('ohne Monat'), date, ph.w && ph.h ? `${ph.w} × ${ph.h} px` : '',
+    pages.length ? _t('auf {pages}', { pages: pages.map(pageLabel).join(', ') }) : _t('noch nicht im Kalender')].filter(Boolean);
+  LB.el.querySelector('.lb-bar').innerHTML = `<div class="lb-info"><b>${esc(ph.caption || ph.name)}</b><span>${esc(facts.join(' · '))}</span></div>
+    <div class="lb-tools"><span class="muted">${LB.i + 1} / ${LB.ids.length}</span>
+      <button class="btn small ${ph.fav ? 'primary' : ''}" data-lb-act="fav" aria-pressed="${!!ph.fav}" title="${esc(_t('Taste F'))}">${ph.fav ? _t('★ Favorit') : _t('☆ Favorit')}</button>
+      <button class="btn small" data-lb-act="aside" title="${esc(_t('Taste X'))}" ${pages.length ? 'disabled' : ''}>${_t('Aussortieren')}</button></div>`;
+  LB.el.querySelector('.prev').disabled = LB.i === 0;
+  LB.el.querySelector('.next').disabled = LB.i === LB.ids.length - 1;
+}
+function lbAct(a) {
+  const id = LB.ids[LB.i], ph = S.photos[id];
+  if (a === 'close') { closeLightbox(); return; }
+  if (a === 'prev' && LB.i > 0) { LB.i--; drawLightbox(); }
+  if (a === 'next' && LB.i < LB.ids.length - 1) { LB.i++; drawLightbox(); }
+  if (a === 'fav' && ph) { if (viewOnly()) { viewOnlyHint(); return; } ph.fav = !ph.fav; commit(); drawLightbox(); }
+  if (a === 'aside' && ph) {
+    if (viewOnly()) { viewOnlyHint(); return; }
+    if ((usage()[id] || []).length) { toast(_t('Das Foto steht im Kalender; erst dort herausnehmen.')); return; }
+    delete S.photos[id]; if (S.doc.crops) delete S.doc.crops[id];
+    commit();
+    LB.ids.splice(LB.i, 1); LB.i = Math.min(LB.i, LB.ids.length - 1);
+    toast(_t('„{name}“ aussortiert.', { name: ph.name }), 5000, { label: _t('Rückgängig'), fn: () => { undo(); if (LB.el) { LB.ids.splice(LB.i, 0, id); drawLightbox(); } } });
+    if (!LB.ids.length) closeLightbox(); else drawLightbox();
+  }
+}
+function lbKey(e) {
+  if (!LB.el) return;
+  const k = e.key, map = { Escape: 'close', ' ': 'close', ArrowLeft: 'prev', ArrowRight: 'next', f: 'fav', F: 'fav', x: 'aside', X: 'aside', Delete: 'aside' };
+  if (!map[k] || (k === ' ' && e.target.closest && e.target.closest('.lb-tools'))) return;
+  e.preventDefault(); e.stopPropagation(); lbAct(map[k]);
+}
+function closeLightbox() {
+  if (!LB.el) return;
+  document.removeEventListener('keydown', lbKey, true);
+  LB.el.remove(); LB.el = null;
+  if (ui.view === 'photos') renderPhotos(); else if (ui.view === 'design') renderPanelKeepScroll();
+  const back = LB.ret && LB.ret.dataset && LB.ret.dataset.photo && document.querySelector(`.thumb[data-photo="${LB.ret.dataset.photo}"]`);
+  if (back) back.focus({ preventScroll: true });
+}
+// Lupe am Vorschaubild; Leertaste auf einem Vorschaubild
+document.addEventListener('click', (e) => {
+  const z = e.target.closest('[data-lb]'); if (!z) return;
+  e.preventDefault(); e.stopPropagation(); openLightbox(z.dataset.lb, z);
+}, true);
+document.addEventListener('keydown', (e) => {
+  if (e.key !== ' ' || LB.el || document.querySelector('[aria-modal="true"]')) return;
+  const t = document.activeElement && document.activeElement.closest && document.activeElement.closest('.thumb[data-photo]');
+  if (t) { e.preventDefault(); openLightbox(t.dataset.photo, t); }
+});
 /* ---------- An der Wand: den fertigen Kalender aufgehängt durchblättern ---------- */
 // Eine Ansicht ist, was beim Aufhängen zu sehen ist: unten die Hauptseite, bei „aufgeklappt“ oben die Rückseite des vorigen Blatts.
 function wallViews() {

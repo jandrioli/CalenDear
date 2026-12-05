@@ -50,6 +50,20 @@ def _t(text: str, **kw) -> str:
 
 
 EN = {
+    # Immich
+    "Bitte die HTTPS-Adresse der Immich-Instanz ohne Pfad eingeben.": "Please enter the HTTPS address of the Immich instance without a path.",
+    "Für diese Immich-Adresse bitte den passenden API-Schlüssel eingeben.": "Please enter the matching API key for this Immich address.",
+    "Der Immich-API-Schlüssel enthält ungültige Zeichen.": "The Immich API key contains invalid characters.",
+    "Die Immich-Verbindung konnte nicht gespeichert werden.": "The Immich connection could not be saved.",
+    "Bitte unter Projekt → Immich-Verbindung die Verbindung einrichten.": "Please set up the connection under Project → Immich connection.",
+    "Immich meldet HTTP {status}.": "Immich reports HTTP {status}.",
+    "Immich ist nicht erreichbar oder antwortet ungültig.": "Immich cannot be reached or gives an invalid answer.",
+    "Ungültige Immich-Antwort.": "Invalid answer from Immich.",
+    "Immich hat eine unvollständige Albumliste geliefert.": "Immich returned an incomplete album list.",
+    "Das Immich-Original ist größer als 100 MiB.": "The Immich original is larger than 100 MiB.",
+    "Das Immich-Original konnte nicht geladen werden.": "The Immich original could not be downloaded.",
+    "Die Immich-Verbindung kann nur am Rechner mit dem Dienst geändert werden.": "The Immich connection can only be changed on the computer running the service.",
+    "Das Immich-Element ist kein importierbares Foto.": "This Immich item is not a photo that can be imported.",
     # Zugriff und Anfragen
     "Unbekannter Hostname. Bitte über http://localhost aufrufen.": "Unknown host name. Please open it via http://localhost.",
     "Zugriffsschlüssel fehlt oder ist falsch.": "Access key missing or wrong.",

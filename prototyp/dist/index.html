@@ -1327,6 +1327,29 @@ Object.assign(EN, {
   'Fotos an Papier und Druck anpassen': 'Adapt photos to paper and print',
   'Papier leuchtet nicht wie ein Bildschirm. Darum werden Mitteltöne etwas heller, Tiefen geöffnet und die Fotos für den Druck geschärft, passend zum Profil. Die Druckansicht zeigt das Ergebnis; eine automatische Bildkorrektur der Druckerei dann besser ausschalten.': 'Paper doesn’t glow like a screen. So midtones get a little lighter, shadows are opened up and the photos are sharpened for print, matched to the profile. The print preview shows the result; better switch off any automatic image correction at the print shop then.',
   'Für dieses Profil: Mitteltöne {mid} % heller.': 'For this profile: midtones {mid}% lighter.',
+  // Immich
+  'Immich-Album importieren': 'Import Immich album',
+  'Immich-Foto einsetzen': 'Place Immich photo',
+  'Die Immich-Verbindung kann nur am Rechner mit dem Dienst geändert werden.': 'The Immich connection can only be changed on the computer running the service.',
+  'Immich-Verbindung': 'Immich connection',
+  'Gilt für alle Kalender dieser Lichtjahr-Installation.': 'Applies to all calendars of this Lichtjahr installation.',
+  'Immich-Adresse': 'Immich address',
+  'Immich-API-Schlüssel': 'Immich API key',
+  'Bei unveränderter Adresse leer lassen, um den bisherigen Schlüssel zu behalten.': 'Leave empty to keep the current key if the address is unchanged.',
+  'Immich-Verbindung gespeichert.': 'Immich connection saved.',
+  'Bitte unter Projekt → Immich-Verbindung die Verbindung einrichten.': 'Please set up the connection under Project → Immich connection.',
+  'Link zum Immich-Album einfügen': 'Paste the link to the Immich album',
+  'Link zum Immich-Foto einfügen': 'Paste the link to the Immich photo',
+  'Die Fotos kommen in den Monat, in dem sie aufgenommen wurden.': 'The photos go into the month they were taken in.',
+  'Das Foto in Immich öffnen und den Link aus der Adresszeile hier einfügen.': 'Open the photo in Immich and paste the link from the address bar here.',
+  'Importieren': 'Import',
+  'Bitte den Link zum Album auf deiner Immich-Instanz einfügen.': 'Please paste the link to the album on your Immich instance.',
+  'Bitte das einzelne Foto auf deiner Immich-Instanz öffnen und dessen Link einfügen.': 'Please open the single photo on your Immich instance and paste its link.',
+  'Immich-Fotos werden eingelesen': 'Importing Immich photos',
+  'Das aktive Projekt hat sich geändert.': 'The active project has changed.',
+  'Das Immich-Album enthält keine importierbaren Fotos.': 'The Immich album contains no photos that can be imported.',
+  'Das Foto konnte nicht geöffnet werden.': 'The photo could not be opened.',
+  'Importiert: {n} · Schon vorhanden: {duplicates} · Fehlgeschlagen: {failed}': 'Imported: {n} · Already there: {duplicates} · Failed: {failed}',
 });
 // Englische Texte für die Ansichten (a4_ui.js): Projekt, Fotos, Gestalten, Prüfung, PDF, Leuchttisch
 Object.assign(EN, {
@@ -3757,6 +3780,7 @@ function renderPhotos() {
       <button class="btn primary" data-act="addfiles">${_t('Fotos hinzufügen')}</button>
       <button class="btn" data-act="adddir">${_t('Ordner hinzufügen')}</button>
       ${S.demo ? `<button class="btn" data-act="cleardemo">${_t('Beispielbilder entfernen')}</button>` : ''}
+      ${SVC.pid && !SVC.readOnly ? `<button class="btn" data-act="immichalbum">${_t('Immich-Album importieren')}</button>` : ''}
       ${SVC.pid ? `<button class="btn" data-act="svcscan" title="${_t('Neue, verschobene und fehlende Dateien in den Monatsordnern übernehmen')}">${_t('Ordner abgleichen')}</button>${exN ? `<button class="btn" data-act="svcrestore">${_t(exN === 1 ? '{n} aussortiertes zurückholen' : '{n} aussortierte zurückholen', { n: exN })}</button>` : ''}` : ''}
       <span class="grow"></span>
       <span class="muted small">${_t('{photos} · {n} ohne Monat', { photos: photosN(all.length), n: byM[12].length })}</span>
@@ -3943,6 +3967,7 @@ function renderFrameBar() {
       <button class="btn small" data-act="swap">${_t('Tauschen')}</button>
       <button class="btn small danger" data-act="unslot">${_t('Foto entfernen')}</button>`;
   } else h += `<span class="hint">${coarse() ? _t('Leerer Rahmen: Foto unten in der Liste antippen, dann landet es hier.') : _t('Leerer Rahmen: Foto aus der Liste rechts hineinziehen oder anklicken.')}</span>`;
+  if (!crop && SVC.pid && !SVC.readOnly) h += `<button class="btn small" data-act="immichphoto">${_t('Immich-Foto einsetzen')}</button>`;
   if (!crop) h += `<span class="fb-sep" aria-hidden="true"></span>${geoFields(r)}<span class="small muted">${r.custom ? '' : _t('Vorlage')}</span>
     <button class="btn small" data-act="split" data-v="v" title="${_t('In zwei Rahmen nebeneinander teilen')}">${_t('Teilen ◫')}</button><button class="btn small" data-act="split" data-v="h" title="${_t('In zwei Rahmen übereinander teilen')}">${_t('Teilen ⊟')}</button>
     <button class="btn small" data-act="dupframe">${_t('Duplizieren')}</button>
@@ -4798,11 +4823,11 @@ function applyLayout(p, id) {
   return { filled: autoFill(p.key), lost };
 }
 // Rückfrage mit Texteingabe; null bei Abbrechen
-function askText({ title, text, label, value = '', ok }) {
+function askText({ title, text, label, value = '', ok, max = 60 }) {
   return new Promise((resolve) => {
     const el = document.createElement('div'); el.className = 'busy'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true');
     el.innerHTML = `<form class="card"><h2>${esc(title)}</h2>${text ? `<p class="hint">${esc(text)}</p>` : ''}
-      <div class="field"><label for="asktext">${esc(label)}</label><input id="asktext" required maxlength="60" value="${esc(value)}"></div>
+      <div class="field"><label for="asktext">${esc(label)}</label><input id="asktext" required maxlength="${max}" value="${esc(value)}"></div>
       <div class="row"><button class="btn primary" type="submit">${esc(ok)}</button><button class="btn" type="button" data-cancel>${esc(_t('Abbrechen'))}</button></div></form>`;
     const key = (e) => { if (e.key === 'Escape') { e.stopPropagation(); done(null); } };
     const done = (v) => { document.removeEventListener('keydown', key, true); el.remove(); resolve(v); };
@@ -6535,7 +6560,7 @@ function stopViewing() {
 // Aktionen, die nichts am Kalender ändern; alle anderen sind beim Ansehen gesperrt
 const VIEW_ACTIONS = new Set(['go', 'tab', 'page', 'nextpage', 'prevpage', 'jump', 'tg', 'vzoom', 'wall', 'ltmode', 'lang',
   'hidebanner', 'bannerphotos', 'clearerr', 'clearsel', 'crop', 'tune', 'adjmore', 'swapcancel', 'export', 'savepdf', 'printexport',
-  'people', 'peopleload', 'proof', 'printeradd', 'printerdel', 'loupe', 'loupezoom', 'svcrequest', 'svcforce', 'svcretry', 'svcswitch', 'svcscan']);
+  'people', 'peopleload', 'proof', 'printeradd', 'printerdel', 'loupe', 'loupezoom', 'svcrequest', 'svcforce', 'svcretry', 'svcswitch', 'svcscan', 'immichconfig']);
 // Eingaben, die nur die Anzeige betreffen
 const VIEW_CHANGES = new Set(['pool', 'myname', 'proof', 'proofpaper', 'proofgamut']);
 function editsCalendar(el) {
@@ -6717,6 +6742,102 @@ async function serviceImportOne(file, month) {
   S.photos[a.id] = photoFromAsset(a, S.photos[a.id]);
   return dup ? 'dup' : 'ok';
 }
+// Nur die Foto-ID übernehmen: Suchfilter und Freigabeschlüssel bleiben im Browser.
+function immichLinkId(link, isAlbum, origin) {
+  const uuid = '[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}';
+  try {
+    const u = new URL(link.trim());
+    if (u.origin !== origin) return null;
+    const path = isAlbum ? `/albums/(${uuid})` :
+      `/(?:photos|search/photos|albums/${uuid}/photos|share/[^/]+/photos)/(${uuid})`;
+    return u.pathname.match(new RegExp(`^${path}/?$`, 'i'))?.[1] ?? null;
+  } catch (e) { return null; }
+}
+async function configureImmich() {
+  let config;
+  try { config = await api('immich/connection'); }
+  catch (e) { toast(e.message, 8000); return; }
+  if (!config.editable) { toast(_t('Die Immich-Verbindung kann nur am Rechner mit dem Dienst geändert werden.')); return; }
+  const dialog = document.createElement('dialog');
+  dialog.className = 'card';
+  dialog.setAttribute('aria-labelledby', 'immich-config-title');
+  dialog.innerHTML = `<form class="picker-form" autocomplete="off">
+    <h2 id="immich-config-title">${_t('Immich-Verbindung')}</h2>
+    <p class="hint">${_t('Gilt für alle Kalender dieser Lichtjahr-Installation.')}</p>
+    <div class="field"><label for="immich-origin">${_t('Immich-Adresse')}</label><input id="immich-origin" name="origin" type="url" placeholder="https://immich.example.org" required value="${esc(config.origin || '')}"></div>
+    <div class="field"><label for="immich-key">${_t('Immich-API-Schlüssel')}</label><input id="immich-key" name="key" type="password" autocomplete="new-password" ${config.origin ? '' : 'required'}><span class="hint">${_t('Bei unveränderter Adresse leer lassen, um den bisherigen Schlüssel zu behalten.')}</span></div>
+    <p class="hint" role="alert"></p>
+    <div class="row"><button class="btn primary" type="submit">${_t('Speichern')}</button><button class="btn" type="button">${_t('Abbrechen')}</button></div>
+  </form>`;
+  const form = dialog.querySelector('form'), save = form.querySelector('[type=submit]');
+  dialog.querySelector('[type=button]').onclick = () => dialog.close();
+  dialog.addEventListener('close', () => dialog.remove(), { once: true });
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    save.disabled = true;
+    try {
+      await api('immich/connection', { method: 'PUT', body: Object.fromEntries(new FormData(form)) });
+      dialog.close(); toast(_t('Immich-Verbindung gespeichert.'));
+    } catch (e) { form.querySelector('[role=alert]').textContent = e.message; }
+    finally { save.disabled = false; }
+  });
+  document.body.appendChild(dialog);
+  dialog.showModal();
+}
+async function serviceImmich(isAlbum) {
+  if (!SVC.pid || SVC.readOnly) return;
+  const pid = SVC.pid, session = SVC.session, p = curPage(), slot = ui.sel;
+  const frame = isAlbum ? null : slotOf(p, slot);
+  const active = () => SVC.pid === pid && SVC.session === session && !SVC.readOnly;
+  let origin;
+  try { ({ origin } = await api('immich/connection')); }
+  catch (e) { toast(e.message, 8000); return; }
+  if (!active()) return;
+  if (!origin) { toast(_t('Bitte unter Projekt → Immich-Verbindung die Verbindung einrichten.'), 8000); return; }
+  const link = await askText({ title: isAlbum ? _t('Immich-Album importieren') : _t('Immich-Foto einsetzen'), label: isAlbum ? _t('Link zum Immich-Album einfügen') : _t('Link zum Immich-Foto einfügen'),
+    text: isAlbum ? _t('Die Fotos kommen in den Monat, in dem sie aufgenommen wurden.') : _t('Das Foto in Immich öffnen und den Link aus der Adresszeile hier einfügen.'), ok: _t('Importieren'), max: 2000 });
+  if (link == null || !active()) return;
+  const id = immichLinkId(link, isAlbum, origin);
+  if (!id) {
+    toast(isAlbum ? _t('Bitte den Link zum Album auf deiner Immich-Instanz einfügen.') :
+      _t('Bitte das einzelne Foto auf deiner Immich-Instanz öffnen und dessen Link einfügen.'));
+    return;
+  }
+  const bar = busy(_t('Immich-Fotos werden eingelesen'));
+  let added = 0, duplicates = 0, failed = 0, error, photo;
+  const post = (path, body) => serial(() => {
+    if (!active()) throw new Error(_t('Das aktive Projekt hat sich geändert.'));
+    return api(`projects/${pid}/immich/${path}`, { method: 'POST', body });
+  });
+  try {
+    const ids = isAlbum ? (await post(`albums/${id}`)).assets : [id];
+    if (!ids.length) { toast(_t('Das Immich-Album enthält keine importierbaren Fotos.'), 8000); return; }
+    for (const [i, assetId] of ids.entries()) {
+      if (!active()) break;
+      try {
+        const result = await post(`assets/${assetId}`, { month: isAlbum ? null : pageMonth(p.key) ?? null });
+        if (!active()) break;
+        const a = gotAsset(result);
+        if (!usable(a)) throw new Error(_t('Das Foto konnte nicht geöffnet werden.'));
+        S.photos[a.id] = photoFromAsset(a, S.photos[a.id]);
+        photo = a.id;
+        if (a.duplicate) duplicates++; else added++;
+      } catch (e) {
+        failed++; error = e.message;
+        if (e.status === 423 || e.status === 503) throw e;
+      }
+      bar.update((i + 1) / ids.length, `${i + 1} / ${ids.length}`);
+    }
+  } catch (e) { error = e.message; }
+  finally { bar.close(); }
+  if (!active()) return;
+  if (photo) { commit(); renderAll(); }
+  if (!isAlbum && photo && frame && curPage() === p && rectOf(p, slot) && slotOf(p, slot) === frame) {
+    await placePhoto(slot, photo);
+    return;
+  }
+  toast(`${_t('Importiert: {n} · Schon vorhanden: {duplicates} · Fehlgeschlagen: {failed}', { n: added, duplicates, failed })}${error ? ' — ' + error : ''}`, 8000);
+}
 async function serviceOriginal(ph, fx = '') {
   const id = SVC.assets[ph.id] ? ph.id : ph.copyOf;
   if (!id) return null;
@@ -6774,6 +6895,7 @@ function serviceCard() {
     <p class="hint">${_t('Fotos liegen in {first} bis {last}. Neue Dateien in diesen Ordnern übernimmt der Abgleich; die Gestaltung steht in {json}, PDFs landen in {export}.',
       { first: code(`${fo.photos}/${fo.months[0]}`), last: code(`${fo.photos}/${fo.months[11]}`), json: code('lichtjahr.json'), export: code(fo.export + '/') })}</p>
     <p class="hint">${state}${missing}</p>
+    <div class="row"><button class="btn" data-act="immichconfig">${_t('Immich-Verbindung')}</button></div>
     <div class="field"><label for="svc-name">${_t('Dein Name')}</label><input id="svc-name" value="${esc(myName())}" maxlength="40" placeholder="${esc(deviceName())}" data-act-change="myname" autocomplete="given-name">
       <span class="hint">${_t('Zeigt beim gemeinsamen Arbeiten, wer gerade bearbeitet oder anfragt.')}</span></div>
     <div class="row"><button class="btn" data-act="svcscan">${_t('Ordner abgleichen')}</button>${ex ? `<button class="btn" data-act="svcrestore">${ex === 1 ? _t('1 aussortiertes Foto zurückholen') : _t('{n} aussortierte Fotos zurückholen', { n: ex })}</button>` : ''}<button class="btn" data-act="svcswitch">${_t('Anderes Projekt …')}</button></div>
@@ -6911,6 +7033,9 @@ Object.assign(CHANGE_ACTIONS, {
 });
 Object.assign(ACTIONS, {
   svcscan: () => serviceScan(true),
+  immichconfig: () => configureImmich(),
+  immichalbum: () => serviceImmich(true),
+  immichphoto: () => serviceImmich(false),
   svcretry: () => retryLock(),
   svcrequest: () => requestEditing(),
   svcforce: () => forceEditing(),

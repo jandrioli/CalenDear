@@ -172,6 +172,9 @@ input[type=checkbox] { accent-color: var(--accent); width: 16px; height: 16px; }
 #editor [data-slot] { cursor: pointer; }
 #editor .cropping, #editor .cropghost { cursor: grab; }
 #editor .selframe { cursor: move; }
+/* Farbige Kontur überlappender Rahmen nur beim Arbeiten am Rahmen (Zeiger darüber oder ausgewählt); in Ruhe sieht die Seite aus wie gedruckt */
+#editor .ovedge { opacity: 0; transition: opacity .12s; }
+#editor g[data-slot]:hover > .ovedge, #editor .selframe > .ovedge, #editor .cropping > .ovedge { opacity: 1; }
 #editor .empty { cursor: pointer; }
 #editor [data-block] { cursor: move; }
 #editor.dragging, #editor.dragging * { cursor: grabbing !important; }
@@ -1946,6 +1949,11 @@ Object.assign(EN, {
   'Schriftgröße': 'Text size',
   'Abstand zwischen den Einträgen': 'Space between entries',
   'Abstand zum Seitenrand': 'Margin to the page edge',
+  'wirkt nur, wenn der Rahmen auf einem anderen liegt': 'only shows when the frame lies on top of another',
+  '{page}: Abstand zwischen zwei Rahmen {d} mm statt {gap} mm': '{page}: gap between two frames is {d} mm instead of {gap} mm',
+  '{page}: Abstände zwischen Rahmen weichen ab (bis {d} mm statt {gap} mm)': '{page}: gaps between frames differ (up to {d} mm instead of {gap} mm)',
+  'Abstände auf {page} angeglichen.': 'Evened out the gaps on {page}.',
+  'Auf {page} ließ sich nichts angleichen, ohne einen Rahmen zu klein zu machen.': 'Nothing on {page} could be evened out without making a frame too small.',
   'Ferien beim Namen nennen': 'Name the school holidays',
   'Sonst sind die Ferientage nur unterstrichen.': 'Otherwise the holiday days are only underlined.',
   'Zusätzlich Punkt an der Tageszahl': 'Also a dot at the day number',
@@ -2921,6 +2929,12 @@ function slotRects(p, doc = S.doc) {
     out.push({ ...r, ...(sl.box || {}), custom: !!sl.box, border: sl.border ?? (r.overlay ? doc.ovBorder : 0), z: sl.z ?? (r.overlay ? 50 + r.i : r.i) });
   }
   (p.extra || []).forEach((sl, j) => out.push({ i: sl.id, ...sl.box, overlay: true, extra: true, custom: true, border: sl.border ?? doc.ovBorder, z: sl.z ?? 100 + j }));
+  // Der Rand (in Hintergrundfarbe) trennt einen Einleger vom Foto darunter. Liegt ein Rahmen auf keinem anderen,
+  // wirkt er nicht: Sonst deckte er neben einem Nachbarn dessen Foto ab und der Abstand wirkte größer als eingestellt.
+  for (const r of out) {
+    r.ownBorder = r.border;
+    if (r.border > 0 && !out.some(o => { const x = o !== r && intersect(o, r); return x && x.w * x.h > 1; })) r.border = 0;
+  }
   return out.sort((a, b) => a.z - b.z);
 }
 const rectOf = (p, key) => slotRects(p).find(r => r.i === key);
@@ -3490,7 +3504,7 @@ function frameHue(key) {
   return h;
 }
 const pastel = (key, l = 88) => `hsl(${Math.round(frameHue(key))} 55% ${l}%)`;
-// Rahmen, die sich mit einem anderen überlappen (mehr als 1 mm²)
+// Rahmen, die sich mit einem anderen überlappen (mehr als 1 mm²); ihre Kontur zeigt der Editor nur beim Darüberfahren oder ausgewählt
 function overlappingFrames(items) {
   const fr = items.filter(i => (i.t === 'img' || i.t === 'empty') && !i.mini), out = new Set();
   for (let a = 0; a < fr.length; a++) for (let b = a + 1; b < fr.length; b++) {
@@ -3572,7 +3586,7 @@ function svgPage(p, o = {}) {
         const plain = imgTag(want, want === base ? want : stableUrl(`${it.photo}:${sm ? 's' : 'l'}`, want, base), `${imgAttrs(pl)} preserveAspectRatio="none"${adjFilter(it.photo, true)}`);
         // Druckansicht: das Bild vom Dienst liegt über der normalen Vorschau. Solange es gerechnet wird (mit
         // Detailbearbeitung einige Sekunden) oder falls es fehlt, bleibt das Foto sichtbar statt einer leeren Fläche
-        const c = it.clip, edge = live && overl.has(it.slot) ? `<rect x="${c.x + .35}" y="${c.y + .35}" width="${Math.max(0, c.w - .7)}" height="${Math.max(0, c.h - .7)}" fill="none" stroke="${pastel(it.slot, 62)}" stroke-width=".7" pointer-events="none"/>` : '';
+        const c = it.clip, edge = live && overl.has(it.slot) ? `<rect x="${c.x + .35}" y="${c.y + .35}" width="${Math.max(0, c.w - .7)}" height="${Math.max(0, c.h - .7)}" fill="none" stroke="${pastel(it.slot, 62)}" stroke-width=".7" pointer-events="none" class="ovedge"/>` : '';
         return `<g clip-path="url(#${cid})"${live && !it.mini ? ` data-slot="${it.slot}"${ui.crop === it.slot ? ' class="cropping"' : ui.sel === it.slot ? ' class="selframe"' : ''}` : ''}>${plain}${pu ? imgTag(pu, stableUrl(`${it.photo}:p${sm ? 's' : 'l'}`, pu, ''), `${imgAttrs(pl)} preserveAspectRatio="none"`) : ''}${edge}</g>`;
       }
       case 'empty': {
@@ -4115,7 +4129,8 @@ function frameBarHtml(p) {
     <button class="btn small" data-act="split" data-v="v" title="${_t('In zwei Rahmen nebeneinander teilen')}">${_t('Teilen ◫')}</button><button class="btn small" data-act="split" data-v="h" title="${_t('In zwei Rahmen übereinander teilen')}">${_t('Teilen ⊟')}</button>
     <button class="btn small" data-act="dupframe">${_t('Duplizieren')}</button>
     <button class="btn small" data-act="front" title="${_t('Nach vorn')}">${_t('Nach vorn')}</button><button class="btn small" data-act="back" title="${_t('Nach hinten')}">${_t('Nach hinten')}</button>
-    <div class="range" style="max-width:190px"><span class="small muted">${_t('Rand')}</span><input type="range" id="bd" aria-label="${_t('Rand um den Rahmen')}" min="0" max="8" step="0.1" value="${r.border}" data-act-input="border">${numIn(r.border, 'mm', _t('Rand um den Rahmen'))}</div>
+    <div class="range" style="max-width:190px"><span class="small muted">${_t('Rand')}</span><input type="range" id="bd" aria-label="${_t('Rand um den Rahmen')}" min="0" max="8" step="0.1" value="${r.ownBorder}" data-act-input="border">${numIn(r.ownBorder, 'mm', _t('Rand um den Rahmen'))}</div>
+    ${r.ownBorder > 0 && !r.border ? `<span class="small muted">${_t('wirkt nur, wenn der Rahmen auf einem anderen liegt')}</span>` : ''}
     <button class="btn small danger" data-act="delframe">${_t('Rahmen löschen')}</button>`;
   return { html: h };
 }
@@ -4326,6 +4341,11 @@ function checks() {
     if (p.layout === 'index' && !p.bgLayout) continue;
     const items = pageItems(p);
     const e = items.filter(i => i.t === 'empty').length;
+    const gd = gapDeviations(p);
+    if (gd.length) {
+      const worst = gd.reduce((a, b) => Math.abs(b.d - (p.gap ?? d.gap)) > Math.abs(a.d - (p.gap ?? d.gap)) ? b : a), v = { page: pageLabel(k), d: fmt1(Math.max(0, worst.d)), gap: fmt1(p.gap ?? d.gap) };
+      out.push(['warn', gd.length === 1 ? _t('{page}: Abstand zwischen zwei Rahmen {d} mm statt {gap} mm', v) : _t('{page}: Abstände zwischen Rahmen weichen ab (bis {d} mm statt {gap} mm)', v), k, { act: 'evengaps', label: _t('Angleichen') }]);
+    }
     if (e) { empty += e; out.push(['bad', e === 1 ? _t('{page}: ein leerer Rahmen (druckt weiß)', { page: pageLabel(k) }) : _t('{page}: {n} leere Rahmen (druckt weiß)', { page: pageLabel(k), n: e }), k, { act: 'fixpage', label: _t('Füllen') }]); }
     for (const it of items) if (it.t === 'img') {
       if (S.photos[it.photo].missing) { out.push(['bad', _t('{page}: Foto „{name}“ fehlt im Projektordner (verschoben oder gelöscht?)', { page: pageLabel(k), name: S.photos[it.photo].name }), k]); continue; }
@@ -4505,6 +4525,44 @@ function borderFixes(pages, oldB, mode) {
     if (mode === 'all' || Math.abs(sl.border - oldB) < .05) out.push({ sl });
   }
   return out;
+}
+/* Lücken zwischen benachbarten Rahmen, die vom eingestellten Abstand abweichen (für die Prüfliste). Vorlagenrahmen
+   halten ihn von selbst; abweichen können frei gesetzte (verschoben, aufgezogen, per Zahl). Nur echte Nachbarn
+   (kein Rahmen dazwischen) und Lücken bis 5 mm über dem Abstand: Weiter auseinander ist wohl Absicht. */
+function gapDeviations(p) {
+  const g = p.gap ?? S.doc.gap, rs = slotRects(p).filter(isTile), out = [];
+  for (const A of rs) for (const B of rs) {
+    if (A === B || !(A.custom || B.custom)) continue;
+    const y0 = Math.max(A.y, B.y), y1 = Math.min(A.y + A.h, B.y + B.h), x0 = Math.max(A.x, B.x), x1 = Math.min(A.x + A.w, B.x + B.w);
+    const pairs = [];
+    if (y1 - y0 > 5) pairs.push(['x', B.x - (A.x + A.w), { x: A.x + A.w, y: y0, w: B.x - (A.x + A.w), h: y1 - y0 }]);
+    if (x1 - x0 > 5) pairs.push(['y', B.y - (A.y + A.h), { x: x0, y: A.y + A.h, w: x1 - x0, h: B.y - (A.y + A.h) }]);
+    for (const [axis, d, between] of pairs) {
+      if (d < -.01 || d > g + 5 || Math.abs(d - g) <= .2) continue;
+      if (d > .01 && rs.some(C => C !== A && C !== B && intersect(C, between))) continue;
+      out.push({ A, B, d, axis });
+    }
+  }
+  return out;
+}
+// Abweichende Lücken genau auf den Abstand setzen: zwei freie Rahmen teilen sich die Korrektur (Mitte bleibt),
+// neben einem Vorlagenrahmen bewegt sich nur der freie
+function evenGaps(p) {
+  const g = p.gap ?? S.doc.gap; let n = 0;
+  for (let round = 0; round < 30; round++) {
+    const q = gapDeviations(p)[0]; if (!q) break;
+    const { A, B, axis } = q, X = axis === 'x' ? 'x' : 'y', Wd = axis === 'x' ? 'w' : 'h';
+    const a = { x: A.x, y: A.y, w: A.w, h: A.h }, b = { x: B.x, y: B.y, w: B.w, h: B.h }, end = b[X] + b[Wd];
+    let aEnd = a[X] + a[Wd], bStart = b[X];
+    if (A.custom && B.custom) { const mid = (aEnd + bStart) / 2; aEnd = mid - g / 2; bStart = mid + g / 2; }
+    else if (A.custom) aEnd = bStart - g; else bStart = aEnd + g;
+    a[Wd] = aEnd - a[X]; b[X] = bStart; b[Wd] = end - bStart;
+    if (a.w < MIN_FRAME || a.h < MIN_FRAME || b.w < MIN_FRAME || b.h < MIN_FRAME) break;
+    if (A.custom) setBox(p, A.i, a);
+    if (B.custom) setBox(p, B.i, b);
+    n++;
+  }
+  return n;
 }
 async function askSpreadScope(kind, oldV, newV, pages) {
   const count = (mode) => kind === 'gap' ? gapFixes(pages, oldV, newV, mode).length : borderFixes(pages, oldV, mode).length;
@@ -4734,7 +4792,7 @@ const ACTIONS = {
   },
   dupframe: () => {
     const p = curPage(), r = rectOf(p, ui.sel), src = slotOf(p, ui.sel);
-    const sl = { ...newSlot(), id: 'f' + uid(), box: { x: r.x + 8, y: r.y + 8, w: r.w, h: r.h }, border: r.border };
+    const sl = { ...newSlot(), id: 'f' + uid(), box: { x: r.x + 8, y: r.y + 8, w: r.w, h: r.h }, border: r.ownBorder };
     if (src.fit === 'contain') sl.fit = 'contain';
     (p.extra ||= []).push(sl);
     ui.sel = sl.id; commit(); renderStage(); updateThumb(); toast(_t('Leere Kopie des Rahmens angelegt.'));
@@ -4746,7 +4804,7 @@ const ACTIONS = {
     if (side) { a.w = b.w = (r.w - g) / 2; b.x = r.x + a.w + g; } else { a.h = b.h = (r.h - g) / 2; b.y = r.y + a.h + g; }
     if (Math.min(a.w, a.h) < MIN_FRAME) { toast(_t('Der Rahmen ist zu klein zum Teilen.')); return; }
     setBox(p, k, a);
-    (p.extra ||= []).push({ ...newSlot(), id: 'f' + uid(), box: b, border: r.border });
+    (p.extra ||= []).push({ ...newSlot(), id: 'f' + uid(), box: b, border: r.ownBorder });
     commit(); renderStage(); updateThumb(); renderPanelKeepScroll();
   },
   savelayout: async () => {
@@ -4986,6 +5044,10 @@ const ACTIONS = {
     toast(n > 1 ? _t('{n} Fotos auf {page} eingesetzt.', { n, page }) : n ? _t('1 Foto auf {page} eingesetzt.', { page }) : _t('Für {page} gibt es keine freien Fotos mehr.', { page }));
   },
   vcf: () => $('#vcfIn').click(),
+  evengaps: (el) => {
+    const p = S.pages[el.dataset.v], n = evenGaps(p), page = pageLabel(el.dataset.v); commit(); renderAll();
+    toast(n ? _t('Abstände auf {page} angeglichen.', { page }) : _t('Auf {page} ließ sich nichts angleichen, ohne einen Rahmen zu klein zu machen.', { page }));
+  },
 };
 // Gestaltung gilt für alle Monate: Seitenleiste mit allen Vorschauen neu, Bedienfeld an derselben Stelle
 function calDesignChanged() { commit(); renderStrip(); renderEditor(); renderFrameBar(); renderPanelKeepScroll(); }

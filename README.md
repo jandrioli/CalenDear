@@ -115,7 +115,7 @@ capture date or the file name. Every photo belongs to exactly one month; moving 
 
 ### Check and print
 
-Before exporting, Lichtjahr checks for empty frames, resolution, legibility of the calendar grid, distance
+Before exporting, Lichtjahr checks for empty frames, resolution, legibility of the calendar grid, uneven gaps between frames, distance
 to the trim and binding, and missing captions – with a jump to the page and, where possible, a direct fix.
 The light table shows all month pages or the print sheets.
 

@@ -389,7 +389,8 @@ function frameBarHtml(p) {
     <button class="btn small" data-act="split" data-v="v" title="${_t('In zwei Rahmen nebeneinander teilen')}">${_t('Teilen ◫')}</button><button class="btn small" data-act="split" data-v="h" title="${_t('In zwei Rahmen übereinander teilen')}">${_t('Teilen ⊟')}</button>
     <button class="btn small" data-act="dupframe">${_t('Duplizieren')}</button>
     <button class="btn small" data-act="front" title="${_t('Nach vorn')}">${_t('Nach vorn')}</button><button class="btn small" data-act="back" title="${_t('Nach hinten')}">${_t('Nach hinten')}</button>
-    <div class="range" style="max-width:190px"><span class="small muted">${_t('Rand')}</span><input type="range" id="bd" aria-label="${_t('Rand um den Rahmen')}" min="0" max="8" step="0.1" value="${r.border}" data-act-input="border">${numIn(r.border, 'mm', _t('Rand um den Rahmen'))}</div>
+    <div class="range" style="max-width:190px"><span class="small muted">${_t('Rand')}</span><input type="range" id="bd" aria-label="${_t('Rand um den Rahmen')}" min="0" max="8" step="0.1" value="${r.ownBorder}" data-act-input="border">${numIn(r.ownBorder, 'mm', _t('Rand um den Rahmen'))}</div>
+    ${r.ownBorder > 0 && !r.border ? `<span class="small muted">${_t('wirkt nur, wenn der Rahmen auf einem anderen liegt')}</span>` : ''}
     <button class="btn small danger" data-act="delframe">${_t('Rahmen löschen')}</button>`;
   return { html: h };
 }
@@ -600,6 +601,11 @@ function checks() {
     if (p.layout === 'index' && !p.bgLayout) continue;
     const items = pageItems(p);
     const e = items.filter(i => i.t === 'empty').length;
+    const gd = gapDeviations(p);
+    if (gd.length) {
+      const worst = gd.reduce((a, b) => Math.abs(b.d - (p.gap ?? d.gap)) > Math.abs(a.d - (p.gap ?? d.gap)) ? b : a), v = { page: pageLabel(k), d: fmt1(Math.max(0, worst.d)), gap: fmt1(p.gap ?? d.gap) };
+      out.push(['warn', gd.length === 1 ? _t('{page}: Abstand zwischen zwei Rahmen {d} mm statt {gap} mm', v) : _t('{page}: Abstände zwischen Rahmen weichen ab (bis {d} mm statt {gap} mm)', v), k, { act: 'evengaps', label: _t('Angleichen') }]);
+    }
     if (e) { empty += e; out.push(['bad', e === 1 ? _t('{page}: ein leerer Rahmen (druckt weiß)', { page: pageLabel(k) }) : _t('{page}: {n} leere Rahmen (druckt weiß)', { page: pageLabel(k), n: e }), k, { act: 'fixpage', label: _t('Füllen') }]); }
     for (const it of items) if (it.t === 'img') {
       if (S.photos[it.photo].missing) { out.push(['bad', _t('{page}: Foto „{name}“ fehlt im Projektordner (verschoben oder gelöscht?)', { page: pageLabel(k), name: S.photos[it.photo].name }), k]); continue; }

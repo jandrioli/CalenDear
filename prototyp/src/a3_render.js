@@ -27,6 +27,12 @@ function slotRects(p, doc = S.doc) {
     out.push({ ...r, ...(sl.box || {}), custom: !!sl.box, border: sl.border ?? (r.overlay ? doc.ovBorder : 0), z: sl.z ?? (r.overlay ? 50 + r.i : r.i) });
   }
   (p.extra || []).forEach((sl, j) => out.push({ i: sl.id, ...sl.box, overlay: true, extra: true, custom: true, border: sl.border ?? doc.ovBorder, z: sl.z ?? 100 + j }));
+  // Der Rand (in Hintergrundfarbe) trennt einen Einleger vom Foto darunter. Liegt ein Rahmen auf keinem anderen,
+  // wirkt er nicht: Sonst deckte er neben einem Nachbarn dessen Foto ab und der Abstand wirkte größer als eingestellt.
+  for (const r of out) {
+    r.ownBorder = r.border;
+    if (r.border > 0 && !out.some(o => { const x = o !== r && intersect(o, r); return x && x.w * x.h > 1; })) r.border = 0;
+  }
   return out.sort((a, b) => a.z - b.z);
 }
 const rectOf = (p, key) => slotRects(p).find(r => r.i === key);
@@ -596,7 +602,7 @@ function frameHue(key) {
   return h;
 }
 const pastel = (key, l = 88) => `hsl(${Math.round(frameHue(key))} 55% ${l}%)`;
-// Rahmen, die sich mit einem anderen überlappen (mehr als 1 mm²)
+// Rahmen, die sich mit einem anderen überlappen (mehr als 1 mm²); ihre Kontur zeigt der Editor nur beim Darüberfahren oder ausgewählt
 function overlappingFrames(items) {
   const fr = items.filter(i => (i.t === 'img' || i.t === 'empty') && !i.mini), out = new Set();
   for (let a = 0; a < fr.length; a++) for (let b = a + 1; b < fr.length; b++) {
@@ -678,7 +684,7 @@ function svgPage(p, o = {}) {
         const plain = imgTag(want, want === base ? want : stableUrl(`${it.photo}:${sm ? 's' : 'l'}`, want, base), `${imgAttrs(pl)} preserveAspectRatio="none"${adjFilter(it.photo, true)}`);
         // Druckansicht: das Bild vom Dienst liegt über der normalen Vorschau. Solange es gerechnet wird (mit
         // Detailbearbeitung einige Sekunden) oder falls es fehlt, bleibt das Foto sichtbar statt einer leeren Fläche
-        const c = it.clip, edge = live && overl.has(it.slot) ? `<rect x="${c.x + .35}" y="${c.y + .35}" width="${Math.max(0, c.w - .7)}" height="${Math.max(0, c.h - .7)}" fill="none" stroke="${pastel(it.slot, 62)}" stroke-width=".7" pointer-events="none"/>` : '';
+        const c = it.clip, edge = live && overl.has(it.slot) ? `<rect x="${c.x + .35}" y="${c.y + .35}" width="${Math.max(0, c.w - .7)}" height="${Math.max(0, c.h - .7)}" fill="none" stroke="${pastel(it.slot, 62)}" stroke-width=".7" pointer-events="none" class="ovedge"/>` : '';
         return `<g clip-path="url(#${cid})"${live && !it.mini ? ` data-slot="${it.slot}"${ui.crop === it.slot ? ' class="cropping"' : ui.sel === it.slot ? ' class="selframe"' : ''}` : ''}>${plain}${pu ? imgTag(pu, stableUrl(`${it.photo}:p${sm ? 's' : 'l'}`, pu, ''), `${imgAttrs(pl)} preserveAspectRatio="none"`) : ''}${edge}</g>`;
       }
       case 'empty': {

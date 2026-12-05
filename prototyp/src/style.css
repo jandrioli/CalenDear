@@ -169,6 +169,9 @@ input[type=checkbox] { accent-color: var(--accent); width: 16px; height: 16px; }
 #editor [data-slot] { cursor: pointer; }
 #editor .cropping, #editor .cropghost { cursor: grab; }
 #editor .selframe { cursor: move; }
+/* Farbige Kontur überlappender Rahmen nur beim Arbeiten am Rahmen (Zeiger darüber oder ausgewählt); in Ruhe sieht die Seite aus wie gedruckt */
+#editor .ovedge { opacity: 0; transition: opacity .12s; }
+#editor g[data-slot]:hover > .ovedge, #editor .selframe > .ovedge, #editor .cropping > .ovedge { opacity: 1; }
 #editor .empty { cursor: pointer; }
 #editor [data-block] { cursor: move; }
 #editor.dragging, #editor.dragging * { cursor: grabbing !important; }

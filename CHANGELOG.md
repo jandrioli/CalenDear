@@ -9,7 +9,7 @@ All notable changes to Lichtjahr. Versions follow [Semantic Versioning](https://
   "Match" sets them exactly (template frames stay, free frames move).
 - Photo index: with double-sided printing, photos on the back of the index sheets get their own entry ("Back of
   photo index") with thumbnail and captions.
-- Photo index: with two photos per month, the text after the month is adjustable under *Register → Two photos per
+- Photo index: with two photos per month, the text after the month is adjustable under *Index → Two photos per
   month*. "A" gives "January A" without a comma, an empty field just "January"; the default stays "January, photo A".
 
 ### Fixed

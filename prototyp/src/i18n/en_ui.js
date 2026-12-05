@@ -603,4 +603,5 @@ Object.assign(EN, {
   'Bildregister passt nicht auf {fit} Seiten; es werden {n}.': 'The photo index does not fit on {fit} pages; it will have {n}.',
   'Das Register hat jetzt 1 Seite. Mit einer festen Seitenzahl passt Lichtjahr Miniaturen, Schrift und Abstände so an, dass das Register sie genau füllt.': 'The index now has 1 page. With a fixed number of pages, Lichtjahr adjusts thumbnails, text and spacing so the index fills exactly that.',
   'Das Register hat jetzt {n} Seiten. Mit einer festen Seitenzahl passt Lichtjahr Miniaturen, Schrift und Abstände so an, dass das Register sie genau füllt.': 'The index now has {n} pages. With a fixed number of pages, Lichtjahr adjusts thumbnails, text and spacing so the index fills exactly that.',
+  '{page} (wird mitgedruckt)': '{page} (printed too)',
 });

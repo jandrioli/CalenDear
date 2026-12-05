@@ -4,6 +4,11 @@ All notable changes to Lichtjahr. Versions follow [Semantic Versioning](https://
 
 ## [Unreleased]
 
+### Fixed
+- Print view: the light table in "Month views" now also shows backs that belong to no month view, such as the back of
+  the cover and of the photo index, marked "printed too". They were always in the PDF but only visible under
+  "Print sheets".
+
 ### Photos
 - Import from Immich (contributed by @johasjaguar): with the local service, paste an Immich album link under
   Photos (the photos go into the month they were taken) or a photo link for the selected frame. The connection

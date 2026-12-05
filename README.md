@@ -422,6 +422,17 @@ Ideas and wishes are welcome as an [issue](https://github.com/jo-tud/Lichtjahr/i
 Contributions are welcome – from bug reports to new layout templates to code. How the project is built,
 tested and reviewed is described in [CONTRIBUTING.md](CONTRIBUTING.md).
 
+## Immich
+
+With the local service, you can import photos from Immich. Under **Project → Immich connection**,
+enter your instance's HTTPS address and an API key with `album.read`, `asset.read`, and `asset.download`.
+You only need to do this once. The credentials are stored locally, outside the calendar project.
+
+- **Photos → Import Immich album:** Paste the album link. Lichtjahr sorts the photos by the month they were taken.
+- **Design → Select a frame → Place Immich photo:** Paste the link to an open photo, including one opened from Immich search.
+
+Lichtjahr copies the originals into the project and leaves Immich unchanged.
+
 ## License and credits
 
 - **Code:** [MIT License](LICENSE)

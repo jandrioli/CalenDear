@@ -18,6 +18,7 @@ import secrets
 import threading
 from typing import Any
 from urllib.parse import quote
+from uuid import UUID
 
 from fastapi import Depends, FastAPI, File, Form, Header, HTTPException, Request, UploadFile
 from fastapi.responses import FileResponse, JSONResponse, Response
@@ -27,7 +28,7 @@ from pydantic import BaseModel, Field, ValidationError
 from starlette.concurrency import run_in_threadpool
 
 from . import __version__
-from . import detail
+from . import detail, immich
 from . import faces as facedet
 from . import fonts as fontlib
 from .config import Credentials, Registry, Settings
@@ -72,6 +73,11 @@ class LockRequest(BaseModel):
 class HandoverAnswer(BaseModel):
     status: str = Field(pattern="^(later|declined)$")
     minutes: int | None = Field(default=None, ge=1, le=60)
+
+
+class ImmichConnection(BaseModel):
+    origin: str = Field(max_length=1024)
+    key: str = Field(default="", max_length=1024)
 
 
 class MoveRequest(BaseModel):
@@ -728,6 +734,37 @@ def create_app(settings: Settings | None = None, static_dir: str | None = None) 
         if m is not None and not 0 <= m <= 11:
             raise HTTPException(400, _t("Monat muss zwischen 0 (Januar) und 11 (Dezember) liegen."))
         a, duplicate = p.add_file(session, file.filename or "foto.jpg", await file.read(), m)
+        return {**a.model_dump(), "duplicate": duplicate}
+
+    @app.get("/api/immich/connection")
+    def immich_connection():
+        config = immich.connection()
+        return {"origin": config[0] if config else None, "editable": not settings.token}
+
+    @app.put("/api/immich/connection")
+    def save_immich_connection(req: ImmichConnection):
+        if settings.token:
+            raise HTTPException(403, "Die Immich-Verbindung kann nur im lokalen Modus geändert werden.")
+        return {"origin": immich.save_connection(req.origin, req.key)}
+
+    @app.post("/api/projects/{project_id}/immich/albums/{album_id}")
+    def immich_album(project_id: str, album_id: UUID, session: str | None = Depends(session_header)):
+        get_project(project_id).lock.check(session)
+        with immich.client() as http:
+            return {"assets": immich.album_images(http, album_id)}
+
+    @app.post("/api/projects/{project_id}/immich/assets/{asset_id}")
+    def immich_import(project_id: str, asset_id: UUID, req: MoveRequest,
+                      session: str | None = Depends(session_header)):
+        p = get_project(project_id)
+        p.lock.check(session)
+        with immich.client() as http:
+            asset = immich.metadata(http, "assets", asset_id)
+            if asset.get("type") != "IMAGE" or not asset.get("originalFileName"):
+                raise HTTPException(400, "Das Immich-Element ist kein importierbares Foto.")
+            data = immich.original(http, asset_id)
+        month = req.month if req.month is not None else immich.capture_month(asset)
+        a, duplicate = p.add_file(session, asset["originalFileName"], data, month)
         return {**a.model_dump(), "duplicate": duplicate}
 
     @app.post("/api/projects/{project_id}/assets/{asset_id}/move")

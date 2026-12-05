@@ -167,6 +167,7 @@ function renderPhotos() {
       <button class="btn primary" data-act="addfiles">${_t('Fotos hinzufügen')}</button>
       <button class="btn" data-act="adddir">${_t('Ordner hinzufügen')}</button>
       ${S.demo ? `<button class="btn" data-act="cleardemo">${_t('Beispielbilder entfernen')}</button>` : ''}
+      ${SVC.pid && !SVC.readOnly ? `<button class="btn" data-act="immichalbum">${_t('Immich-Album importieren')}</button>` : ''}
       ${SVC.pid ? `<button class="btn" data-act="svcscan" title="${_t('Neue, verschobene und fehlende Dateien in den Monatsordnern übernehmen')}">${_t('Ordner abgleichen')}</button>${exN ? `<button class="btn" data-act="svcrestore">${_t(exN === 1 ? '{n} aussortiertes zurückholen' : '{n} aussortierte zurückholen', { n: exN })}</button>` : ''}` : ''}
       <span class="grow"></span>
       <span class="muted small">${_t('{photos} · {n} ohne Monat', { photos: photosN(all.length), n: byM[12].length })}</span>
@@ -352,6 +353,7 @@ function renderFrameBar() {
       <button class="btn small" data-act="swap">${_t('Tauschen')}</button>
       <button class="btn small danger" data-act="unslot">${_t('Foto entfernen')}</button>`;
   } else h += `<span class="hint">${coarse() ? _t('Leerer Rahmen: Foto unten in der Liste antippen, dann landet es hier.') : _t('Leerer Rahmen: Foto aus der Liste rechts hineinziehen oder anklicken.')}</span>`;
+  if (!crop && SVC.pid && !SVC.readOnly) h += `<button class="btn small" data-act="immichphoto">${_t('Immich-Foto einsetzen')}</button>`;
   if (!crop) h += `<span class="fb-sep" aria-hidden="true"></span>${geoFields(r)}<span class="small muted">${r.custom ? '' : _t('Vorlage')}</span>
     <button class="btn small" data-act="split" data-v="v" title="${_t('In zwei Rahmen nebeneinander teilen')}">${_t('Teilen ◫')}</button><button class="btn small" data-act="split" data-v="h" title="${_t('In zwei Rahmen übereinander teilen')}">${_t('Teilen ⊟')}</button>
     <button class="btn small" data-act="dupframe">${_t('Duplizieren')}</button>

@@ -352,7 +352,7 @@ function stopViewing() {
 // Aktionen, die nichts am Kalender ändern; alle anderen sind beim Ansehen gesperrt
 const VIEW_ACTIONS = new Set(['go', 'tab', 'page', 'nextpage', 'prevpage', 'jump', 'tg', 'vzoom', 'wall', 'ltmode', 'lang',
   'hidebanner', 'bannerphotos', 'clearerr', 'clearsel', 'crop', 'tune', 'adjmore', 'swapcancel', 'export', 'savepdf', 'printexport',
-  'people', 'peopleload', 'proof', 'printeradd', 'printerdel', 'loupe', 'loupezoom', 'svcrequest', 'svcforce', 'svcretry', 'svcswitch', 'svcscan']);
+  'people', 'peopleload', 'proof', 'printeradd', 'printerdel', 'loupe', 'loupezoom', 'svcrequest', 'svcforce', 'svcretry', 'svcswitch', 'svcscan', 'immichconfig']);
 // Eingaben, die nur die Anzeige betreffen
 const VIEW_CHANGES = new Set(['pool', 'myname', 'proof', 'proofpaper', 'proofgamut']);
 function editsCalendar(el) {
@@ -534,6 +534,101 @@ async function serviceImportOne(file, month) {
   S.photos[a.id] = photoFromAsset(a, S.photos[a.id]);
   return dup ? 'dup' : 'ok';
 }
+// Nur die Foto-ID übernehmen: Suchfilter und Freigabeschlüssel bleiben im Browser.
+function immichLinkId(link, isAlbum, origin) {
+  const uuid = '[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}';
+  try {
+    const u = new URL(link.trim());
+    if (u.origin !== origin) return null;
+    const path = isAlbum ? `/albums/(${uuid})` :
+      `/(?:photos|search/photos|albums/${uuid}/photos|share/[^/]+/photos)/(${uuid})`;
+    return u.pathname.match(new RegExp(`^${path}/?$`, 'i'))?.[1] ?? null;
+  } catch (e) { return null; }
+}
+async function configureImmich() {
+  let config;
+  try { config = await api('immich/connection'); }
+  catch (e) { toast(e.message, 8000); return; }
+  if (!config.editable) { toast(_t('Die Immich-Verbindung kann nur im lokalen Modus geändert werden.')); return; }
+  const dialog = document.createElement('dialog');
+  dialog.className = 'card';
+  dialog.setAttribute('aria-labelledby', 'immich-config-title');
+  dialog.innerHTML = `<form class="picker-form" autocomplete="off">
+    <h2 id="immich-config-title">${_t('Immich-Verbindung')}</h2>
+    <p class="hint">${_t('Gilt für alle Kalender dieser Lichtjahr-Installation.')}</p>
+    <div class="field"><label for="immich-origin">${_t('Immich-Adresse')}</label><input id="immich-origin" name="origin" type="url" placeholder="https://immich.example.org" required value="${esc(config.origin || '')}"></div>
+    <div class="field"><label for="immich-key">${_t('Immich-API-Schlüssel')}</label><input id="immich-key" name="key" type="password" autocomplete="new-password" ${config.origin ? '' : 'required'}><span class="hint">${_t('Bei unveränderter Adresse leer lassen, um den bisherigen Schlüssel zu behalten.')}</span></div>
+    <p class="hint" role="alert"></p>
+    <div class="row"><button class="btn primary" type="submit">${_t('Speichern')}</button><button class="btn" type="button">${_t('Abbrechen')}</button></div>
+  </form>`;
+  const form = dialog.querySelector('form'), save = form.querySelector('[type=submit]');
+  dialog.querySelector('[type=button]').onclick = () => dialog.close();
+  dialog.addEventListener('close', () => dialog.remove(), { once: true });
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    save.disabled = true;
+    try {
+      await api('immich/connection', { method: 'PUT', body: Object.fromEntries(new FormData(form)) });
+      dialog.close(); toast(_t('Immich-Verbindung gespeichert.'));
+    } catch (e) { form.querySelector('[role=alert]').textContent = e.message; }
+    finally { save.disabled = false; }
+  });
+  document.body.appendChild(dialog);
+  dialog.showModal();
+}
+async function serviceImmich(isAlbum) {
+  if (!SVC.pid || SVC.readOnly) return;
+  const pid = SVC.pid, session = SVC.session, p = curPage(), slot = ui.sel;
+  const frame = isAlbum ? null : slotOf(p, slot);
+  const active = () => SVC.pid === pid && SVC.session === session && !SVC.readOnly;
+  let origin;
+  try { ({ origin } = await api('immich/connection')); }
+  catch (e) { toast(e.message, 8000); return; }
+  if (!active()) return;
+  if (!origin) { toast(_t('Bitte unter Projekt → Immich-Verbindung die Verbindung einrichten.'), 8000); return; }
+  const link = window.prompt(isAlbum ? _t('Link zum Immich-Album einfügen') : _t('Link zum Immich-Foto einfügen'));
+  if (link == null) return;
+  const id = immichLinkId(link, isAlbum, origin);
+  if (!id) {
+    toast(isAlbum ? _t('Bitte den Link zum Album auf deiner Immich-Instanz einfügen.') :
+      _t('Bitte das einzelne Foto auf deiner Immich-Instanz öffnen und dessen Link einfügen.'));
+    return;
+  }
+  const bar = busy(_t('Immich-Fotos werden eingelesen'));
+  let added = 0, duplicates = 0, failed = 0, error, photo;
+  const post = (path, body) => serial(() => {
+    if (!active()) throw new Error(_t('Das aktive Projekt hat sich geändert.'));
+    return api(`projects/${pid}/immich/${path}`, { method: 'POST', body });
+  });
+  try {
+    const ids = isAlbum ? (await post(`albums/${id}`)).assets : [id];
+    if (!ids.length) { toast(_t('Das Immich-Album enthält keine importierbaren Fotos.'), 8000); return; }
+    for (const [i, assetId] of ids.entries()) {
+      if (!active()) break;
+      try {
+        const result = await post(`assets/${assetId}`, { month: isAlbum ? null : pageMonth(p.key) ?? null });
+        if (!active()) break;
+        const a = gotAsset(result);
+        if (!usable(a)) throw new Error(_t('Das Foto konnte nicht geöffnet werden.'));
+        S.photos[a.id] = photoFromAsset(a, S.photos[a.id]);
+        photo = a.id;
+        if (a.duplicate) duplicates++; else added++;
+      } catch (e) {
+        failed++; error = e.message;
+        if (e.status === 423 || e.status === 503) throw e;
+      }
+      bar.update((i + 1) / ids.length, `${i + 1} / ${ids.length}`);
+    }
+  } catch (e) { error = e.message; }
+  finally { bar.close(); }
+  if (!active()) return;
+  if (photo) { commit(); renderAll(); }
+  if (!isAlbum && photo && frame && curPage() === p && rectOf(p, slot) && slotOf(p, slot) === frame) {
+    await placePhoto(slot, photo);
+    return;
+  }
+  toast(`${_t('Importiert: {n} · Schon vorhanden: {duplicates} · Fehlgeschlagen: {failed}', { n: added, duplicates, failed })}${error ? ' — ' + error : ''}`, 8000);
+}
 async function serviceOriginal(ph, fx = '') {
   const id = SVC.assets[ph.id] ? ph.id : ph.copyOf;
   if (!id) return null;
@@ -591,6 +686,7 @@ function serviceCard() {
     <p class="hint">${_t('Fotos liegen in {first} bis {last}. Neue Dateien in diesen Ordnern übernimmt der Abgleich; die Gestaltung steht in {json}, PDFs landen in {export}.',
       { first: code(`${fo.photos}/${fo.months[0]}`), last: code(`${fo.photos}/${fo.months[11]}`), json: code('lichtjahr.json'), export: code(fo.export + '/') })}</p>
     <p class="hint">${state}${missing}</p>
+    <div class="row"><button class="btn" data-act="immichconfig">${_t('Immich-Verbindung')}</button></div>
     <div class="field"><label for="svc-name">${_t('Dein Name')}</label><input id="svc-name" value="${esc(myName())}" maxlength="40" placeholder="${esc(deviceName())}" data-act-change="myname" autocomplete="given-name">
       <span class="hint">${_t('Zeigt beim gemeinsamen Arbeiten, wer gerade bearbeitet oder anfragt.')}</span></div>
     <div class="row"><button class="btn" data-act="svcscan">${_t('Ordner abgleichen')}</button>${ex ? `<button class="btn" data-act="svcrestore">${ex === 1 ? _t('1 aussortiertes Foto zurückholen') : _t('{n} aussortierte Fotos zurückholen', { n: ex })}</button>` : ''}<button class="btn" data-act="svcswitch">${_t('Anderes Projekt …')}</button></div>
@@ -728,6 +824,9 @@ Object.assign(CHANGE_ACTIONS, {
 });
 Object.assign(ACTIONS, {
   svcscan: () => serviceScan(true),
+  immichconfig: () => configureImmich(),
+  immichalbum: () => serviceImmich(true),
+  immichphoto: () => serviceImmich(false),
   svcretry: () => retryLock(),
   svcrequest: () => requestEditing(),
   svcforce: () => forceEditing(),

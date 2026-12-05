@@ -436,3 +436,14 @@ gebaut, getestet und geprüft wird, steht in [CONTRIBUTING.md](CONTRIBUTING.md) 
 - **ICC-Druckprofile:** `ISOcoated_v2_300_bas.icc` und `PSO_Uncoated_ISO12647_bas.icc` von basICColor GmbH, zlib/libpng-Lizenz ([`backend/lichtjahr/icc/`](backend/lichtjahr/icc))
 - **Bibliotheken des Dienstes:** FastAPI, Uvicorn, Pydantic, Pillow mit LittleCMS, pikepdf/qpdf, fontTools, httpx, NumPy, OpenCV (Apache 2.0), jeweils mit eigener freier Lizenz; für HEIC-Fotos fügen die Startskripte pillow-heif mit libheif (LGPL) hinzu
 - **Beispielbilder:** werden beim Start im Browser gezeichnet; es sind keine echten Fotos enthalten.
+
+## Immich
+
+Mit dem lokalen Dienst kannst du Fotos aus Immich übernehmen. Hinterlege unter **Projekt → Immich-Verbindung**
+einmalig die HTTPS-Adresse deiner Instanz und einen API-Schlüssel mit `album.read`, `asset.read` und
+`asset.download`. Die Zugangsdaten bleiben lokal, außerhalb des Kalenderprojekts.
+
+- **Fotos → Immich-Album importieren:** Album-Link einfügen. Lichtjahr sortiert die Fotos nach Aufnahmemonat ein.
+- **Gestalten → Rahmen auswählen → Immich-Foto einsetzen:** Link zum geöffneten Foto einfügen – auch direkt aus der Immich-Suche.
+
+Lichtjahr kopiert die Originale ins Projekt und verändert nichts in Immich.

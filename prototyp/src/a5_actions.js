@@ -400,6 +400,9 @@ const ACTIONS = {
   vzoom: (el) => { ui.viewZoom = el.dataset.v === 'fit' ? 1 : clamp(ui.viewZoom * (el.dataset.v === 'in' ? 1.5 : 1 / 1.5), 1, 6); renderStage(); },
   savepdf: () => savePdf(),
   ixmode: (el) => { S.doc.indexMode = el.dataset.v; commit(); renderDesign(); },
+  ixcols: (el) => { S.doc.indexCols = +el.dataset.v; ensurePages(); commit(); renderDesign(); },
+  ixpos: (el) => { S.doc.indexThumbPos = el.dataset.v; ensurePages(); commit(); renderDesign(); },
+  ixfit: (el) => { S.doc.indexFit = +el.dataset.v; ensurePages(); commit(); renderDesign(); },
   duplex: (el) => { S.doc.duplex = el.dataset.v === 'double'; ensurePages(); commit(); renderAll(); },
   viewmode: (el) => { S.doc.viewMode = el.dataset.v; ensurePages(); commit(); renderAll(); },
   movemonth: async () => {

@@ -549,3 +549,6 @@ body.view-only #editor .selframe, body.view-only #editor [data-block], body.view
 .lb-tools .btn { color: var(--ink); background: #fff; }
 .lb-tools .btn.primary { color: var(--accent-ink); background: var(--accent); }
 .lb-tools .btn:disabled { opacity: .45; }
+/* Register: Schalter untereinander, Text zur Seite über den Bildtexten */
+.checks-col { display: grid; gap: 6px; }
+.caplist textarea { width: 100%; box-sizing: border-box; margin: 4px 0 6px; resize: vertical; }

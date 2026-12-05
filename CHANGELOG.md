@@ -4,6 +4,18 @@ All notable changes to Lichtjahr. Versions follow [Semantic Versioning](https://
 
 ## [Unreleased]
 
+### Photo index
+- Texts in any combination: "Photos and texts" replaces the separate kinds "photos per page" and "text per page".
+  Each page can have a text for the page, captions for its photos, or both; a caption for just one of five photos
+  works too. Numbers only appear on photos that have a caption (and only when the page has several photos).
+  Switches show or hide page texts and captions; older projects with "text per page" keep their look.
+- Arrangement: columns (auto or 1–5), thumbnail left of or above the text, and sliders with number fields for
+  thumbnail size, text size and spacing.
+- Pages for the index: choose 1–4 pages and Lichtjahr fits the index exactly: it finds the largest size of
+  thumbnails, text and spacing that fits, spreads the rows evenly over the pages and never sets text below 6 pt.
+  If it cannot fit, the panel and the check list say how many pages are needed.
+- The check list now only warns about pages without any text, not about single photos without a caption.
+
 ### Design
 - View photos large: a magnifier on every thumbnail (photo list and the photos in the design tab), a long mouse press
   or the space bar opens the photo large. Arrow keys (or swiping) go through the list, F toggles favorite, X sets an

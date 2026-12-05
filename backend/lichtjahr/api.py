@@ -738,19 +738,19 @@ def create_app(settings: Settings | None = None, static_dir: str | None = None) 
 
     @app.get("/api/immich/connection")
     def immich_connection():
-        config = immich.connection()
+        config = immich.connection(credentials)
         return {"origin": config[0] if config else None, "editable": not settings.token}
 
     @app.put("/api/immich/connection")
     def save_immich_connection(req: ImmichConnection):
         if settings.token:
-            raise HTTPException(403, "Die Immich-Verbindung kann nur im lokalen Modus geändert werden.")
-        return {"origin": immich.save_connection(req.origin, req.key)}
+            raise HTTPException(403, _t("Die Immich-Verbindung kann nur am Rechner mit dem Dienst geändert werden."))
+        return {"origin": immich.save_connection(credentials, req.origin, req.key)}
 
     @app.post("/api/projects/{project_id}/immich/albums/{album_id}")
     def immich_album(project_id: str, album_id: UUID, session: str | None = Depends(session_header)):
         get_project(project_id).lock.check(session)
-        with immich.client() as http:
+        with immich.client(credentials) as http:
             return {"assets": immich.album_images(http, album_id)}
 
     @app.post("/api/projects/{project_id}/immich/assets/{asset_id}")
@@ -758,10 +758,10 @@ def create_app(settings: Settings | None = None, static_dir: str | None = None) 
                       session: str | None = Depends(session_header)):
         p = get_project(project_id)
         p.lock.check(session)
-        with immich.client() as http:
+        with immich.client(credentials) as http:
             asset = immich.metadata(http, "assets", asset_id)
             if asset.get("type") != "IMAGE" or not asset.get("originalFileName"):
-                raise HTTPException(400, "Das Immich-Element ist kein importierbares Foto.")
+                raise HTTPException(400, _t("Das Immich-Element ist kein importierbares Foto."))
             data = immich.original(http, asset_id)
         month = req.month if req.month is not None else immich.capture_month(asset)
         a, duplicate = p.add_file(session, asset["originalFileName"], data, month)

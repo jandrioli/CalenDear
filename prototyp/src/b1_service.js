@@ -549,7 +549,7 @@ async function configureImmich() {
   let config;
   try { config = await api('immich/connection'); }
   catch (e) { toast(e.message, 8000); return; }
-  if (!config.editable) { toast(_t('Die Immich-Verbindung kann nur im lokalen Modus geändert werden.')); return; }
+  if (!config.editable) { toast(_t('Die Immich-Verbindung kann nur am Rechner mit dem Dienst geändert werden.')); return; }
   const dialog = document.createElement('dialog');
   dialog.className = 'card';
   dialog.setAttribute('aria-labelledby', 'immich-config-title');
@@ -586,8 +586,9 @@ async function serviceImmich(isAlbum) {
   catch (e) { toast(e.message, 8000); return; }
   if (!active()) return;
   if (!origin) { toast(_t('Bitte unter Projekt → Immich-Verbindung die Verbindung einrichten.'), 8000); return; }
-  const link = window.prompt(isAlbum ? _t('Link zum Immich-Album einfügen') : _t('Link zum Immich-Foto einfügen'));
-  if (link == null) return;
+  const link = await askText({ title: isAlbum ? _t('Immich-Album importieren') : _t('Immich-Foto einsetzen'), label: isAlbum ? _t('Link zum Immich-Album einfügen') : _t('Link zum Immich-Foto einfügen'),
+    text: isAlbum ? _t('Die Fotos kommen in den Monat, in dem sie aufgenommen wurden.') : _t('Das Foto in Immich öffnen und den Link aus der Adresszeile hier einfügen.'), ok: _t('Importieren'), max: 2000 });
+  if (link == null || !active()) return;
   const id = immichLinkId(link, isAlbum, origin);
   if (!id) {
     toast(isAlbum ? _t('Bitte den Link zum Album auf deiner Immich-Instanz einfügen.') :

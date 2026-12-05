@@ -1327,6 +1327,29 @@ Object.assign(EN, {
   'Fotos an Papier und Druck anpassen': 'Adapt photos to paper and print',
   'Papier leuchtet nicht wie ein Bildschirm. Darum werden Mitteltöne etwas heller, Tiefen geöffnet und die Fotos für den Druck geschärft, passend zum Profil. Die Druckansicht zeigt das Ergebnis; eine automatische Bildkorrektur der Druckerei dann besser ausschalten.': 'Paper doesn’t glow like a screen. So midtones get a little lighter, shadows are opened up and the photos are sharpened for print, matched to the profile. The print preview shows the result; better switch off any automatic image correction at the print shop then.',
   'Für dieses Profil: Mitteltöne {mid} % heller.': 'For this profile: midtones {mid}% lighter.',
+  // Immich
+  'Immich-Album importieren': 'Import Immich album',
+  'Immich-Foto einsetzen': 'Place Immich photo',
+  'Die Immich-Verbindung kann nur am Rechner mit dem Dienst geändert werden.': 'The Immich connection can only be changed on the computer running the service.',
+  'Immich-Verbindung': 'Immich connection',
+  'Gilt für alle Kalender dieser Lichtjahr-Installation.': 'Applies to all calendars of this Lichtjahr installation.',
+  'Immich-Adresse': 'Immich address',
+  'Immich-API-Schlüssel': 'Immich API key',
+  'Bei unveränderter Adresse leer lassen, um den bisherigen Schlüssel zu behalten.': 'Leave empty to keep the current key if the address is unchanged.',
+  'Immich-Verbindung gespeichert.': 'Immich connection saved.',
+  'Bitte unter Projekt → Immich-Verbindung die Verbindung einrichten.': 'Please set up the connection under Project → Immich connection.',
+  'Link zum Immich-Album einfügen': 'Paste the link to the Immich album',
+  'Link zum Immich-Foto einfügen': 'Paste the link to the Immich photo',
+  'Die Fotos kommen in den Monat, in dem sie aufgenommen wurden.': 'The photos go into the month they were taken in.',
+  'Das Foto in Immich öffnen und den Link aus der Adresszeile hier einfügen.': 'Open the photo in Immich and paste the link from the address bar here.',
+  'Importieren': 'Import',
+  'Bitte den Link zum Album auf deiner Immich-Instanz einfügen.': 'Please paste the link to the album on your Immich instance.',
+  'Bitte das einzelne Foto auf deiner Immich-Instanz öffnen und dessen Link einfügen.': 'Please open the single photo on your Immich instance and paste its link.',
+  'Immich-Fotos werden eingelesen': 'Importing Immich photos',
+  'Das aktive Projekt hat sich geändert.': 'The active project has changed.',
+  'Das Immich-Album enthält keine importierbaren Fotos.': 'The Immich album contains no photos that can be imported.',
+  'Das Foto konnte nicht geöffnet werden.': 'The photo could not be opened.',
+  'Importiert: {n} · Schon vorhanden: {duplicates} · Fehlgeschlagen: {failed}': 'Imported: {n} · Already there: {duplicates} · Failed: {failed}',
 });
 // Englische Texte für die Ansichten (a4_ui.js): Projekt, Fotos, Gestalten, Prüfung, PDF, Leuchttisch
 Object.assign(EN, {
@@ -4800,11 +4823,11 @@ function applyLayout(p, id) {
   return { filled: autoFill(p.key), lost };
 }
 // Rückfrage mit Texteingabe; null bei Abbrechen
-function askText({ title, text, label, value = '', ok }) {
+function askText({ title, text, label, value = '', ok, max = 60 }) {
   return new Promise((resolve) => {
     const el = document.createElement('div'); el.className = 'busy'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true');
     el.innerHTML = `<form class="card"><h2>${esc(title)}</h2>${text ? `<p class="hint">${esc(text)}</p>` : ''}
-      <div class="field"><label for="asktext">${esc(label)}</label><input id="asktext" required maxlength="60" value="${esc(value)}"></div>
+      <div class="field"><label for="asktext">${esc(label)}</label><input id="asktext" required maxlength="${max}" value="${esc(value)}"></div>
       <div class="row"><button class="btn primary" type="submit">${esc(ok)}</button><button class="btn" type="button" data-cancel>${esc(_t('Abbrechen'))}</button></div></form>`;
     const key = (e) => { if (e.key === 'Escape') { e.stopPropagation(); done(null); } };
     const done = (v) => { document.removeEventListener('keydown', key, true); el.remove(); resolve(v); };
@@ -6734,7 +6757,7 @@ async function configureImmich() {
   let config;
   try { config = await api('immich/connection'); }
   catch (e) { toast(e.message, 8000); return; }
-  if (!config.editable) { toast(_t('Die Immich-Verbindung kann nur im lokalen Modus geändert werden.')); return; }
+  if (!config.editable) { toast(_t('Die Immich-Verbindung kann nur am Rechner mit dem Dienst geändert werden.')); return; }
   const dialog = document.createElement('dialog');
   dialog.className = 'card';
   dialog.setAttribute('aria-labelledby', 'immich-config-title');
@@ -6771,8 +6794,9 @@ async function serviceImmich(isAlbum) {
   catch (e) { toast(e.message, 8000); return; }
   if (!active()) return;
   if (!origin) { toast(_t('Bitte unter Projekt → Immich-Verbindung die Verbindung einrichten.'), 8000); return; }
-  const link = window.prompt(isAlbum ? _t('Link zum Immich-Album einfügen') : _t('Link zum Immich-Foto einfügen'));
-  if (link == null) return;
+  const link = await askText({ title: isAlbum ? _t('Immich-Album importieren') : _t('Immich-Foto einsetzen'), label: isAlbum ? _t('Link zum Immich-Album einfügen') : _t('Link zum Immich-Foto einfügen'),
+    text: isAlbum ? _t('Die Fotos kommen in den Monat, in dem sie aufgenommen wurden.') : _t('Das Foto in Immich öffnen und den Link aus der Adresszeile hier einfügen.'), ok: _t('Importieren'), max: 2000 });
+  if (link == null || !active()) return;
   const id = immichLinkId(link, isAlbum, origin);
   if (!id) {
     toast(isAlbum ? _t('Bitte den Link zum Album auf deiner Immich-Instanz einfügen.') :

@@ -1,11 +1,12 @@
 import json
+import os
 
 import pytest
 from fastapi.testclient import TestClient
 
 from conftest import photo_bytes, put
 from lichtjahr.api import create_app
-from lichtjahr.config import Settings
+from lichtjahr.config import Credentials, Settings
 
 
 def client(tmp_path, token=None):
@@ -185,7 +186,6 @@ def test_immich_album_and_original_import(tmp_path, monkeypatch, timeline):
         assert request.url.path == f"/api/assets/{aid}/original"
         return httpx.Response(200, content=original)
 
-    monkeypatch.setenv("XDG_CONFIG_HOME", str(tmp_path / "config"))
     c = client(tmp_path)
     root = tmp_path / "Kalender"
     pid = c.post("/api/projects", json={"path": str(root), "calendarYear": 2027, "language": "de"}).json()["id"]
@@ -193,7 +193,7 @@ def test_immich_album_and_original_import(tmp_path, monkeypatch, timeline):
     assert c.post(f"{base}/albums/{album}").status_code == 423
     headers = {"X-Lichtjahr-Session": c.post(f"/api/projects/{pid}/lock", json={}).json()["session"]}
     assert c.post(f"{base}/albums/{album}", headers=headers).status_code == 503
-    monkeypatch.setattr(immich, "client", lambda: httpx.Client(
+    monkeypatch.setattr(immich, "client", lambda creds: httpx.Client(
         base_url="https://immich.example.org", headers={"x-api-key": "test-key"}, transport=httpx.MockTransport(reply)))
     assert c.post(f"{base}/albums/{album}", headers=headers).json() == {"assets": [aid]}
     r = c.post(f"{base}/assets/{aid}", json={"month": None}, headers=headers)
@@ -207,7 +207,6 @@ def test_immich_album_and_original_import(tmp_path, monkeypatch, timeline):
 def test_immich_connection(tmp_path, monkeypatch):
     from lichtjahr import immich
 
-    monkeypatch.setenv("XDG_CONFIG_HOME", str(tmp_path / "config"))
     c = client(tmp_path)
     path = "/api/immich/connection"
     assert c.get(path).json() == {"origin": None, "editable": True}
@@ -217,15 +216,16 @@ def test_immich_connection(tmp_path, monkeypatch):
     origin = "https://immich.example.org"
     assert c.put(path, json={"origin": origin + "/", "key": "test-key"}).json() == {"origin": origin}
     assert c.get(path).json() == {"origin": origin, "editable": True}
-    with immich.client() as http:
+    creds = Credentials(Settings(data_dir=str(tmp_path / "data"), cache_dir=str(tmp_path / "cache")))
+    with immich.client(creds) as http:
         assert http.base_url.host == "immich.example.org"
         assert http.headers["x-api-key"] == "test-key"
         assert not http.follow_redirects
     assert c.put(path, json={"origin": origin}).status_code == 200
     assert c.put(path, json={"origin": "https://other.example.org"}).status_code == 400
     assert c.put(path, json={"origin": origin, "key": "other"}, headers={"Origin": "https://other.example.org"}).status_code == 403
-    assert immich.connection() == (origin, "test-key")
-    if immich.os.name == "posix":
-        assert immich.config_path().stat().st_mode & 0o777 == 0o600
+    assert immich.connection(creds) == (origin, "test-key")
+    if os.name == "posix":                                    # zusammen mit den WebDAV-Zugangsdaten, nur für den Besitzer
+        assert os.stat(creds.path).st_mode & 0o777 == 0o600
     remote = client(tmp_path / "lan", token="secret")
     assert remote.put(path, json={"origin": origin, "key": "other"}, headers={"Authorization": "Bearer secret"}).status_code == 403

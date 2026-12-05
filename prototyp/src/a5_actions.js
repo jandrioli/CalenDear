@@ -532,11 +532,11 @@ function applyLayout(p, id) {
   return { filled: autoFill(p.key), lost };
 }
 // Rückfrage mit Texteingabe; null bei Abbrechen
-function askText({ title, text, label, value = '', ok }) {
+function askText({ title, text, label, value = '', ok, max = 60 }) {
   return new Promise((resolve) => {
     const el = document.createElement('div'); el.className = 'busy'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true');
     el.innerHTML = `<form class="card"><h2>${esc(title)}</h2>${text ? `<p class="hint">${esc(text)}</p>` : ''}
-      <div class="field"><label for="asktext">${esc(label)}</label><input id="asktext" required maxlength="60" value="${esc(value)}"></div>
+      <div class="field"><label for="asktext">${esc(label)}</label><input id="asktext" required maxlength="${max}" value="${esc(value)}"></div>
       <div class="row"><button class="btn primary" type="submit">${esc(ok)}</button><button class="btn" type="button" data-cancel>${esc(_t('Abbrechen'))}</button></div></form>`;
     const key = (e) => { if (e.key === 'Escape') { e.stopPropagation(); done(null); } };
     const done = (v) => { document.removeEventListener('keydown', key, true); el.remove(); resolve(v); };

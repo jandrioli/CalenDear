@@ -4,6 +4,13 @@ All notable changes to Lichtjahr. Versions follow [Semantic Versioning](https://
 
 ## [Unreleased]
 
+### Photos
+- Import from Immich (contributed by @johasjaguar): with the local service, paste an Immich album link under
+  Photos (the photos go into the month they were taken) or a photo link for the selected frame. The connection
+  (HTTPS address and an API key with `album.read`, `asset.read`, `asset.download`) is set up once under Project and
+  kept in `credentials.json` next to the WebDAV credentials; originals are copied into the project, Immich is only
+  read.
+
 ### Design
 - View photos large: a magnifier on every thumbnail (photo list and the photos in the design tab), a long mouse press
   or the space bar opens the photo large. Arrow keys (or swiping) go through the list, F toggles favorite, X sets an

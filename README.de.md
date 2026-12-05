@@ -137,6 +137,7 @@ Durchblättern geht auch unterwegs – mit Wischen, Antippen und Zwei-Finger-Zoo
 ### Alle Funktionen im Überblick
 
 - **Projektordner:** Mit dem lokalen Dienst ist der Kalender ein Ordner mit `Fotos/01 Januar` bis `12 Dezember`. Fotos legst du dort hinein, wann und womit du willst; die App gleicht automatisch ab. Monat wechseln verschiebt die Datei, gespeichert wird von selbst, das PDF landet in `Export/`. Bearbeiten kann immer ein Fenster, weitere sehen zu. Der Ordner kann auf dem Rechner liegen oder direkt in deiner [Nextcloud](#in-deiner-nextcloud).
+- **Fotos aus Immich:** Mit dem lokalen Dienst übernimmt Lichtjahr Fotos von deinem eigenen [Immich](https://immich.app)-Server: unter *Fotos → Immich-Album importieren* einen Album-Link einfügen (die Fotos kommen in den Monat, in dem sie aufgenommen wurden), oder einen Rahmen auswählen und mit *Immich-Foto einsetzen* den Link zu einem Foto einfügen, auch direkt aus der Immich-Suche. Einmalig einrichten unter *Projekt → Immich-Verbindung* mit HTTPS-Adresse und einem API-Schlüssel mit `album.read`, `asset.read` und `asset.download`; der Schlüssel bleibt mit den anderen Zugangsdaten auf deinem Rechner. Lichtjahr kopiert die Originale ins Projekt und verändert nichts in Immich.
 - **Formate:** 29,7 × 29,7 cm, DIN A3 quer und hoch, A4 quer, 30 × 30 cm, 21 × 21 cm oder eigene Maße. Formatwechsel auch später; die Seiten passen sich an.
 - **Blätter:** 12 Monate, Titelblatt, Register am Ende und beliebig viele zusätzliche Blätter. Monate lassen sich verschieben oder tauschen: November in der Seitenleiste auf den Juli ziehen, und Juli bis Oktober rücken nach – mit Gestaltung, weiteren Motiven und Fotos (mit dem Dienst auch in die passenden Monatsordner).
 - **Ein- oder beidseitig:** Rückseiten *aufgeklappt* (oben die Rückseite des vorigen Blatts, unten der Monat, ein gemeinsames Kalendarium), als zweites Motiv je Monat oder als freie Fotoseiten.
@@ -326,6 +327,7 @@ eigene Nextcloud) nicht. Andere Server werden nur in diesen Fällen angesprochen
   Browser das Verzeichnis von api.fontsource.org und die gewählte Schrift von cdn.jsdelivr.net. Über deinen Kalender
   wird nichts übertragen.
 - **Wer ist wie oft auf den Fotos:** Beim ersten Gebrauch wird das Erkennungsmodell (SFace, 10 MB) von GitHub geladen.
+- **Immich:** Nur wenn du es einrichtest, spricht der Dienst mit deinem eigenen Immich-Server (Albumlisten und Originale).
 - **Online-Version:** Die Seite kommt von GitHub Pages; danach bleibt alles in deinem Browser.
 
 Alles andere ist dabei: die Schriften der App (Jost, IBM Plex), Feiertage und Schulferien, die Druckprofile und das
@@ -438,14 +440,3 @@ gebaut, getestet und geprüft wird, steht in [CONTRIBUTING.md](CONTRIBUTING.md) 
 - **ICC-Druckprofile:** `ISOcoated_v2_300_bas.icc` und `PSO_Uncoated_ISO12647_bas.icc` von basICColor GmbH, zlib/libpng-Lizenz ([`backend/lichtjahr/icc/`](backend/lichtjahr/icc))
 - **Bibliotheken des Dienstes:** FastAPI, Uvicorn, Pydantic, Pillow mit LittleCMS, pikepdf/qpdf, fontTools, httpx, NumPy, OpenCV (Apache 2.0), jeweils mit eigener freier Lizenz; für HEIC-Fotos fügen die Startskripte pillow-heif mit libheif (LGPL) hinzu
 - **Beispielbilder:** werden beim Start im Browser gezeichnet; es sind keine echten Fotos enthalten.
-
-## Immich
-
-Mit dem lokalen Dienst kannst du Fotos aus Immich übernehmen. Hinterlege unter **Projekt → Immich-Verbindung**
-einmalig die HTTPS-Adresse deiner Instanz und einen API-Schlüssel mit `album.read`, `asset.read` und
-`asset.download`. Die Zugangsdaten bleiben lokal, außerhalb des Kalenderprojekts.
-
-- **Fotos → Immich-Album importieren:** Album-Link einfügen. Lichtjahr sortiert die Fotos nach Aufnahmemonat ein.
-- **Gestalten → Rahmen auswählen → Immich-Foto einsetzen:** Link zum geöffneten Foto einfügen – auch direkt aus der Immich-Suche.
-
-Lichtjahr kopiert die Originale ins Projekt und verändert nichts in Immich.

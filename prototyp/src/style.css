@@ -557,3 +557,5 @@ body.view-only #editor .selframe, body.view-only #editor [data-block], body.view
 /* Register: Schalter untereinander, Text zur Seite über den Bildtexten */
 .checks-col { display: grid; gap: 6px; }
 .caplist textarea { width: 100%; box-sizing: border-box; margin: 4px 0 6px; resize: vertical; }
+.alt-names { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.alt-name { display: flex; flex-direction: column; gap: 3px; min-width: 0; }

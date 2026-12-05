@@ -569,9 +569,15 @@ function panelIndex() {
   const fitInfo = !o.fit ? _t(n === 1 ? 'Das Register hat jetzt 1 Seite. Mit einer festen Seitenzahl passt Lichtjahr Miniaturen, Schrift und Abstände so an, dass das Register sie genau füllt.' : 'Das Register hat jetzt {n} Seiten. Mit einer festen Seitenzahl passt Lichtjahr Miniaturen, Schrift und Abstände so an, dass das Register sie genau füllt.', { n })
     : g.fitted ? _t('Eingepasst: Darstellung {pct} % der Grundgröße, Schrift {pt} pt.', { pct: Math.round(g.scale * 100), pt: fmt1(g.ls * 72 / 25.4) })
     : _t('Passt nicht auf {fit} Seiten, auch mit 6 pt Schrift nicht. Nötig sind mindestens {n}; weniger Text, mehr Spalten oder Miniaturen oben helfen.', { fit: o.fit, n });
+  // Zwei Motive je Monat: was im Register hinter dem Monat steht
+  const altIn = (id, b) => `<div class="alt-name"><label for="${id}" class="small muted">${b ? _t('Rückseite') : _t('Vorderseite')}</label><input type="text" id="${id}" data-bind="doc.indexAlt${b ? 'B' : 'A'}" value="${esc(d[b ? 'indexAltB' : 'indexAltA'] ?? _tc(ALT_WORD[b]))}"></div>`;
+  const altNames = d.duplex && viewModeOf() === 'alternative' ? `<div class="field"><span class="lbl">${_t('Zwei Motive je Monat')}</span>
+      <div class="alt-names">${altIn('ixaa', 0)}${altIn('ixab', 1)}</div>
+      <p class="hint">${_t('Was im Register hinter dem Monat steht. „A“ ergibt „Januar A“ ohne Komma, ein leeres Feld nur den Monat.')}</p></div>` : '';
   // je Seite: Text zur Seite und Bildtexte, beides wahlweise
-  const rows = baseKeys().map(k => {
-    const pg = S.pages[k], ps = visibleSlots(pg).map(sl => sl.photo && S.photos[sl.photo]).filter(Boolean);
+  const rows = indexSourceKeys(n).map(k => {
+    const pg = S.pages[k]; if (!pg) return '';
+    const ps = visibleSlots(pg).map(sl => sl.photo && S.photos[sl.photo]).filter(Boolean);
     if (!ps.length && !(pg.caption || '').trim()) return '';
     return `<div class="cap-month">${esc(pageLabel(k))}</div>
       ${o.pageText ? `<textarea id="pc-${k}" rows="2" data-page-cap="${k}" aria-label="${esc(_t('Text zur Seite {page}', { page: pageLabel(k) }))}" placeholder="${_t('Text zur Seite (wahlweise)')}">${esc(pg.caption || '')}</textarea>` : ''}
@@ -581,6 +587,7 @@ function panelIndex() {
       <div class="checks-col">${check('ixpt', 'doc.indexPageText', o.pageText, _t('Text zur Seite'))}${check('ixft', 'doc.indexPhotoText', o.photoText, _t('Bildtexte'))}
       ${o.photoText ? check('ixnu', 'doc.indexNums', o.nums, _t('Nummern an den Fotos mit Bildtext')) : ''}${check('ixth', 'doc.indexThumbs', o.thumbs, _t('Miniaturen der Seiten'))}</div>
       <p class="hint">${_t('Jede Kombination geht: nur ein Text zur Seite, nur Bildtexte, nur für eines der Bilder oder beides. Leere Felder erscheinen nicht.')}</p></div>
+    ${altNames}
     <div class="field"><span class="lbl">${_t('Anordnung')}</span>
       <span class="small muted">${_t('Spalten')}</span>${seg([['0', _t('Auto')], ['1', '1'], ['2', '2'], ['3', '3'], ['4', '4'], ['5', '5']], String(o.cols), 'ixcols')}
       ${o.thumbs ? `<span class="small muted">${_t('Miniatur')}</span>${seg([['side', _t('Links vom Text')], ['top', _t('Über dem Text')]], o.pos, 'ixpos')}` : ''}</div>
@@ -635,7 +642,7 @@ function checks() {
     const mode = indexMode(), o = indexOpts();
     if (mode === 'photos') {
       // Seiten ganz ohne Text (weder zur Seite noch zu einem Bild); einzelne Fotos ohne Text sind gewollt möglich
-      const bare = indexEntries().filter(k => !(o.pageText && (S.pages[k].caption || '').trim()) && !(o.photoText && visibleSlots(S.pages[k]).some(sl => sl.photo && S.photos[sl.photo] && (S.photos[sl.photo].caption || '').trim()))).length;
+      const bare = entryLayout().keys.filter(k => !(o.pageText && (S.pages[k].caption || '').trim()) && !(o.photoText && visibleSlots(S.pages[k]).some(sl => sl.photo && S.photos[sl.photo] && (S.photos[sl.photo].caption || '').trim()))).length;
       if (bare) out.push(['warn', bare === 1 ? _t('Bildregister: 1 Seite ganz ohne Text') : _t('Bildregister: {n} Seiten ganz ohne Text', { n: bare }), 'index']);
       const L = entryLayout();
       if (o.fit && !L.geom.fitted) out.push(['warn', _t('Bildregister passt nicht auf {fit} Seiten; es werden {n}.', { fit: o.fit, n: L.length }), 'index']);

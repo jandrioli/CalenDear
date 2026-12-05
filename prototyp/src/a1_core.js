@@ -227,10 +227,10 @@ function partnerOf(key) {
   return null;
 }
 // Bezeichnung einer Seite; pageLabel für die Oberfläche, pageLabelCal für Gedrucktes (Register)
-function pageLabelIn(key, lang) {
+function pageLabelIn(key, lang, print = false) {
   const t = (s, vars) => translate(lang, s, vars);
   if (isIndex(key)) return indexNo(key) > 1 ? t('Bildregister {n}', { n: indexNo(key) }) : t('Bildregister');
-  if (isBack(key) && isIndex(key.slice(0, -2))) return t('Rückseite Register');
+  if (isBack(key) && isIndex(key.slice(0, -2))) { const n = indexNo(key.slice(0, -2)); return n > 1 ? t('Rückseite Register {n}', { n }) : t('Rückseite Register'); }
   const v = viewOf(key), m = v.month != null ? MONTH_NAMES[lang][v.month] : '';
   switch (v.part) {
     case 'cover': return t('Titelblatt');
@@ -238,13 +238,23 @@ function pageLabelIn(key, lang) {
     case 'lower': return t('{m} unten', { m });
     case 'upper': return t('{m} oben', { m });
     case 'more': return t('{m}, weiteres Motiv', { m });
-    case 'altB': return t('{m}, Motiv B', { m });
-    case 'front': return viewModeOf() === 'alternative' ? t('{m}, Motiv A', { m }) : m;
+    case 'altB': return altLabel(m, 1, lang, print);
+    case 'front': return viewModeOf() === 'alternative' ? altLabel(m, 0, lang, print) : m;
     default: return t('Rückseite {page}', { page: pageLabelIn(key.slice(0, -2), lang) });
   }
 }
 function pageLabel(key) { return pageLabelIn(key, LANG); }
-function pageLabelCal(key) { return pageLabelIn(key, calLang()); }
+function pageLabelCal(key) { return pageLabelIn(key, calLang(), true); }
+/* Zwei Motive je Monat: „Januar, Motiv A“. Für Gedrucktes (Register) ist der Zusatz anpassbar (doc.indexAltA/B):
+   eigener Text kommt mit Leerzeichen dahinter („Januar A“), beginnt er mit Satzzeichen direkt („Januar, Strand“);
+   leer bleibt nur der Monat. Ohne Angabe oder mit dem voreingestellten Wort bleibt es bei „Januar, Motiv A“. */
+const ALT_WORD = ['Motiv A', 'Motiv B'];
+function altLabel(m, b, lang, print) {
+  const t = (s, vars) => translate(lang, s, vars), own = print ? S.doc[b ? 'indexAltB' : 'indexAltA'] : null;
+  if (own == null || own.trim() === t(ALT_WORD[b])) return t(b ? '{m}, Motiv B' : '{m}, Motiv A', { m });
+  const v = own.trim();
+  return !v ? m : /^[,.;:]/.test(v) ? m + v : m + ' ' + v;
+}
 function pageShort(key) {
   if (isIndex(key)) return indexNo(key) > 1 ? _t('Reg. {n}', { n: indexNo(key) }) : _t('Reg.');
   if (isBack(key) && isIndex(key.slice(0, -2))) return _t('Reg. R');

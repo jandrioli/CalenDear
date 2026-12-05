@@ -365,6 +365,10 @@ Object.assign(EN, {
   'Monatsansichten': 'Month views',
   'Druckbogen': 'Print sheets',
   '{month}, Motiv A und B': '{month}, photos A and B',
+  'Vorderseite': 'Front',
+  'Rückseite': 'Back',
+  'Zwei Motive je Monat': 'Two photos per month',
+  'Was im Register hinter dem Monat steht. „A“ ergibt „Januar A“ ohne Komma, ein leeres Feld nur den Monat.': 'What follows the month in the photo index. “A” gives “January A” without a comma; an empty field leaves just the month.',
   'Blatt {n}: {pages}': 'Sheet {n}: {pages}',
   'S. {n} {page}': 'p. {n} {page}',
   // Gestaltung des Kalendariums

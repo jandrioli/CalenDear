@@ -441,22 +441,40 @@ function indexMargins(doc = S.doc) {
   const f = Math.min(doc.w, doc.h) / 300, mg = doc.indexMargin != null ? Math.max(0, +doc.indexMargin) : 16 * f;
   return { f, mg, mt: Math.max(mg, bindZoneDepth()) };
 }
-function indexEntries() {
+// Seiten, die das Register beschreiben kann: alle Kalenderseiten und bei beidseitigem Druck die Rückseiten der
+// ersten n Registerblätter (sie können selbst Fotos tragen)
+function indexSourceKeys(n) {
+  const keys = baseKeys();
+  if (S.doc.duplex) for (let i = 1; i <= n; i++) keys.push((i === 1 ? 'index' : 'index-' + i) + '-b');
+  return keys;
+}
+function indexEntries(n) {
   const o = indexOpts();
-  return baseKeys().filter(k => {
+  return indexSourceKeys(n).filter(k => {
     const p = S.pages[k]; if (!p) return false;
     return visibleSlots(p).some(s => s.photo && S.photos[s.photo]) || (o.pageText && !!(p.caption || '').trim());
   });
 }
 function indexLayout() { return indexMode() === 'text' ? textLayout() : entryLayout(); }
-// Das Einpassen rechnet viele Varianten; das Ergebnis bleibt, bis sich Inhalt oder Einstellungen ändern
-const IXL = { sig: null, L: null };
+/* Wie viele Registerblätter es gibt, hängt von den Einträgen ab, und deren Rückseiten sind selbst Einträge.
+   Also erst ohne sie rechnen, dann mit den Rückseiten der so nötigen Blätter, bis die Blattzahl stehen bleibt. */
 function entryLayout() {
-  const o = indexOpts(), keys = indexEntries();
+  let n = 0, L = null;
+  for (let i = 0; i < 5; i++) {
+    L = entryLayoutKeys(indexEntries(n));
+    if (L.length <= n || !S.doc.duplex) break;
+    n = L.length;
+  }
+  return L;
+}
+// Das Einpassen rechnet viele Varianten; das Ergebnis bleibt, bis sich Inhalt oder Einstellungen ändern
+const IXL = new Map();
+function entryLayoutKeys(keys) {
+  const o = indexOpts();
   const sig = JSON.stringify([o, S.doc.w, S.doc.h, bindZoneDepth(), fontSig(), calLang(), S.doc.indexBirthdays && birthdayLines(), keys.map(k => {
     const p = S.pages[k]; return [k, p.caption || '', slotRects(p).map(r => { const sl = slotOf(p, r.i); return sl && sl.photo && S.photos[sl.photo] ? [S.photos[sl.photo].caption || '', Math.round(r.x), Math.round(r.y), Math.round(r.w), Math.round(r.h)] : null; })];
   })]);
-  if (IXL.sig === sig) return IXL.L;
+  if (IXL.has(sig)) return IXL.get(sig);
   let L;
   if (!o.fit) L = entryLayoutAt(o, keys, 1);
   else {
@@ -469,7 +487,9 @@ function entryLayout() {
     L = best || entryLayoutAt(o, keys, .4);
     L.geom.fitted = !!best;
   }
-  IXL.sig = sig; IXL.L = L;
+  L.keys = keys;
+  IXL.set(sig, L);
+  if (IXL.size > 6) IXL.delete(IXL.keys().next().value);
   return L;
 }
 function entryLayoutAt(o, keys, k) {

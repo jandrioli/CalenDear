@@ -30,6 +30,18 @@ function setView(v, fromHistory = false) {
   renderAll();
   window.scrollTo(0, 0);
 }
+/* Kompakte Ansicht (nur am Bildschirm ab 981 px wirksam, auf dem Handy ist alles schon knapp): kleinere Kopfleiste,
+   Schrift, Abstände und Seitenleisten, damit die Seite mehr Platz bekommt. Gilt für diesen Browser, nicht fürs Projekt. */
+let COMPACT = false;
+try { COMPACT = localStorage.getItem('lj-compact') === '1'; } catch (e) { /* egal */ }
+function applyCompact() {
+  document.documentElement.classList.toggle('compact', COMPACT);
+  const b = $('#compactBtn'); if (!b) return;
+  const label = COMPACT ? _t('Normale Ansicht') : _t('Kompakte Ansicht');
+  b.innerHTML = COMPACT ? ICON.roomy : ICON.compact;
+  b.setAttribute('aria-pressed', COMPACT); b.setAttribute('aria-label', label);
+  b.title = COMPACT ? _t('Normale Ansicht: größere Leisten und Abstände') : _t('Kompakte Ansicht: kleinere Leisten und Abstände, mehr Platz für die Seite');
+}
 function renderAll() {
   ensurePages();
   ensureFonts();                                   // lädt geänderte Schriften und zeichnet dann noch einmal
@@ -38,6 +50,7 @@ function renderAll() {
   $$('.view').forEach(v => v.classList.toggle('on', v.id === 'v-' + ui.view));
   $('#banner').hidden = !(S.demo && ui.banner);
   const ls = $('#langSlot'); if (ls) ls.innerHTML = langButton('btn small');
+  applyCompact();
   // Höhe von Kopfleiste und Hinweis, damit der Editor genau in den Bildschirm passt
   const sb = $('#svcBanner');
   document.documentElement.style.setProperty('--top-h', ($('.bar').offsetHeight + ($('#banner').hidden ? 0 : $('#banner').offsetHeight) + (sb && !sb.hidden ? sb.offsetHeight : 0)) + 'px');
@@ -728,6 +741,8 @@ function sheetCards() {
 }
 
 const ICON = {
+  compact: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h5V4"/><path d="M20 9h-5V4"/><path d="M4 15h5v5"/><path d="M20 15h-5v5"/></svg>',
+  roomy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5"/><path d="M15 4h5v5"/><path d="M9 20H4v-5"/><path d="M15 20h5v-5"/></svg>',
   undo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>',
   redo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg>',
   left: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>',

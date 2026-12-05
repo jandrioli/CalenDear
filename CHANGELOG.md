@@ -5,6 +5,9 @@ All notable changes to Lichtjahr. Versions follow [Semantic Versioning](https://
 ## [Unreleased]
 
 ### Design
+- Compact view: a button in the top bar shrinks bars, side panels, spacing and text so the page gets more room
+  (about a third larger on a 1280 × 720 window). Fully usable; the browser remembers the choice. Desktop only, on
+  phones the layout is already tight.
 - Check list: gaps between neighboring frames that differ from the set gap are reported with the measured value;
   "Match" sets them exactly (template frames stay, free frames move).
 - Photo index: with double-sided printing, photos on the back of the index sheets get their own entry ("Back of

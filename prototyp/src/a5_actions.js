@@ -561,6 +561,12 @@ const ACTIONS = {
   placeall: () => placeAll(),
   undo, redo,
   hidebanner: () => { ui.banner = false; renderAll(); },
+  compact: () => {
+    COMPACT = !COMPACT;
+    try { localStorage.setItem('lj-compact', COMPACT ? '1' : '0'); } catch (e) { /* egal */ }
+    FBR.key = '';                                   // Höhe der Rahmenleiste neu messen
+    renderAll();
+  },
   bannerphotos: () => { $('#fileIn').click(); },                 // öffnet direkt die Dateiauswahl
   autodesign: () => autoDesign(),
   dice: () => dicePage(),

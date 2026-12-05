@@ -560,6 +560,8 @@ body.view-only #editor .selframe, body.view-only #editor [data-block], body.view
 /* Register: Schalter untereinander, Text zur Seite über den Bildtexten */
 .checks-col { display: grid; gap: 6px; }
 .caplist textarea { width: 100%; box-sizing: border-box; margin: 4px 0 6px; resize: vertical; }
+.alt-names { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.alt-name { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
 </style>
 <header class="bar">
   <div class="brand"><span class="cmyk" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>Lichtjahr</span></div>
@@ -978,6 +980,7 @@ Object.assign(EN, {
   'Bildregister': 'Photo index',
   'Bildregister {n}': 'Photo index {n}',
   'Rückseite Register': 'Back of photo index',
+  'Rückseite Register {n}': 'Back of photo index {n}',
   'Titelblatt': 'Cover',
   'Freies Blatt': 'Free sheet',
   '{m} unten': '{m}, bottom',
@@ -1717,6 +1720,10 @@ Object.assign(EN, {
   'Monatsansichten': 'Month views',
   'Druckbogen': 'Print sheets',
   '{month}, Motiv A und B': '{month}, photos A and B',
+  'Vorderseite': 'Front',
+  'Rückseite': 'Back',
+  'Zwei Motive je Monat': 'Two photos per month',
+  'Was im Register hinter dem Monat steht. „A“ ergibt „Januar A“ ohne Komma, ein leeres Feld nur den Monat.': 'What follows the month in the photo index. “A” gives “January A” without a comma; an empty field leaves just the month.',
   'Blatt {n}: {pages}': 'Sheet {n}: {pages}',
   'S. {n} {page}': 'p. {n} {page}',
   // Gestaltung des Kalendariums
@@ -2421,10 +2428,10 @@ function partnerOf(key) {
   return null;
 }
 // Bezeichnung einer Seite; pageLabel für die Oberfläche, pageLabelCal für Gedrucktes (Register)
-function pageLabelIn(key, lang) {
+function pageLabelIn(key, lang, print = false) {
   const t = (s, vars) => translate(lang, s, vars);
   if (isIndex(key)) return indexNo(key) > 1 ? t('Bildregister {n}', { n: indexNo(key) }) : t('Bildregister');
-  if (isBack(key) && isIndex(key.slice(0, -2))) return t('Rückseite Register');
+  if (isBack(key) && isIndex(key.slice(0, -2))) { const n = indexNo(key.slice(0, -2)); return n > 1 ? t('Rückseite Register {n}', { n }) : t('Rückseite Register'); }
   const v = viewOf(key), m = v.month != null ? MONTH_NAMES[lang][v.month] : '';
   switch (v.part) {
     case 'cover': return t('Titelblatt');
@@ -2432,13 +2439,23 @@ function pageLabelIn(key, lang) {
     case 'lower': return t('{m} unten', { m });
     case 'upper': return t('{m} oben', { m });
     case 'more': return t('{m}, weiteres Motiv', { m });
-    case 'altB': return t('{m}, Motiv B', { m });
-    case 'front': return viewModeOf() === 'alternative' ? t('{m}, Motiv A', { m }) : m;
+    case 'altB': return altLabel(m, 1, lang, print);
+    case 'front': return viewModeOf() === 'alternative' ? altLabel(m, 0, lang, print) : m;
     default: return t('Rückseite {page}', { page: pageLabelIn(key.slice(0, -2), lang) });
   }
 }
 function pageLabel(key) { return pageLabelIn(key, LANG); }
-function pageLabelCal(key) { return pageLabelIn(key, calLang()); }
+function pageLabelCal(key) { return pageLabelIn(key, calLang(), true); }
+/* Zwei Motive je Monat: „Januar, Motiv A“. Für Gedrucktes (Register) ist der Zusatz anpassbar (doc.indexAltA/B):
+   eigener Text kommt mit Leerzeichen dahinter („Januar A“), beginnt er mit Satzzeichen direkt („Januar, Strand“);
+   leer bleibt nur der Monat. Ohne Angabe oder mit dem voreingestellten Wort bleibt es bei „Januar, Motiv A“. */
+const ALT_WORD = ['Motiv A', 'Motiv B'];
+function altLabel(m, b, lang, print) {
+  const t = (s, vars) => translate(lang, s, vars), own = print ? S.doc[b ? 'indexAltB' : 'indexAltA'] : null;
+  if (own == null || own.trim() === t(ALT_WORD[b])) return t(b ? '{m}, Motiv B' : '{m}, Motiv A', { m });
+  const v = own.trim();
+  return !v ? m : /^[,.;:]/.test(v) ? m + v : m + ' ' + v;
+}
 function pageShort(key) {
   if (isIndex(key)) return indexNo(key) > 1 ? _t('Reg. {n}', { n: indexNo(key) }) : _t('Reg.');
   if (isBack(key) && isIndex(key.slice(0, -2))) return _t('Reg. R');
@@ -3343,22 +3360,40 @@ function indexMargins(doc = S.doc) {
   const f = Math.min(doc.w, doc.h) / 300, mg = doc.indexMargin != null ? Math.max(0, +doc.indexMargin) : 16 * f;
   return { f, mg, mt: Math.max(mg, bindZoneDepth()) };
 }
-function indexEntries() {
+// Seiten, die das Register beschreiben kann: alle Kalenderseiten und bei beidseitigem Druck die Rückseiten der
+// ersten n Registerblätter (sie können selbst Fotos tragen)
+function indexSourceKeys(n) {
+  const keys = baseKeys();
+  if (S.doc.duplex) for (let i = 1; i <= n; i++) keys.push((i === 1 ? 'index' : 'index-' + i) + '-b');
+  return keys;
+}
+function indexEntries(n) {
   const o = indexOpts();
-  return baseKeys().filter(k => {
+  return indexSourceKeys(n).filter(k => {
     const p = S.pages[k]; if (!p) return false;
     return visibleSlots(p).some(s => s.photo && S.photos[s.photo]) || (o.pageText && !!(p.caption || '').trim());
   });
 }
 function indexLayout() { return indexMode() === 'text' ? textLayout() : entryLayout(); }
-// Das Einpassen rechnet viele Varianten; das Ergebnis bleibt, bis sich Inhalt oder Einstellungen ändern
-const IXL = { sig: null, L: null };
+/* Wie viele Registerblätter es gibt, hängt von den Einträgen ab, und deren Rückseiten sind selbst Einträge.
+   Also erst ohne sie rechnen, dann mit den Rückseiten der so nötigen Blätter, bis die Blattzahl stehen bleibt. */
 function entryLayout() {
-  const o = indexOpts(), keys = indexEntries();
+  let n = 0, L = null;
+  for (let i = 0; i < 5; i++) {
+    L = entryLayoutKeys(indexEntries(n));
+    if (L.length <= n || !S.doc.duplex) break;
+    n = L.length;
+  }
+  return L;
+}
+// Das Einpassen rechnet viele Varianten; das Ergebnis bleibt, bis sich Inhalt oder Einstellungen ändern
+const IXL = new Map();
+function entryLayoutKeys(keys) {
+  const o = indexOpts();
   const sig = JSON.stringify([o, S.doc.w, S.doc.h, bindZoneDepth(), fontSig(), calLang(), S.doc.indexBirthdays && birthdayLines(), keys.map(k => {
     const p = S.pages[k]; return [k, p.caption || '', slotRects(p).map(r => { const sl = slotOf(p, r.i); return sl && sl.photo && S.photos[sl.photo] ? [S.photos[sl.photo].caption || '', Math.round(r.x), Math.round(r.y), Math.round(r.w), Math.round(r.h)] : null; })];
   })]);
-  if (IXL.sig === sig) return IXL.L;
+  if (IXL.has(sig)) return IXL.get(sig);
   let L;
   if (!o.fit) L = entryLayoutAt(o, keys, 1);
   else {
@@ -3371,7 +3406,9 @@ function entryLayout() {
     L = best || entryLayoutAt(o, keys, .4);
     L.geom.fitted = !!best;
   }
-  IXL.sig = sig; IXL.L = L;
+  L.keys = keys;
+  IXL.set(sig, L);
+  if (IXL.size > 6) IXL.delete(IXL.keys().next().value);
   return L;
 }
 function entryLayoutAt(o, keys, k) {
@@ -4309,9 +4346,15 @@ function panelIndex() {
   const fitInfo = !o.fit ? _t(n === 1 ? 'Das Register hat jetzt 1 Seite. Mit einer festen Seitenzahl passt Lichtjahr Miniaturen, Schrift und Abstände so an, dass das Register sie genau füllt.' : 'Das Register hat jetzt {n} Seiten. Mit einer festen Seitenzahl passt Lichtjahr Miniaturen, Schrift und Abstände so an, dass das Register sie genau füllt.', { n })
     : g.fitted ? _t('Eingepasst: Darstellung {pct} % der Grundgröße, Schrift {pt} pt.', { pct: Math.round(g.scale * 100), pt: fmt1(g.ls * 72 / 25.4) })
     : _t('Passt nicht auf {fit} Seiten, auch mit 6 pt Schrift nicht. Nötig sind mindestens {n}; weniger Text, mehr Spalten oder Miniaturen oben helfen.', { fit: o.fit, n });
+  // Zwei Motive je Monat: was im Register hinter dem Monat steht
+  const altIn = (id, b) => `<div class="alt-name"><label for="${id}" class="small muted">${b ? _t('Rückseite') : _t('Vorderseite')}</label><input type="text" id="${id}" data-bind="doc.indexAlt${b ? 'B' : 'A'}" value="${esc(d[b ? 'indexAltB' : 'indexAltA'] ?? _tc(ALT_WORD[b]))}"></div>`;
+  const altNames = d.duplex && viewModeOf() === 'alternative' ? `<div class="field"><span class="lbl">${_t('Zwei Motive je Monat')}</span>
+      <div class="alt-names">${altIn('ixaa', 0)}${altIn('ixab', 1)}</div>
+      <p class="hint">${_t('Was im Register hinter dem Monat steht. „A“ ergibt „Januar A“ ohne Komma, ein leeres Feld nur den Monat.')}</p></div>` : '';
   // je Seite: Text zur Seite und Bildtexte, beides wahlweise
-  const rows = baseKeys().map(k => {
-    const pg = S.pages[k], ps = visibleSlots(pg).map(sl => sl.photo && S.photos[sl.photo]).filter(Boolean);
+  const rows = indexSourceKeys(n).map(k => {
+    const pg = S.pages[k]; if (!pg) return '';
+    const ps = visibleSlots(pg).map(sl => sl.photo && S.photos[sl.photo]).filter(Boolean);
     if (!ps.length && !(pg.caption || '').trim()) return '';
     return `<div class="cap-month">${esc(pageLabel(k))}</div>
       ${o.pageText ? `<textarea id="pc-${k}" rows="2" data-page-cap="${k}" aria-label="${esc(_t('Text zur Seite {page}', { page: pageLabel(k) }))}" placeholder="${_t('Text zur Seite (wahlweise)')}">${esc(pg.caption || '')}</textarea>` : ''}
@@ -4321,6 +4364,7 @@ function panelIndex() {
       <div class="checks-col">${check('ixpt', 'doc.indexPageText', o.pageText, _t('Text zur Seite'))}${check('ixft', 'doc.indexPhotoText', o.photoText, _t('Bildtexte'))}
       ${o.photoText ? check('ixnu', 'doc.indexNums', o.nums, _t('Nummern an den Fotos mit Bildtext')) : ''}${check('ixth', 'doc.indexThumbs', o.thumbs, _t('Miniaturen der Seiten'))}</div>
       <p class="hint">${_t('Jede Kombination geht: nur ein Text zur Seite, nur Bildtexte, nur für eines der Bilder oder beides. Leere Felder erscheinen nicht.')}</p></div>
+    ${altNames}
     <div class="field"><span class="lbl">${_t('Anordnung')}</span>
       <span class="small muted">${_t('Spalten')}</span>${seg([['0', _t('Auto')], ['1', '1'], ['2', '2'], ['3', '3'], ['4', '4'], ['5', '5']], String(o.cols), 'ixcols')}
       ${o.thumbs ? `<span class="small muted">${_t('Miniatur')}</span>${seg([['side', _t('Links vom Text')], ['top', _t('Über dem Text')]], o.pos, 'ixpos')}` : ''}</div>
@@ -4375,7 +4419,7 @@ function checks() {
     const mode = indexMode(), o = indexOpts();
     if (mode === 'photos') {
       // Seiten ganz ohne Text (weder zur Seite noch zu einem Bild); einzelne Fotos ohne Text sind gewollt möglich
-      const bare = indexEntries().filter(k => !(o.pageText && (S.pages[k].caption || '').trim()) && !(o.photoText && visibleSlots(S.pages[k]).some(sl => sl.photo && S.photos[sl.photo] && (S.photos[sl.photo].caption || '').trim()))).length;
+      const bare = entryLayout().keys.filter(k => !(o.pageText && (S.pages[k].caption || '').trim()) && !(o.photoText && visibleSlots(S.pages[k]).some(sl => sl.photo && S.photos[sl.photo] && (S.photos[sl.photo].caption || '').trim()))).length;
       if (bare) out.push(['warn', bare === 1 ? _t('Bildregister: 1 Seite ganz ohne Text') : _t('Bildregister: {n} Seiten ganz ohne Text', { n: bare }), 'index']);
       const L = entryLayout();
       if (o.fit && !L.geom.fitted) out.push(['warn', _t('Bildregister passt nicht auf {fit} Seiten; es werden {n}.', { fit: o.fit, n: L.length }), 'index']);

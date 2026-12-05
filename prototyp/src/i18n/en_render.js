@@ -117,6 +117,7 @@ Object.assign(EN, {
   'Bildregister': 'Photo index',
   'Bildregister {n}': 'Photo index {n}',
   'Rückseite Register': 'Back of photo index',
+  'Rückseite Register {n}': 'Back of photo index {n}',
   'Titelblatt': 'Cover',
   'Freies Blatt': 'Free sheet',
   '{m} unten': '{m}, bottom',

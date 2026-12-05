@@ -1920,6 +1920,7 @@ Object.assign(EN, {
   'Das Foto steht im Kalender; erst dort herausnehmen.': 'The photo is in the calendar; take it out there first.',
   '„{name}“ aussortiert.': '“{name}” set aside.',
   'noch nicht im Kalender': 'not in the calendar yet',
+  '{page} (wird mitgedruckt)': '{page} (printed too)',
 });
 /* ---------- CMYK-JPEG-Encoder (Baseline, 4 Kanäle, ohne Unterabtastung) ---------- */
 const JPEG = (() => {
@@ -4257,10 +4258,10 @@ function viewGroups() {
   for (const k of pageKeys()) {
     const v = viewOf(k);
     if (v.part === 'upper' || v.part === 'altB') continue;
-    if (v.part === 'back' && mode !== 'free') continue;            // nur im Druckbogen
     if (v.part === 'lower') { const up = partnerOf(k); groups.push({ label: MONTHS[v.month], keys: up ? [up, k] : [k], dir: 'col' }); continue; }
     if (mode === 'alternative' && v.part === 'front') { groups.push({ label: _t('{month}, Motiv A und B', { month: MONTHS[v.month] }), keys: [k, k + '-b'], dir: 'row' }); continue; }
-    groups.push({ label: pageLabel(k), keys: [k], dir: 'col' });
+    // übrige Rückseiten (Titelblatt, Register, freie Blätter) werden mitgedruckt, also auch hier zeigen
+    groups.push({ label: v.part === 'back' && mode !== 'free' ? _t('{page} (wird mitgedruckt)', { page: pageLabel(k) }) : pageLabel(k), keys: [k], dir: 'col' });
   }
   return groups;
 }

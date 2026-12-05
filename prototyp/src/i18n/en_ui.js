@@ -576,4 +576,5 @@ Object.assign(EN, {
   'Das Foto steht im Kalender; erst dort herausnehmen.': 'The photo is in the calendar; take it out there first.',
   '„{name}“ aussortiert.': '“{name}” set aside.',
   'noch nicht im Kalender': 'not in the calendar yet',
+  '{page} (wird mitgedruckt)': '{page} (printed too)',
 });

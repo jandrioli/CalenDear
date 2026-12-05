@@ -653,10 +653,10 @@ function viewGroups() {
   for (const k of pageKeys()) {
     const v = viewOf(k);
     if (v.part === 'upper' || v.part === 'altB') continue;
-    if (v.part === 'back' && mode !== 'free') continue;            // nur im Druckbogen
     if (v.part === 'lower') { const up = partnerOf(k); groups.push({ label: MONTHS[v.month], keys: up ? [up, k] : [k], dir: 'col' }); continue; }
     if (mode === 'alternative' && v.part === 'front') { groups.push({ label: _t('{month}, Motiv A und B', { month: MONTHS[v.month] }), keys: [k, k + '-b'], dir: 'row' }); continue; }
-    groups.push({ label: pageLabel(k), keys: [k], dir: 'col' });
+    // übrige Rückseiten (Titelblatt, Register, freie Blätter) werden mitgedruckt, also auch hier zeigen
+    groups.push({ label: v.part === 'back' && mode !== 'free' ? _t('{page} (wird mitgedruckt)', { page: pageLabel(k) }) : pageLabel(k), keys: [k], dir: 'col' });
   }
   return groups;
 }

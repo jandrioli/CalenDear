@@ -4,6 +4,12 @@ All notable changes to Lichtjahr. Versions follow [Semantic Versioning](https://
 
 ## [Unreleased]
 
+## [1.6.2] – 2026-12-05
+
+More room and a tidier index: a compact view for smaller screens, photos on the back of the index sheets in the
+index, adjustable labels for two photos per month, a check for uneven gaps, and frames next to free frames without a
+colored edge.
+
 ### Design
 - Compact view: a button in the top bar shrinks bars, side panels, spacing and text so the page gets more room
   (about a third larger on a 1280 × 720 window). Fully usable; the browser remembers the choice. Desktop only, on

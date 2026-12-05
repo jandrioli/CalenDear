@@ -422,6 +422,8 @@ function sheetTools(p) {
     <div class="row">${m != null ? `<button class="btn small" data-act="addsheet" data-v="month">${_t('Weiteres Motiv für {month}', { month: MONTHS[m] })}</button>` : ''}
     <button class="btn small" data-act="addsheet" data-v="blank">${_t('Freies Blatt danach')}</button>
     ${sh.extra ? `<button class="btn small danger" data-act="delsheet">${_t('Dieses Blatt entfernen')}</button>` : ''}</div>
+    ${m != null ? `<div class="row"><button class="btn small" data-act="movemonth">${_t('{month} verschieben oder tauschen …', { month: MONTHS[m] })}</button></div>
+      <p class="hint">${coarse() ? _t('Oder in der Seitenleiste lange drücken und auf einen anderen Monat ziehen.') : _t('Oder in der Seitenleiste auf einen anderen Monat ziehen.')}</p>` : ''}
     <p class="hint">${_t('Ein weiteres Motiv ist ein zusätzliches Blatt mit demselben Kalendarium. So kann man beim Aufhängen das schönere wählen.')}</p></div>`;
 }
 function poolPhotos(p) {

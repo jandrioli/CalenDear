@@ -401,6 +401,10 @@ const ACTIONS = {
   ixmode: (el) => { S.doc.indexMode = el.dataset.v; commit(); renderDesign(); },
   duplex: (el) => { S.doc.duplex = el.dataset.v === 'double'; ensurePages(); commit(); renderAll(); },
   viewmode: (el) => { S.doc.viewMode = el.dataset.v; ensurePages(); commit(); renderAll(); },
+  movemonth: async () => {
+    const m = pageMonth(ui.page); if (m == null) return;
+    const r = await monthMoveDialog(m); if (r) moveMonth(m, r.to, r.swap);
+  },
   addsheet: (el) => {
     // weiteres Motiv für den Monat dieser Seite oder freies Blatt, direkt nach dem aktuellen Blatt
     const sh = sheetOf(ui.page); if (!sh || sh.role === 'index') return;
@@ -604,6 +608,87 @@ async function moveToMonth(ids, m) {
   const to = m < 0 ? _t('„Ohne Monat“') : MONTHS[m];
   toast(ids.length > 1 ? _t('{n} Fotos nach {to} verschoben.', { n: ids.length, to }) : _t('1 Foto nach {to} verschoben.', { to }));
   return true;
+}
+
+/* ---------- Monate verschieben oder tauschen ----------
+   Ein Monat wandert mit allem, was zu ihm gehört: Seiten (Layout, Fotos, Ausschnitte, Kalendarium-Einstellungen,
+   oben/unten bzw. Motiv B), weitere Motive und die Fotos des Monats (mit dem Dienst auch ihr Monatsordner). Beim
+   Verschieben rücken die Monate dazwischen um einen nach; beim Tauschen wechseln nur die beiden. Das Kalendarium
+   zeigt danach von selbst Tage, Feiertage und Geburtstage des neuen Monats. */
+function monthMap(from, to, swap) {
+  const map = {};
+  if (from === to) return map;
+  if (swap) { map[from] = to; map[to] = from; return map; }
+  map[from] = to;
+  if (from > to) for (let m = to; m < from; m++) map[m] = m + 1; else for (let m = from + 1; m <= to; m++) map[m] = m - 1;
+  return map;
+}
+// Jede Seite eines Monats als „Monat | wievieltes Blatt des Monats | Rolle“; die Rolle oben gehört zum Blatt darunter
+function monthViews() {
+  const vm = viewMap(), nth = {}, seen = {}, out = {};
+  for (const sh of sheetList()) if (sh.role === 'month') nth[sh.front] = seen[sh.month] = (seen[sh.month] ?? -1) + 1;
+  for (const [k, v] of Object.entries(vm)) if (v.month != null) {
+    const owner = v.part === 'upper' ? v.lower : (sheetOf(k) || {}).front;
+    if (owner in nth) out[k] = `${v.month}|${nth[owner]}|${v.part}`;
+  }
+  return out;
+}
+function moveMonth(from, to, swap = false) {
+  const map = monthMap(from, to, swap); if (!Object.keys(map).length) return;
+  const before = monthViews(), old = { ...S.pages }, follow = {};
+  // Blätter und Fotos bekommen ihren neuen Monat; danach jede Seite dorthin, wo ihre Monatsansicht jetzt liegt
+  const vc = S.doc.viewCal || {}, vcOld = { ...vc };
+  for (const [a, b] of Object.entries(map)) { if (('m' + a) in vcOld) vc['m' + b] = vcOld['m' + a]; else delete vc['m' + b]; }
+  for (const x of S.doc.extraSheets || []) if (x.month != null && map[x.month] != null) {
+    if (x.after === 'm' + x.month) x.after = 'm' + map[x.month];
+    x.month = map[x.month];
+  }
+  for (const ph of Object.values(S.photos)) if (ph.month >= 0 && map[ph.month] != null) { ph.month = map[ph.month]; ph.src = 'von Hand'; }
+  ensurePages();
+  const at = Object.fromEntries(Object.entries(monthViews()).map(([k, sig]) => [sig, k]));
+  for (const [k, sig] of Object.entries(before)) {
+    const [m, i, part] = sig.split('|'), nk = at[`${map[m] ?? m}|${i}|${part}`];
+    if (nk && nk !== k && old[k]) { S.pages[nk] = old[k]; old[k].key = nk; follow[k] = nk; }
+  }
+  if (follow[ui.page]) ui.page = follow[ui.page];
+  ui.sel = null; ui.crop = null; ui.selBlock = null;
+  commit(); renderAll();
+  const a = MONTHS[from], b = MONTHS[to];
+  if (swap) toast(_t('{a} und {b} getauscht.', { a, b }), 5000);
+  else toast(Math.abs(to - from) === 1 ? _t('{a} und {b} getauscht.', { a, b }) : _t('{a} steht jetzt im {b}; {range} rücken einen Monat {dir}.', { a, b, range: monthRange(from, to), dir: to < from ? _t('nach hinten') : _t('nach vorn') }), 6000);
+}
+// Die Monate, die beim Verschieben nachrücken, als „Juli bis Oktober“
+function monthRange(from, to) {
+  const [lo, hi] = to < from ? [to, from - 1] : [from + 1, to];
+  return lo === hi ? MONTHS[lo] : _t('{a} bis {b}', { a: MONTHS[lo], b: MONTHS[hi] });
+}
+function monthMoveDialog(from) {
+  return new Promise((resolve) => {
+    const el = document.createElement('div'); el.className = 'busy'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true');
+    const opts = MONTHS.map((n, i) => i === from ? '' : `<option value="${i}" ${i === (from + 11) % 12 ? 'selected' : ''}>${esc(n)}</option>`).join('');
+    el.innerHTML = `<form class="card"><h2>${esc(_t('{month} verschieben', { month: MONTHS[from] }))}</h2>
+      <div class="field"><label for="mmto">${esc(_t('Neuer Platz'))}</label><select id="mmto">${opts}</select></div>
+      <div class="mm-modes"><label class="check"><input type="radio" name="mmmode" value="move" checked><span>${esc(_t('Verschieben: die Monate dazwischen rücken nach'))}</span></label>
+        <label class="check"><input type="radio" name="mmmode" value="swap"><span>${esc(_t('Tauschen: nur diese beiden Monate wechseln'))}</span></label></div>
+      <p class="hint" id="mminfo"></p>
+      <p class="hint">${esc(_t('Gestaltung, weitere Motive und die Fotos des Monats wandern mit, mit dem lokalen Dienst auch in den passenden Monatsordner. Rückgängig ist möglich.'))}</p>
+      <div class="row"><button class="btn primary" type="submit">${esc(_t('Verschieben'))}</button><button class="btn" type="button" data-cancel>${esc(_t('Abbrechen'))}</button></div></form>`;
+    const sel = el.querySelector('#mmto'), info = el.querySelector('#mminfo'), ok = el.querySelector('[type="submit"]');
+    const mode = () => el.querySelector('[name="mmmode"]:checked').value;
+    const upd = () => {
+      const to = +sel.value, swap = mode() === 'swap' || Math.abs(to - from) === 1;
+      info.textContent = swap ? _t('{a} und {b} wechseln die Plätze.', { a: MONTHS[from], b: MONTHS[to] })
+        : _t('{a} kommt in den {b}; {range} rücken einen Monat {dir}.', { a: MONTHS[from], b: MONTHS[to], range: monthRange(from, to), dir: to < from ? _t('nach hinten') : _t('nach vorn') });
+      ok.textContent = mode() === 'swap' ? _t('Tauschen') : _t('Verschieben');
+    };
+    const key = (e) => { if (e.key === 'Escape') { e.stopPropagation(); done(null); } };
+    const done = (v) => { document.removeEventListener('keydown', key, true); el.remove(); resolve(v); };
+    el.addEventListener('change', upd);
+    document.addEventListener('keydown', key, true);
+    el.querySelector('form').addEventListener('submit', (e) => { e.preventDefault(); done({ to: +sel.value, swap: mode() === 'swap' }); });
+    el.querySelector('[data-cancel]').addEventListener('click', () => done(null));
+    document.body.appendChild(el); upd(); sel.focus();
+  });
 }
 
 // Beim Formatwechsel wandern frei gesetzte Rahmen anteilig mit

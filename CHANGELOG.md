@@ -5,6 +5,13 @@ All notable changes to Lichtjahr. Versions follow [Semantic Versioning](https://
 ## [Unreleased]
 
 ### Design
+- View photos large: a magnifier on every thumbnail (photo list and the photos in the design tab), a long mouse press
+  or the space bar opens the photo large. Arrow keys (or swiping) go through the list, F toggles favorite, X sets an
+  unused photo aside (with Undo); it shows month, date, size and the pages using it.
+- Roll variants for a page: the 🎲 next to "Design automatically" (and "New variant" in the Layout tab) redesigns the
+  current page with another layout, other photos and the calendar grid in a calm spot; Undo goes back. "Photos from"
+  picks the source: the page's own month, another month, favorites or all photos, each with the number of free
+  photos. Photos from another month join this page's month and return to their own when a later roll drops them.
 - Move or swap months: "Move or swap November …" (Layout tab, under Sheet) moves a month to another place, and the
   months in between shift along (November to July: July to October become August to November), or swaps just the
   two. Faster still: drag a month onto another one in the page strip (on a phone: long-press, then drag). The whole

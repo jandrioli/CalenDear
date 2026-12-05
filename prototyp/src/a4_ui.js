@@ -148,7 +148,7 @@ function photoThumb(ph, u, extra = '') {
   return `<button class="thumb ${ui.photoSel.has(ph.id) ? 'sel' : ''} ${ui.armed === ph.id ? 'armed' : ''}" data-photo="${ph.id}" ${extra} title="${esc(ph.name)}${ph.caption ? ' – ' + esc(ph.caption) : ''}">
     <img src="${RT.thumb[ph.id] || ''}" alt="" loading="lazy">
     ${ph.fav ? '<span class="b fav">★</span>' : ''}${ph.missing ? `<span class="b lo" title="${_t('Die Datei fehlt im Projektordner')}">${_t('fehlt')}</span>` : lo ? `<span class="b lo" title="${_t('Geringe Auflösung')}">${_t('klein')}</span>` : ''}
-    ${pages ? `<span class="b use">${pages.map(pageShort).join(', ')}</span>` : ''}</button>`;
+    ${pages ? `<span class="b use">${pages.map(pageShort).join(', ')}</span>` : ''}${lbButton(ph.id)}</button>`;
 }
 function renderPhotos() {
   const u = usage(), pf = ui.personFilter, all = Object.values(S.photos).filter(ph => !pf || pf.has(ph.id));
@@ -237,6 +237,7 @@ function renderStage() {
     <button class="icon-btn" data-act="nextpage" aria-label="${_t('Nächste Seite')}" ${i >= keys.length - 1 ? 'disabled' : ''}>${ICON.right}</button>
     <span class="row vz" style="gap:4px"><button class="icon-btn" data-act="vzoom" data-v="out" aria-label="${_t('Ansicht verkleinern')}" ${ui.viewZoom <= 1 ? 'disabled' : ''}>−</button><button class="btn small" data-act="vzoom" data-v="fit" title="${_t('Ansicht einpassen')}">${Math.round(ui.viewZoom * 100)} %</button><button class="icon-btn" data-act="vzoom" data-v="in" aria-label="${_t('Ansicht vergrößern')}" ${ui.viewZoom >= 6 ? 'disabled' : ''}>+</button></span>
     <button class="btn small primary" data-act="autodesign" title="${_t('Leere Seiten mit Layouts und Fotos ihres Monats füllen, Kalendarien an ruhige Stellen setzen')}">${_t('Automatisch gestalten')}</button>
+    ${isIndex(ui.page) ? '' : `<button class="icon-btn dice-btn" data-act="dice" title="${esc(_t('Neue Variante für diese Seite würfeln'))}" aria-label="${esc(_t('Neue Variante für diese Seite würfeln'))}">🎲</button>`}
     <button class="btn small mobile-only" data-act="wall">${_t('An der Wand')}</button>
     <button class="toggle" data-act="tg" data-v="showBleed" aria-pressed="${ui.showBleed}">${_t('Beschnitt')}</button>
     <button class="toggle" data-act="tg" data-v="showBind" aria-pressed="${ui.showBind}">${_t('Bindung')}</button>
@@ -382,11 +383,26 @@ function layoutIcon(l) {
   (l.ov || []).forEach(([x, y, ww, hh]) => r += `<rect x="${x * w}" y="${y * h}" width="${ww * w}" height="${hh * h}" fill="var(--accent)" stroke="var(--surface)" stroke-width="1.5"/>`);
   return r + '</svg>';
 }
+// Würfeln: Fotoquelle wählen und eine neue Variante der Seite erzeugen
+function diceField(p) {
+  const m = pageMonth(p.key), src = diceSource(p), u = usage();
+  const free = (f) => Object.values(S.photos).filter(ph => f(ph) && !(u[ph.id] || []).some(k => k !== p.key)).length;
+  const opt = (v, label, n) => `<option value="${v}" ${String(src) === String(v) ? 'selected' : ''}>${esc(label)} (${n})</option>`;
+  const own = m != null ? _t('Eigener Monat ({month})', { month: MONTHS[m] }) : _t('Favoriten');
+  return `<div class="field"><span class="lbl">${_t('Diese Seite automatisch')}</span>
+    <label class="small muted" for="dicefrom">${_t('Fotos aus')}</label>
+    <div class="row dice-row"><select id="dicefrom" data-act-change="dicefrom">
+      ${opt('own', own, free(ph => m != null ? ph.month === m : ph.fav))}
+      ${MONTHS.map((n, i) => i === m ? '' : opt(i, n, free(ph => ph.month === i))).join('')}
+      ${m != null ? opt('fav', _t('Favoriten'), free(ph => ph.fav)) : ''}${opt('all', _t('Alle Fotos'), free(() => true))}</select>
+      <button class="btn small primary" data-act="dice">${_t('🎲 Neue Variante')}</button></div>
+    <p class="hint">${_t('Jeder Wurf: anderes Layout, andere Fotos, Kalendarium an einer ruhigen Stelle. Favoriten kommen öfter dran; Rückgängig holt die vorige Variante zurück. In Klammern: freie Fotos.')}</p></div>`;
+}
 function panelLayout(p) {
   const changed = visibleSlots(p).filter(s => s.box).length + p.slots.slice(0, slotCount(p.layout)).filter(s => s.hidden).length;
   const tile = (l) => `<button class="lay" data-act="layout" data-v="${l.id}" aria-pressed="${p.layout === l.id}">${layoutIcon(l)}<span>${esc(l.name)}</span></button>`;
   const own = userLayouts(), mine = isUserLayout(p.layout);
-  return `${own.length ? `<div class="field"><span class="lbl">${_t('Eigene Layouts')}</span><div class="layouts">${own.map(tile).join('')}</div>
+  return `${diceField(p)}${own.length ? `<div class="field"><span class="lbl">${_t('Eigene Layouts')}</span><div class="layouts">${own.map(tile).join('')}</div>
       ${mine ? `<div class="row"><button class="btn small" data-act="layoutall">${_t('Für alle Monate')}</button><button class="btn small" data-act="renamelayout">${_t('Umbenennen')}</button><button class="btn small danger" data-act="dellayout">${_t('Löschen')}</button></div>` : ''}</div>` : ''}
     <div class="field"><span class="lbl">${_t('Seitenlayout')}</span><div class="layouts">${LAYOUTS.map(tile).join('')}</div>
     <p class="hint">${_t('Die Vorlage ist der Ausgangspunkt. Danach lassen sich Rahmen frei verschieben, skalieren, überlagern, duplizieren und löschen; ein gelöschter Rahmen hinterlässt keine Lücke, die Nachbarn wachsen hinein. Beim Wechsel bleiben die Fotos in ihrer Reihenfolge.')}</p></div>

@@ -4,6 +4,12 @@ All notable changes to Lichtjahr. Versions follow [Semantic Versioning](https://
 
 ## [Unreleased]
 
+## [1.6.0] – 2026-12-05
+
+Rearrange the year and keep the overview: move or swap months, view photos large and sort them, roll page variants
+with photos from other months, import from Immich, and a photo index you can lay out and fit onto a set number of
+pages.
+
 ### Fixed
 - Print view: the light table in "Month views" now also shows backs that belong to no month view, such as the back of
   the cover and of the photo index, marked "printed too". They were always in the PDF but only visible under

@@ -13,12 +13,90 @@ function refresh(scope = 'page') {
     const pv = $('.prev-svg'); if (pv) pv.innerHTML = svgPage(curPage(), { mode: 'proof', showBind: true });
   }
 }
+/* ---------- Abstand und Rand auch für frei gesetzte Rahmen ----------
+   Vorlagenrahmen folgen dem Abstand von selbst; Rahmen mit eigener Lage (verschoben, geteilt, per Zahl gesetzt,
+   nachgewachsen) nicht. Nach einer Änderung fragt die App, wie weit sie gehen soll:
+   'same' – nur Lücken, die genau den bisherigen Abstand hatten (die übrigen sind wohl bewusst anders),
+   'all'  – alle Lücken zwischen benachbarten Rahmen (bis 15 mm), 'none' – nur Vorlagenrahmen.
+   Je Lücke wird die Mitte gehalten und beide Kanten so gesetzt, dass genau der neue Abstand entsteht. */
+function gapFixes(pages, oldGap, newGap, mode) {
+  const out = [], saved = S.doc.gap;
+  for (const p of pages) {
+    const own = p.gap; if (own != null && pages.length > 1) continue;      // Seiten mit eigenem Abstand: der gilt
+    S.doc.gap = oldGap; if (own != null) p.gap = oldGap;
+    const rs = slotRects(p).filter(isTile);
+    S.doc.gap = saved; if (own != null) p.gap = own;
+    for (const A of rs) {
+      const sl = slotOf(p, A.i); if (!sl || !sl.box) continue;              // Vorlagenrahmen rechnen sich selbst
+      const box = { ...sl.box }; let n = 0;
+      for (const B of rs) {
+        if (B === A) continue;
+        const oy = Math.min(A.y + A.h, B.y + B.h) - Math.max(A.y, B.y), ox = Math.min(A.x + A.w, B.x + B.w) - Math.max(A.x, B.x);
+        const fits = (g) => g > -.01 && (mode === 'all' ? g < 15 : Math.abs(g - oldGap) < .6);
+        if (oy > 1) {
+          const gr = B.x - (A.x + A.w), gl = A.x - (B.x + B.w);
+          if (fits(gr)) { const mid = A.x + A.w + gr / 2; box.w = mid - newGap / 2 - box.x; n++; }
+          if (fits(gl)) { const mid = A.x - gl / 2, right = box.x + box.w; box.x = mid + newGap / 2; box.w = right - box.x; n++; }
+        }
+        if (ox > 1) {
+          const gd = B.y - (A.y + A.h), gu = A.y - (B.y + B.h);
+          if (fits(gd)) { const mid = A.y + A.h + gd / 2; box.h = mid - newGap / 2 - box.y; n++; }
+          if (fits(gu)) { const mid = A.y - gu / 2, bottom = box.y + box.h; box.y = mid + newGap / 2; box.h = bottom - box.y; n++; }
+        }
+      }
+      if (n && box.w >= 8 && box.h >= 8) out.push({ p, key: A.i, box, n });
+    }
+  }
+  return out;
+}
+// Rand der Einleger: eigene Werte (etwa aus „Duplizieren“) gleich dem bisherigen ('same') oder alle ('all')
+function borderFixes(pages, oldB, mode) {
+  const out = [];
+  for (const p of pages) for (const r of slotRects(p)) {
+    const sl = slotOf(p, r.i); if (!sl || sl.border == null || isTile(r)) continue;
+    if (mode === 'all' || Math.abs(sl.border - oldB) < .05) out.push({ sl });
+  }
+  return out;
+}
+async function askSpreadScope(kind, oldV, newV, pages) {
+  const count = (mode) => kind === 'gap' ? gapFixes(pages, oldV, newV, mode).length : borderFixes(pages, oldV, mode).length;
+  const same = count('same'), all = count('all');
+  if (!all) return 'none';
+  const v = { old: fmt1(oldV), new: fmt1(newV) };
+  const buttons = [{ label: kind === 'gap' ? _t('Auch Rahmen mit bisherigem Abstand ({old} mm)', v) : _t('Auch Einleger mit bisherigem Rand ({old} mm)', v), value: 'same', primary: true }];
+  if (all > same) buttons.push({ label: kind === 'gap' ? _t('Alle Abstände zwischen Rahmen') : _t('Alle Einleger'), value: 'all' });
+  buttons.push({ label: kind === 'gap' ? _t('Nur Vorlagenrahmen') : _t('Nur Einleger ohne eigenen Rand'), value: 'none' });
+  if (!same) buttons.shift();
+  return ask({ title: kind === 'gap' ? _t('Abstand {old} → {new} mm', v) : _t('Rand {old} → {new} mm', v),
+    text: kind === 'gap' ? _t('Frei gesetzte Rahmen (verschoben, geteilt, per Zahl gesetzt) folgen dem Abstand nicht von selbst: {same} von {all} Rahmen haben den bisherigen Abstand. Wie weit soll die Änderung gehen?', { same, all })
+      : _t('{same} von {all} Einlegern haben einen eigenen Rand mit dem bisherigen Wert. Wie weit soll die Änderung gehen?', { same, all }),
+    buttons });
+}
+async function spreadChange(kind, oldV, newV, pages) {
+  if (oldV == null || Math.abs(oldV - newV) < .01) return;
+  const mode = await askSpreadScope(kind, oldV, newV, pages);
+  if (mode !== 'none') {
+    if (kind === 'gap') for (const f of gapFixes(pages, oldV, newV, mode)) setBox(f.p, f.key, f.box);
+    else for (const f of borderFixes(pages, oldV, mode)) f.sl.border = newV;
+  }
+  commit(); renderAll();
+}
 function onBind(el, final) {
   const path = el.dataset.bind;
   let v = el.type === 'checkbox' ? el.checked : el.type === 'range' || el.type === 'number' || /dpi|quality/.test(path) ? parseFloat(el.value) : el.value;
   if (typeof v === 'number' && isNaN(v)) return;
   if (path === 'doc.w' || path === 'doc.h') { if (!final) return; v = clamp(v, 100, 600); scaleBoxes(path === 'doc.w' ? v / S.doc.w : 1, path === 'doc.h' ? v / S.doc.h : 1); }
   if (path === 'doc.year') { if (!final) return; v = clamp(Math.round(v), 2000, 2100); const cv = S.pages.cover; if (cv && cv.title && cv.title.sub === String(S.doc.year)) cv.title.sub = String(v); }
+  // Abstand und Einleger-Rand: Ausgangswert merken, beim Loslassen fragen, wie weit die Änderung greifen soll
+  if (path === 'doc.gap' || path === 'doc.ovBorder') {
+    (onBind._from ||= {})[path] ??= S.doc[path.slice(4)];
+    if (final) {
+      const from = onBind._from[path]; delete onBind._from[path];
+      setPath(path, v); showVal(el, fmt1(v) + ' mm');
+      spreadChange(path === 'doc.gap' ? 'gap' : 'border', from, v, path === 'doc.gap' ? Object.values(S.pages).filter(p => p.gap == null) : Object.values(S.pages));
+      return;
+    }
+  }
   setPath(path, v);
   if (path === 'doc.region') { try { localStorage.setItem('kw-region', v); } catch (e) { /* egal */ } }
   const out = el.parentElement.querySelector('output');
@@ -107,6 +185,7 @@ document.addEventListener('input', (e) => {
     renderEditor(); clearTimeout(onBind._s); onBind._s = setTimeout(() => { commit(); updateThumb(); }, 400);
   }
   if (act === 'pagegap') {
+    onBind._pg0 ??= curPage().gap;
     curPage().gap = parseFloat(el.value);
     showVal(el, fmt1(curPage().gap) + ' mm');
     renderEditor(); clearTimeout(onBind._g); onBind._g = setTimeout(() => { commit(); updateThumb(); }, 400);
@@ -126,6 +205,7 @@ document.addEventListener('change', (e) => {
   const el = e.target;
   if (el.classList.contains('num-in')) { numInChange(el); return; }
   if (el.dataset.geo) { geoChange(el); return; }
+  if (el.dataset.actInput === 'pagegap') { const from = onBind._pg0; onBind._pg0 = null; clearTimeout(onBind._g); spreadChange('gap', from, curPage().gap, [curPage()]); return; }
   if (el.dataset.bind) { onBind(el, true); return; }
   const act = el.dataset.actChange;
   if (act === 'pool') { ui.pool = el.value; renderPanel(); }
@@ -502,7 +582,7 @@ function autoFill(key, used = null) {
     if (!cand.length) break;
     cand.sort((a, b) => score(b, r) - score(a, r));
     const ph = cand.shift(); used.add(ph.id);
-    Object.assign(slotOf(p, r.i), { photo: ph.id, zoom: 1, cx: .5, cy: .5, rot: 0, fit: 'cover' }); n++;
+    Object.assign(slotOf(p, r.i), { photo: ph.id, zoom: 1, cx: .5, cy: .5, rot: 0, fit: 'cover', lock: true }); n++;
     if (!recallCrop(p, r.i)) applyFaces(p, r.i);                    // gemerkter Ausschnitt, sonst Gesichter im Ausschnitt halten
   }
   return n;
@@ -661,7 +741,7 @@ async function dicePage() {
   for (const r of rects) {
     rest.sort((a, b) => Math.abs(Math.log(a.w / a.h * r.h / r.w)) - Math.abs(Math.log(b.w / b.h * r.h / r.w)));
     const ph = rest.shift(); if (!ph) break;
-    Object.assign(slotOf(p, r.i), { photo: ph.id, zoom: 1, cx: .5, cy: .5, rot: 0, fit: 'cover', lock: false });
+    Object.assign(slotOf(p, r.i), { photo: ph.id, zoom: 1, cx: .5, cy: .5, rot: 0, fit: 'cover', lock: true });
     if (!recallCrop(p, r.i)) applyFaces(p, r.i);
   }
   // Monatszugehörigkeit: Fotos aus anderen Monaten gehören jetzt hierher, herausgefallene kehren zurück

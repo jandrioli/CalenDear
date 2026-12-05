@@ -4,6 +4,11 @@ All notable changes to Lichtjahr. Versions follow [Semantic Versioning](https://
 
 ## [Unreleased]
 
+### Fixed
+- Editor: photos that overlap another frame (typically next to a free frame) no longer show a colored outline all the
+  time. The outline in the frame's tint now only appears while the pointer is over the frame or it is selected. It
+  was never printed.
+
 ## [1.6.1] – 2026-12-05
 
 Finer control over the details: edge handles and dividing lines for frames, gaps that also reach freely placed

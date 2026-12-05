@@ -19,6 +19,8 @@ All notable changes to Lichtjahr. Versions follow [Semantic Versioning](https://
 - The border of a free frame (in background color) only applies when the frame lies on top of another one, as an
   inset. Next to other frames it used to cover the neighbor's photo, so the gap looked wider than set (3 instead of
   2 mm with the default border). Such frames now count as normal frames for gaps and edge dragging.
+- WebDAV: if the server or a proxy in front of it drops the connection, reading requests (folder listing, download)
+  are retried once instead of reporting "server can't be reached". Writing requests are never repeated.
 
 ## [1.6.1] – 2026-12-05
 

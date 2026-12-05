@@ -56,6 +56,7 @@ class WebDavStorage:
     # zweite Anfrage) oder nach einem abgebrochenen Upload noch eine Sperre hängt. Die Anfrage wurde dann
     # nicht ausgeführt; nach kurzer Pause noch einmal versuchen ist sicher.
     RETRY_LOCKED = (0.3, 0.8, 1.5, 3.0)
+    SAFE = frozenset({"PROPFIND", "GET", "HEAD", "OPTIONS"})
 
     def __init__(self, url: str, username: str = "", password: str = "", *, timeout: float = 60.0,
                  transport: httpx.BaseTransport | None = None) -> None:
@@ -105,10 +106,21 @@ class WebDavStorage:
             return ""
         return p[len(base):].strip("/")
 
+    def _send(self, method: str, url: str, **kw) -> httpx.Response:
+        """Eine Anfrage; lesende einmal wiederholen, wenn die Gegenseite die Verbindung gekappt hat
+        (ruhende Keep-alive-Verbindung, Proxy davor). Schreibende nie: Ob sie angekommen sind, weiß man nicht."""
+        try:
+            return self.client.request(method, url, **kw)
+        except (httpx.ReadError, httpx.WriteError, httpx.RemoteProtocolError):
+            if method not in self.SAFE:
+                raise
+            time.sleep(0.2)
+            return self.client.request(method, url, **kw)
+
     def _request(self, method: str, path: str, **kw) -> httpx.Response:
         for wait in (*self.RETRY_LOCKED, None):
             try:
-                r = self.client.request(method, self._href(path), **kw)
+                r = self._send(method, self._href(path), **kw)
             except httpx.HTTPError as e:
                 raise StorageError(_t("Der WebDAV-Server ist nicht erreichbar: {error}", error=e)) from e
             if r.status_code != 423:
@@ -327,12 +339,12 @@ class WebDavStorage:
             raise StorageError(_t("Der WebDAV-Server ist nicht erreichbar: {error}", error=e)) from e
 
     def _check(self) -> None:
-        r = self.client.request("PROPFIND", self.url, headers={"Depth": "0", "Content-Type": "application/xml"}, content=PROPFIND_BODY)
+        r = self._send("PROPFIND", self.url, headers={"Depth": "0", "Content-Type": "application/xml"}, content=PROPFIND_BODY)
         if r.status_code in (401, 403):
             raise StorageError(_t("Anmeldung am WebDAV-Server abgelehnt. Benutzername und App-Passwort prüfen."))
         if r.status_code == 404:
             parent = self.url.rstrip("/").rsplit("/", 1)[0] + "/"
-            rp = self.client.request("PROPFIND", parent, headers={"Depth": "0"}, content=PROPFIND_BODY)
+            rp = self._send("PROPFIND", parent, headers={"Depth": "0"}, content=PROPFIND_BODY)
             if rp.status_code != 207:
                 raise StorageError(_t("Unter dieser Adresse gibt es keinen WebDAV-Ordner ({status}).", status=rp.status_code))
             mk = self.client.request("MKCOL", self.url)

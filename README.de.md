@@ -115,7 +115,7 @@ EXIF-Aufnahmedatum oder dem Dateinamen. Jedes Foto gehört zu genau einem Monat;
 
 ### Prüfen und drucken
 
-Vor dem Export prüft Lichtjahr leere Rahmen, Auflösung, Lesbarkeit des Kalendariums, Abstand zu
+Vor dem Export prüft Lichtjahr leere Rahmen, Auflösung, Lesbarkeit des Kalendariums, ungleiche Abstände zwischen Rahmen, Abstand zu
 Schnitt und Bindung sowie fehlende Bildtexte – mit Sprung zur Seite und, wo möglich, direkter
 Korrektur. Der Leuchttisch zeigt alle Monatsansichten oder die Druckbogen.
 

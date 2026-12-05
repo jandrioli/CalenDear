@@ -58,6 +58,44 @@ function borderFixes(pages, oldB, mode) {
   }
   return out;
 }
+/* Lücken zwischen benachbarten Rahmen, die vom eingestellten Abstand abweichen (für die Prüfliste). Vorlagenrahmen
+   halten ihn von selbst; abweichen können frei gesetzte (verschoben, aufgezogen, per Zahl). Nur echte Nachbarn
+   (kein Rahmen dazwischen) und Lücken bis 5 mm über dem Abstand: Weiter auseinander ist wohl Absicht. */
+function gapDeviations(p) {
+  const g = p.gap ?? S.doc.gap, rs = slotRects(p).filter(isTile), out = [];
+  for (const A of rs) for (const B of rs) {
+    if (A === B || !(A.custom || B.custom)) continue;
+    const y0 = Math.max(A.y, B.y), y1 = Math.min(A.y + A.h, B.y + B.h), x0 = Math.max(A.x, B.x), x1 = Math.min(A.x + A.w, B.x + B.w);
+    const pairs = [];
+    if (y1 - y0 > 5) pairs.push(['x', B.x - (A.x + A.w), { x: A.x + A.w, y: y0, w: B.x - (A.x + A.w), h: y1 - y0 }]);
+    if (x1 - x0 > 5) pairs.push(['y', B.y - (A.y + A.h), { x: x0, y: A.y + A.h, w: x1 - x0, h: B.y - (A.y + A.h) }]);
+    for (const [axis, d, between] of pairs) {
+      if (d < -.01 || d > g + 5 || Math.abs(d - g) <= .2) continue;
+      if (d > .01 && rs.some(C => C !== A && C !== B && intersect(C, between))) continue;
+      out.push({ A, B, d, axis });
+    }
+  }
+  return out;
+}
+// Abweichende Lücken genau auf den Abstand setzen: zwei freie Rahmen teilen sich die Korrektur (Mitte bleibt),
+// neben einem Vorlagenrahmen bewegt sich nur der freie
+function evenGaps(p) {
+  const g = p.gap ?? S.doc.gap; let n = 0;
+  for (let round = 0; round < 30; round++) {
+    const q = gapDeviations(p)[0]; if (!q) break;
+    const { A, B, axis } = q, X = axis === 'x' ? 'x' : 'y', Wd = axis === 'x' ? 'w' : 'h';
+    const a = { x: A.x, y: A.y, w: A.w, h: A.h }, b = { x: B.x, y: B.y, w: B.w, h: B.h }, end = b[X] + b[Wd];
+    let aEnd = a[X] + a[Wd], bStart = b[X];
+    if (A.custom && B.custom) { const mid = (aEnd + bStart) / 2; aEnd = mid - g / 2; bStart = mid + g / 2; }
+    else if (A.custom) aEnd = bStart - g; else bStart = aEnd + g;
+    a[Wd] = aEnd - a[X]; b[X] = bStart; b[Wd] = end - bStart;
+    if (a.w < MIN_FRAME || a.h < MIN_FRAME || b.w < MIN_FRAME || b.h < MIN_FRAME) break;
+    if (A.custom) setBox(p, A.i, a);
+    if (B.custom) setBox(p, B.i, b);
+    n++;
+  }
+  return n;
+}
 async function askSpreadScope(kind, oldV, newV, pages) {
   const count = (mode) => kind === 'gap' ? gapFixes(pages, oldV, newV, mode).length : borderFixes(pages, oldV, mode).length;
   const same = count('same'), all = count('all');
@@ -286,7 +324,7 @@ const ACTIONS = {
   },
   dupframe: () => {
     const p = curPage(), r = rectOf(p, ui.sel), src = slotOf(p, ui.sel);
-    const sl = { ...newSlot(), id: 'f' + uid(), box: { x: r.x + 8, y: r.y + 8, w: r.w, h: r.h }, border: r.border };
+    const sl = { ...newSlot(), id: 'f' + uid(), box: { x: r.x + 8, y: r.y + 8, w: r.w, h: r.h }, border: r.ownBorder };
     if (src.fit === 'contain') sl.fit = 'contain';
     (p.extra ||= []).push(sl);
     ui.sel = sl.id; commit(); renderStage(); updateThumb(); toast(_t('Leere Kopie des Rahmens angelegt.'));
@@ -298,7 +336,7 @@ const ACTIONS = {
     if (side) { a.w = b.w = (r.w - g) / 2; b.x = r.x + a.w + g; } else { a.h = b.h = (r.h - g) / 2; b.y = r.y + a.h + g; }
     if (Math.min(a.w, a.h) < MIN_FRAME) { toast(_t('Der Rahmen ist zu klein zum Teilen.')); return; }
     setBox(p, k, a);
-    (p.extra ||= []).push({ ...newSlot(), id: 'f' + uid(), box: b, border: r.border });
+    (p.extra ||= []).push({ ...newSlot(), id: 'f' + uid(), box: b, border: r.ownBorder });
     commit(); renderStage(); updateThumb(); renderPanelKeepScroll();
   },
   savelayout: async () => {
@@ -538,6 +576,10 @@ const ACTIONS = {
     toast(n > 1 ? _t('{n} Fotos auf {page} eingesetzt.', { n, page }) : n ? _t('1 Foto auf {page} eingesetzt.', { page }) : _t('Für {page} gibt es keine freien Fotos mehr.', { page }));
   },
   vcf: () => $('#vcfIn').click(),
+  evengaps: (el) => {
+    const p = S.pages[el.dataset.v], n = evenGaps(p), page = pageLabel(el.dataset.v); commit(); renderAll();
+    toast(n ? _t('Abstände auf {page} angeglichen.', { page }) : _t('Auf {page} ließ sich nichts angleichen, ohne einen Rahmen zu klein zu machen.', { page }));
+  },
 };
 // Gestaltung gilt für alle Monate: Seitenleiste mit allen Vorschauen neu, Bedienfeld an derselben Stelle
 function calDesignChanged() { commit(); renderStrip(); renderEditor(); renderFrameBar(); renderPanelKeepScroll(); }

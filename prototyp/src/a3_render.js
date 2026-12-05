@@ -27,6 +27,12 @@ function slotRects(p, doc = S.doc) {
     out.push({ ...r, ...(sl.box || {}), custom: !!sl.box, border: sl.border ?? (r.overlay ? doc.ovBorder : 0), z: sl.z ?? (r.overlay ? 50 + r.i : r.i) });
   }
   (p.extra || []).forEach((sl, j) => out.push({ i: sl.id, ...sl.box, overlay: true, extra: true, custom: true, border: sl.border ?? doc.ovBorder, z: sl.z ?? 100 + j }));
+  // Der Rand (in Hintergrundfarbe) trennt einen Einleger vom Foto darunter. Liegt ein Rahmen auf keinem anderen,
+  // wirkt er nicht: Sonst deckte er neben einem Nachbarn dessen Foto ab und der Abstand wirkte größer als eingestellt.
+  for (const r of out) {
+    r.ownBorder = r.border;
+    if (r.border > 0 && !out.some(o => { const x = o !== r && intersect(o, r); return x && x.w * x.h > 1; })) r.border = 0;
+  }
   return out.sort((a, b) => a.z - b.z);
 }
 const rectOf = (p, key) => slotRects(p).find(r => r.i === key);

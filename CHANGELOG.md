@@ -4,25 +4,12 @@ All notable changes to Lichtjahr. Versions follow [Semantic Versioning](https://
 
 ## [Unreleased]
 
-### Calendar grid
-- School holidays can be just underlined: the new option "Name the school holidays" turns their names below the grid
-  off. Projects without the setting keep following "Show holiday names".
-- Birthdays "With names" can do without the dot at the day number ("Also a dot at the day number").
-- "Show holiday names" now only switches public holiday names. Birthday names follow the birthday setting alone;
-  before, they disappeared when holiday names were off.
-
 ### Design
 - Frames have handles in the middle of each edge, to make them wider or taller in just one direction (neighbors
   move along, as with the corners).
 - Resizing treats the dragged edge as a dividing line: frames on both sides of it move along, also around a corner
   (a tall frame on the left, two stacked on the right). Before, a neighbor could grow over a third frame. Alt still
   resizes just the one frame.
-
-### Fixed
-- Selecting a photo no longer shrinks the page slightly on the desktop: the bar below the page now keeps the room it
-  needs for a selected frame, so the page stays the same size. Only "Improve photo" with its sliders takes more.
-
-### Design
 - Gap between photos and inset border now also reach freely placed frames (moved, split, set by numbers or grown
   into a gap): after a change, Lichtjahr asks how far it should go – also frames with the previous value (the
   default), all gaps between frames, or template frames only. Each gap keeps its middle, so both neighbors move
@@ -30,9 +17,20 @@ All notable changes to Lichtjahr. Versions follow [Semantic Versioning](https://
 - Photos fill their frame again by default ("Always fill the frame" is ticked); untick it to zoom out freely. Photos
   placed with 1.5 or 1.6 that fill their frame get the tick back once; photos deliberately zoomed out stay as they are.
 
+### Calendar grid
+- School holidays can be just underlined: the new option "Name the school holidays" turns their names below the grid
+  off. Projects without the setting keep following "Show holiday names".
+- Birthdays "With names" can do without the dot at the day number ("Also a dot at the day number").
+- "Show holiday names" now only switches public holiday names. Birthday names follow the birthday setting alone;
+  before, they disappeared when holiday names were off.
+
 ### Photo index
 - Adjustable margin to the page edge, for both kinds of index (photos and texts, free text). The top margin never
   goes into the binding holes; the panel says so when it keeps more space there.
+
+### Fixed
+- Selecting a photo no longer shrinks the page slightly on the desktop: the bar below the page now keeps the room it
+  needs for a selected frame, so the page stays the same size. Only "Improve photo" with its sliders takes more.
 
 ## [1.6.0] – 2026-12-05
 

@@ -165,6 +165,33 @@ def test_server_lock_423_is_retried_then_explained(monkeypatch):
         stuck.replace(".lichtjahr/lock.json", b"{}", if_match='"e0"')
 
 
+def test_reads_retry_once_when_the_connection_drops(monkeypatch):
+    """Kappt der Server (oder ein Proxy davor) die Verbindung, wird eine lesende Anfrage einmal wiederholt,
+    eine schreibende nie: Ob sie angekommen ist, weiß man nicht."""
+    import httpx
+    monkeypatch.setattr(time, "sleep", lambda s: None)
+    calls = []
+
+    def handler(request):
+        calls.append(request.method)
+        if len(calls) == 1:
+            raise httpx.ReadError("connection reset", request=request)
+        return httpx.Response(207, content=b'<?xml version="1.0"?><d:multistatus xmlns:d="DAV:"/>')
+    s = WebDavStorage("https://cloud.example.org/remote.php/dav/files/anna/K", USER, PASSWORD, transport=httpx.MockTransport(handler))
+    s.check()
+    assert calls == ["PROPFIND", "PROPFIND"]
+
+    calls.clear()
+
+    def reset_put(request):
+        calls.append(request.method)
+        raise httpx.ReadError("connection reset", request=request)
+    w = WebDavStorage("https://cloud.example.org/remote.php/dav/files/anna/K", USER, PASSWORD, transport=httpx.MockTransport(reset_put))
+    with pytest.raises(StorageError):
+        w.create_exclusive("a.json", b"1")
+    assert calls == ["PUT"]
+
+
 def test_lock_age_comes_from_the_server_clock(store):
     """Über WebDAV misst die Sperre das Alter mit der Uhr des Servers (Last-Modified gegen Date)."""
     import json as _json

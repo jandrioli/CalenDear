@@ -4,6 +4,14 @@ All notable changes to Lichtjahr. Versions follow [Semantic Versioning](https://
 
 ## [Unreleased]
 
+### Design
+- Gap between photos and inset border now also reach freely placed frames (moved, split, set by numbers or grown
+  into a gap): after a change, Lichtjahr asks how far it should go – also frames with the previous value (the
+  default), all gaps between frames, or template frames only. Each gap keeps its middle, so both neighbors move
+  evenly. Works for the global gap, a page's own gap and the inset border.
+- Photos fill their frame again by default ("Always fill the frame" is ticked); untick it to zoom out freely. Photos
+  placed with 1.5 or 1.6 that fill their frame get the tick back once; photos deliberately zoomed out stay as they are.
+
 ## [1.6.0] – 2026-12-05
 
 Rearrange the year and keep the overview: move or swap months, view photos large and sort them, roll page variants

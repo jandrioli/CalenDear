@@ -262,7 +262,17 @@ function pageShort(key) {
 }
 // Ein Rahmen: Foto mit Ausschnitt (zoom, cx/cy = Bildpunkt in der Rahmenmitte, rot = Bilddrehung, fit).
 // Optional: box (eigene Lage in mm, dann gilt die Vorlage nicht mehr), z (Ebene), border (Rand in mm), hidden.
-function newSlot() { return { photo: null, zoom: 1, cx: .5, cy: .5, rot: 0, fit: 'cover', lock: false }; }
+function newSlot() { return { photo: null, zoom: 1, cx: .5, cy: .5, rot: 0, fit: 'cover', lock: true }; }
+/* Fotos füllen ihren Rahmen standardmäßig (Häkchen „Rahmen immer ganz füllen“). In 1.5/1.6 war freies Zoomen
+   Standard; Fotos aus dieser Zeit, die ihren Rahmen ohnehin füllen sollen (Zoom ab 100 %), bekommen das Häkchen
+   einmalig zurück. Bewusst kleiner gezoomte Fotos und „Ganz zeigen“ bleiben, wie sie sind. */
+function migrateFill() {
+  if (S.doc.fillLocked) return;
+  const fix = (s) => { if (s && s.lock === false && (s.zoom || 1) >= 1 && s.fit !== 'contain') s.lock = true; };
+  for (const p of Object.values(S.pages)) for (const s of [...(p.slots || []), ...(p.extra || [])]) fix(s);
+  for (const m of Object.values(S.doc.crops || {})) fix(m);
+  S.doc.fillLocked = true;
+}
 // Vorlagenrahmen haben Zahlen als Schlüssel, zusätzliche Rahmen eine feste ID
 const keyOf = (v) => /^\d+$/.test(String(v)) ? +v : String(v);
 function slotOf(p, key) { return typeof key === 'number' ? p.slots[key] : (p.extra || []).find(s => s.id === key); }

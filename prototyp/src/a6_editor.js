@@ -37,7 +37,7 @@ function setCrop(i) {
   if (ui.crop != null) { ui.sel = i; ui.selBlock = null; }
   renderEditor(); renderFrameBar();
 }
-const fitReset = { zoom: 1, cx: .5, cy: .5, rot: 0, fit: 'cover', lock: false };
+const fitReset = { zoom: 1, cx: .5, cy: .5, rot: 0, fit: 'cover', lock: true };
 /* Ausschnitt je Foto merken (S.doc.crops): Verlässt ein Foto einen Rahmen (ersetzen, tauschen, entfernen), bleibt
    sein Ausschnitt gespeichert; kommt es wieder in einen Rahmen, gilt er wieder. Drehung und Füllen/Ganz zeigen
    immer, Zoom und Lage nur bei ähnlichem Seitenverhältnis des Rahmens – sonst passt die Mitte (oder die Gesichter)

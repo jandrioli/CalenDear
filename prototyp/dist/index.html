@@ -1573,8 +1573,8 @@ Object.assign(EN, {
   'Die Vorlage ist der Ausgangspunkt. Danach lassen sich Rahmen frei verschieben, skalieren, überlagern, duplizieren und löschen; ein gelöschter Rahmen hinterlässt keine Lücke, die Nachbarn wachsen hinein. Beim Wechsel bleiben die Fotos in ihrer Reihenfolge.': 'The template is the starting point. Afterwards, frames can be freely moved, resized, overlapped, duplicated and deleted; a deleted frame leaves no gap, its neighbours grow into the space. When you switch layouts, the photos keep their order.',
   'Rahmen hinzufügen': 'Add frame',
   'Rahmen wie Vorlage': 'Reset frames to template',
-  '{n} Rahmen sind von Hand verändert. Abstand und Außenrand ändern sie nicht mehr.': '{n} frames were changed by hand. Gap and outer margin no longer affect them.',
-  '{n} Rahmen ist von Hand verändert. Abstand und Außenrand ändern ihn nicht mehr.': '{n} frame was changed by hand. Gap and outer margin no longer affect it.',
+  '{n} Rahmen sind von Hand verändert. Ändert ihr den Abstand, fragt Lichtjahr, ob sie mitgehen sollen; den Außenrand übernehmen sie nicht.': '{n} frames have been changed by hand. If you change the gap, Lichtjahr asks whether they should follow; they do not take on the outer margin.',
+  '{n} Rahmen ist von Hand verändert. Ändert ihr den Abstand, fragt Lichtjahr, ob er mitgehen soll; den Außenrand übernimmt er nicht.': '{n} frame has been changed by hand. If you change the gap, Lichtjahr asks whether it should follow; it does not take on the outer margin.',
   'Abstand zwischen Bildern (alle Seiten)': 'Gap between photos (all pages)',
   'Eigener Abstand nur für diese Seite': 'Custom gap for this page only',
   'Abstand auf dieser Seite': 'Gap on this page',
@@ -1960,6 +1960,17 @@ Object.assign(EN, {
   'Das Register hat jetzt 1 Seite. Mit einer festen Seitenzahl passt Lichtjahr Miniaturen, Schrift und Abstände so an, dass das Register sie genau füllt.': 'The index now has 1 page. With a fixed number of pages, Lichtjahr adjusts thumbnails, text and spacing so the index fills exactly that.',
   'Das Register hat jetzt {n} Seiten. Mit einer festen Seitenzahl passt Lichtjahr Miniaturen, Schrift und Abstände so an, dass das Register sie genau füllt.': 'The index now has {n} pages. With a fixed number of pages, Lichtjahr adjusts thumbnails, text and spacing so the index fills exactly that.',
   '{page} (wird mitgedruckt)': '{page} (printed too)',
+  // Abstand für frei gesetzte Rahmen
+  'Auch Rahmen mit bisherigem Abstand ({old} mm)': 'Also frames with the previous gap ({old} mm)',
+  'Auch Einleger mit bisherigem Rand ({old} mm)': 'Also insets with the previous border ({old} mm)',
+  'Alle Abstände zwischen Rahmen': 'All gaps between frames',
+  'Alle Einleger': 'All insets',
+  'Nur Vorlagenrahmen': 'Template frames only',
+  'Nur Einleger ohne eigenen Rand': 'Only insets without their own border',
+  'Abstand {old} → {new} mm': 'Gap {old} → {new} mm',
+  'Rand {old} → {new} mm': 'Border {old} → {new} mm',
+  'Frei gesetzte Rahmen (verschoben, geteilt, per Zahl gesetzt) folgen dem Abstand nicht von selbst: {same} von {all} Rahmen haben den bisherigen Abstand. Wie weit soll die Änderung gehen?': 'Freely placed frames (moved, split, set by numbers) do not follow the gap by themselves: {same} of {all} frames have the previous gap. How far should the change go?',
+  '{same} von {all} Einlegern haben einen eigenen Rand mit dem bisherigen Wert. Wie weit soll die Änderung gehen?': '{same} of {all} insets have their own border with the previous value. How far should the change go?',
 });
 /* ---------- CMYK-JPEG-Encoder (Baseline, 4 Kanäle, ohne Unterabtastung) ---------- */
 const JPEG = (() => {
@@ -2439,7 +2450,17 @@ function pageShort(key) {
 }
 // Ein Rahmen: Foto mit Ausschnitt (zoom, cx/cy = Bildpunkt in der Rahmenmitte, rot = Bilddrehung, fit).
 // Optional: box (eigene Lage in mm, dann gilt die Vorlage nicht mehr), z (Ebene), border (Rand in mm), hidden.
-function newSlot() { return { photo: null, zoom: 1, cx: .5, cy: .5, rot: 0, fit: 'cover', lock: false }; }
+function newSlot() { return { photo: null, zoom: 1, cx: .5, cy: .5, rot: 0, fit: 'cover', lock: true }; }
+/* Fotos füllen ihren Rahmen standardmäßig (Häkchen „Rahmen immer ganz füllen“). In 1.5/1.6 war freies Zoomen
+   Standard; Fotos aus dieser Zeit, die ihren Rahmen ohnehin füllen sollen (Zoom ab 100 %), bekommen das Häkchen
+   einmalig zurück. Bewusst kleiner gezoomte Fotos und „Ganz zeigen“ bleiben, wie sie sind. */
+function migrateFill() {
+  if (S.doc.fillLocked) return;
+  const fix = (s) => { if (s && s.lock === false && (s.zoom || 1) >= 1 && s.fit !== 'contain') s.lock = true; };
+  for (const p of Object.values(S.pages)) for (const s of [...(p.slots || []), ...(p.extra || [])]) fix(s);
+  for (const m of Object.values(S.doc.crops || {})) fix(m);
+  S.doc.fillLocked = true;
+}
 // Vorlagenrahmen haben Zahlen als Schlüssel, zusätzliche Rahmen eine feste ID
 const keyOf = (v) => /^\d+$/.test(String(v)) ? +v : String(v);
 function slotOf(p, key) { return typeof key === 'number' ? p.slots[key] : (p.extra || []).find(s => s.id === key); }
@@ -4097,7 +4118,7 @@ function panelLayout(p) {
     <div class="row"><button class="btn" data-act="addframe">${_t('Rahmen hinzufügen')}</button>${changed || (p.extra || []).length ? `<button class="btn" data-act="resetframes">${_t('Rahmen wie Vorlage')}</button>` : ''}</div>
     <div class="field"><div class="row"><button class="btn" data-act="savelayout">${_t('Als eigenes Layout speichern')}</button></div>
       <p class="hint">${_t('Eigenes Layout: Rahmen hier auf der Seite anordnen – teilen, verschieben, Größe ändern, löschen – und speichern. Es steht dann auf allen Seiten zur Auswahl.')}</p></div>
-    ${changed ? `<p class="hint">${_t(changed > 1 ? '{n} Rahmen sind von Hand verändert. Abstand und Außenrand ändern sie nicht mehr.' : '{n} Rahmen ist von Hand verändert. Abstand und Außenrand ändern ihn nicht mehr.', { n: changed })}</p>` : ''}
+    ${changed ? `<p class="hint">${_t(changed > 1 ? '{n} Rahmen sind von Hand verändert. Ändert ihr den Abstand, fragt Lichtjahr, ob sie mitgehen sollen; den Außenrand übernehmen sie nicht.' : '{n} Rahmen ist von Hand verändert. Ändert ihr den Abstand, fragt Lichtjahr, ob er mitgehen soll; den Außenrand übernimmt er nicht.', { n: changed })}</p>` : ''}
     ${range('gp2', 'doc.gap', S.doc.gap, 0, 10, .1, ' mm', _t('Abstand zwischen Bildern (alle Seiten)'))}
     <label class="check"><input type="checkbox" id="pgo" data-act="pagegapon" ${p.gap != null ? 'checked' : ''}><span>${_t('Eigener Abstand nur für diese Seite')}</span></label>
     ${p.gap != null ? `<div class="field"><label for="pg">${_t('Abstand auf dieser Seite')}</label><div class="range"><input type="range" id="pg" min="0" max="10" step="0.1" value="${p.gap}" data-act-input="pagegap">${numIn(p.gap, 'mm', _t('Abstand auf dieser Seite'))}</div></div>` : ''}
@@ -4386,12 +4407,90 @@ function refresh(scope = 'page') {
     const pv = $('.prev-svg'); if (pv) pv.innerHTML = svgPage(curPage(), { mode: 'proof', showBind: true });
   }
 }
+/* ---------- Abstand und Rand auch für frei gesetzte Rahmen ----------
+   Vorlagenrahmen folgen dem Abstand von selbst; Rahmen mit eigener Lage (verschoben, geteilt, per Zahl gesetzt,
+   nachgewachsen) nicht. Nach einer Änderung fragt die App, wie weit sie gehen soll:
+   'same' – nur Lücken, die genau den bisherigen Abstand hatten (die übrigen sind wohl bewusst anders),
+   'all'  – alle Lücken zwischen benachbarten Rahmen (bis 15 mm), 'none' – nur Vorlagenrahmen.
+   Je Lücke wird die Mitte gehalten und beide Kanten so gesetzt, dass genau der neue Abstand entsteht. */
+function gapFixes(pages, oldGap, newGap, mode) {
+  const out = [], saved = S.doc.gap;
+  for (const p of pages) {
+    const own = p.gap; if (own != null && pages.length > 1) continue;      // Seiten mit eigenem Abstand: der gilt
+    S.doc.gap = oldGap; if (own != null) p.gap = oldGap;
+    const rs = slotRects(p).filter(isTile);
+    S.doc.gap = saved; if (own != null) p.gap = own;
+    for (const A of rs) {
+      const sl = slotOf(p, A.i); if (!sl || !sl.box) continue;              // Vorlagenrahmen rechnen sich selbst
+      const box = { ...sl.box }; let n = 0;
+      for (const B of rs) {
+        if (B === A) continue;
+        const oy = Math.min(A.y + A.h, B.y + B.h) - Math.max(A.y, B.y), ox = Math.min(A.x + A.w, B.x + B.w) - Math.max(A.x, B.x);
+        const fits = (g) => g > -.01 && (mode === 'all' ? g < 15 : Math.abs(g - oldGap) < .6);
+        if (oy > 1) {
+          const gr = B.x - (A.x + A.w), gl = A.x - (B.x + B.w);
+          if (fits(gr)) { const mid = A.x + A.w + gr / 2; box.w = mid - newGap / 2 - box.x; n++; }
+          if (fits(gl)) { const mid = A.x - gl / 2, right = box.x + box.w; box.x = mid + newGap / 2; box.w = right - box.x; n++; }
+        }
+        if (ox > 1) {
+          const gd = B.y - (A.y + A.h), gu = A.y - (B.y + B.h);
+          if (fits(gd)) { const mid = A.y + A.h + gd / 2; box.h = mid - newGap / 2 - box.y; n++; }
+          if (fits(gu)) { const mid = A.y - gu / 2, bottom = box.y + box.h; box.y = mid + newGap / 2; box.h = bottom - box.y; n++; }
+        }
+      }
+      if (n && box.w >= 8 && box.h >= 8) out.push({ p, key: A.i, box, n });
+    }
+  }
+  return out;
+}
+// Rand der Einleger: eigene Werte (etwa aus „Duplizieren“) gleich dem bisherigen ('same') oder alle ('all')
+function borderFixes(pages, oldB, mode) {
+  const out = [];
+  for (const p of pages) for (const r of slotRects(p)) {
+    const sl = slotOf(p, r.i); if (!sl || sl.border == null || isTile(r)) continue;
+    if (mode === 'all' || Math.abs(sl.border - oldB) < .05) out.push({ sl });
+  }
+  return out;
+}
+async function askSpreadScope(kind, oldV, newV, pages) {
+  const count = (mode) => kind === 'gap' ? gapFixes(pages, oldV, newV, mode).length : borderFixes(pages, oldV, mode).length;
+  const same = count('same'), all = count('all');
+  if (!all) return 'none';
+  const v = { old: fmt1(oldV), new: fmt1(newV) };
+  const buttons = [{ label: kind === 'gap' ? _t('Auch Rahmen mit bisherigem Abstand ({old} mm)', v) : _t('Auch Einleger mit bisherigem Rand ({old} mm)', v), value: 'same', primary: true }];
+  if (all > same) buttons.push({ label: kind === 'gap' ? _t('Alle Abstände zwischen Rahmen') : _t('Alle Einleger'), value: 'all' });
+  buttons.push({ label: kind === 'gap' ? _t('Nur Vorlagenrahmen') : _t('Nur Einleger ohne eigenen Rand'), value: 'none' });
+  if (!same) buttons.shift();
+  return ask({ title: kind === 'gap' ? _t('Abstand {old} → {new} mm', v) : _t('Rand {old} → {new} mm', v),
+    text: kind === 'gap' ? _t('Frei gesetzte Rahmen (verschoben, geteilt, per Zahl gesetzt) folgen dem Abstand nicht von selbst: {same} von {all} Rahmen haben den bisherigen Abstand. Wie weit soll die Änderung gehen?', { same, all })
+      : _t('{same} von {all} Einlegern haben einen eigenen Rand mit dem bisherigen Wert. Wie weit soll die Änderung gehen?', { same, all }),
+    buttons });
+}
+async function spreadChange(kind, oldV, newV, pages) {
+  if (oldV == null || Math.abs(oldV - newV) < .01) return;
+  const mode = await askSpreadScope(kind, oldV, newV, pages);
+  if (mode !== 'none') {
+    if (kind === 'gap') for (const f of gapFixes(pages, oldV, newV, mode)) setBox(f.p, f.key, f.box);
+    else for (const f of borderFixes(pages, oldV, mode)) f.sl.border = newV;
+  }
+  commit(); renderAll();
+}
 function onBind(el, final) {
   const path = el.dataset.bind;
   let v = el.type === 'checkbox' ? el.checked : el.type === 'range' || el.type === 'number' || /dpi|quality/.test(path) ? parseFloat(el.value) : el.value;
   if (typeof v === 'number' && isNaN(v)) return;
   if (path === 'doc.w' || path === 'doc.h') { if (!final) return; v = clamp(v, 100, 600); scaleBoxes(path === 'doc.w' ? v / S.doc.w : 1, path === 'doc.h' ? v / S.doc.h : 1); }
   if (path === 'doc.year') { if (!final) return; v = clamp(Math.round(v), 2000, 2100); const cv = S.pages.cover; if (cv && cv.title && cv.title.sub === String(S.doc.year)) cv.title.sub = String(v); }
+  // Abstand und Einleger-Rand: Ausgangswert merken, beim Loslassen fragen, wie weit die Änderung greifen soll
+  if (path === 'doc.gap' || path === 'doc.ovBorder') {
+    (onBind._from ||= {})[path] ??= S.doc[path.slice(4)];
+    if (final) {
+      const from = onBind._from[path]; delete onBind._from[path];
+      setPath(path, v); showVal(el, fmt1(v) + ' mm');
+      spreadChange(path === 'doc.gap' ? 'gap' : 'border', from, v, path === 'doc.gap' ? Object.values(S.pages).filter(p => p.gap == null) : Object.values(S.pages));
+      return;
+    }
+  }
   setPath(path, v);
   if (path === 'doc.region') { try { localStorage.setItem('kw-region', v); } catch (e) { /* egal */ } }
   const out = el.parentElement.querySelector('output');
@@ -4480,6 +4579,7 @@ document.addEventListener('input', (e) => {
     renderEditor(); clearTimeout(onBind._s); onBind._s = setTimeout(() => { commit(); updateThumb(); }, 400);
   }
   if (act === 'pagegap') {
+    onBind._pg0 ??= curPage().gap;
     curPage().gap = parseFloat(el.value);
     showVal(el, fmt1(curPage().gap) + ' mm');
     renderEditor(); clearTimeout(onBind._g); onBind._g = setTimeout(() => { commit(); updateThumb(); }, 400);
@@ -4499,6 +4599,7 @@ document.addEventListener('change', (e) => {
   const el = e.target;
   if (el.classList.contains('num-in')) { numInChange(el); return; }
   if (el.dataset.geo) { geoChange(el); return; }
+  if (el.dataset.actInput === 'pagegap') { const from = onBind._pg0; onBind._pg0 = null; clearTimeout(onBind._g); spreadChange('gap', from, curPage().gap, [curPage()]); return; }
   if (el.dataset.bind) { onBind(el, true); return; }
   const act = el.dataset.actChange;
   if (act === 'pool') { ui.pool = el.value; renderPanel(); }
@@ -4875,7 +4976,7 @@ function autoFill(key, used = null) {
     if (!cand.length) break;
     cand.sort((a, b) => score(b, r) - score(a, r));
     const ph = cand.shift(); used.add(ph.id);
-    Object.assign(slotOf(p, r.i), { photo: ph.id, zoom: 1, cx: .5, cy: .5, rot: 0, fit: 'cover' }); n++;
+    Object.assign(slotOf(p, r.i), { photo: ph.id, zoom: 1, cx: .5, cy: .5, rot: 0, fit: 'cover', lock: true }); n++;
     if (!recallCrop(p, r.i)) applyFaces(p, r.i);                    // gemerkter Ausschnitt, sonst Gesichter im Ausschnitt halten
   }
   return n;
@@ -5034,7 +5135,7 @@ async function dicePage() {
   for (const r of rects) {
     rest.sort((a, b) => Math.abs(Math.log(a.w / a.h * r.h / r.w)) - Math.abs(Math.log(b.w / b.h * r.h / r.w)));
     const ph = rest.shift(); if (!ph) break;
-    Object.assign(slotOf(p, r.i), { photo: ph.id, zoom: 1, cx: .5, cy: .5, rot: 0, fit: 'cover', lock: false });
+    Object.assign(slotOf(p, r.i), { photo: ph.id, zoom: 1, cx: .5, cy: .5, rot: 0, fit: 'cover', lock: true });
     if (!recallCrop(p, r.i)) applyFaces(p, r.i);
   }
   // Monatszugehörigkeit: Fotos aus anderen Monaten gehören jetzt hierher, herausgefallene kehren zurück
@@ -5234,7 +5335,7 @@ function setCrop(i) {
   if (ui.crop != null) { ui.sel = i; ui.selBlock = null; }
   renderEditor(); renderFrameBar();
 }
-const fitReset = { zoom: 1, cx: .5, cy: .5, rot: 0, fit: 'cover', lock: false };
+const fitReset = { zoom: 1, cx: .5, cy: .5, rot: 0, fit: 'cover', lock: true };
 /* Ausschnitt je Foto merken (S.doc.crops): Verlässt ein Foto einen Rahmen (ersetzen, tauschen, entfernen), bleibt
    sein Ausschnitt gespeichert; kommt es wieder in einen Rahmen, gilt er wieder. Drehung und Füllen/Ganz zeigen
    immer, Zoom und Lage nur bei ähnlichem Seitenverhältnis des Rahmens – sonst passt die Mitte (oder die Gesichter)
@@ -6057,6 +6158,7 @@ async function loadSaved() {
   try {
     const o = JSON.parse(json);
     S = { doc: withDefaults(o.doc), pages: o.pages || {}, photos: o.photos || {}, demo: !!o.demo };
+    migrateFill();
     // Älterer Stand: „Rückseiten mit Fotos“ entspricht beidseitig mit freien Rückseiten
     if (o.doc && o.doc.backs && o.doc.duplex == null) { S.doc.duplex = true; S.doc.viewMode = 'free'; }
     delete S.doc.backs;
@@ -6457,6 +6559,7 @@ function applyManifest(man) {
   const projLang = man.language || (SVC.info && SVC.info.language);
   if (!ed.doc) doc.calLang = LANGS[projLang] ? projLang : LANG;
   S = { doc: withDefaults(ed.doc, doc), pages: ed.pages || {}, photos: {}, demo: false };
+  migrateFill();
   if (ed.doc && !ed.doc.calLang) S.doc.calLang = 'de';
   for (const a of man.assets) { gotAsset(a); if (!a.excluded && usable(a)) S.photos[a.id] = photoFromAsset(a); }
   for (const p of Object.values(S.pages)) for (const s of [...(p.slots || []), ...(p.extra || [])]) if (s.photo && !S.photos[s.photo]) s.photo = null;
@@ -6619,7 +6722,7 @@ async function offerDraft(man) {
     text: _t('Vom {when} gibt es einen Stand, der nicht mehr ins Projekt gespeichert werden konnte (die Bearbeitung lief zwischenzeitlich woanders). Übernehmen ersetzt die aktuelle Gestaltung.', { when }),
     buttons: [{ label: _t('Übernehmen'), value: true, primary: true }, { label: _t('Verwerfen'), value: false }] });
   if (r) {
-    S.doc = withDefaults(d.editor.doc); S.pages = d.editor.pages || {};
+    S.doc = withDefaults(d.editor.doc); S.pages = d.editor.pages || {}; migrateFill();
     if (!(d.editor.doc || {}).calLang) S.doc.calLang = 'de';
     for (const [id, m] of Object.entries(d.assets || {})) if (S.photos[id]) { if ('caption' in m) S.photos[id].caption = m.caption; if ('favorite' in m) S.photos[id].fav = m.favorite; }
     ensurePages(); commit(); renderAll(); toast(_t('Gesicherter Stand übernommen.'), 5000, { label: _t('Rückgängig'), fn: undo });

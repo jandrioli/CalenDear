@@ -519,6 +519,58 @@ document.addEventListener('pointerup', (e) => {
   if (p && e.target.closest('.thumb[data-photo]') === p.el) photoTap(p.id, e);
 });
 document.addEventListener('pointercancel', () => { clearTimeout(drag.lp); if (drag.active) { drag.ghost.remove(); drag.ghost = null; drag.active = false; highlightSlot(null); } drag.pend = null; drag.over = null; });
+/* ---------- Monat in der Seitenleiste ziehen: auf einen anderen Monat fallen lassen verschiebt ihn dorthin ----------
+   Maus: einfach ziehen. Finger: lange drücken, dann ziehen (vorher bewegt heißt scrollen). */
+const pgDrag = { pend: null, active: false, ghost: null, over: null, from: null, done: 0 };
+const stripMonth = (k) => { const v = viewOf(k); return v.month != null && v.part !== 'more' ? v.month : null; };
+document.addEventListener('pointerdown', (e) => {
+  const b = e.target.closest('#strip .pg'); if (!b || e.button > 0 || viewOnly()) return;
+  const m = stripMonth(b.dataset.v); if (m == null) return;
+  pgDrag.pend = { x: e.clientX, y: e.clientY, m, el: b, touch: e.pointerType !== 'mouse' };
+  if (pgDrag.pend.touch) { clearTimeout(pgDrag.lp); pgDrag.lp = setTimeout(() => { if (pgDrag.pend) startPgDrag(pgDrag.pend.x, pgDrag.pend.y); }, 420); }
+});
+document.addEventListener('pointermove', (e) => {
+  const p = pgDrag.pend; if (!p) return;
+  if (!pgDrag.active) {
+    if (Math.hypot(e.clientX - p.x, e.clientY - p.y) < 8) return;
+    if (p.touch) { clearTimeout(pgDrag.lp); pgDrag.pend = null; return; }
+    startPgDrag(e.clientX, e.clientY);
+  }
+  movePgDrag(e.clientX, e.clientY);
+});
+document.addEventListener('pointerup', () => endPgDrag(true));
+document.addEventListener('pointercancel', () => endPgDrag(false));
+// Der Klick nach dem Loslassen ist kein Seitenwechsel
+document.addEventListener('click', (e) => { if (Date.now() - pgDrag.done < 400 && e.target.closest('#strip')) { e.stopPropagation(); e.preventDefault(); } }, true);
+function startPgDrag(x, y) {
+  const p = pgDrag.pend; pgDrag.active = true; pgDrag.from = p.m; drag.block = true;
+  const g = document.createElement('div'); g.className = 'ghost pg-ghost';
+  g.innerHTML = `${p.el.querySelector('svg').outerHTML}<span></span>`; document.body.appendChild(g); pgDrag.ghost = g;
+  p.el.classList.add('pg-dragging');
+  if (p.touch && navigator.vibrate) try { navigator.vibrate(12); } catch (err) { /* egal */ }
+  movePgDrag(x, y);
+}
+function movePgDrag(x, y) {
+  const g = pgDrag.ghost; g.style.left = x + 'px'; g.style.top = y + 'px';
+  const hit = document.elementFromPoint(x, y), t = hit && hit.closest('#strip .pg'), m = t ? stripMonth(t.dataset.v) : null;
+  const over = m != null && m !== pgDrag.from ? t : null;
+  if (pgDrag.over !== over) { if (pgDrag.over) pgDrag.over.classList.remove('pg-drop'); if (over) over.classList.add('pg-drop'); pgDrag.over = over; }
+  g.querySelector('span').textContent = over ? `${MONTHS[pgDrag.from]} → ${MONTHS[m]}` : MONTHS[pgDrag.from];
+  // am Rand der Leiste weiterscrollen
+  const s = $('#strip'), r = s.getBoundingClientRect(), wide = s.scrollWidth > s.clientWidth + 1;
+  if (wide) s.scrollLeft += x < r.left + 40 ? -14 : x > r.right - 40 ? 14 : 0;
+  else s.scrollTop += y < r.top + 40 ? -14 : y > r.bottom - 40 ? 14 : 0;
+}
+function endPgDrag(drop) {
+  clearTimeout(pgDrag.lp);
+  const was = pgDrag.active, over = pgDrag.over, from = pgDrag.from, src = pgDrag.pend && pgDrag.pend.el;
+  pgDrag.pend = null;
+  if (!was) return;
+  pgDrag.ghost.remove(); pgDrag.ghost = null; pgDrag.active = false; pgDrag.over = null; drag.block = false; pgDrag.done = Date.now();
+  if (src) src.classList.remove('pg-dragging');
+  if (over) over.classList.remove('pg-drop');
+  if (drop && over) moveMonth(from, stripMonth(over.dataset.v));
+}
 function photoTap(id, e) {
   if (ui.view === 'photos') {
     if (ui.photoSel.has(id)) { ui.photoSel.delete(id); if (ui.photoFocus === id) ui.photoFocus = [...ui.photoSel].pop() || null; }

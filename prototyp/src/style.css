@@ -518,3 +518,10 @@ body.view-only #editor .selframe, body.view-only #editor [data-block], body.view
 .geo-in { width: 62px; font-family: var(--font-mono); font-size: 12.5px; text-align: right; padding: 4px 6px; }
 /* Strg bzw. ⌘ gedrückt: Ziehen legt einen neuen Rahmen an */
 #editor.drawmode, #editor.drawmode * { cursor: crosshair !important; }
+/* Monat in der Seitenleiste ziehen */
+.pg-ghost { width: 84px; height: auto; overflow: visible; border: 0; border-radius: 0; box-shadow: none; display: grid; gap: 4px; justify-items: center; }
+.pg-ghost svg { width: 100%; height: auto; box-shadow: 0 6px 16px rgba(0,0,0,.25); background: #fff; }
+.pg-ghost span { position: static; font-size: 12px; font-weight: 600; background: var(--ink); color: #fff; border-radius: 999px; padding: 2px 8px; white-space: nowrap; }
+.pg.pg-dragging { opacity: .4; }
+.pg.pg-drop { outline: 3px solid var(--accent); outline-offset: 1px; }
+.mm-modes { display: grid; gap: 6px; margin: 4px 0 10px; }

@@ -157,6 +157,14 @@ const confirmDialog = (p, text) => p.evaluate((t) => { const b = [...document.qu
     await A.evaluate(() => { undo(); undo(); });
     assert.deepStrictEqual(A.errors, []);
 
+    step('Monat verschieben: Seiten und Fotos von November in den Juli, Juli bis Oktober rücken nach, Ordner folgen');
+    const novPhoto = await A.evaluate(() => { ui.page = 'm10'; renderAll(); const ph = Object.values(S.photos).find(x => x.month === 10); moveMonth(10, 6); return { id: ph.id, month: S.photos[ph.id].month, page: ui.page }; });
+    assert.deepStrictEqual([novPhoto.month, novPhoto.page], [6, 'm6']);
+    await waitFor(async () => (await manifest()).assets.find(a => a.id === novPhoto.id).path.startsWith('Fotos/07 Juli/'));
+    await A.evaluate(() => undo());
+    await waitFor(async () => (await manifest()).assets.find(a => a.id === novPhoto.id).path.startsWith('Fotos/11 November/'));
+    assert.deepStrictEqual(A.errors, []);
+
     step('Monat wechseln: Datei wandert, Rückgängig holt sie zurück');
     const id = await A.evaluate(() => Object.values(S.photos).find(x => x.month === 0).id);
     const moving = A.evaluate((i) => moveToMonth([i], 5), id);

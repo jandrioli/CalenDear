@@ -4,6 +4,14 @@ All notable changes to Lichtjahr. Versions follow [Semantic Versioning](https://
 
 ## [Unreleased]
 
+### Design
+- Move or swap months: "Move or swap November …" (Layout tab, under Sheet) moves a month to another place, and the
+  months in between shift along (November to July: July to October become August to November), or swaps just the
+  two. Faster still: drag a month onto another one in the page strip (on a phone: long-press, then drag). The whole
+  month moves: design, crops, calendar settings, upper half or motif B, extra motifs and the month's photos, with
+  the local service also into the matching month folders. The calendar grid then shows the days, holidays and
+  birthdays of the new month. Undo brings everything back, files included.
+
 ## [1.5.1] – 2026-11-30
 
 ### Fixed

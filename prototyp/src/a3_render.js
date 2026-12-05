@@ -405,49 +405,90 @@ function birthdayLines() {
       return age > 0 ? _tc('{d}. {month}: {name} (wird {age})', v) : _tc('{d}. {month}: {name}', v);
     });
 }
-// Register in drei Arten (doc.indexMode):
-//   'photos' – je Seite die Fotos mit Bildtext (Nummern und Miniaturen optional)
-//   'pages'  – je Seite ein freier Text (Miniatur optional)
-//   'text'   – frei geschriebene Textseite(n)
-// Alles fließt über so viele Seiten wie nötig, Text wird nicht abgeschnitten.
-const indexMode = () => S.doc.indexMode || 'photos';
+/* Register (doc.indexMode):
+   'photos' – „Bilder und Texte“: je Seite des Kalenders ein Eintrag mit Miniatur, optionalem Text zur Seite und
+              optionalen Bildtexten. Jede Kombination geht: nur Seitentext, nur Bildtexte, nur eines der Bilder, beides.
+              Nummern stehen nur an Fotos mit Bildtext. ('pages' aus älteren Projekten zeigt nur die Seitentexte.)
+   'text'   – frei geschriebene Textseite(n)
+   Alles fließt über so viele Seiten wie nötig, Text wird nicht abgeschnitten. Anordnung (indexOpts): Spalten,
+   Miniatur links oder oben, Größe von Miniatur, Schrift und Abstand – oder „auf n Seiten einpassen“: dann sucht
+   die App die größte Darstellung, die genau darauf passt. Schrift nie unter 6 pt. */
+const indexMode = () => S.doc.indexMode === 'text' ? 'text' : 'photos';
+const IX_MIN_TEXT = 6 * 25.4 / 72;                       // 6 pt in mm: kleiner wird gedruckter Text nicht
+function indexOpts(doc = S.doc) {
+  return {
+    pageText: doc.indexPageText ?? true, photoText: doc.indexPhotoText ?? doc.indexMode !== 'pages',
+    thumbs: doc.indexThumbs !== false, nums: doc.indexNums !== false,
+    cols: +doc.indexCols || 0, pos: doc.indexThumbPos === 'top' ? 'top' : 'side',
+    thumb: doc.indexThumbSize ?? 1, text: doc.indexTextSize ?? 1, gap: doc.indexGap ?? 1, fit: +doc.indexFit || 0,
+  };
+}
 function indexEntries() {
-  const mode = indexMode();
+  const o = indexOpts();
   return baseKeys().filter(k => {
     const p = S.pages[k]; if (!p) return false;
-    const hasPhoto = visibleSlots(p).some(s => s.photo && S.photos[s.photo]);
-    return mode === 'pages' ? hasPhoto || !!(p.caption || '').trim() : hasPhoto;
+    return visibleSlots(p).some(s => s.photo && S.photos[s.photo]) || (o.pageText && !!(p.caption || '').trim());
   });
 }
 function indexLayout() { return indexMode() === 'text' ? textLayout() : entryLayout(); }
+// Das Einpassen rechnet viele Varianten; das Ergebnis bleibt, bis sich Inhalt oder Einstellungen ändern
+const IXL = { sig: null, L: null };
 function entryLayout() {
-  const doc = S.doc, W = doc.w, H = doc.h, f = Math.min(W, H) / 300, mg = 16 * f, mode = indexMode();
-  const thumbs = doc.indexThumbs !== false, nums = mode === 'photos' && doc.indexNums !== false;
-  const cols = W / H > 1.15 ? (thumbs ? 4 : 3) : (thumbs ? 3 : 2), gx = 7 * f, gy = 6 * f;
-  const cellW = (W - 2 * mg - (cols - 1) * gx) / cols, mw = thumbs ? cellW * .45 : 0, mh = mw * H / W, tw = cellW - (thumbs ? mw + 4 * f : 0);
-  const ls = (thumbs ? 2.35 : 2.8) * f, lh = ls * 1.4, labelH = 3.1 * f * .74 + f, ind = nums ? 4 * f : 0;
-  const entries = indexEntries().map(k => {
-    const pg = S.pages[k], caps = []; let num = 0;
-    for (const r of slotRects(pg)) {
-      const sl = slotOf(pg, r.i); if (!sl || !sl.photo || !S.photos[sl.photo]) continue;
-      caps.push([++num, S.photos[sl.photo].caption, r]);
+  const o = indexOpts(), keys = indexEntries();
+  const sig = JSON.stringify([o, S.doc.w, S.doc.h, fontSig(), calLang(), S.doc.indexBirthdays && birthdayLines(), keys.map(k => {
+    const p = S.pages[k]; return [k, p.caption || '', slotRects(p).map(r => { const sl = slotOf(p, r.i); return sl && sl.photo && S.photos[sl.photo] ? [S.photos[sl.photo].caption || '', Math.round(r.x), Math.round(r.y), Math.round(r.w), Math.round(r.h)] : null; })];
+  })]);
+  if (IXL.sig === sig) return IXL.L;
+  let L;
+  if (!o.fit) L = entryLayoutAt(o, keys, 1);
+  else {
+    // größter Maßstab, der auf o.fit Seiten passt (Intervallhalbierung)
+    let lo = .4, hi = 2.2, best = null;
+    for (let i = 0; i < 16; i++) {
+      const k = (lo + hi) / 2, t = entryLayoutAt(o, keys, k);
+      if (t.length <= o.fit) { best = t; lo = k; } else hi = k;
     }
-    let lines;
-    if (mode === 'pages') lines = String(pg.caption || '').split(/\n/).flatMap(par => par.trim() ? wrap(par, 'regular', ls, tw) : []).map(l => [null, l]);
-    else lines = caps.flatMap(([i, cap]) => cap ? wrap(cap, 'regular', ls, tw - ind).map((l, j) => [j === 0 && nums ? i : null, l]) : []);
-    return { k, caps: nums ? caps : [], lines, h: Math.max(mh, labelH + lines.length * lh + f) };
+    L = best || entryLayoutAt(o, keys, .4);
+    L.geom.fitted = !!best;
+  }
+  IXL.sig = sig; IXL.L = L;
+  return L;
+}
+function entryLayoutAt(o, keys, k) {
+  const doc = S.doc, W = doc.w, H = doc.h, f = Math.min(W, H) / 300, mg = 16 * f, thumbs = o.thumbs, top = thumbs && o.pos === 'top';
+  const cols = o.cols || (W / H > 1.15 ? (thumbs ? 4 : 3) : (thumbs ? 3 : 2));
+  const gx = 7 * f * o.gap * Math.min(k, 1.4), gy = 6 * f * o.gap * Math.min(k, 1.4);
+  const cellW = (W - 2 * mg - (cols - 1) * gx) / cols;
+  const mw = !thumbs ? 0 : Math.min(cellW * (top ? .98 : .7), cellW * (top ? .8 : .45) * o.thumb * k), mh = mw * H / W;
+  const tw = top || !thumbs ? cellW : cellW - mw - 4 * f;
+  const ls = Math.max(IX_MIN_TEXT, Math.min(4.5 * f, (thumbs ? 2.35 : 2.8) * f * o.text * Math.min(k, 1.5))), lh = ls * 1.4;
+  const hs = Math.max(IX_MIN_TEXT * 1.1, ls * 1.32), labelH = hs * .74 + f, ind = ls * 1.7;
+  const entries = keys.map(key => {
+    const pg = S.pages[key], caps = [], shots = slotRects(pg).filter(r => { const sl = slotOf(pg, r.i); return sl && sl.photo && S.photos[sl.photo]; });
+    // Nummern nur an Fotos mit Bildtext (und nur, wenn es auf der Seite mehrere Fotos gibt)
+    const numbered = o.nums && o.photoText && shots.length > 1;
+    let num = 0;
+    for (const r of shots) { const cap = o.photoText ? (S.photos[slotOf(pg, r.i).photo].caption || '').trim() : ''; if (cap) caps.push([numbered ? ++num : null, cap, r]); }
+    const pageLines = o.pageText ? String(pg.caption || '').split(/\n/).flatMap(par => par.trim() ? wrap(par, 'regular', ls, tw) : []).map(l => [null, l, 0]) : [];
+    const capLines = caps.flatMap(([n, cap]) => wrap(cap, 'regular', ls, tw - (n != null ? ind : 0)).map((l, j) => [j === 0 ? n : null, l, n != null ? ind : 0]));
+    const lines = pageLines.concat(pageLines.length && capLines.length ? [[null, '', 0, true]] : [], capLines);   // kleiner Abstand zwischen Seiten- und Bildtexten
+    const textH = labelH + lines.reduce((a, l) => a + (l[3] ? lh * .4 : lh), 0) + f;
+    return { k: key, caps: caps.filter(c => c[0] != null), lines, h: top ? mh + 2 * f + textH : Math.max(mh, textH) };
   });
   const bl = birthdayLines();
-  if (bl.length) { const lines = bl.flatMap(l => wrap(l, 'regular', ls, tw)).map(l => [null, l]); entries.push({ k: null, label: _tc('Geburtstage'), caps: [], lines, h: labelH + lines.length * lh + f }); }
-  const pages = []; let cur = [], y = mg + 20 * f;
-  for (let i = 0; i < entries.length; i += cols) {
-    const row = entries.slice(i, i + cols), rh = Math.max(...row.map(e => e.h));
-    if (cur.length && y + rh > H - mg) { pages.push(cur); cur = []; y = mg + 12 * f; }
+  if (bl.length) { const lines = bl.flatMap(l => wrap(l, 'regular', ls, cellW)).map(l => [null, l, 0]); entries.push({ k: null, label: _tc('Geburtstage'), caps: [], lines, h: labelH + lines.length * lh + f }); }
+  // Zeilen auf Seiten verteilen; beim Einpassen gleichmäßig (nicht die erste Seite voll, die letzte fast leer)
+  const rows = []; for (let i = 0; i < entries.length; i += cols) rows.push(entries.slice(i, i + cols));
+  const pages = []; let cur = [], y = mg + 20 * f, onPage = 0;
+  rows.forEach((row, i) => {
+    const rh = Math.max(...row.map(e => e.h)), left = o.fit - pages.length;
+    const share = o.fit && left > 1 ? Math.ceil((rows.length - i + onPage) / left) : Infinity;
+    if (cur.length && (y + rh > H - mg || onPage >= share)) { pages.push(cur); cur = []; y = mg + 12 * f; onPage = 0; }
     row.forEach((e, j) => cur.push({ ...e, x: mg + j * (cellW + gx), y }));
-    y += rh + gy;
-  }
+    y += rh + gy; onPage++;
+  });
   pages.push(cur);
-  pages.geom = { f, mg, mw, mh, ls, lh, ind, thumbs };
+  pages.geom = { f, mg, mw, mh, ls, lh, hs, thumbs, top, scale: k, cols };
   return pages;
 }
 // Freier Text: Absätze durch Leerzeilen, „## “ am Zeilenanfang macht eine Zwischenüberschrift.
@@ -511,7 +552,7 @@ function indexItems(p) {
   // Quellenhinweis zu den Schulferien auf der letzten Registerseite
   if (n === L.length && S.doc.cal.school && hasSchoolData()) items.push(T(mg, doc.h - mg * .55, schoolSourceNote(), 'regular', 2 * f, col));
   if (g.text) { for (const it of list) items.push({ ...it, fill: col }); return items; }
-  const { mw, ls, lh, ind, thumbs } = g;
+  const { mw, mh, ls, lh, hs, thumbs, top } = g;
   for (const e of list) {
     const s = mw / W, mini = thumbs && e.k;
     if (mini) {
@@ -522,9 +563,10 @@ function indexItems(p) {
         items.push(T(bx, by + br * .42, String(num), 'bold', br * 1.15, 'black', 'middle'));
       }
     }
-    const tx = e.x + (mini ? mw + 4 * f : 0); let y = e.y + 3.1 * f * .74;
-    items.push(T(tx, y, e.label || pageLabelCal(e.k), 'bold', 3.1 * f, col)); y += f;
-    for (const [num, l] of e.lines) {
+    const tx = e.x + (mini && !top ? mw + 4 * f : 0); let y = e.y + (mini && top ? mh + 2 * f : 0) + hs * .74;
+    items.push(T(tx, y, e.label || pageLabelCal(e.k), 'bold', hs, col)); y += f;
+    for (const [num, l, ind, spacer] of e.lines) {
+      if (spacer) { y += lh * .4; continue; }
       y += lh;
       if (num != null) items.push(T(tx, y, String(num), 'bold', ls, col));
       items.push(T(tx + ind, y, l, 'regular', ls, col));

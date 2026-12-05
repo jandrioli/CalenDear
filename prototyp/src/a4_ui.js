@@ -525,27 +525,36 @@ function panelTitle(p) {
 }
 function panelIndex() {
   const d = S.doc, mode = indexMode();
-  let body = '';
-  if (mode === 'photos') {
-    const rows = [];
-    for (const k of baseKeys()) {
-      const ps = visibleSlots(S.pages[k]).map(s => s.photo && S.photos[s.photo]).filter(Boolean);
-      if (!ps.length) continue;
-      rows.push(`<div class="cap-month">${esc(pageLabel(k))}</div>` + ps.map((ph, i) => `<div class="caprow"><img src="${RT.thumb[ph.id]}" alt=""><input type="text" id="cap-${ph.id}" aria-label="${_t('Bildtext {n}', { n: i + 1 })}" data-photo-cap="${ph.id}" value="${esc(ph.caption)}" placeholder="${_t('{n}. Bildtext', { n: i + 1 })}"></div>`).join(''));
-    }
-    body = `<div class="caplist">${rows.join('') || `<p class="empty-note">${_t('Noch keine Fotos auf den Seiten.')}</p>`}</div>`;
-  } else if (mode === 'pages') {
-    body = `<div class="caplist">${baseKeys().map(k => `<div class="field"><label for="pc-${k}">${esc(pageLabel(k))}</label><textarea id="pc-${k}" rows="2" data-page-cap="${k}" placeholder="${_t('Was auf dieser Seite zu sehen ist')}">${esc(S.pages[k].caption || '')}</textarea></div>`).join('')}</div>
-      <p class="hint">${_t('Seiten ohne Foto und ohne Text erscheinen nicht im Register.')}</p>`;
-  } else {
-    body = `<div class="field"><label for="ixtx">${_t('Text')}</label><textarea id="ixtx" rows="16" data-bind="doc.indexText" placeholder="${_t('Hier frei schreiben.&#10;&#10;Eine Leerzeile beginnt einen neuen Absatz.&#10;## am Zeilenanfang macht eine Zwischenüberschrift.')}">${esc(d.indexText || '')}</textarea></div>
+  const head = `<div class="field"><span class="lbl">${_t('Art des Registers')}</span>${seg([['photos', _t('Bilder und Texte')], ['text', _t('Freier Text')]], mode, 'ixmode')}</div>
+    <div class="field"><label for="ixt">${_t('Überschrift')}</label><input type="text" id="ixt" data-bind="doc.indexTitle" value="${esc(d.indexTitle)}"></div>`;
+  if (mode === 'text') return head + `<div class="field"><label for="ixtx">${_t('Text')}</label><textarea id="ixtx" rows="16" data-bind="doc.indexText" placeholder="${_t('Hier frei schreiben.&#10;&#10;Eine Leerzeile beginnt einen neuen Absatz.&#10;## am Zeilenanfang macht eine Zwischenüberschrift.')}">${esc(d.indexText || '')}</textarea></div>
       <p class="hint">${_t('Der Text verteilt sich auf Spalten und, wenn nötig, auf weitere Registerseiten.')}</p>`;
-  }
-  return `<div class="field"><span class="lbl">${_t('Art des Registers')}</span>${seg([['photos', _t('Bilder je Seite')], ['pages', _t('Text je Seite')], ['text', _t('Freier Text')]], mode, 'ixmode')}</div>
-    <div class="field"><label for="ixt">${_t('Überschrift')}</label><input type="text" id="ixt" data-bind="doc.indexTitle" value="${esc(d.indexTitle)}"></div>
-    ${mode !== 'text' ? `<div class="row"><label class="check"><input type="checkbox" id="ixth" data-bind="doc.indexThumbs" ${d.indexThumbs !== false ? 'checked' : ''}><span>${_t('Miniaturen der Seiten')}</span></label>
-      ${mode === 'photos' ? `<label class="check"><input type="checkbox" id="ixnu" data-bind="doc.indexNums" ${d.indexNums !== false ? 'checked' : ''}><span>${_t('Nummern')}</span></label>` : ''}</div>` : ''}
-    ${body}`;
+  const o = indexOpts(), L = entryLayout(), g = L.geom, n = L.length;
+  const check = (id, bind, on, label) => `<label class="check"><input type="checkbox" id="${id}" data-bind="${bind}" ${on ? 'checked' : ''}><span>${label}</span></label>`;
+  const fitInfo = !o.fit ? _t(n === 1 ? 'Das Register hat jetzt 1 Seite. Mit einer festen Seitenzahl passt Lichtjahr Miniaturen, Schrift und Abstände so an, dass das Register sie genau füllt.' : 'Das Register hat jetzt {n} Seiten. Mit einer festen Seitenzahl passt Lichtjahr Miniaturen, Schrift und Abstände so an, dass das Register sie genau füllt.', { n })
+    : g.fitted ? _t('Eingepasst: Darstellung {pct} % der Grundgröße, Schrift {pt} pt.', { pct: Math.round(g.scale * 100), pt: fmt1(g.ls * 72 / 25.4) })
+    : _t('Passt nicht auf {fit} Seiten, auch mit 6 pt Schrift nicht. Nötig sind mindestens {n}; weniger Text, mehr Spalten oder Miniaturen oben helfen.', { fit: o.fit, n });
+  // je Seite: Text zur Seite und Bildtexte, beides wahlweise
+  const rows = baseKeys().map(k => {
+    const pg = S.pages[k], ps = visibleSlots(pg).map(sl => sl.photo && S.photos[sl.photo]).filter(Boolean);
+    if (!ps.length && !(pg.caption || '').trim()) return '';
+    return `<div class="cap-month">${esc(pageLabel(k))}</div>
+      ${o.pageText ? `<textarea id="pc-${k}" rows="2" data-page-cap="${k}" aria-label="${esc(_t('Text zur Seite {page}', { page: pageLabel(k) }))}" placeholder="${_t('Text zur Seite (wahlweise)')}">${esc(pg.caption || '')}</textarea>` : ''}
+      ${o.photoText ? ps.map((ph, i) => `<div class="caprow"><img src="${RT.thumb[ph.id]}" alt=""><input type="text" id="cap-${ph.id}" aria-label="${_t('Bildtext {n}', { n: i + 1 })}" data-photo-cap="${ph.id}" value="${esc(ph.caption)}" placeholder="${_t('Bildtext (wahlweise)')}"></div>`).join('') : ''}`;
+  }).join('');
+  return head + `<div class="field"><span class="lbl">${_t('Texte')}</span>
+      <div class="checks-col">${check('ixpt', 'doc.indexPageText', o.pageText, _t('Text zur Seite'))}${check('ixft', 'doc.indexPhotoText', o.photoText, _t('Bildtexte'))}
+      ${o.photoText ? check('ixnu', 'doc.indexNums', o.nums, _t('Nummern an den Fotos mit Bildtext')) : ''}${check('ixth', 'doc.indexThumbs', o.thumbs, _t('Miniaturen der Seiten'))}</div>
+      <p class="hint">${_t('Jede Kombination geht: nur ein Text zur Seite, nur Bildtexte, nur für eines der Bilder oder beides. Leere Felder erscheinen nicht.')}</p></div>
+    <div class="field"><span class="lbl">${_t('Anordnung')}</span>
+      <span class="small muted">${_t('Spalten')}</span>${seg([['0', _t('Auto')], ['1', '1'], ['2', '2'], ['3', '3'], ['4', '4'], ['5', '5']], String(o.cols), 'ixcols')}
+      ${o.thumbs ? `<span class="small muted">${_t('Miniatur')}</span>${seg([['side', _t('Links vom Text')], ['top', _t('Über dem Text')]], o.pos, 'ixpos')}` : ''}</div>
+    ${o.thumbs ? range('ixms', 'doc.indexThumbSize', o.thumb, .4, 2, .05, ' %', _t('Größe der Miniaturen'), 100) : ''}
+    ${range('ixfs', 'doc.indexTextSize', o.text, .7, 1.6, .05, ' %', _t('Schriftgröße'), 100)}
+    ${range('ixgp', 'doc.indexGap', o.gap, 0, 3, .1, ' %', _t('Abstand zwischen den Einträgen'), 100)}
+    <div class="field"><span class="lbl">${_t('Seiten fürs Register')}</span>${seg([['0', _t('Nach Bedarf')], ['1', '1'], ['2', '2'], ['3', '3'], ['4', '4']], String(o.fit), 'ixfit')}
+      <p class="hint ${o.fit && !g.fitted ? 'bad-text' : ''}">${fitInfo}</p></div>
+    <div class="caplist">${rows || `<p class="empty-note">${_t('Noch keine Fotos auf den Seiten.')}</p>`}</div>`;
 }
 /* ----- Druck ----- */
 function checks() {
@@ -582,13 +591,13 @@ function checks() {
   out.push(...peopleChecks());
   out.push(...detailChecks());
   if (d.index) {
-    const mode = indexMode();
+    const mode = indexMode(), o = indexOpts();
     if (mode === 'photos') {
-      const missing = baseKeys().flatMap(k => visibleSlots(S.pages[k])).filter(s => s.photo && S.photos[s.photo] && !S.photos[s.photo].caption).length;
-      if (missing) out.push(['warn', _t('Bildregister: {n} Fotos ohne Bildtext', { n: missing }), 'index']);
-    } else if (mode === 'pages') {
-      const missing = indexEntries().filter(k => !(S.pages[k].caption || '').trim()).length;
-      if (missing) out.push(['warn', _t('Bildregister: {n} Seiten ohne Text', { n: missing }), 'index']);
+      // Seiten ganz ohne Text (weder zur Seite noch zu einem Bild); einzelne Fotos ohne Text sind gewollt möglich
+      const bare = indexEntries().filter(k => !(o.pageText && (S.pages[k].caption || '').trim()) && !(o.photoText && visibleSlots(S.pages[k]).some(sl => sl.photo && S.photos[sl.photo] && (S.photos[sl.photo].caption || '').trim()))).length;
+      if (bare) out.push(['warn', bare === 1 ? _t('Bildregister: 1 Seite ganz ohne Text') : _t('Bildregister: {n} Seiten ganz ohne Text', { n: bare }), 'index']);
+      const L = entryLayout();
+      if (o.fit && !L.geom.fitted) out.push(['warn', _t('Bildregister passt nicht auf {fit} Seiten; es werden {n}.', { fit: o.fit, n: L.length }), 'index']);
     } else if (!(d.indexText || '').trim()) out.push(['warn', _t('Bildregister: noch kein Text'), 'index']);
   }
   // Jedes Foto gehört zu genau einem Monat; Mehrfachnutzung sichtbar machen

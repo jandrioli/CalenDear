@@ -231,6 +231,7 @@ async function loadSaved() {
   try {
     const o = JSON.parse(json);
     S = { doc: withDefaults(o.doc), pages: o.pages || {}, photos: o.photos || {}, demo: !!o.demo };
+    migrateFill();
     // Älterer Stand: „Rückseiten mit Fotos“ entspricht beidseitig mit freien Rückseiten
     if (o.doc && o.doc.backs && o.doc.duplex == null) { S.doc.duplex = true; S.doc.viewMode = 'free'; }
     delete S.doc.backs;

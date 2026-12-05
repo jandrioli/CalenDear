@@ -135,14 +135,16 @@ const confirmDialog = (p, text) => p.evaluate((t) => { const b = [...document.qu
     const free = await A.evaluate(() => {
       ui.page = 'm2'; renderAll(); setCrop(0);
       const p = curPage(), sl = p.slots[0], r = rectOf(p, 0);
+      const filled = sl.lock === true;                                   // Standard: Rahmen immer ganz füllen
+      sl.lock = false;                                                   // Häkchen ab: frei zoomen
       zoomAt(r, S.photos[sl.photo], sl, .5, { x: r.x + r.w / 2, y: r.y + r.h / 2 });
       const warned = checks().some(c => c[2] === 'm2' && /füllt/.test(c[1]));
       sl.lock = true; sl.zoom = 1; const ok = !checks().some(c => c[2] === 'm2' && /füllt/.test(c[1]));
       setCrop(null); ACTIONS.layout({ dataset: { v: 'cols2' } });
       setFrameGeometry(p, 0, 'w', 120); const [a, b] = slotRects(p);
-      return { zoom: sl.zoom, warned, ok, w: Math.round((a.x + a.w) * 10) / 10, gap: Math.round((b.x - a.x - a.w) * 10) / 10 };
+      return { filled, zoom: sl.zoom, warned, ok, w: Math.round((a.x + a.w) * 10) / 10, gap: Math.round((b.x - a.x - a.w) * 10) / 10 };
     });
-    assert.deepStrictEqual(free, { zoom: 1, warned: true, ok: true, w: 120, gap: 3 });
+    assert.deepStrictEqual(free, { filled: true, zoom: 1, warned: true, ok: true, w: 120, gap: 3 });
     await A.evaluate(() => undo());
     assert.deepStrictEqual(A.errors, []);
 

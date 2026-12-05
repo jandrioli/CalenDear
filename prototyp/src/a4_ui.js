@@ -411,7 +411,7 @@ function panelLayout(p) {
     <div class="row"><button class="btn" data-act="addframe">${_t('Rahmen hinzufügen')}</button>${changed || (p.extra || []).length ? `<button class="btn" data-act="resetframes">${_t('Rahmen wie Vorlage')}</button>` : ''}</div>
     <div class="field"><div class="row"><button class="btn" data-act="savelayout">${_t('Als eigenes Layout speichern')}</button></div>
       <p class="hint">${_t('Eigenes Layout: Rahmen hier auf der Seite anordnen – teilen, verschieben, Größe ändern, löschen – und speichern. Es steht dann auf allen Seiten zur Auswahl.')}</p></div>
-    ${changed ? `<p class="hint">${_t(changed > 1 ? '{n} Rahmen sind von Hand verändert. Abstand und Außenrand ändern sie nicht mehr.' : '{n} Rahmen ist von Hand verändert. Abstand und Außenrand ändern ihn nicht mehr.', { n: changed })}</p>` : ''}
+    ${changed ? `<p class="hint">${_t(changed > 1 ? '{n} Rahmen sind von Hand verändert. Ändert ihr den Abstand, fragt Lichtjahr, ob sie mitgehen sollen; den Außenrand übernehmen sie nicht.' : '{n} Rahmen ist von Hand verändert. Ändert ihr den Abstand, fragt Lichtjahr, ob er mitgehen soll; den Außenrand übernimmt er nicht.', { n: changed })}</p>` : ''}
     ${range('gp2', 'doc.gap', S.doc.gap, 0, 10, .1, ' mm', _t('Abstand zwischen Bildern (alle Seiten)'))}
     <label class="check"><input type="checkbox" id="pgo" data-act="pagegapon" ${p.gap != null ? 'checked' : ''}><span>${_t('Eigener Abstand nur für diese Seite')}</span></label>
     ${p.gap != null ? `<div class="field"><label for="pg">${_t('Abstand auf dieser Seite')}</label><div class="range"><input type="range" id="pg" min="0" max="10" step="0.1" value="${p.gap}" data-act-input="pagegap">${numIn(p.gap, 'mm', _t('Abstand auf dieser Seite'))}</div></div>` : ''}

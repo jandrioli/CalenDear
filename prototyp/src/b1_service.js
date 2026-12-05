@@ -164,6 +164,7 @@ function applyManifest(man) {
   const projLang = man.language || (SVC.info && SVC.info.language);
   if (!ed.doc) doc.calLang = LANGS[projLang] ? projLang : LANG;
   S = { doc: withDefaults(ed.doc, doc), pages: ed.pages || {}, photos: {}, demo: false };
+  migrateFill();
   if (ed.doc && !ed.doc.calLang) S.doc.calLang = 'de';
   for (const a of man.assets) { gotAsset(a); if (!a.excluded && usable(a)) S.photos[a.id] = photoFromAsset(a); }
   for (const p of Object.values(S.pages)) for (const s of [...(p.slots || []), ...(p.extra || [])]) if (s.photo && !S.photos[s.photo]) s.photo = null;
@@ -326,7 +327,7 @@ async function offerDraft(man) {
     text: _t('Vom {when} gibt es einen Stand, der nicht mehr ins Projekt gespeichert werden konnte (die Bearbeitung lief zwischenzeitlich woanders). Übernehmen ersetzt die aktuelle Gestaltung.', { when }),
     buttons: [{ label: _t('Übernehmen'), value: true, primary: true }, { label: _t('Verwerfen'), value: false }] });
   if (r) {
-    S.doc = withDefaults(d.editor.doc); S.pages = d.editor.pages || {};
+    S.doc = withDefaults(d.editor.doc); S.pages = d.editor.pages || {}; migrateFill();
     if (!(d.editor.doc || {}).calLang) S.doc.calLang = 'de';
     for (const [id, m] of Object.entries(d.assets || {})) if (S.photos[id]) { if ('caption' in m) S.photos[id].caption = m.caption; if ('favorite' in m) S.photos[id].fav = m.favorite; }
     ensurePages(); commit(); renderAll(); toast(_t('Gesicherter Stand übernommen.'), 5000, { label: _t('Rückgängig'), fn: undo });

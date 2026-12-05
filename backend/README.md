@@ -105,8 +105,8 @@ Calendar-2027/
 ```
 
 Thumbnails are not stored in the project folder but in a cache (together with computed previews, Google Fonts
-and face features); the list of known projects (`projects.json`), WebDAV app passwords (`credentials.json`, readable
-only by you), your own print profiles (`printers/`), rescued drafts, the face recognition model and the address of
+and face features); the list of known projects (`projects.json`), WebDAV app passwords and the Immich API key
+(`credentials.json`, readable only by you), your own print profiles (`printers/`), rescued drafts, the face recognition model and the address of
 the running service (`running.json`) live in a data folder on this computer (`--data-dir` and `--cache-dir` change
 them):
 
@@ -245,6 +245,9 @@ The running service shows the complete description at `http://localhost:8470/api
 | POST | `/api/projects/{id}/faces` | Faces in the given photos (`{ids: [...]}`): boxes as fractions of the photo, cached per checksum; `available: false` without OpenCV |
 | GET / PUT / DELETE | `/api/projects/{id}/draft` | Rescue a draft on this computer (204 if there is none) |
 | GET | `/api/fonts/google` | Directory of Google Fonts with Latin characters (`family`, `category`, `weights`), most popular first |
+| GET, PUT | `/api/immich/connection` | Immich address (`origin`, HTTPS without path) and API key (`key`, write only, stored in `credentials.json`); changing it is refused in token mode |
+| POST | `/api/projects/{id}/immich/albums/{albumId}` | Photo IDs of an Immich album (lock required) |
+| POST | `/api/projects/{id}/immich/assets/{assetId}` | Import an Immich original into the month folder (`{month}`, `null` = month taken; lock required; at most 100 MiB) |
 | GET | `/api/fonts/google/{family}` (`/{cut}.ttf`) | Download and prepare a Google font for the preview (cached): files, missing characters, URLs |
 | GET / POST | `/api/projects/{id}/fonts` | Fonts in the project / add one: form field `google` (family) or files `regular` (+ optional `bold`) |
 | GET | `/api/projects/{id}/fonts/{file}` | A font file from `.lichtjahr/fonts/` |

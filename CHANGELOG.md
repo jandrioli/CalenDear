@@ -4,6 +4,13 @@ All notable changes to Lichtjahr. Versions follow [Semantic Versioning](https://
 
 ## [Unreleased]
 
+### Photos
+- Import from Immich (contributed by @johasjaguar): with the local service, paste an Immich album link under
+  Photos (the photos go into the month they were taken) or a photo link for the selected frame. The connection
+  (HTTPS address and an API key with `album.read`, `asset.read`, `asset.download`) is set up once under Project and
+  kept in `credentials.json` next to the WebDAV credentials; originals are copied into the project, Immich is only
+  read.
+
 ### Photo index
 - Texts in any combination: "Photos and texts" replaces the separate kinds "photos per page" and "text per page".
   Each page can have a text for the page, captions for its photos, or both; a caption for just one of five photos

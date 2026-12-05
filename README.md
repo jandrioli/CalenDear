@@ -137,6 +137,7 @@ the go – with swiping, tapping and pinch-to-zoom.
 ### All features at a glance
 
 - **Project folder:** With the local service, the calendar is a folder containing `Photos/01 January` through `12 December`. Put photos in there whenever and with whatever you like; the app syncs automatically. Changing a photo's month moves the file, saving happens on its own, and the PDF ends up in `Export/`. One window can edit at a time; others can watch. The folder can be on your computer or directly in your [Nextcloud](#in-your-nextcloud).
+- **Photos from Immich:** With the local service, Lichtjahr imports photos from your own [Immich](https://immich.app) server: paste an album link under *Photos → Import Immich album* (the photos go into the month they were taken), or select a frame and paste a photo link with *Place Immich photo*, also straight from the Immich search. Set it up once under *Project → Immich connection* with the HTTPS address and an API key with `album.read`, `asset.read` and `asset.download`; the key stays on your computer with the other credentials. Lichtjahr copies the originals into the project and changes nothing in Immich.
 - **Formats:** 29.7 × 29.7 cm, A3 landscape and portrait, A4 landscape, 30 × 30 cm, 21 × 21 cm or a custom size. You can change the format later; the pages adapt.
 - **Sheets:** 12 months, a cover, a photo index at the end and as many extra sheets as you like. Months can be moved or swapped: drag November onto July in the page strip and July to October move along, with their design, extra motifs and photos (with the service also into the matching month folders).
 - **Single- or double-sided:** Back sides *unfolded* (the back of the previous sheet on top, the month below, one shared calendar grid), as a second picture per month or as free photo pages.
@@ -323,6 +324,7 @@ Nextcloud). Other servers are contacted only in these cases:
   (kept for a week); when you pick a font, it downloads that font. Without the service, the browser loads the
   directory from api.fontsource.org and the chosen font from cdn.jsdelivr.net. Nothing about your calendar is sent.
 - **Who appears how often:** the first use downloads the recognition model (SFace, 10 MB) from GitHub.
+- **Immich:** only if you set it up, the service talks to your own Immich server (album lists and originals).
 - **Online version:** the page is loaded from GitHub Pages; after that, everything stays in your browser.
 
 Everything else is included: the app's fonts (Jost, IBM Plex), holidays and school holidays, the print profiles

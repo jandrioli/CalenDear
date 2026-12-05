@@ -1,11 +1,12 @@
 import json
+import os
 
 import pytest
 from fastapi.testclient import TestClient
 
 from conftest import photo_bytes, put
 from lichtjahr.api import create_app
-from lichtjahr.config import Settings
+from lichtjahr.config import Credentials, Settings
 
 
 def client(tmp_path, token=None):
@@ -153,3 +154,78 @@ def test_languages_messages_and_folder_names(tmp_path):
     assert msg("en-US") == "Unknown project. Please add it via “Open project”."
     assert msg("de") == "Projekt unbekannt. Bitte über „Projekt öffnen“ hinzufügen."
     assert c.post(f"/api/projects/{pid}/scan").json()["detail"] == "Acquire the editing lock before making changes."
+
+
+@pytest.mark.parametrize("timeline", [False, True])
+def test_immich_album_and_original_import(tmp_path, monkeypatch, timeline):
+    import httpx
+    from lichtjahr import immich
+
+    aid = "12345678-1234-4234-8234-123456789abc"
+    album = "12345678-1234-4234-8234-123456789abd"
+    original = photo_bytes()
+    asset = {"id": aid, "type": "IMAGE", "originalFileName": "see.jpg", "localDateTime": "2026-07-12T02:00:00Z"}
+    requests = []
+
+    def reply(request):
+        requests.append(request.url.path)
+        assert request.url.host == "immich.example.org"
+        assert request.headers["x-api-key"] == "test-key"
+        if request.url.path == f"/api/albums/{album}":
+            return httpx.Response(200, json={"assetCount": 2} if timeline else
+                                  {"assets": [asset, {"id": album, "type": "VIDEO"}]})
+        if request.url.path == "/api/timeline/buckets":
+            assert request.url.params["albumId"] == album
+            return httpx.Response(200, json=[{"timeBucket": "2026-01-01", "count": 2}])
+        if request.url.path == "/api/timeline/bucket":
+            assert request.url.params["albumId"] == album
+            assert request.url.params["timeBucket"] == "2026-01-01"
+            return httpx.Response(200, json={"id": [aid, album], "isImage": [True, False]})
+        if request.url.path == f"/api/assets/{aid}":
+            return httpx.Response(200, json=asset)
+        assert request.url.path == f"/api/assets/{aid}/original"
+        return httpx.Response(200, content=original)
+
+    c = client(tmp_path)
+    root = tmp_path / "Kalender"
+    pid = c.post("/api/projects", json={"path": str(root), "calendarYear": 2027, "language": "de"}).json()["id"]
+    base = f"/api/projects/{pid}/immich"
+    assert c.post(f"{base}/albums/{album}").status_code == 423
+    headers = {"X-Lichtjahr-Session": c.post(f"/api/projects/{pid}/lock", json={}).json()["session"]}
+    assert c.post(f"{base}/albums/{album}", headers=headers).status_code == 503
+    monkeypatch.setattr(immich, "client", lambda creds: httpx.Client(
+        base_url="https://immich.example.org", headers={"x-api-key": "test-key"}, transport=httpx.MockTransport(reply)))
+    assert c.post(f"{base}/albums/{album}", headers=headers).json() == {"assets": [aid]}
+    r = c.post(f"{base}/assets/{aid}", json={"month": None}, headers=headers)
+    assert r.status_code == 200 and r.json()["month"] == 6
+    assert (root / "Fotos/07 Juli/see.jpg").read_bytes() == original
+    duplicate = c.post(f"{base}/assets/{aid}", json={"month": 0}, headers=headers).json()
+    assert duplicate["duplicate"] and duplicate["id"] == r.json()["id"]
+    assert requests.count(f"/api/assets/{aid}/original") == 2
+
+
+def test_immich_connection(tmp_path, monkeypatch):
+    from lichtjahr import immich
+
+    c = client(tmp_path)
+    path = "/api/immich/connection"
+    assert c.get(path).json() == {"origin": None, "editable": True}
+    for invalid in ("http://immich.example.org", "https://someone@immich.example.org",
+                    "https://immich.example.org/photos", "https://immich.example.org/?q=1"):
+        assert c.put(path, json={"origin": invalid, "key": "test-key"}).status_code == 400
+    origin = "https://immich.example.org"
+    assert c.put(path, json={"origin": origin + "/", "key": "test-key"}).json() == {"origin": origin}
+    assert c.get(path).json() == {"origin": origin, "editable": True}
+    creds = Credentials(Settings(data_dir=str(tmp_path / "data"), cache_dir=str(tmp_path / "cache")))
+    with immich.client(creds) as http:
+        assert http.base_url.host == "immich.example.org"
+        assert http.headers["x-api-key"] == "test-key"
+        assert not http.follow_redirects
+    assert c.put(path, json={"origin": origin}).status_code == 200
+    assert c.put(path, json={"origin": "https://other.example.org"}).status_code == 400
+    assert c.put(path, json={"origin": origin, "key": "other"}, headers={"Origin": "https://other.example.org"}).status_code == 403
+    assert immich.connection(creds) == (origin, "test-key")
+    if os.name == "posix":                                    # zusammen mit den WebDAV-Zugangsdaten, nur für den Besitzer
+        assert os.stat(creds.path).st_mode & 0o777 == 0o600
+    remote = client(tmp_path / "lan", token="secret")
+    assert remote.put(path, json={"origin": origin, "key": "other"}, headers={"Authorization": "Bearer secret"}).status_code == 403

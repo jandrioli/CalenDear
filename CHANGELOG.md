@@ -4,6 +4,10 @@ All notable changes to Lichtjahr. Versions follow [Semantic Versioning](https://
 
 ## [Unreleased]
 
+### Photo index
+- Adjustable margin to the page edge, for both kinds of index (photos and texts, free text). The top margin never
+  goes into the binding holes; the panel says so when it keeps more space there.
+
 ## [1.6.0] – 2026-12-05
 
 Rearrange the year and keep the overview: move or swap months, view photos large and sort them, roll page variants

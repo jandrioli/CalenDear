@@ -90,7 +90,7 @@ function renderWall() {
   cal.innerHTML = (two ? `<div class="wall-sheet" style="height:${ph}px">${pageSvg(upper)}</div>` : viewModeOf() === 'opened' ? `<div class="wall-sheet ghost" style="height:${ph}px"></div>` : '')
     + `<div class="wall-sheet" id="wallMain" style="height:${ph}px">${pageSvg(main)}</div>`
     + wireSvg(pw, ph, viewModeOf() === 'opened' ? ph : 0);
-  $('#wallLabel').textContent = v.label;
+  { const l = $('#wallLabel'); l.textContent = v.label; l.title = v.label; }       // lange Namen gekürzt, ganz im Tooltip
   $('#wallCount').textContent = ` ${wall.i + 1} / ${views.length}`;
   wall.el.querySelector('[data-wall="prev"]').disabled = wall.i === 0;
   wall.el.querySelector('[data-wall="next"]').disabled = wall.i === views.length - 1;

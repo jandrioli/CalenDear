@@ -31,6 +31,8 @@ All notable changes to Lichtjahr. Versions follow [Semantic Versioning](https://
 ### Fixed
 - Selecting a photo no longer shrinks the page slightly on the desktop: the bar below the page now keeps the room it
   needs for a selected frame, so the page stays the same size. Only "Improve photo" with its sliders takes more.
+- On the wall, the previous/next buttons stay in place: before, they moved with the length of the page name, so a
+  quick series of clicks could miss.
 
 ## [1.6.0] – 2026-12-05
 

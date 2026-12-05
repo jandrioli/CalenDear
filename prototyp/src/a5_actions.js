@@ -105,7 +105,7 @@ function onBind(el, final) {
   if (structural) ensurePages();
   if (final) {
     commit();
-    if (structural || ui.view === 'print' || path === 'doc.year' || path === 'doc.region' || path === 'doc.w' || path === 'doc.h') { renderAll(); return; }
+    if (structural || ui.view === 'print' || ['doc.year', 'doc.region', 'doc.w', 'doc.h', 'doc.cal.school'].includes(path)) { renderAll(); return; }
   }
   if (path.startsWith('doc.')) {
     if (ui.view === 'design') { renderEditor(); renderFrameBar(); if (final) renderStrip(); }

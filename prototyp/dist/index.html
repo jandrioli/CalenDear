@@ -100,6 +100,7 @@ textarea { width: 100%; resize: vertical; line-height: 1.45; }
 input[type=checkbox] { accent-color: var(--accent); width: 16px; height: 16px; }
 .check { display: flex; gap: 10px; align-items: flex-start; }
 .check span { display: grid; }
+.check.sub { margin-left: 26px; }
 .seg { display: inline-flex; border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; flex-wrap: wrap; }
 .seg button { border: 0; background: var(--surface); padding: 7px 12px; border-right: 1px solid var(--line); }
 .seg button:last-child { border-right: 0; }
@@ -1953,6 +1954,9 @@ Object.assign(EN, {
   'Schriftgröße': 'Text size',
   'Abstand zwischen den Einträgen': 'Space between entries',
   'Abstand zum Seitenrand': 'Margin to the page edge',
+  'Ferien beim Namen nennen': 'Name the school holidays',
+  'Sonst sind die Ferientage nur unterstrichen.': 'Otherwise the holiday days are only underlined.',
+  'Zusätzlich Punkt an der Tageszahl': 'Also a dot at the day number',
   'Oben bleiben {mm} mm frei, damit nichts in die Lochung der Bindung rutscht.': 'The top keeps {mm} mm clear so nothing runs into the binding holes.',
   'Seiten fürs Register': 'Pages for the index',
   'Nach Bedarf': 'As needed',
@@ -2995,13 +2999,18 @@ function birthdaysOf(year, m) {
 function monthInfo(year, m, c) {
   const hol = holidays(year, S.doc.region), sch = c.school ? schoolMonth(year, m) : { days: new Map(), ranges: [] };
   const bd = c.bd === 'off' ? new Map() : birthdaysOf(year, m), names = [];
+  // Namenszeile: Feiertage, Geburtstage und Ferien je nach eigener Einstellung
   for (let d = 1; d <= daysIn(year, m); d++) {
-    const h = hol.get(`${m}-${d}`); if (h) names.push(_tc('{d}. {name}', { d, name: _tc(h) }));
+    const h = hol.get(`${m}-${d}`); if (h && c.names) names.push(_tc('{d}. {name}', { d, name: _tc(h) }));
     if (c.bd === 'names' && bd.has(d)) names.push(_tc('{d}. {name}', { d, name: bd.get(d).join(', ') }));
   }
-  if (c.school && sch.ranges.length) names.push(...sch.ranges);
+  if (schoolNamed(c)) names.push(...sch.ranges);
   return { hol, sch, bd, names };
 }
+// Ferien nur unterstreichen oder auch beim Namen nennen (ältere Projekte: wie die Feiertage)
+const schoolNamed = (c) => !!c.school && !!(c.schoolNames ?? c.names);
+// Punkt an der Tageszahl: bei „Punkt“ immer, bei „Mit Namen“ abschaltbar
+const bdMarked = (info, d, c) => info.bd.has(d) && (c.bd === 'dot' || c.bd == null || (c.bd === 'names' && c.bdDot !== false));
 // Dezente Marken: Punkt rechts oben an der Tageszahl für Geburtstage, Strich für Schulferien
 const bdDot = (x, y, ns, fill) => ({ t: 'circle', x: x + ns * .42, y: y - ns * .78, r: ns * .11, fill });
 const bar = (x, y, w, h, fill) => ({ t: 'rect', x, y, w, h, fill });
@@ -3094,7 +3103,7 @@ function calH(year, m, f, c) {
     if (c.kw && (dow === 1 || d === 1)) items.push(T(x + cw / 2, top - kwH * .35 + (o.wd ? 0 : ns * .1), _tc('KW {n}', { n: isoWeek(year, m, d) }), 'regular', ks, c.color, 'middle'));
     if (o.wd) items.push(T(x + cw / 2, yWd, wdLabel(wd, dow, o), sp && c.hi === 'bold' ? 'bold' : 'regular', ws, fill, 'middle'));
     items.push(...tnum(x + cw / 2, y2, d, font, ns, fill));
-    if (info.bd.has(d) && c.bd !== 'off') items.push(bdDot(x + cw / 2 + numWidth(d, font, ns) / 2 - ns * .2, y2, ns, c.color));
+    if (bdMarked(info, d, c)) items.push(bdDot(x + cw / 2 + numWidth(d, font, ns) / 2 - ns * .2, y2, ns, c.color));
     if (info.sch.days.has(d)) items.push(bar(x + cw * .12, y2 + ns * .3, cw * .76 + (info.sch.days.has(d + 1) ? cw * .24 + (dow === 0 ? wg : 0) : 0), Math.max(.3, ns * .1), c.color));
     x += cw;
     if (dow === 0 && d < n) {
@@ -3104,7 +3113,7 @@ function calH(year, m, f, c) {
   }
   const w = Math.max(x, title.w);
   let hgt = y2 + (info.sch.days.size ? ns * .5 : ns * .25);
-  if (c.names && info.names.length) hgt = namesBlock(items, info.names.join('  ·  '), w, f, hgt, c.color);
+  if (info.names.length) hgt = namesBlock(items, info.names.join('  ·  '), w, f, hgt, c.color);
   return { w, h: hgt, items };
 }
 function calV(year, m, f, c) {
@@ -3124,9 +3133,9 @@ function calV(year, m, f, c) {
     if (info.sch.days.has(d)) items.push(bar(x0 - 1.4 * f, y - ns * .8, Math.max(.3, ns * .1), rh + (dow === 0 && info.sch.days.has(d + 1) ? gap : 0) + (info.sch.days.has(d + 1) ? 0 : -rh + ns * .9), c.color));
     if (o.wd) items.push(T(x0, y, wdLabel(wd, dow, o), sp && c.hi === 'bold' ? 'bold' : 'regular', ws, fill));
     items.push(...tnum(numX, y, d, font, ns, fill, 'end'));
-    if (info.bd.has(d) && c.bd !== 'off') items.push(bdDot(numX - ns * .2, y, ns, c.color));
-    const label = [h && _tc(h), c.bd === 'names' && info.bd.has(d) ? info.bd.get(d).join(', ') : null].filter(Boolean).join(' · ');
-    if (label && c.names) { items.push(T(numX + ns * .55, y, label, 'regular', ls, c.color)); nameW = Math.max(nameW, textWidth(label, 'regular', ls)); }
+    if (bdMarked(info, d, c)) items.push(bdDot(numX - ns * .2, y, ns, c.color));
+    const label = [c.names && h && _tc(h), c.bd === 'names' && info.bd.has(d) ? info.bd.get(d).join(', ') : null].filter(Boolean).join(' · ');
+    if (label) { items.push(T(numX + ns * .55, y, label, 'regular', ls, c.color)); nameW = Math.max(nameW, textWidth(label, 'regular', ls)); }
     y += rh;
     if (dow === 0 && d < n) {
       if (o.weeks === 'line') items.push(rule(x0, y - rh + ns * .35 + gap / 2, numX - x0, .2, c.color));
@@ -3134,7 +3143,7 @@ function calV(year, m, f, c) {
     }
   }
   let w = Math.max(title.w, numX + (nameW ? ns * .55 + nameW : 0)), hgt = y - rh + ns * .3;
-  if (c.names && info.sch.ranges.length) {
+  if (schoolNamed(c) && info.sch.ranges.length) {
     for (const l of wrap(info.sch.ranges.join(' · '), 'regular', ls, Math.max(w, 30 * f))) { hgt += ls * 1.55; extra.push(T(0, hgt, l, 'regular', ls, c.color)); }
     w = Math.max(w, ...extra.map(t => textWidth(t.text, 'regular', ls)));
   }
@@ -3159,13 +3168,13 @@ function calG(year, m, f, c) {
     const by = yh + ns * .5 + r * rh + rh * .68, cx = kx + col * cw + cw / 2;
     if (c.kw && (col === 0 || d === 1)) items.push(T(0, by, String(isoWeek(year, m, d)), 'regular', ks, c.color));
     items.push(...tnum(cx, by, d, font, ns, fill));
-    if (info.bd.has(d) && c.bd !== 'off') items.push(bdDot(cx + numWidth(d, font, ns) / 2 - ns * .2, by, ns, c.color));
+    if (bdMarked(info, d, c)) items.push(bdDot(cx + numWidth(d, font, ns) / 2 - ns * .2, by, ns, c.color));
     if (info.sch.days.has(d)) items.push(bar(kx + col * cw + cw * .12, by + ns * .32, cw * .76 + (col < 6 && info.sch.days.has(d + 1) ? cw * .24 : 0), Math.max(.3, ns * .1), c.color));
     rows = r + 1;
   }
   const w = Math.max(kx + 7 * cw, title.w);
   let hgt = yh + ns * .5 + rows * rh;
-  if (c.names && info.names.length) hgt = namesBlock(items, info.names.join('  ·  '), w, f, hgt, c.color);
+  if (info.names.length) hgt = namesBlock(items, info.names.join('  ·  '), w, f, hgt, c.color);
   return { w, h: hgt, items };
 }
 // Doppelraster: zwei Wochen nebeneinander (14 Spalten, meist drei Zeilen) – breit und flach, passt unter ein
@@ -3193,14 +3202,14 @@ function calW(year, m, f, c) {
     const by = yh + ns * .5 + r * rh + rh * .68, cx = hx + kx + col * cw + cw / 2;
     if (c.kw && (col === 0 || d === 1)) items.push(T(hx, by, String(isoWeek(year, m, d)), 'regular', ks, c.color));
     items.push(...tnum(cx, by, d, font, ns, fill));
-    if (info.bd.has(d) && c.bd !== 'off') items.push(bdDot(cx + numWidth(d, font, ns) / 2 - ns * .2, by, ns, c.color));
+    if (bdMarked(info, d, c)) items.push(bdDot(cx + numWidth(d, font, ns) / 2 - ns * .2, by, ns, c.color));
     if (info.sch.days.has(d)) items.push(bar(hx + kx + col * cw + cw * .12, by + ns * .32, cw * .76 + (col < 6 && info.sch.days.has(d + 1) ? cw * .24 : 0), Math.max(.3, ns * .1), c.color));
     rows = r + 1;
   }
   const w = Math.max(half + kx + 7 * cw, title.w);
   let hgt = yh + ns * .5 + rows * rh;
   if (o.weeks === 'line') items.push(rule(kx + 7 * cw + gap / 2 - .1, yh - ws * .9, .2, hgt - (yh - ws * .9), c.color));
-  if (c.names && info.names.length) hgt = namesBlock(items, info.names.join('  ·  '), w, f, hgt, c.color);
+  if (info.names.length) hgt = namesBlock(items, info.names.join('  ·  '), w, f, hgt, c.color);
   return { w, h: hgt, items };
 }
 const CAL_FN = { h: (...a) => calH(...a), v: (...a) => calV(...a), g: (...a) => calG(...a), w: (...a) => calW(...a) };
@@ -3830,6 +3839,7 @@ function renderProject() {
         <label class="check"><input type="checkbox" id="hn" data-bind="doc.cal.names" ${d.cal.names ? 'checked' : ''}><span>${_t('Feiertage beim Namen nennen')}</span></label>
         <div class="field"><span class="lbl">${_t('Sonn- und Feiertage')}</span>${seg([['red', _t('Rot')], ['bold', _t('Fett')], ['none', _t('Normal')]], d.cal.hi, 'defhi')}</div>
         <label class="check"><input type="checkbox" id="sch" data-bind="doc.cal.school" ${d.cal.school ? 'checked' : ''} ${hasSchoolData() ? '' : 'disabled'}><span>${_t('Schulferien markieren')}<span class="hint">${hasSchoolData() ? _t('Feiner Strich unter den Ferientagen. Daten: {source} ({license}), Stand {date}, 2025–2028. Vor dem Druck mit dem Kultusministerium abgleichen.', { source: SCHOOL_SOURCE.name, license: SCHOOL_SOURCE.license, date: fmtSourceDate(SCHOOL_SOURCE.fetched) }) : _t('Dafür oben ein Bundesland wählen.')}</span></span></label>
+        ${d.cal.school && hasSchoolData() ? `<label class="check sub"><input type="checkbox" id="schn" data-bind="doc.cal.schoolNames" ${d.cal.schoolNames ?? d.cal.names ? 'checked' : ''}><span>${_t('Ferien beim Namen nennen')}<span class="hint">${_t('Sonst sind die Ferientage nur unterstrichen.')}</span></span></label>` : ''}
         <label class="check"><input type="checkbox" id="kw" data-bind="doc.cal.kw" ${d.cal.kw ? 'checked' : ''}><span>${_t('Kalenderwochen')}</span></label>
       </section>
       <section class="card"><header><h2>${_t('Geburtstage')}</h2><p>${_t('Erscheinen dezent im Kalendarium und mit Namen im Register.')}</p></header>
@@ -3841,6 +3851,7 @@ function renderProject() {
           <button class="icon-btn" data-act="delbd" data-v="${b.id}" aria-label="${_t('Geburtstag von {name} entfernen', { name: esc(b.name || _t('ohne Namen')) })}">×</button></div>`).join('') || `<p class="empty-note">${_t('Noch keine Geburtstage.')}</p>`}</div>
         <div class="row"><button class="btn small" data-act="addbd">${_t('Geburtstag hinzufügen')}</button><button class="btn small" data-act="vcf">${_t('Aus Kontakten importieren (.vcf)')}</button></div>
         <div class="field"><span class="lbl">${_t('Im Kalendarium')}</span>${seg([['dot', _t('Punkt')], ['names', _t('Mit Namen')], ['off', _t('Nicht zeigen')]], d.cal.bd || 'dot', 'bdmode')}</div>
+        ${d.cal.bd === 'names' ? `<label class="check sub"><input type="checkbox" id="bddot" data-bind="doc.cal.bdDot" ${d.cal.bdDot !== false ? 'checked' : ''}><span>${_t('Zusätzlich Punkt an der Tageszahl')}</span></label>` : ''}
         <label class="check"><input type="checkbox" id="ixbd" data-bind="doc.indexBirthdays" ${d.indexBirthdays !== false ? 'checked' : ''}><span>${_t('Im Register aufführen')}<span class="hint">${_t('Mit Alter, wenn ein Geburtsjahr angegeben ist.')}</span></span></label>
       </section>
       <section class="card"><header><h2>${_t('Bindung und Beschnitt')}</h2><p>${_t('Wird nur angezeigt, nicht gedruckt. Die Vorgaben sind allgemeine Richtwerte, nicht aus einem Datenblatt einer Druckerei.')}</p></header>
@@ -4550,7 +4561,7 @@ function onBind(el, final) {
   if (structural) ensurePages();
   if (final) {
     commit();
-    if (structural || ui.view === 'print' || path === 'doc.year' || path === 'doc.region' || path === 'doc.w' || path === 'doc.h') { renderAll(); return; }
+    if (structural || ui.view === 'print' || ['doc.year', 'doc.region', 'doc.w', 'doc.h', 'doc.cal.school'].includes(path)) { renderAll(); return; }
   }
   if (path.startsWith('doc.')) {
     if (ui.view === 'design') { renderEditor(); renderFrameBar(); if (final) renderStrip(); }

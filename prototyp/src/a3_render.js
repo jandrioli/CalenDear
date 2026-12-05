@@ -97,13 +97,18 @@ function birthdaysOf(year, m) {
 function monthInfo(year, m, c) {
   const hol = holidays(year, S.doc.region), sch = c.school ? schoolMonth(year, m) : { days: new Map(), ranges: [] };
   const bd = c.bd === 'off' ? new Map() : birthdaysOf(year, m), names = [];
+  // Namenszeile: Feiertage, Geburtstage und Ferien je nach eigener Einstellung
   for (let d = 1; d <= daysIn(year, m); d++) {
-    const h = hol.get(`${m}-${d}`); if (h) names.push(_tc('{d}. {name}', { d, name: _tc(h) }));
+    const h = hol.get(`${m}-${d}`); if (h && c.names) names.push(_tc('{d}. {name}', { d, name: _tc(h) }));
     if (c.bd === 'names' && bd.has(d)) names.push(_tc('{d}. {name}', { d, name: bd.get(d).join(', ') }));
   }
-  if (c.school && sch.ranges.length) names.push(...sch.ranges);
+  if (schoolNamed(c)) names.push(...sch.ranges);
   return { hol, sch, bd, names };
 }
+// Ferien nur unterstreichen oder auch beim Namen nennen (ältere Projekte: wie die Feiertage)
+const schoolNamed = (c) => !!c.school && !!(c.schoolNames ?? c.names);
+// Punkt an der Tageszahl: bei „Punkt“ immer, bei „Mit Namen“ abschaltbar
+const bdMarked = (info, d, c) => info.bd.has(d) && (c.bd === 'dot' || c.bd == null || (c.bd === 'names' && c.bdDot !== false));
 // Dezente Marken: Punkt rechts oben an der Tageszahl für Geburtstage, Strich für Schulferien
 const bdDot = (x, y, ns, fill) => ({ t: 'circle', x: x + ns * .42, y: y - ns * .78, r: ns * .11, fill });
 const bar = (x, y, w, h, fill) => ({ t: 'rect', x, y, w, h, fill });
@@ -196,7 +201,7 @@ function calH(year, m, f, c) {
     if (c.kw && (dow === 1 || d === 1)) items.push(T(x + cw / 2, top - kwH * .35 + (o.wd ? 0 : ns * .1), _tc('KW {n}', { n: isoWeek(year, m, d) }), 'regular', ks, c.color, 'middle'));
     if (o.wd) items.push(T(x + cw / 2, yWd, wdLabel(wd, dow, o), sp && c.hi === 'bold' ? 'bold' : 'regular', ws, fill, 'middle'));
     items.push(...tnum(x + cw / 2, y2, d, font, ns, fill));
-    if (info.bd.has(d) && c.bd !== 'off') items.push(bdDot(x + cw / 2 + numWidth(d, font, ns) / 2 - ns * .2, y2, ns, c.color));
+    if (bdMarked(info, d, c)) items.push(bdDot(x + cw / 2 + numWidth(d, font, ns) / 2 - ns * .2, y2, ns, c.color));
     if (info.sch.days.has(d)) items.push(bar(x + cw * .12, y2 + ns * .3, cw * .76 + (info.sch.days.has(d + 1) ? cw * .24 + (dow === 0 ? wg : 0) : 0), Math.max(.3, ns * .1), c.color));
     x += cw;
     if (dow === 0 && d < n) {
@@ -206,7 +211,7 @@ function calH(year, m, f, c) {
   }
   const w = Math.max(x, title.w);
   let hgt = y2 + (info.sch.days.size ? ns * .5 : ns * .25);
-  if (c.names && info.names.length) hgt = namesBlock(items, info.names.join('  ·  '), w, f, hgt, c.color);
+  if (info.names.length) hgt = namesBlock(items, info.names.join('  ·  '), w, f, hgt, c.color);
   return { w, h: hgt, items };
 }
 function calV(year, m, f, c) {
@@ -226,9 +231,9 @@ function calV(year, m, f, c) {
     if (info.sch.days.has(d)) items.push(bar(x0 - 1.4 * f, y - ns * .8, Math.max(.3, ns * .1), rh + (dow === 0 && info.sch.days.has(d + 1) ? gap : 0) + (info.sch.days.has(d + 1) ? 0 : -rh + ns * .9), c.color));
     if (o.wd) items.push(T(x0, y, wdLabel(wd, dow, o), sp && c.hi === 'bold' ? 'bold' : 'regular', ws, fill));
     items.push(...tnum(numX, y, d, font, ns, fill, 'end'));
-    if (info.bd.has(d) && c.bd !== 'off') items.push(bdDot(numX - ns * .2, y, ns, c.color));
-    const label = [h && _tc(h), c.bd === 'names' && info.bd.has(d) ? info.bd.get(d).join(', ') : null].filter(Boolean).join(' · ');
-    if (label && c.names) { items.push(T(numX + ns * .55, y, label, 'regular', ls, c.color)); nameW = Math.max(nameW, textWidth(label, 'regular', ls)); }
+    if (bdMarked(info, d, c)) items.push(bdDot(numX - ns * .2, y, ns, c.color));
+    const label = [c.names && h && _tc(h), c.bd === 'names' && info.bd.has(d) ? info.bd.get(d).join(', ') : null].filter(Boolean).join(' · ');
+    if (label) { items.push(T(numX + ns * .55, y, label, 'regular', ls, c.color)); nameW = Math.max(nameW, textWidth(label, 'regular', ls)); }
     y += rh;
     if (dow === 0 && d < n) {
       if (o.weeks === 'line') items.push(rule(x0, y - rh + ns * .35 + gap / 2, numX - x0, .2, c.color));
@@ -236,7 +241,7 @@ function calV(year, m, f, c) {
     }
   }
   let w = Math.max(title.w, numX + (nameW ? ns * .55 + nameW : 0)), hgt = y - rh + ns * .3;
-  if (c.names && info.sch.ranges.length) {
+  if (schoolNamed(c) && info.sch.ranges.length) {
     for (const l of wrap(info.sch.ranges.join(' · '), 'regular', ls, Math.max(w, 30 * f))) { hgt += ls * 1.55; extra.push(T(0, hgt, l, 'regular', ls, c.color)); }
     w = Math.max(w, ...extra.map(t => textWidth(t.text, 'regular', ls)));
   }
@@ -261,13 +266,13 @@ function calG(year, m, f, c) {
     const by = yh + ns * .5 + r * rh + rh * .68, cx = kx + col * cw + cw / 2;
     if (c.kw && (col === 0 || d === 1)) items.push(T(0, by, String(isoWeek(year, m, d)), 'regular', ks, c.color));
     items.push(...tnum(cx, by, d, font, ns, fill));
-    if (info.bd.has(d) && c.bd !== 'off') items.push(bdDot(cx + numWidth(d, font, ns) / 2 - ns * .2, by, ns, c.color));
+    if (bdMarked(info, d, c)) items.push(bdDot(cx + numWidth(d, font, ns) / 2 - ns * .2, by, ns, c.color));
     if (info.sch.days.has(d)) items.push(bar(kx + col * cw + cw * .12, by + ns * .32, cw * .76 + (col < 6 && info.sch.days.has(d + 1) ? cw * .24 : 0), Math.max(.3, ns * .1), c.color));
     rows = r + 1;
   }
   const w = Math.max(kx + 7 * cw, title.w);
   let hgt = yh + ns * .5 + rows * rh;
-  if (c.names && info.names.length) hgt = namesBlock(items, info.names.join('  ·  '), w, f, hgt, c.color);
+  if (info.names.length) hgt = namesBlock(items, info.names.join('  ·  '), w, f, hgt, c.color);
   return { w, h: hgt, items };
 }
 // Doppelraster: zwei Wochen nebeneinander (14 Spalten, meist drei Zeilen) – breit und flach, passt unter ein
@@ -295,14 +300,14 @@ function calW(year, m, f, c) {
     const by = yh + ns * .5 + r * rh + rh * .68, cx = hx + kx + col * cw + cw / 2;
     if (c.kw && (col === 0 || d === 1)) items.push(T(hx, by, String(isoWeek(year, m, d)), 'regular', ks, c.color));
     items.push(...tnum(cx, by, d, font, ns, fill));
-    if (info.bd.has(d) && c.bd !== 'off') items.push(bdDot(cx + numWidth(d, font, ns) / 2 - ns * .2, by, ns, c.color));
+    if (bdMarked(info, d, c)) items.push(bdDot(cx + numWidth(d, font, ns) / 2 - ns * .2, by, ns, c.color));
     if (info.sch.days.has(d)) items.push(bar(hx + kx + col * cw + cw * .12, by + ns * .32, cw * .76 + (col < 6 && info.sch.days.has(d + 1) ? cw * .24 : 0), Math.max(.3, ns * .1), c.color));
     rows = r + 1;
   }
   const w = Math.max(half + kx + 7 * cw, title.w);
   let hgt = yh + ns * .5 + rows * rh;
   if (o.weeks === 'line') items.push(rule(kx + 7 * cw + gap / 2 - .1, yh - ws * .9, .2, hgt - (yh - ws * .9), c.color));
-  if (c.names && info.names.length) hgt = namesBlock(items, info.names.join('  ·  '), w, f, hgt, c.color);
+  if (info.names.length) hgt = namesBlock(items, info.names.join('  ·  '), w, f, hgt, c.color);
   return { w, h: hgt, items };
 }
 const CAL_FN = { h: (...a) => calH(...a), v: (...a) => calV(...a), g: (...a) => calG(...a), w: (...a) => calW(...a) };

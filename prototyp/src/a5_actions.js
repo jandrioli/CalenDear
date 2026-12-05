@@ -134,6 +134,7 @@ document.addEventListener('change', (e) => {
 });
 
 const CHANGE_ACTIONS = {   // weitere Auswahlfelder (z. B. Druckprofil), von anderen Teilen ergänzt
+  dicefrom: (el) => { const p = curPage(); if (el.value === 'own') delete p.diceFrom; else p.diceFrom = el.value; commit(); renderPanelKeepScroll(); },
   // Gegenlicht/Rauschen: erst beim Loslassen, der Dienst rechnet das Vorschaubild neu
   adjtone: () => { ui.toneDrag = null; commit(); renderEditor(); updateThumb(); },
   adjdetail: (el) => {
@@ -441,6 +442,7 @@ const ACTIONS = {
   hidebanner: () => { ui.banner = false; renderAll(); },
   bannerphotos: () => { $('#fileIn').click(); },                 // öffnet direkt die Dateiauswahl
   autodesign: () => autoDesign(),
+  dice: () => dicePage(),
   clearerr: () => { ui.importErrors = []; renderPhotos(); },
   bdquick: (el) => {
     const n = $('#bdqn').value.trim(), d = +$('#bdqd').value;
@@ -608,6 +610,66 @@ async function moveToMonth(ids, m) {
   const to = m < 0 ? _t('„Ohne Monat“') : MONTHS[m];
   toast(ids.length > 1 ? _t('{n} Fotos nach {to} verschoben.', { n: ids.length, to }) : _t('1 Foto nach {to} verschoben.', { to }));
   return true;
+}
+
+/* ---------- Würfeln: eine Seite neu gestalten ----------
+   Jeder Wurf wählt ein anderes Layout und andere Fotos aus der Fotoquelle der Seite (p.diceFrom: eigener Monat,
+   ein anderer Monat, Favoriten oder alle), setzt Ausschnitte und das Kalendarium an eine ruhige Stelle. Favoriten
+   und gut aufgelöste Fotos kommen öfter dran. Fotos aus einem anderen Monat gehören danach zum Monat der Seite;
+   fallen sie bei einem späteren Wurf wieder heraus, kehren sie in ihren alten Monat zurück (ph.diceFrom). */
+const diceSource = (p) => p.diceFrom ?? 'own';
+function diceCandidates(p) {
+  const src = diceSource(p), m = pageMonth(p.key), mine = new Set(visibleSlots(p).map(s => s.photo));
+  const used = usage(), other = (id) => (used[id] || []).some(k => k !== p.key);
+  return Object.values(S.photos).filter(ph => !ph.missing && ph.w * ph.h > 1.5e6 && (!other(ph.id) || mine.has(ph.id)) &&
+    (src === 'own' ? (m == null ? ph.fav : ph.month === m) : src === 'fav' ? ph.fav : src === 'all' ? true : ph.month === +src));
+}
+// Gewichtete Stichprobe ohne Zurücklegen
+function pickWeighted(list, k, weight) {
+  const pool = list.map(x => ({ x, w: weight(x) })), out = [];
+  while (out.length < k && pool.length) {
+    let r = Math.random() * pool.reduce((a, b) => a + b.w, 0), i = 0;
+    while (i < pool.length - 1 && (r -= pool[i].w) > 0) i++;
+    out.push(pool.splice(i, 1)[0].x);
+  }
+  return out;
+}
+async function dicePage() {
+  const p = curPage(), m = pageMonth(p.key); if (!p || isIndex(p.key)) return;
+  const cand = diceCandidates(p);
+  if (!cand.length) { toast(_t('Keine freien Fotos in der gewählten Quelle. Unter „Fotos aus“ eine andere wählen.'), 6000); return; }
+  const before = JSON.stringify([p.layout, visibleSlots(p).map(s => s.photo)]);
+  const layouts = [...userLayouts(), ...LAYOUTS].filter(l => { const n = slotCount(l.id); return n >= 1 && n <= Math.min(cand.length, 9); });
+  let plan = null;
+  for (let tries = 0; tries < 12 && !plan; tries++) {
+    // Zwei bis vier Fotos am häufigsten, ein großes Bild und volle Raster seltener
+    const L = pickWeighted(layouts, 1, l => { const n = slotCount(l.id); return (n >= 2 && n <= 4 ? 3 : 1) * (l.id === p.layout ? .3 : 1); })[0];
+    const photos = pickWeighted(cand, slotCount(L.id), ph => (ph.fav ? 3 : 1) * (ph.w * ph.h > 6e6 ? 1.5 : 1));
+    if (photos.length < slotCount(L.id)) continue;
+    if (JSON.stringify([L.id, photos.map(x => x.id)]) !== before || tries > 10) plan = { L, photos };
+  }
+  if (!plan) return;
+  const was = new Set(visibleSlots(p).map(s => s.photo).filter(Boolean));
+  for (const r of slotRects(p)) rememberCrop(p, r.i);
+  p.layout = plan.L.id; delete p.ov; p.extra = []; p.slots = [];
+  fillSlots(p);
+  // größte Rahmen zuerst; je Rahmen das Foto mit dem passendsten Seitenverhältnis
+  const rest = [...plan.photos], rects = slotRects(p).sort((a, b) => b.w * b.h - a.w * a.h);
+  for (const r of rects) {
+    rest.sort((a, b) => Math.abs(Math.log(a.w / a.h * r.h / r.w)) - Math.abs(Math.log(b.w / b.h * r.h / r.w)));
+    const ph = rest.shift(); if (!ph) break;
+    Object.assign(slotOf(p, r.i), { photo: ph.id, zoom: 1, cx: .5, cy: .5, rot: 0, fit: 'cover', lock: false });
+    if (!recallCrop(p, r.i)) applyFaces(p, r.i);
+  }
+  // Monatszugehörigkeit: Fotos aus anderen Monaten gehören jetzt hierher, herausgefallene kehren zurück
+  if (m != null) {
+    const now = new Set(plan.photos.map(x => x.id)), u = usage();
+    for (const ph of plan.photos) if (ph.month !== m) { ph.diceFrom ??= ph.month; ph.month = m; ph.src = 'von Hand'; }
+    for (const id of was) { const ph = S.photos[id]; if (ph && !now.has(id) && ph.diceFrom != null && !u[id]) { ph.month = ph.diceFrom; delete ph.diceFrom; } }
+  }
+  ui.sel = null; ui.crop = null; ui.selBlock = null;
+  if (m != null && calSettings(p).style !== 'off') { const s = await suggestPlacement(p.key, { tryStyles: false }); if (s) applyPlacement(p, s); }
+  commit(); renderStage(); updateThumb(); renderPanelKeepScroll();
 }
 
 /* ---------- Monate verschieben oder tauschen ----------

@@ -754,12 +754,21 @@ function svgPage(p, o = {}) {
         over += `<rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" fill="none" stroke="var(--accent)" stroke-width="1.1"${ui.crop === r.i ? ' stroke-dasharray="3 2"' : ''} pointer-events="none"/>`;
         if (ui.swapFrom != null) over += `<rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" fill="var(--accent)" fill-opacity=".18" pointer-events="none"/>`;
         if (ui.crop == null && ui.swapFrom == null) {
-          // Eckpunkte zum Ändern der Größe; ziehen im Rahmen verschiebt ihn
+          // Eckpunkte zum Ändern der Größe, Griffe in der Mitte der Kanten für nur eine Richtung; ziehen im Rahmen verschiebt ihn
           const hs = Math.max(2.4, Math.min(W, H) * .011);
+          // Unsichtbare Trefferfläche von etwa 40 Bildschirmpixeln, damit Ecke und Kante auch mit dem Daumen greifbar sind
+          const hit = Math.min(Math.max(2 * hs, 40 / (ui.pxmm || 2)), Math.min(r.w, r.h) / 2.2);
+          for (const [h, x, y] of [['n', r.x + r.w / 2, r.y], ['s', r.x + r.w / 2, r.y + r.h], ['w', r.x, r.y + r.h / 2], ['e', r.x + r.w, r.y + r.h / 2]]) {
+            // Platz zwischen den Trefferflächen der Ecken (die reichen je hit/2 hinein)
+            const across = h === 'n' || h === 's', len = across ? r.w : r.h, along = Math.min(len - hit, hit * 1.6);
+            if (along < 3.4 * hs) continue;                         // zu kleiner Rahmen: nur die Ecken
+            const cur = `cursor:${across ? 'ns' : 'ew'}-resize`, bw = across ? 3.2 * hs : 1.2 * hs, bh = across ? 1.2 * hs : 3.2 * hs;
+            over += `<rect data-handle="${h}" data-slot-h="${r.i}" x="${x - (across ? along : hit) / 2}" y="${y - (across ? hit : along) / 2}" width="${across ? along : hit}" height="${across ? hit : along}" fill="transparent" style="${cur}"/>`;
+            over += `<rect data-handle="${h}" data-slot-h="${r.i}" x="${x - bw / 2}" y="${y - bh / 2}" width="${bw}" height="${bh}" rx="${hs * .6}" fill="#fff" stroke="var(--accent)" stroke-width="${hs * .35}" style="${cur}"/>`;
+          }
           for (const [h, x, y] of [['nw', r.x, r.y], ['ne', r.x + r.w, r.y], ['sw', r.x, r.y + r.h], ['se', r.x + r.w, r.y + r.h]])
           {
-            // Unsichtbare Trefferfläche von etwa 40 Bildschirmpixeln, damit die Ecke auch mit dem Daumen greifbar ist
-            const hit = Math.min(Math.max(2 * hs, 40 / (ui.pxmm || 2)), Math.min(r.w, r.h) / 2.2), cur = `cursor:${h === 'nw' || h === 'se' ? 'nwse' : 'nesw'}-resize`;
+            const cur = `cursor:${h === 'nw' || h === 'se' ? 'nwse' : 'nesw'}-resize`;
             over += `<rect data-handle="${h}" data-slot-h="${r.i}" x="${x - hit / 2}" y="${y - hit / 2}" width="${hit}" height="${hit}" fill="transparent" style="${cur}"/>`;
             over += `<rect data-handle="${h}" data-slot-h="${r.i}" x="${x - hs}" y="${y - hs}" width="${2 * hs}" height="${2 * hs}" rx="${hs * .3}" fill="#fff" stroke="var(--accent)" stroke-width="${hs * .35}" style="${cur}"/>`;
           }

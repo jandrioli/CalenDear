@@ -126,11 +126,18 @@ function setFrameGeometry(p, key, field, v) {
   const box = { x: r.x, y: r.y, w: r.w, h: r.h }; box[P] = lo; box[L] = hi - lo;
   const moves = [];
   if (edge) for (const n of neighbours(p, key, edge)) {
-    const nb = { ...n.r };
-    if (edge === 'e') { const end = nb.x + nb.w; nb.x = hi + gap; nb.w = end - nb.x; }
-    if (edge === 'w') nb.w = lo - gap - nb.x;
-    if (edge === 's') { const end = nb.y + nb.h; nb.y = hi + gap; nb.h = end - nb.y; }
-    if (edge === 'n') nb.h = lo - gap - nb.y;
+    const nb = { ...n.r }, R = nb.x + nb.w, B = nb.y + nb.h;
+    if (n.with) {                                            // gleiche Kante auf derselben Linie: geht mit
+      if (edge === 'e') nb.w = hi - nb.x;
+      if (edge === 'w') { nb.x = lo; nb.w = R - lo; }
+      if (edge === 's') nb.h = hi - nb.y;
+      if (edge === 'n') { nb.y = lo; nb.h = B - lo; }
+    } else {
+      if (edge === 'e') { nb.x = hi + gap; nb.w = R - nb.x; }
+      if (edge === 'w') nb.w = lo - gap - nb.x;
+      if (edge === 's') { nb.y = hi + gap; nb.h = B - nb.y; }
+      if (edge === 'n') nb.h = lo - gap - nb.y;
+    }
     if (nb.w < MIN_FRAME || nb.h < MIN_FRAME) return false;
     moves.push([n.key, nb]);
   }
@@ -305,15 +312,24 @@ function bindEditor(svg) {
       if (c.includes('n')) { y0 = Math.min(y1 - MIN_FRAME, y0 + dy); const s = nearest([y0], T.ys, t); if (s && y1 - s.t >= MIN_FRAME) { y0 = s.t; gy.push(s.t); } }
       if (c.includes('s')) { y1 = Math.max(y0 + MIN_FRAME, y1 + dy); const s = nearest([y1], T.ys, t); if (s && s.t - y0 >= MIN_FRAME) { y1 = s.t; gy.push(s.t); } }
       // Nachbarn an gemeinsamen Kanten gehen mit, der Bildabstand bleibt gleich (Alt: allein ändern)
+      // erst so begrenzen, dass jeder Rahmen an der Linie seine Mindestgröße behält, dann alle setzen
       const gap = p.gap ?? S.doc.gap;
-      for (const n of g.nb) {
-        const b = { ...n.r };
-        if (n.edge === 'e') { x1 = Math.min(x1, b.x + b.w - MIN_FRAME - gap); b.w = b.x + b.w - (x1 + gap); b.x = x1 + gap; }
-        if (n.edge === 'w') { x0 = Math.max(x0, b.x + MIN_FRAME + gap); b.w = x0 - gap - b.x; }
-        if (n.edge === 's') { y1 = Math.min(y1, b.y + b.h - MIN_FRAME - gap); b.h = b.y + b.h - (y1 + gap); b.y = y1 + gap; }
-        if (n.edge === 'n') { y0 = Math.max(y0, b.y + MIN_FRAME + gap); b.h = y0 - gap - b.y; }
-        setBox(p, n.key, b);
+      for (const { r: b, edge: e, with: w } of g.nb) {
+        if (e === 'e') x1 = w ? Math.max(x1, b.x + MIN_FRAME) : Math.min(x1, b.x + b.w - MIN_FRAME - gap);
+        if (e === 'w') x0 = w ? Math.min(x0, b.x + b.w - MIN_FRAME) : Math.max(x0, b.x + MIN_FRAME + gap);
+        if (e === 's') y1 = w ? Math.max(y1, b.y + MIN_FRAME) : Math.min(y1, b.y + b.h - MIN_FRAME - gap);
+        if (e === 'n') y0 = w ? Math.min(y0, b.y + b.h - MIN_FRAME) : Math.max(y0, b.y + MIN_FRAME + gap);
       }
+      const boxes = new Map();
+      for (const n of g.nb) {
+        const b = boxes.get(n.key) || { ...n.r }, R = b.x + b.w, B = b.y + b.h;
+        if (n.edge === 'e') { if (n.with) b.w = x1 - b.x; else { b.x = x1 + gap; b.w = R - b.x; } }
+        if (n.edge === 'w') { if (n.with) { b.x = x0; b.w = R - x0; } else b.w = x0 - gap - b.x; }
+        if (n.edge === 's') { if (n.with) b.h = y1 - b.y; else { b.y = y1 + gap; b.h = B - b.y; } }
+        if (n.edge === 'n') { if (n.with) { b.y = y0; b.h = B - y0; } else b.h = y0 - gap - b.y; }
+        boxes.set(n.key, b);
+      }
+      for (const [k, b] of boxes) setBox(p, k, b);
       setBox(p, g.slot, { x: x0, y: y0, w: x1 - x0, h: y1 - y0 });
       renderEditorKeepGesture(svg);
       showGuides(svg, gx, gy);
@@ -614,16 +630,31 @@ document.addEventListener('keydown', (e) => {
 });
 
 // Rahmen, die an der gezogenen Kante im Bildabstand anliegen (nur Rahmen, die nicht über anderen liegen)
+/* Nachbarn beim Ändern der Größe: Die gezogene Kante wirkt wie eine Trennlinie. Rahmen jenseits der Linie (im Abstand
+   des Bildabstands) und Rahmen, deren Kante auf derselben Linie liegt, gehen mit – auch über Eck (links ein hoher
+   Rahmen, rechts zwei übereinander). So entstehen weder Überlappungen noch Lücken. edge: Seite der Linie,
+   with: true für Rahmen auf derselben Seite wie der gezogene. */
 function neighbours(p, key, corner) {
   const r0 = rectOf(p, key), gap = p.gap ?? S.doc.gap, out = [], tol = .8;
   if (!isTile(r0)) return out;
-  for (const r of slotRects(p)) {
-    if (r.i === key || !isTile(r)) continue;
-    const vov = r.y < r0.y + r0.h - .5 && r.y + r.h > r0.y + .5, hov = r.x < r0.x + r0.w - .5 && r.x + r.w > r0.x + .5;
-    if (corner.includes('e') && vov && Math.abs(r.x - (r0.x + r0.w) - gap) < tol) out.push({ key: r.i, r: { ...r }, edge: 'e' });
-    if (corner.includes('w') && vov && Math.abs(r0.x - (r.x + r.w) - gap) < tol) out.push({ key: r.i, r: { ...r }, edge: 'w' });
-    if (corner.includes('s') && hov && Math.abs(r.y - (r0.y + r0.h) - gap) < tol) out.push({ key: r.i, r: { ...r }, edge: 's' });
-    if (corner.includes('n') && hov && Math.abs(r0.y - (r.y + r.h) - gap) < tol) out.push({ key: r.i, r: { ...r }, edge: 'n' });
+  const all = slotRects(p).filter(r => r.i !== key && isTile(r));
+  const vov = (a, b) => a.y < b.y + b.h - .5 && a.y + a.h > b.y + .5, hov = (a, b) => a.x < b.x + b.w - .5 && a.x + a.w > b.x + .5;
+  const edge = { e: r => r.x + r.w, w: r => r.x, s: r => r.y + r.h, n: r => r.y }, opp = { e: 'w', w: 'e', s: 'n', n: 's' };
+  for (const side of ['e', 'w', 's', 'n']) {
+    if (!corner.includes(side)) continue;
+    const ov = side === 'e' || side === 'w' ? vov : hov, L = edge[side](r0), M = L + (side === 'e' || side === 's' ? gap : -gap);
+    const same = [r0], other = [];
+    for (let grew = true; grew;) {
+      grew = false;
+      for (const r of all) {
+        if (same.includes(r) || other.includes(r)) continue;
+        if (Math.abs(edge[opp[side]](r) - M) < tol && same.some(x => ov(r, x))) { other.push(r); grew = true; }
+        else if (Math.abs(edge[side](r) - L) < tol && other.some(x => ov(r, x))) { same.push(r); grew = true; }
+      }
+    }
+    // ohne Nachbarn jenseits der Linie bleibt es beim gezogenen Rahmen allein
+    for (const r of other) out.push({ key: r.i, r: { ...r }, edge: side });
+    for (const r of same.slice(1)) out.push({ key: r.i, r: { ...r }, edge: side, with: true });
   }
   return out;
 }

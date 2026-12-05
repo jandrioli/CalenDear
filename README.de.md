@@ -71,7 +71,7 @@ Ein Ausgangspunkt in Sekunden statt in Stunden.
 23 Vorlagen als Start, bis zu Rastern mit neun und zwölf Fotos. Doppelklick auf eine freie Stelle legt einen Rahmen
 an, der die Lücke bis zu den Nachbarn füllt; mit Strg (Mac: ⌘) zieht man einen auf, auch über anderen Rahmen. Jeder
 Rahmen hat im Editor seinen eigenen Pastellton, so sieht man bei Überlappungen, was vorn liegt. Rahmen verschieben, an den Ecken
-skalieren, überlagern, drehen und duplizieren – mit Einrasten an Rändern, Mitte und Nachbarrahmen. Ein
+oder über die Kantenmitte in nur eine Richtung skalieren, überlagern, drehen und duplizieren – mit Einrasten an Rändern, Mitte und Nachbarrahmen. Ein
 gelöschter Rahmen hinterlässt kein Loch: Die Nachbarn wachsen hinein, so kann man mit vielen Fotos anfangen und
 ausdünnen. **Eigene Layouts:** Rahmen nebeneinander oder übereinander teilen, anordnen und die Seite als Layout
 speichern. Es steht dann auf allen Seiten zur Auswahl und lässt sich auf alle Monate auf einmal anwenden; es liegt im

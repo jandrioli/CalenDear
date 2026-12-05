@@ -5,6 +5,17 @@ All notable changes to Lichtjahr. Versions follow [Semantic Versioning](https://
 ## [Unreleased]
 
 ### Design
+- Frames have handles in the middle of each edge, to make them wider or taller in just one direction (neighbors
+  move along, as with the corners).
+- Resizing treats the dragged edge as a dividing line: frames on both sides of it move along, also around a corner
+  (a tall frame on the left, two stacked on the right). Before, a neighbor could grow over a third frame. Alt still
+  resizes just the one frame.
+
+### Fixed
+- Selecting a photo no longer shrinks the page slightly on the desktop: the bar below the page now keeps the room it
+  needs for a selected frame, so the page stays the same size. Only "Improve photo" with its sliders takes more.
+
+### Design
 - Gap between photos and inset border now also reach freely placed frames (moved, split, set by numbers or grown
   into a gap): after a change, Lichtjahr asks how far it should go – also frames with the previous value (the
   default), all gaps between frames, or template frames only. Each gap keeps its middle, so both neighbors move

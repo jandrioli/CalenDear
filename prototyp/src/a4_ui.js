@@ -326,18 +326,46 @@ function geoFields(r) {
   return `<span class="geo-row">${f('w', _t('B'), x1 - x0, _t('Breite in mm'))}${f('h', _t('H'), y1 - y0, _t('Höhe in mm'))}${f('x', 'X', x0, _t('Abstand vom linken Rand in mm'))}${f('y', 'Y', y0, _t('Abstand vom oberen Rand in mm'))}<span class="small muted">mm</span></span>`;
 }
 function renderFrameBar() {
-  const fb = $('#frameBar'), p = curPage();
-  fb.classList.remove('tuning');
-  if (ui.swapFrom != null) { fb.innerHTML = `<span>${_t('Tippe auf den Rahmen, mit dem getauscht werden soll.')}</span><button class="btn small" data-act="swapcancel">${_t('Abbrechen')}</button>`; return; }
+  const fb = $('#frameBar'), p = curPage(), { html, tuning } = frameBarHtml(p);
+  fb.classList.toggle('tuning', !!tuning); fb.innerHTML = html;
+  reserveFrameBar(fb, p);
+}
+/* Die Leiste unter der Seite hält so viel Platz frei, wie ihr größter gewöhnlicher Zustand bei dieser Breite braucht
+   (Foto gewählt, Ausschnitt, leerer Rahmen). Sonst wäre die Seite beim Anklicken eines Fotos kleiner geworden, weil
+   die Leiste umbricht. „Bild verbessern“ mit seinen Reglern darf größer werden. Auf dem Handy ist die Leiste einzeilig. */
+const FBR = { key: '', h: 0 };
+function reserveFrameBar(fb, p) {
+  if (window.innerWidth <= 980) { fb.style.minHeight = ''; return; }
+  const key = [fb.clientWidth, LANG, p.key, !!SVC.pid, Object.keys(S.photos).length > 0].join('|');
+  if (FBR.key !== key) {
+    const probe = document.createElement('div'); probe.className = 'framebar';
+    probe.style.cssText = `position:absolute;visibility:hidden;left:0;top:0;width:${fb.offsetWidth}px`;
+    document.body.appendChild(probe);
+    const save = { sel: ui.sel, crop: ui.crop, tune: ui.tune, swapFrom: ui.swapFrom }, r = slotRects(p)[0];
+    let h = 0;
+    if (r) {
+      const sl = slotOf(p, r.i), had = sl ? sl.photo : null, any = had || Object.keys(S.photos).find(id => RT.thumb[id]);
+      Object.assign(ui, { sel: r.i, crop: null, tune: null, swapFrom: null });
+      const states = [() => {}, () => { if (sl && any) sl.photo = any; }, () => { ui.crop = r.i; }];
+      try {
+        for (const st of states) { st(); probe.innerHTML = frameBarHtml(p).html; h = Math.max(h, probe.offsetHeight); }
+      } finally { if (sl) sl.photo = had; Object.assign(ui, save); }
+    }
+    probe.remove();
+    FBR.key = key; FBR.h = h;
+  }
+  fb.style.minHeight = FBR.h ? FBR.h + 'px' : '';
+}
+function frameBarHtml(p) {
+  if (ui.swapFrom != null) return { html: `<span>${_t('Tippe auf den Rahmen, mit dem getauscht werden soll.')}</span><button class="btn small" data-act="swapcancel">${_t('Abbrechen')}</button>` };
   if (ui.sel == null || (p.layout === 'index' && !p.bgLayout)) {
-    fb.innerHTML = `<span class="hint">${p.layout === 'index' && !ui.armed ? _t('Das Register wird automatisch aus allen Seiten erstellt. Bildtexte rechts unter „Register“, Fotos dahinter unter „Hintergrund“.') : ui.armed ? _t('Foto gewählt: Tippe auf einen Rahmen, um es einzusetzen.') : (coarse() ? _t('Rahmen antippen wählt ihn aus. Doppelt tippen bearbeitet den Bildausschnitt. Lange drücken und ziehen verschiebt einen ausgewählten Rahmen oder tauscht Fotos. Doppelt tippen auf eine freie Stelle legt dort einen Rahmen an.') : _t('Foto in einen Rahmen ziehen. Rahmen anklicken wählt ihn aus, dann ziehen oder an den Ecken die Größe ändern. Doppelklick bearbeitet den Bildausschnitt. Ein Foto auf einen anderen Rahmen ziehen tauscht die beiden. Neuer Rahmen: Doppelklick auf eine freie Stelle oder mit Strg (Mac: ⌘) aufziehen.'))}</span>`;
-    return;
+    return { html: `<span class="hint">${p.layout === 'index' && !ui.armed ? _t('Das Register wird automatisch aus allen Seiten erstellt. Bildtexte rechts unter „Register“, Fotos dahinter unter „Hintergrund“.') : ui.armed ? _t('Foto gewählt: Tippe auf einen Rahmen, um es einzusetzen.') : (coarse() ? _t('Rahmen antippen wählt ihn aus. Doppelt tippen bearbeitet den Bildausschnitt. Lange drücken und ziehen verschiebt einen ausgewählten Rahmen oder tauscht Fotos. Doppelt tippen auf eine freie Stelle legt dort einen Rahmen an.') : _t('Foto in einen Rahmen ziehen. Rahmen anklicken wählt ihn aus, dann ziehen oder an Ecken und Kanten die Größe ändern. Doppelklick bearbeitet den Bildausschnitt. Ein Foto auf einen anderen Rahmen ziehen tauscht die beiden. Neuer Rahmen: Doppelklick auf eine freie Stelle oder mit Strg (Mac: ⌘) aufziehen.'))}</span>` };
   }
   const r = rectOf(p, ui.sel), sl = slotOf(p, ui.sel), ph = sl && S.photos[sl.photo];
-  if (!r) { fb.innerHTML = ''; return; }
+  if (!r) return { html: '' };
   const crop = ui.crop === ui.sel && ph, tune = ui.tune === ui.sel && ph && !crop;
   let h = '';
-  if (tune) { fb.classList.add('tuning'); fb.innerHTML = tuneBar(ph); return; }
+  if (tune) return { html: tuneBar(ph), tuning: true };
   if (ph) {
     h += `<img src="${RT.thumb[ph.id]}" alt=""><div class="meta"><b>${esc(ph.caption || ph.name)}</b>${dpiPill(ph, r, sl)}</div>
       <button class="btn small ${crop ? 'primary' : ''}" data-act="crop" aria-pressed="${!!crop}">${crop ? _t('Ausschnitt fertig') : _t('Ausschnitt bearbeiten')}</button>
@@ -361,7 +389,7 @@ function renderFrameBar() {
     <button class="btn small" data-act="front" title="${_t('Nach vorn')}">${_t('Nach vorn')}</button><button class="btn small" data-act="back" title="${_t('Nach hinten')}">${_t('Nach hinten')}</button>
     <div class="range" style="max-width:190px"><span class="small muted">${_t('Rand')}</span><input type="range" id="bd" aria-label="${_t('Rand um den Rahmen')}" min="0" max="8" step="0.1" value="${r.border}" data-act-input="border">${numIn(r.border, 'mm', _t('Rand um den Rahmen'))}</div>
     <button class="btn small danger" data-act="delframe">${_t('Rahmen löschen')}</button>`;
-  fb.innerHTML = h;
+  return { html: h };
 }
 function renderPanel() {
   const p = curPage();

@@ -372,7 +372,7 @@ function pageItems(p, opt = {}) {
   if (p.layout === 'index') {
     // Hintergrundbilder hinter dem Register: Schleier über die ganze Seite, damit der Text lesbar bleibt
     const v = indexVeil(p);
-    if (v) items.push({ t: 'rect', x: -b, y: -b, w: doc.w + 2 * b, h: doc.h + 2 * b, fill: v.color, opacity: v.opacity, role: 'panel', veil: true });
+    if (v && !v.box) items.push({ t: 'rect', x: -b, y: -b, w: doc.w + 2 * b, h: doc.h + 2 * b, fill: v.color, opacity: v.opacity, role: 'panel', veil: true });
     return items.concat(indexItems(p));
   }
   if (!opt.noBlocks) {
@@ -455,6 +455,29 @@ function indexEntries(n) {
     return visibleSlots(p).some(s => s.photo && S.photos[s.photo]) || (o.pageText && !!(p.caption || '').trim());
   });
 }
+/* Fotos einer Seite in der Reihenfolge des Registers. Ohne eigene Ordnung nach Lage: Zeilen von oben nach unten
+   (Oberkanten, die höchstens 5 % der Seitenhöhe auseinanderliegen, gelten als eine Zeile), darin von links nach
+   rechts. Mit p.capOrder (Liste der Rahmen) zuerst diese Ordnung, später hinzugekommene Fotos dahinter nach Lage. */
+function indexShots(pg) {
+  const shots = slotRects(pg).filter(r => { const sl = slotOf(pg, r.i); return sl && sl.photo && S.photos[sl.photo]; });
+  const tol = S.doc.h * .05, rows = [];
+  for (const r of [...shots].sort((a, b) => a.y - b.y)) {
+    const row = rows[rows.length - 1];
+    if (row && r.y - row[0].y <= tol) row.push(r); else rows.push([r]);
+  }
+  const read = rows.flatMap(row => row.sort((a, b) => a.x - b.x));
+  if (!Array.isArray(pg.capOrder)) return read;
+  const pos = new Map(pg.capOrder.map((k, i) => [String(k), i]));
+  return read.map((r, i) => [r, pos.has(String(r.i)) ? pos.get(String(r.i)) : pg.capOrder.length + i]).sort((a, b) => a[1] - b[1]).map(x => x[0]);
+}
+// Nummer, die ein Foto im Register trägt (nur Fotos mit Bildtext, nur bei mehreren Fotos auf der Seite), sonst null
+function indexNumbers(pg, o = indexOpts()) {
+  const shots = indexShots(pg), out = new Map();
+  if (!(o.nums && o.photoText && shots.length > 1)) return out;
+  let n = 0;
+  for (const r of shots) if ((S.photos[slotOf(pg, r.i).photo].caption || '').trim()) out.set(String(r.i), ++n);
+  return out;
+}
 function indexLayout() { return indexMode() === 'text' ? textLayout() : entryLayout(); }
 /* Wie viele Registerblätter es gibt, hängt von den Einträgen ab, und deren Rückseiten sind selbst Einträge.
    Also erst ohne sie rechnen, dann mit den Rückseiten der so nötigen Blätter, bis die Blattzahl stehen bleibt. */
@@ -472,7 +495,7 @@ const IXL = new Map();
 function entryLayoutKeys(keys) {
   const o = indexOpts();
   const sig = JSON.stringify([o, S.doc.w, S.doc.h, bindZoneDepth(), fontSig(), calLang(), S.doc.indexBirthdays && birthdayLines(), keys.map(k => {
-    const p = S.pages[k]; return [k, p.caption || '', slotRects(p).map(r => { const sl = slotOf(p, r.i); return sl && sl.photo && S.photos[sl.photo] ? [S.photos[sl.photo].caption || '', Math.round(r.x), Math.round(r.y), Math.round(r.w), Math.round(r.h)] : null; })];
+    const p = S.pages[k]; return [k, p.caption || '', p.capOrder || null, slotRects(p).map(r => { const sl = slotOf(p, r.i); return sl && sl.photo && S.photos[sl.photo] ? [S.photos[sl.photo].caption || '', Math.round(r.x), Math.round(r.y), Math.round(r.w), Math.round(r.h)] : null; })];
   })]);
   if (IXL.has(sig)) return IXL.get(sig);
   let L;
@@ -502,11 +525,8 @@ function entryLayoutAt(o, keys, k) {
   const ls = Math.max(IX_MIN_TEXT, Math.min(4.5 * f, (thumbs ? 2.35 : 2.8) * f * o.text * Math.min(k, 1.5))), lh = ls * 1.4;
   const hs = Math.max(IX_MIN_TEXT * 1.1, ls * 1.32), labelH = hs * .74 + f, ind = ls * 1.7;
   const entries = keys.map(key => {
-    const pg = S.pages[key], caps = [], shots = slotRects(pg).filter(r => { const sl = slotOf(pg, r.i); return sl && sl.photo && S.photos[sl.photo]; });
-    // Nummern nur an Fotos mit Bildtext (und nur, wenn es auf der Seite mehrere Fotos gibt)
-    const numbered = o.nums && o.photoText && shots.length > 1;
-    let num = 0;
-    for (const r of shots) { const cap = o.photoText ? (S.photos[slotOf(pg, r.i).photo].caption || '').trim() : ''; if (cap) caps.push([numbered ? ++num : null, cap, r]); }
+    const pg = S.pages[key], caps = [], nums = indexNumbers(pg, o);
+    for (const r of indexShots(pg)) { const cap = o.photoText ? (S.photos[slotOf(pg, r.i).photo].caption || '').trim() : ''; if (cap) caps.push([nums.get(String(r.i)) ?? null, cap, r]); }
     const pageLines = o.pageText ? String(pg.caption || '').split(/\n/).flatMap(par => par.trim() ? wrap(par, 'regular', ls, tw) : []).map(l => [null, l, 0]) : [];
     const capLines = caps.flatMap(([n, cap]) => wrap(cap, 'regular', ls, tw - (n != null ? ind : 0)).map((l, j) => [j === 0 ? n : null, l, n != null ? ind : 0]));
     const lines = pageLines.concat(pageLines.length && capLines.length ? [[null, '', 0, true]] : [], capLines);   // kleiner Abstand zwischen Seiten- und Bildtexten
@@ -575,30 +595,60 @@ const VEILS = { light: 'white', dark: 'black' };
 function indexVeil(p) {
   if (!p.bgLayout || !visibleSlots(p).length) return null;
   const v = p.veil || {}, color = VEILS[v.tone ?? 'light'];
-  return color ? { color, opacity: v.opacity ?? .78, tone: v.tone ?? 'light' } : null;
+  return color ? { color, opacity: v.opacity ?? .78, tone: v.tone ?? 'light', box: v.mode === 'box' } : null;
+}
+// Schriftfarbe des Registers: gewählt (doc.indexColor) oder passend zu Schleier/Kasten bzw. Papier
+function indexInk(p) {
+  const veil = indexVeil(p);
+  if (S.doc.indexColor && COLORS[S.doc.indexColor]) return S.doc.indexColor;
+  if (veil && veil.opacity >= .5) return veil.tone === 'dark' ? 'white' : 'black';
+  return S.doc.bg === 'white' || S.doc.bg === 'sand' ? 'black' : 'white';
+}
+/* Kasten hinter dem Text: je Eintrag (Überschrift, Text eines Eintrags, Geburtstage) bzw. je Textspalte ein
+   Rechteck um die Schrift, mit etwas Luft. Er liegt wie der Schleier über den Fotos des Hintergrunds, aber unter
+   den Miniaturen, und wird im PDF wie dieser in Fotos und Flächen eingerechnet (PDF/X-1a kennt keine Transparenz). */
+function textBox(texts, pad, veil) {
+  if (!texts.length) return null;
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  for (const t of texts) {
+    const w = textWidth(t.text, t.font, t.size), x = t.anchor === 'middle' ? t.x - w / 2 : t.anchor === 'end' ? t.x - w : t.x;
+    x0 = Math.min(x0, x); x1 = Math.max(x1, x + w); y0 = Math.min(y0, t.y - t.size * .8); y1 = Math.max(y1, t.y + t.size * .25);
+  }
+  return { t: 'rect', x: x0 - pad, y: y0 - pad, w: x1 - x0 + 2 * pad, h: y1 - y0 + 2 * pad, fill: veil.color, opacity: veil.opacity, role: 'panel', veil: true, ixbox: true };
 }
 function indexItems(p) {
   const doc = S.doc, W = doc.w, items = [], L = indexLayout(), g = L.geom, { f, mg, mt } = g, veil = indexVeil(p);
-  const col = veil && veil.opacity >= .5 ? (veil.tone === 'dark' ? 'white' : 'black') : doc.bg === 'white' || doc.bg === 'sand' ? 'black' : 'white';
-  const n = indexNo(p.key), list = L[n - 1] || [];
+  const col = indexInk(p), n = indexNo(p.key), list = L[n - 1] || [];
+  // Mit Kasten: Texte gruppieren; die Kästen kommen am Ende vor alle anderen Elemente des Registers
+  const boxes = [], group = (fn) => { const from = items.length; fn(); if (veil && veil.box) { const b = textBox(items.slice(from).filter(it => it.t === 'text' && !it.onMini), 1.8 * f, veil); if (b) boxes.push(b); } };
+  const done = () => boxes.concat(items);
+  const small = (mm) => Math.max(IX_MIN_TEXT, mm);       // gedruckter Text nie unter 6 pt, auch bei kleinen Formaten
   if (n === 1) {
-    items.push(T(mg, mt + 9 * f * .74, doc.indexTitle || _tc('Bildregister'), 'hbold', 9 * f, col));
-    items.push(T(mg, mt + 9 * f * .74 + 6 * f, _tc('Familienkalender {year}', { year: doc.year }), 'hregular', 3.2 * f, col));
+    group(() => {
+      items.push(T(mg, mt + 9 * f * .74, doc.indexTitle || _tc('Bildregister'), 'hbold', 9 * f, col));
+      items.push(T(mg, mt + 9 * f * .74 + Math.max(6 * f, small(3.2 * f) * 1.1), _tc('Familienkalender {year}', { year: doc.year }), 'hregular', small(3.2 * f), col));
+    });
     // Hinweis auf leerer Seite richtet sich an die Bearbeiter, daher in der Sprache der Oberfläche
-    if (!list.length) { items.push(T(mg, mt + 30 * f, g.text ? _t('Noch kein Text. Rechts unter „Register“ schreiben.') : _t('Noch keine Fotos auf den Seiten.'), 'regular', 3.5 * f, col)); return items; }
-  } else items.push(T(mg, mt + 6 * f * .74, _tc('{title} (Fortsetzung)', { title: doc.indexTitle || _tc('Bildregister') }), 'hbold', 6 * f, col));
+    if (!list.length) { group(() => items.push(T(mg, mt + 30 * f, g.text ? _t('Noch kein Text. Rechts unter „Register“ schreiben.') : _t('Noch keine Fotos auf den Seiten.'), 'regular', 3.5 * f, col))); return done(); }
+  } else group(() => items.push(T(mg, mt + 6 * f * .74, _tc('{title} (Fortsetzung)', { title: doc.indexTitle || _tc('Bildregister') }), 'hbold', 6 * f, col)));
   // Quellenhinweis zu den Schulferien auf der letzten Registerseite
-  if (n === L.length && S.doc.cal.school && hasSchoolData()) items.push(T(mg, doc.h - mg * .55, schoolSourceNote(), 'regular', 2 * f, col));
-  if (g.text) { for (const it of list) items.push({ ...it, fill: col }); return items; }
+  if (n === L.length && S.doc.cal.school && hasSchoolData()) group(() => items.push(T(mg, doc.h - mg * .55, schoolSourceNote(), 'regular', small(2 * f), col)));
+  if (g.text) {
+    // je Spalte ein Kasten
+    const cols = new Map();
+    for (const it of list) { const k = Math.round(it.x * 10); if (!cols.has(k)) cols.set(k, []); cols.get(k).push({ ...it, fill: col }); }
+    for (const c of cols.values()) group(() => items.push(...c));
+    return done();
+  }
   const { mw, mh, ls, lh, hs, thumbs, top } = g;
-  for (const e of list) {
+  for (const e of list) group(() => {
     const s = mw / W, mini = thumbs && e.k;
     if (mini) {
       items.push(...miniPage(S.pages[e.k], e.x, e.y, s));
       for (const [num, , r] of e.caps) {
         const vis = intersect(r, { x: 0, y: 0, w: W, h: doc.h }) || r, bx = e.x + (vis.x + vis.w / 2) * s, by = e.y + (vis.y + vis.h / 2) * s, br = Math.max(1.6, 2.1 * f);
         items.push({ t: 'circle', x: bx, y: by, r: br, fill: 'white' });
-        items.push(T(bx, by + br * .42, String(num), 'bold', br * 1.15, 'black', 'middle'));
+        items.push({ ...T(bx, by + br * .42, String(num), 'bold', br * 1.15, 'black', 'middle'), onMini: true });
       }
     }
     const tx = e.x + (mini && !top ? mw + 4 * f : 0); let y = e.y + (mini && top ? mh + 2 * f : 0) + hs * .74;
@@ -609,8 +659,8 @@ function indexItems(p) {
       if (num != null) items.push(T(tx, y, String(num), 'bold', ls, col));
       items.push(T(tx + ind, y, l, 'regular', ls, col));
     }
-  }
-  return items;
+  });
+  return done();
 }
 
 /* ---------- SVG ---------- */

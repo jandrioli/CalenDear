@@ -198,9 +198,18 @@ input[type=checkbox] { accent-color: var(--accent); width: 16px; height: 16px; }
 .bdlist { display: grid; gap: 6px; }
 .bdrow { display: grid; grid-template-columns: 64px minmax(0, 1fr) 76px 34px; gap: 6px; align-items: center; }
 .bdrow input[data-f="name"] { grid-column: 1 / -1; }
+.caprows { display: grid; gap: 6px; }
 .caprow { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 8px; align-items: center; }
-.caprow img { width: 44px; height: 44px; object-fit: cover; border-radius: 4px; }
-.cap-month { font-weight: 600; font-size: 12.5px; margin-top: 6px; }
+.caprow.movable { grid-template-columns: 44px minmax(0, 1fr) auto; }
+.capthumb { position: relative; width: 44px; height: 44px; }
+.caprow img { width: 44px; height: 44px; object-fit: cover; border-radius: 4px; display: block; }
+.capnum { position: absolute; left: -5px; top: -5px; min-width: 20px; height: 20px; padding: 0 4px; border-radius: 10px; background: var(--ink); color: var(--surface);
+  font-size: 11px; display: grid; place-items: center; box-shadow: 0 0 0 2px var(--surface); }
+.capnum[hidden] { display: none; }
+.capmoves { display: grid; gap: 2px; }
+.capmv.icon-btn { width: 26px; height: 21px; }
+.capmv.icon-btn svg { width: 14px; height: 14px; }
+.cap-month { font-weight: 600; font-size: 12.5px; margin-top: 6px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 
 /* ---------- Druck ---------- */
 .print { padding: 20px 16px 60px; max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr); gap: 18px; align-items: start; }

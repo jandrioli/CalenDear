@@ -210,9 +210,18 @@ input[type=checkbox] { accent-color: var(--accent); width: 16px; height: 16px; }
 .bdlist { display: grid; gap: 6px; }
 .bdrow { display: grid; grid-template-columns: 64px minmax(0, 1fr) 76px 34px; gap: 6px; align-items: center; }
 .bdrow input[data-f="name"] { grid-column: 1 / -1; }
+.caprows { display: grid; gap: 6px; }
 .caprow { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 8px; align-items: center; }
-.caprow img { width: 44px; height: 44px; object-fit: cover; border-radius: 4px; }
-.cap-month { font-weight: 600; font-size: 12.5px; margin-top: 6px; }
+.caprow.movable { grid-template-columns: 44px minmax(0, 1fr) auto; }
+.capthumb { position: relative; width: 44px; height: 44px; }
+.caprow img { width: 44px; height: 44px; object-fit: cover; border-radius: 4px; display: block; }
+.capnum { position: absolute; left: -5px; top: -5px; min-width: 20px; height: 20px; padding: 0 4px; border-radius: 10px; background: var(--ink); color: var(--surface);
+  font-size: 11px; display: grid; place-items: center; box-shadow: 0 0 0 2px var(--surface); }
+.capnum[hidden] { display: none; }
+.capmoves { display: grid; gap: 2px; }
+.capmv.icon-btn { width: 26px; height: 21px; }
+.capmv.icon-btn svg { width: 14px; height: 14px; }
+.cap-month { font-weight: 600; font-size: 12.5px; margin-top: 6px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 
 /* ---------- Druck ---------- */
 .print { padding: 20px 16px 60px; max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr); gap: 18px; align-items: start; }
@@ -1771,6 +1780,17 @@ Object.assign(EN, {
   'Druckbogen': 'Print sheets',
   '{month}, Motiv A und B': '{month}, photos A and B',
   'Vorderseite': 'Front',
+  'Hinter dem Text': 'Behind the text',
+  'Nichts': 'Nothing',
+  'Schleier über der Seite': 'Veil over the page',
+  'Kasten hinter dem Text': 'Box behind the text',
+  'Früher nummerieren': 'Number earlier',
+  'Später nummerieren': 'Number later',
+  'Automatisch': 'Automatic',
+  'Gilt für alle Registerseiten.': 'Applies to all index pages.',
+  'Automatisch: dunkel auf hellem Grund, hell auf dunklem.': 'Automatic: dark on a light background, light on a dark one.',
+  'Die Schriften gelten für den ganzen Kalender.': 'The fonts apply to the whole calendar.',
+  'Nach Lage ordnen': 'Order by position',
   'Kompakte Ansicht': 'Compact view',
   'Normale Ansicht': 'Normal view',
   'Kompakte Ansicht: kleinere Leisten und Abstände, mehr Platz für die Seite': 'Compact view: smaller bars and spacing, more room for the page',
@@ -3345,7 +3365,7 @@ function pageItems(p, opt = {}) {
   if (p.layout === 'index') {
     // Hintergrundbilder hinter dem Register: Schleier über die ganze Seite, damit der Text lesbar bleibt
     const v = indexVeil(p);
-    if (v) items.push({ t: 'rect', x: -b, y: -b, w: doc.w + 2 * b, h: doc.h + 2 * b, fill: v.color, opacity: v.opacity, role: 'panel', veil: true });
+    if (v && !v.box) items.push({ t: 'rect', x: -b, y: -b, w: doc.w + 2 * b, h: doc.h + 2 * b, fill: v.color, opacity: v.opacity, role: 'panel', veil: true });
     return items.concat(indexItems(p));
   }
   if (!opt.noBlocks) {
@@ -3428,6 +3448,29 @@ function indexEntries(n) {
     return visibleSlots(p).some(s => s.photo && S.photos[s.photo]) || (o.pageText && !!(p.caption || '').trim());
   });
 }
+/* Fotos einer Seite in der Reihenfolge des Registers. Ohne eigene Ordnung nach Lage: Zeilen von oben nach unten
+   (Oberkanten, die höchstens 5 % der Seitenhöhe auseinanderliegen, gelten als eine Zeile), darin von links nach
+   rechts. Mit p.capOrder (Liste der Rahmen) zuerst diese Ordnung, später hinzugekommene Fotos dahinter nach Lage. */
+function indexShots(pg) {
+  const shots = slotRects(pg).filter(r => { const sl = slotOf(pg, r.i); return sl && sl.photo && S.photos[sl.photo]; });
+  const tol = S.doc.h * .05, rows = [];
+  for (const r of [...shots].sort((a, b) => a.y - b.y)) {
+    const row = rows[rows.length - 1];
+    if (row && r.y - row[0].y <= tol) row.push(r); else rows.push([r]);
+  }
+  const read = rows.flatMap(row => row.sort((a, b) => a.x - b.x));
+  if (!Array.isArray(pg.capOrder)) return read;
+  const pos = new Map(pg.capOrder.map((k, i) => [String(k), i]));
+  return read.map((r, i) => [r, pos.has(String(r.i)) ? pos.get(String(r.i)) : pg.capOrder.length + i]).sort((a, b) => a[1] - b[1]).map(x => x[0]);
+}
+// Nummer, die ein Foto im Register trägt (nur Fotos mit Bildtext, nur bei mehreren Fotos auf der Seite), sonst null
+function indexNumbers(pg, o = indexOpts()) {
+  const shots = indexShots(pg), out = new Map();
+  if (!(o.nums && o.photoText && shots.length > 1)) return out;
+  let n = 0;
+  for (const r of shots) if ((S.photos[slotOf(pg, r.i).photo].caption || '').trim()) out.set(String(r.i), ++n);
+  return out;
+}
 function indexLayout() { return indexMode() === 'text' ? textLayout() : entryLayout(); }
 /* Wie viele Registerblätter es gibt, hängt von den Einträgen ab, und deren Rückseiten sind selbst Einträge.
    Also erst ohne sie rechnen, dann mit den Rückseiten der so nötigen Blätter, bis die Blattzahl stehen bleibt. */
@@ -3445,7 +3488,7 @@ const IXL = new Map();
 function entryLayoutKeys(keys) {
   const o = indexOpts();
   const sig = JSON.stringify([o, S.doc.w, S.doc.h, bindZoneDepth(), fontSig(), calLang(), S.doc.indexBirthdays && birthdayLines(), keys.map(k => {
-    const p = S.pages[k]; return [k, p.caption || '', slotRects(p).map(r => { const sl = slotOf(p, r.i); return sl && sl.photo && S.photos[sl.photo] ? [S.photos[sl.photo].caption || '', Math.round(r.x), Math.round(r.y), Math.round(r.w), Math.round(r.h)] : null; })];
+    const p = S.pages[k]; return [k, p.caption || '', p.capOrder || null, slotRects(p).map(r => { const sl = slotOf(p, r.i); return sl && sl.photo && S.photos[sl.photo] ? [S.photos[sl.photo].caption || '', Math.round(r.x), Math.round(r.y), Math.round(r.w), Math.round(r.h)] : null; })];
   })]);
   if (IXL.has(sig)) return IXL.get(sig);
   let L;
@@ -3475,11 +3518,8 @@ function entryLayoutAt(o, keys, k) {
   const ls = Math.max(IX_MIN_TEXT, Math.min(4.5 * f, (thumbs ? 2.35 : 2.8) * f * o.text * Math.min(k, 1.5))), lh = ls * 1.4;
   const hs = Math.max(IX_MIN_TEXT * 1.1, ls * 1.32), labelH = hs * .74 + f, ind = ls * 1.7;
   const entries = keys.map(key => {
-    const pg = S.pages[key], caps = [], shots = slotRects(pg).filter(r => { const sl = slotOf(pg, r.i); return sl && sl.photo && S.photos[sl.photo]; });
-    // Nummern nur an Fotos mit Bildtext (und nur, wenn es auf der Seite mehrere Fotos gibt)
-    const numbered = o.nums && o.photoText && shots.length > 1;
-    let num = 0;
-    for (const r of shots) { const cap = o.photoText ? (S.photos[slotOf(pg, r.i).photo].caption || '').trim() : ''; if (cap) caps.push([numbered ? ++num : null, cap, r]); }
+    const pg = S.pages[key], caps = [], nums = indexNumbers(pg, o);
+    for (const r of indexShots(pg)) { const cap = o.photoText ? (S.photos[slotOf(pg, r.i).photo].caption || '').trim() : ''; if (cap) caps.push([nums.get(String(r.i)) ?? null, cap, r]); }
     const pageLines = o.pageText ? String(pg.caption || '').split(/\n/).flatMap(par => par.trim() ? wrap(par, 'regular', ls, tw) : []).map(l => [null, l, 0]) : [];
     const capLines = caps.flatMap(([n, cap]) => wrap(cap, 'regular', ls, tw - (n != null ? ind : 0)).map((l, j) => [j === 0 ? n : null, l, n != null ? ind : 0]));
     const lines = pageLines.concat(pageLines.length && capLines.length ? [[null, '', 0, true]] : [], capLines);   // kleiner Abstand zwischen Seiten- und Bildtexten
@@ -3548,30 +3588,60 @@ const VEILS = { light: 'white', dark: 'black' };
 function indexVeil(p) {
   if (!p.bgLayout || !visibleSlots(p).length) return null;
   const v = p.veil || {}, color = VEILS[v.tone ?? 'light'];
-  return color ? { color, opacity: v.opacity ?? .78, tone: v.tone ?? 'light' } : null;
+  return color ? { color, opacity: v.opacity ?? .78, tone: v.tone ?? 'light', box: v.mode === 'box' } : null;
+}
+// Schriftfarbe des Registers: gewählt (doc.indexColor) oder passend zu Schleier/Kasten bzw. Papier
+function indexInk(p) {
+  const veil = indexVeil(p);
+  if (S.doc.indexColor && COLORS[S.doc.indexColor]) return S.doc.indexColor;
+  if (veil && veil.opacity >= .5) return veil.tone === 'dark' ? 'white' : 'black';
+  return S.doc.bg === 'white' || S.doc.bg === 'sand' ? 'black' : 'white';
+}
+/* Kasten hinter dem Text: je Eintrag (Überschrift, Text eines Eintrags, Geburtstage) bzw. je Textspalte ein
+   Rechteck um die Schrift, mit etwas Luft. Er liegt wie der Schleier über den Fotos des Hintergrunds, aber unter
+   den Miniaturen, und wird im PDF wie dieser in Fotos und Flächen eingerechnet (PDF/X-1a kennt keine Transparenz). */
+function textBox(texts, pad, veil) {
+  if (!texts.length) return null;
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  for (const t of texts) {
+    const w = textWidth(t.text, t.font, t.size), x = t.anchor === 'middle' ? t.x - w / 2 : t.anchor === 'end' ? t.x - w : t.x;
+    x0 = Math.min(x0, x); x1 = Math.max(x1, x + w); y0 = Math.min(y0, t.y - t.size * .8); y1 = Math.max(y1, t.y + t.size * .25);
+  }
+  return { t: 'rect', x: x0 - pad, y: y0 - pad, w: x1 - x0 + 2 * pad, h: y1 - y0 + 2 * pad, fill: veil.color, opacity: veil.opacity, role: 'panel', veil: true, ixbox: true };
 }
 function indexItems(p) {
   const doc = S.doc, W = doc.w, items = [], L = indexLayout(), g = L.geom, { f, mg, mt } = g, veil = indexVeil(p);
-  const col = veil && veil.opacity >= .5 ? (veil.tone === 'dark' ? 'white' : 'black') : doc.bg === 'white' || doc.bg === 'sand' ? 'black' : 'white';
-  const n = indexNo(p.key), list = L[n - 1] || [];
+  const col = indexInk(p), n = indexNo(p.key), list = L[n - 1] || [];
+  // Mit Kasten: Texte gruppieren; die Kästen kommen am Ende vor alle anderen Elemente des Registers
+  const boxes = [], group = (fn) => { const from = items.length; fn(); if (veil && veil.box) { const b = textBox(items.slice(from).filter(it => it.t === 'text' && !it.onMini), 1.8 * f, veil); if (b) boxes.push(b); } };
+  const done = () => boxes.concat(items);
+  const small = (mm) => Math.max(IX_MIN_TEXT, mm);       // gedruckter Text nie unter 6 pt, auch bei kleinen Formaten
   if (n === 1) {
-    items.push(T(mg, mt + 9 * f * .74, doc.indexTitle || _tc('Bildregister'), 'hbold', 9 * f, col));
-    items.push(T(mg, mt + 9 * f * .74 + 6 * f, _tc('Familienkalender {year}', { year: doc.year }), 'hregular', 3.2 * f, col));
+    group(() => {
+      items.push(T(mg, mt + 9 * f * .74, doc.indexTitle || _tc('Bildregister'), 'hbold', 9 * f, col));
+      items.push(T(mg, mt + 9 * f * .74 + Math.max(6 * f, small(3.2 * f) * 1.1), _tc('Familienkalender {year}', { year: doc.year }), 'hregular', small(3.2 * f), col));
+    });
     // Hinweis auf leerer Seite richtet sich an die Bearbeiter, daher in der Sprache der Oberfläche
-    if (!list.length) { items.push(T(mg, mt + 30 * f, g.text ? _t('Noch kein Text. Rechts unter „Register“ schreiben.') : _t('Noch keine Fotos auf den Seiten.'), 'regular', 3.5 * f, col)); return items; }
-  } else items.push(T(mg, mt + 6 * f * .74, _tc('{title} (Fortsetzung)', { title: doc.indexTitle || _tc('Bildregister') }), 'hbold', 6 * f, col));
+    if (!list.length) { group(() => items.push(T(mg, mt + 30 * f, g.text ? _t('Noch kein Text. Rechts unter „Register“ schreiben.') : _t('Noch keine Fotos auf den Seiten.'), 'regular', 3.5 * f, col))); return done(); }
+  } else group(() => items.push(T(mg, mt + 6 * f * .74, _tc('{title} (Fortsetzung)', { title: doc.indexTitle || _tc('Bildregister') }), 'hbold', 6 * f, col)));
   // Quellenhinweis zu den Schulferien auf der letzten Registerseite
-  if (n === L.length && S.doc.cal.school && hasSchoolData()) items.push(T(mg, doc.h - mg * .55, schoolSourceNote(), 'regular', 2 * f, col));
-  if (g.text) { for (const it of list) items.push({ ...it, fill: col }); return items; }
+  if (n === L.length && S.doc.cal.school && hasSchoolData()) group(() => items.push(T(mg, doc.h - mg * .55, schoolSourceNote(), 'regular', small(2 * f), col)));
+  if (g.text) {
+    // je Spalte ein Kasten
+    const cols = new Map();
+    for (const it of list) { const k = Math.round(it.x * 10); if (!cols.has(k)) cols.set(k, []); cols.get(k).push({ ...it, fill: col }); }
+    for (const c of cols.values()) group(() => items.push(...c));
+    return done();
+  }
   const { mw, mh, ls, lh, hs, thumbs, top } = g;
-  for (const e of list) {
+  for (const e of list) group(() => {
     const s = mw / W, mini = thumbs && e.k;
     if (mini) {
       items.push(...miniPage(S.pages[e.k], e.x, e.y, s));
       for (const [num, , r] of e.caps) {
         const vis = intersect(r, { x: 0, y: 0, w: W, h: doc.h }) || r, bx = e.x + (vis.x + vis.w / 2) * s, by = e.y + (vis.y + vis.h / 2) * s, br = Math.max(1.6, 2.1 * f);
         items.push({ t: 'circle', x: bx, y: by, r: br, fill: 'white' });
-        items.push(T(bx, by + br * .42, String(num), 'bold', br * 1.15, 'black', 'middle'));
+        items.push({ ...T(bx, by + br * .42, String(num), 'bold', br * 1.15, 'black', 'middle'), onMini: true });
       }
     }
     const tx = e.x + (mini && !top ? mw + 4 * f : 0); let y = e.y + (mini && top ? mh + 2 * f : 0) + hs * .74;
@@ -3582,8 +3652,8 @@ function indexItems(p) {
       if (num != null) items.push(T(tx, y, String(num), 'bold', ls, col));
       items.push(T(tx + ind, y, l, 'regular', ls, col));
     }
-  }
-  return items;
+  });
+  return done();
 }
 
 /* ---------- SVG ---------- */
@@ -4300,7 +4370,8 @@ function panelIndexBg(p) {
   const lays = [layoutById('blank'), ...userLayouts().filter(l => l.slots.length), ...LAYOUTS.filter(l => l.slots.length)];
   return `<div class="field"><span class="lbl">${_t('Hintergrund des Registers')}</span><div class="layouts">${lays.map(l => `<button class="lay" data-act="ixbg" data-v="${l.id === 'blank' ? '' : l.id}" aria-pressed="${(p.bgLayout || 'blank') === l.id}">${layoutIcon(l)}<span>${l.id === 'blank' ? _t('Ohne Fotos') : esc(l.name)}</span></button>`).join('')}</div>
     <p class="hint">${_t('Fotos liegen hinter dem Text des Registers. Das Layout gilt für alle Registerseiten, die Fotos wählt man je Seite.')}</p></div>
-    ${p.bgLayout ? `<div class="field"><span class="lbl">${_t('Schleier über den Fotos')}</span>${seg([['light', _t('Hell')], ['dark', _t('Dunkel')], ['none', _t('Keiner')]], tone, 'ixveil')}
+    ${p.bgLayout ? `<div class="field"><span class="lbl">${_t('Hinter dem Text')}</span>${seg([['light', _t('Hell')], ['dark', _t('Dunkel')], ['none', _t('Nichts')]], tone, 'ixveil')}
+      ${tone !== 'none' ? seg([['page', _t('Schleier über der Seite')], ['box', _t('Kasten hinter dem Text')]], v.mode === 'box' ? 'box' : 'page', 'ixveilmode') : ''}
       ${tone !== 'none' ? `<div class="range"><input type="range" id="ixva" aria-label="${esc(_t('Stärke des Schleiers'))}" min="0.3" max="0.95" step="0.05" value="${op}" data-act-input="ixveilamt"><output>${Math.round(op * 100)} %</output></div>
       <p class="hint">${tone === 'light' ? _t('Helle Fläche mit dunkler Schrift.') : _t('Dunkle Fläche mit heller Schrift.')} ${op < .5 ? _t('Unter 50 % kann der Text schwer lesbar sein.') : ''}</p>` : `<p class="hint">${_t('Ohne Schleier kann der Text auf unruhigen Fotos schwer lesbar sein.')}</p>`}</div>
     <div class="row"><button class="btn" data-act="autofill">${_t('Leere Rahmen füllen')}</button><button class="btn" data-act="clearpage">${_t('Seite leeren')}</button></div>` : ''}`;
@@ -4398,10 +4469,34 @@ function panelTitle(p) {
     ${t.panel !== 'none' ? range('to', 'page.title.opacity', t.opacity ?? .85, .2, 1, .05, ' %', _t('Deckkraft der Fläche'), 100) : ''}
     <p class="hint">${_t('Den Titel im Bild an die gewünschte Stelle ziehen.')}</p>`;
 }
+/* Bildtexte einer Seite in der Reihenfolge des Registers. Die Nummer auf der Miniatur ist die gedruckte; mit den
+   Pfeilen ändert man die Reihenfolge (und damit die Nummern). */
+function capRows(k, pg, shots) {
+  const nums = indexNumbers(pg), many = shots.length > 1;
+  return `<div class="caprows" data-capfor="${k}">${shots.map((r, i) => {
+    const ph = S.photos[slotOf(pg, r.i).photo], n = nums.get(String(r.i)), key = esc(String(r.i));
+    const mv = (dir, dis, label, icon) => `<button class="icon-btn capmv" data-act="capmove" data-page="${k}" data-slot="${key}" data-dir="${dir}" aria-label="${esc(label)}" title="${esc(label)}" ${dis ? 'disabled' : ''}>${icon}</button>`;
+    return `<div class="caprow${many ? ' movable' : ''}"><span class="capthumb"><img src="${RT.thumb[ph.id]}" alt=""><b class="capnum" data-capnum="${key}" ${n == null ? 'hidden' : ''}>${n ?? ''}</b></span>
+      <input type="text" id="cap-${k}-${key}" aria-label="${esc(_t('Bildtext {n}', { n: i + 1 }))}" data-photo-cap="${ph.id}" value="${esc(ph.caption)}" placeholder="${_t('Bildtext (wahlweise)')}">
+      ${many ? `<span class="capmoves">${mv(-1, i === 0, _t('Früher nummerieren'), ICON.up)}${mv(1, i === shots.length - 1, _t('Später nummerieren'), ICON.down)}</span>` : ''}</div>`;
+  }).join('')}</div>`;
+}
+// Nummern im Reiter auffrischen, während man Bildtexte tippt (ohne das Eingabefeld neu zu zeichnen)
+function updateCapNums() {
+  for (const box of $$('.caprows[data-capfor]')) {
+    const pg = S.pages[box.dataset.capfor]; if (!pg) continue;
+    const nums = indexNumbers(pg);
+    for (const b of box.querySelectorAll('[data-capnum]')) { const n = nums.get(b.dataset.capnum); b.hidden = n == null; b.textContent = n ?? ''; }
+  }
+}
 function panelIndex() {
   const d = S.doc, mode = indexMode();
   const head = `<div class="field"><span class="lbl">${_t('Art des Registers')}</span>${seg([['photos', _t('Bilder und Texte')], ['text', _t('Freier Text')]], mode, 'ixmode')}</div>
-    <div class="field"><label for="ixt">${_t('Überschrift')}</label><input type="text" id="ixt" data-bind="doc.indexTitle" value="${esc(d.indexTitle)}"></div>`;
+    <div class="field"><label for="ixt">${_t('Überschrift')}</label><input type="text" id="ixt" data-bind="doc.indexTitle" value="${esc(d.indexTitle)}"></div>
+    <div class="field"><span class="lbl">${_t('Schriftfarbe')}</span>
+      <div class="row"><button class="btn small" data-act="ixcolor" data-v="" aria-pressed="${!d.indexColor}">${_t('Automatisch')}</button>${swatches(TEXT_COLORS, d.indexColor, 'ixcolor')}</div>
+      <p class="hint">${d.indexColor ? _t('Gilt für alle Registerseiten.') : _t('Automatisch: dunkel auf hellem Grund, hell auf dunklem.')}</p></div>
+    ${fontRow('head')}${fontRow('text')}<p class="hint">${_t('Die Schriften gelten für den ganzen Kalender.')}</p>`;
   // Abstand zum Seitenrand, für beide Arten; oben hält die Bindung den Inhalt aus der Lochung
   const M = indexMargins();
   const margin = range('ixmg', 'doc.indexMargin', Math.round(M.mg * 2) / 2, 5, 40, .5, ' mm', _t('Abstand zum Seitenrand'))
@@ -4421,11 +4516,11 @@ function panelIndex() {
   // je Seite: Text zur Seite und Bildtexte, beides wahlweise
   const rows = indexSourceKeys(n).map(k => {
     const pg = S.pages[k]; if (!pg) return '';
-    const ps = visibleSlots(pg).map(sl => sl.photo && S.photos[sl.photo]).filter(Boolean);
-    if (!ps.length && !(pg.caption || '').trim()) return '';
-    return `<div class="cap-month">${esc(pageLabel(k))}</div>
+    const shots = indexShots(pg);
+    if (!shots.length && !(pg.caption || '').trim()) return '';
+    return `<div class="cap-month"><span>${esc(pageLabel(k))}</span>${o.photoText && Array.isArray(pg.capOrder) && shots.length > 1 ? `<button class="btn small" data-act="caporder" data-page="${k}">${_t('Nach Lage ordnen')}</button>` : ''}</div>
       ${o.pageText ? `<textarea id="pc-${k}" rows="2" data-page-cap="${k}" aria-label="${esc(_t('Text zur Seite {page}', { page: pageLabel(k) }))}" placeholder="${_t('Text zur Seite (wahlweise)')}">${esc(pg.caption || '')}</textarea>` : ''}
-      ${o.photoText ? ps.map((ph, i) => `<div class="caprow"><img src="${RT.thumb[ph.id]}" alt=""><input type="text" id="cap-${ph.id}" aria-label="${_t('Bildtext {n}', { n: i + 1 })}" data-photo-cap="${ph.id}" value="${esc(ph.caption)}" placeholder="${_t('Bildtext (wahlweise)')}"></div>`).join('') : ''}`;
+      ${o.photoText ? capRows(k, pg, shots) : ''}`;
   }).join('');
   return head + `<div class="field"><span class="lbl">${_t('Texte')}</span>
       <div class="checks-col">${check('ixpt', 'doc.indexPageText', o.pageText, _t('Text zur Seite'))}${check('ixft', 'doc.indexPhotoText', o.photoText, _t('Bildtexte'))}
@@ -4572,6 +4667,8 @@ function sheetCards() {
 }
 
 const ICON = {
+  up: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>',
+  down: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>',
   compact: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h5V4"/><path d="M20 9h-5V4"/><path d="M4 15h5v5"/><path d="M20 15h-5v5"/></svg>',
   roomy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5"/><path d="M15 4h5v5"/><path d="M9 20H4v-5"/><path d="M15 20h5v-5"/></svg>',
   undo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>',
@@ -4757,7 +4854,7 @@ document.addEventListener('input', (e) => {
     return;
   }
   if (el.dataset.photoCap) {
-    const ph = S.photos[el.dataset.photoCap]; if (ph) { ph.caption = el.value; clearTimeout(onBind._c); onBind._c = setTimeout(() => { commit(); if (curPage().layout === 'index') refresh(); }, 600); }
+    const ph = S.photos[el.dataset.photoCap]; if (ph) { ph.caption = el.value; clearTimeout(onBind._c); onBind._c = setTimeout(() => { commit(); updateCapNums(); if (curPage().layout === 'index') refresh(); }, 600); }
     return;
   }
   const act = el.dataset.actInput;
@@ -4888,6 +4985,25 @@ const ACTIONS = {
     }
     ui.sel = null; ui.crop = null; commit(); renderDesign();
   },
+  // Reihenfolge (und damit Nummern) der Fotos einer Seite im Register
+  capmove: (el) => {
+    const k = el.dataset.page, p = S.pages[k]; if (!p) return;
+    const keys = indexShots(p).map(r => r.i), i = keys.findIndex(x => String(x) === el.dataset.slot), j = i + +el.dataset.dir;
+    if (i < 0 || j < 0 || j >= keys.length) return;
+    [keys[i], keys[j]] = [keys[j], keys[i]];
+    p.capOrder = keys; commit();
+    renderPanelKeepScroll(); renderEditor(); renderStrip();
+    // Fokus bleibt beim selben Foto, damit man mit der Tastatur weiterschieben kann
+    const sel = (d) => `[data-act="capmove"][data-page="${CSS.escape(k)}"][data-slot="${CSS.escape(el.dataset.slot)}"][data-dir="${d}"]`;
+    const again = $(sel(el.dataset.dir)), other = $(sel(-el.dataset.dir));
+    (again && !again.disabled ? again : other)?.focus();
+  },
+  caporder: (el) => { const p = S.pages[el.dataset.page]; if (!p) return; delete p.capOrder; commit(); renderPanelKeepScroll(); renderEditor(); renderStrip(); },
+  ixveilmode: (el) => {
+    for (const k of pageKeys().filter(isIndex)) { const p = S.pages[k]; if (p) p.veil = { ...(p.veil || {}), mode: el.dataset.v }; }
+    commit(); renderDesign();
+  },
+  ixcolor: (el) => { if (el.dataset.v) S.doc.indexColor = el.dataset.v; else delete S.doc.indexColor; commit(); renderDesign(); },
   ixveil: (el) => {
     for (const k of pageKeys().filter(isIndex)) { const p = S.pages[k]; if (p) p.veil = { ...(p.veil || {}), tone: el.dataset.v }; }
     commit(); renderDesign();

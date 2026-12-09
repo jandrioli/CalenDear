@@ -4,6 +4,19 @@ All notable changes to Lichtjahr. Versions follow [Semantic Versioning](https://
 
 ## [Unreleased]
 
+### Design
+- Photo index: the order of the photo numbers is up to you. By default they follow the reading order on the page
+  (top to bottom, left to right; before, it was the order of the frames in the layout). Arrows next to each caption
+  under *Index* move a photo to an earlier or later number; "Order by position" goes back to the reading order.
+- Photo index: text color and fonts can be chosen in the *Index* tab. "Automatic" keeps the text dark on a light
+  background and light on a dark one.
+- Photo index: with photos behind the index, the light or dark veil can cover the whole page or sit as a box behind
+  each text block, so more of the photos stays visible.
+
+### Fixed
+- Photo index: the subtitle under the heading and the school-holiday source note no longer go below 6 pt on small
+  formats.
+
 ## [1.6.2] – 2026-12-05
 
 More room and a tidier index: a compact view for smaller screens, photos on the back of the index sheets in the

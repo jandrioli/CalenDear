@@ -469,7 +469,8 @@ function panelIndexBg(p) {
   const lays = [layoutById('blank'), ...userLayouts().filter(l => l.slots.length), ...LAYOUTS.filter(l => l.slots.length)];
   return `<div class="field"><span class="lbl">${_t('Hintergrund des Registers')}</span><div class="layouts">${lays.map(l => `<button class="lay" data-act="ixbg" data-v="${l.id === 'blank' ? '' : l.id}" aria-pressed="${(p.bgLayout || 'blank') === l.id}">${layoutIcon(l)}<span>${l.id === 'blank' ? _t('Ohne Fotos') : esc(l.name)}</span></button>`).join('')}</div>
     <p class="hint">${_t('Fotos liegen hinter dem Text des Registers. Das Layout gilt für alle Registerseiten, die Fotos wählt man je Seite.')}</p></div>
-    ${p.bgLayout ? `<div class="field"><span class="lbl">${_t('Schleier über den Fotos')}</span>${seg([['light', _t('Hell')], ['dark', _t('Dunkel')], ['none', _t('Keiner')]], tone, 'ixveil')}
+    ${p.bgLayout ? `<div class="field"><span class="lbl">${_t('Hinter dem Text')}</span>${seg([['light', _t('Hell')], ['dark', _t('Dunkel')], ['none', _t('Nichts')]], tone, 'ixveil')}
+      ${tone !== 'none' ? seg([['page', _t('Schleier über der Seite')], ['box', _t('Kasten hinter dem Text')]], v.mode === 'box' ? 'box' : 'page', 'ixveilmode') : ''}
       ${tone !== 'none' ? `<div class="range"><input type="range" id="ixva" aria-label="${esc(_t('Stärke des Schleiers'))}" min="0.3" max="0.95" step="0.05" value="${op}" data-act-input="ixveilamt"><output>${Math.round(op * 100)} %</output></div>
       <p class="hint">${tone === 'light' ? _t('Helle Fläche mit dunkler Schrift.') : _t('Dunkle Fläche mit heller Schrift.')} ${op < .5 ? _t('Unter 50 % kann der Text schwer lesbar sein.') : ''}</p>` : `<p class="hint">${_t('Ohne Schleier kann der Text auf unruhigen Fotos schwer lesbar sein.')}</p>`}</div>
     <div class="row"><button class="btn" data-act="autofill">${_t('Leere Rahmen füllen')}</button><button class="btn" data-act="clearpage">${_t('Seite leeren')}</button></div>` : ''}`;
@@ -567,10 +568,34 @@ function panelTitle(p) {
     ${t.panel !== 'none' ? range('to', 'page.title.opacity', t.opacity ?? .85, .2, 1, .05, ' %', _t('Deckkraft der Fläche'), 100) : ''}
     <p class="hint">${_t('Den Titel im Bild an die gewünschte Stelle ziehen.')}</p>`;
 }
+/* Bildtexte einer Seite in der Reihenfolge des Registers. Die Nummer auf der Miniatur ist die gedruckte; mit den
+   Pfeilen ändert man die Reihenfolge (und damit die Nummern). */
+function capRows(k, pg, shots) {
+  const nums = indexNumbers(pg), many = shots.length > 1;
+  return `<div class="caprows" data-capfor="${k}">${shots.map((r, i) => {
+    const ph = S.photos[slotOf(pg, r.i).photo], n = nums.get(String(r.i)), key = esc(String(r.i));
+    const mv = (dir, dis, label, icon) => `<button class="icon-btn capmv" data-act="capmove" data-page="${k}" data-slot="${key}" data-dir="${dir}" aria-label="${esc(label)}" title="${esc(label)}" ${dis ? 'disabled' : ''}>${icon}</button>`;
+    return `<div class="caprow${many ? ' movable' : ''}"><span class="capthumb"><img src="${RT.thumb[ph.id]}" alt=""><b class="capnum" data-capnum="${key}" ${n == null ? 'hidden' : ''}>${n ?? ''}</b></span>
+      <input type="text" id="cap-${k}-${key}" aria-label="${esc(_t('Bildtext {n}', { n: i + 1 }))}" data-photo-cap="${ph.id}" value="${esc(ph.caption)}" placeholder="${_t('Bildtext (wahlweise)')}">
+      ${many ? `<span class="capmoves">${mv(-1, i === 0, _t('Früher nummerieren'), ICON.up)}${mv(1, i === shots.length - 1, _t('Später nummerieren'), ICON.down)}</span>` : ''}</div>`;
+  }).join('')}</div>`;
+}
+// Nummern im Reiter auffrischen, während man Bildtexte tippt (ohne das Eingabefeld neu zu zeichnen)
+function updateCapNums() {
+  for (const box of $$('.caprows[data-capfor]')) {
+    const pg = S.pages[box.dataset.capfor]; if (!pg) continue;
+    const nums = indexNumbers(pg);
+    for (const b of box.querySelectorAll('[data-capnum]')) { const n = nums.get(b.dataset.capnum); b.hidden = n == null; b.textContent = n ?? ''; }
+  }
+}
 function panelIndex() {
   const d = S.doc, mode = indexMode();
   const head = `<div class="field"><span class="lbl">${_t('Art des Registers')}</span>${seg([['photos', _t('Bilder und Texte')], ['text', _t('Freier Text')]], mode, 'ixmode')}</div>
-    <div class="field"><label for="ixt">${_t('Überschrift')}</label><input type="text" id="ixt" data-bind="doc.indexTitle" value="${esc(d.indexTitle)}"></div>`;
+    <div class="field"><label for="ixt">${_t('Überschrift')}</label><input type="text" id="ixt" data-bind="doc.indexTitle" value="${esc(d.indexTitle)}"></div>
+    <div class="field"><span class="lbl">${_t('Schriftfarbe')}</span>
+      <div class="row"><button class="btn small" data-act="ixcolor" data-v="" aria-pressed="${!d.indexColor}">${_t('Automatisch')}</button>${swatches(TEXT_COLORS, d.indexColor, 'ixcolor')}</div>
+      <p class="hint">${d.indexColor ? _t('Gilt für alle Registerseiten.') : _t('Automatisch: dunkel auf hellem Grund, hell auf dunklem.')}</p></div>
+    ${fontRow('head')}${fontRow('text')}<p class="hint">${_t('Die Schriften gelten für den ganzen Kalender.')}</p>`;
   // Abstand zum Seitenrand, für beide Arten; oben hält die Bindung den Inhalt aus der Lochung
   const M = indexMargins();
   const margin = range('ixmg', 'doc.indexMargin', Math.round(M.mg * 2) / 2, 5, 40, .5, ' mm', _t('Abstand zum Seitenrand'))
@@ -590,11 +615,11 @@ function panelIndex() {
   // je Seite: Text zur Seite und Bildtexte, beides wahlweise
   const rows = indexSourceKeys(n).map(k => {
     const pg = S.pages[k]; if (!pg) return '';
-    const ps = visibleSlots(pg).map(sl => sl.photo && S.photos[sl.photo]).filter(Boolean);
-    if (!ps.length && !(pg.caption || '').trim()) return '';
-    return `<div class="cap-month">${esc(pageLabel(k))}</div>
+    const shots = indexShots(pg);
+    if (!shots.length && !(pg.caption || '').trim()) return '';
+    return `<div class="cap-month"><span>${esc(pageLabel(k))}</span>${o.photoText && Array.isArray(pg.capOrder) && shots.length > 1 ? `<button class="btn small" data-act="caporder" data-page="${k}">${_t('Nach Lage ordnen')}</button>` : ''}</div>
       ${o.pageText ? `<textarea id="pc-${k}" rows="2" data-page-cap="${k}" aria-label="${esc(_t('Text zur Seite {page}', { page: pageLabel(k) }))}" placeholder="${_t('Text zur Seite (wahlweise)')}">${esc(pg.caption || '')}</textarea>` : ''}
-      ${o.photoText ? ps.map((ph, i) => `<div class="caprow"><img src="${RT.thumb[ph.id]}" alt=""><input type="text" id="cap-${ph.id}" aria-label="${_t('Bildtext {n}', { n: i + 1 })}" data-photo-cap="${ph.id}" value="${esc(ph.caption)}" placeholder="${_t('Bildtext (wahlweise)')}"></div>`).join('') : ''}`;
+      ${o.photoText ? capRows(k, pg, shots) : ''}`;
   }).join('');
   return head + `<div class="field"><span class="lbl">${_t('Texte')}</span>
       <div class="checks-col">${check('ixpt', 'doc.indexPageText', o.pageText, _t('Text zur Seite'))}${check('ixft', 'doc.indexPhotoText', o.photoText, _t('Bildtexte'))}
@@ -741,6 +766,8 @@ function sheetCards() {
 }
 
 const ICON = {
+  up: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>',
+  down: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>',
   compact: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h5V4"/><path d="M20 9h-5V4"/><path d="M4 15h5v5"/><path d="M20 15h-5v5"/></svg>',
   roomy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5"/><path d="M15 4h5v5"/><path d="M9 20H4v-5"/><path d="M15 20h5v-5"/></svg>',
   undo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>',

@@ -176,7 +176,7 @@ document.addEventListener('input', (e) => {
     return;
   }
   if (el.dataset.photoCap) {
-    const ph = S.photos[el.dataset.photoCap]; if (ph) { ph.caption = el.value; clearTimeout(onBind._c); onBind._c = setTimeout(() => { commit(); if (curPage().layout === 'index') refresh(); }, 600); }
+    const ph = S.photos[el.dataset.photoCap]; if (ph) { ph.caption = el.value; clearTimeout(onBind._c); onBind._c = setTimeout(() => { commit(); updateCapNums(); if (curPage().layout === 'index') refresh(); }, 600); }
     return;
   }
   const act = el.dataset.actInput;
@@ -307,6 +307,25 @@ const ACTIONS = {
     }
     ui.sel = null; ui.crop = null; commit(); renderDesign();
   },
+  // Reihenfolge (und damit Nummern) der Fotos einer Seite im Register
+  capmove: (el) => {
+    const k = el.dataset.page, p = S.pages[k]; if (!p) return;
+    const keys = indexShots(p).map(r => r.i), i = keys.findIndex(x => String(x) === el.dataset.slot), j = i + +el.dataset.dir;
+    if (i < 0 || j < 0 || j >= keys.length) return;
+    [keys[i], keys[j]] = [keys[j], keys[i]];
+    p.capOrder = keys; commit();
+    renderPanelKeepScroll(); renderEditor(); renderStrip();
+    // Fokus bleibt beim selben Foto, damit man mit der Tastatur weiterschieben kann
+    const sel = (d) => `[data-act="capmove"][data-page="${CSS.escape(k)}"][data-slot="${CSS.escape(el.dataset.slot)}"][data-dir="${d}"]`;
+    const again = $(sel(el.dataset.dir)), other = $(sel(-el.dataset.dir));
+    (again && !again.disabled ? again : other)?.focus();
+  },
+  caporder: (el) => { const p = S.pages[el.dataset.page]; if (!p) return; delete p.capOrder; commit(); renderPanelKeepScroll(); renderEditor(); renderStrip(); },
+  ixveilmode: (el) => {
+    for (const k of pageKeys().filter(isIndex)) { const p = S.pages[k]; if (p) p.veil = { ...(p.veil || {}), mode: el.dataset.v }; }
+    commit(); renderDesign();
+  },
+  ixcolor: (el) => { if (el.dataset.v) S.doc.indexColor = el.dataset.v; else delete S.doc.indexColor; commit(); renderDesign(); },
   ixveil: (el) => {
     for (const k of pageKeys().filter(isIndex)) { const p = S.pages[k]; if (p) p.veil = { ...(p.veil || {}), tone: el.dataset.v }; }
     commit(); renderDesign();

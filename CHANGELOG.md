@@ -4,6 +4,11 @@ All notable changes to Lichtjahr. Versions follow [Semantic Versioning](https://
 
 ## [Unreleased]
 
+## [1.6.3] – 2026-12-10
+
+A photo index that fits the photos behind it: numbers in the order you choose, text color and fonts in the index
+tab, and a box behind the text instead of a veil over the whole page.
+
 ### Design
 - Photo index: the order of the photo numbers is up to you. By default they follow the reading order on the page
   (top to bottom, left to right; before, it was the order of the frames in the layout). Arrows next to each caption

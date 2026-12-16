@@ -582,7 +582,7 @@ const ACTIONS = {
   hidebanner: () => { ui.banner = false; renderAll(); },
   compact: () => {
     COMPACT = !COMPACT;
-    try { localStorage.setItem('lj-compact', COMPACT ? '1' : '0'); } catch (e) { /* egal */ }
+    try { localStorage.setItem('cd-compact', COMPACT ? '1' : '0'); } catch (e) { /* egal */ }
     FBR.key = '';                                   // Höhe der Rahmenleiste neu messen
     renderAll();
   },

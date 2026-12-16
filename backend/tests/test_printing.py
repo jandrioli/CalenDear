@@ -5,9 +5,9 @@ import pytest
 from fastapi.testclient import TestClient
 from PIL import Image, ImageChops, ImageDraw
 
-from lichtjahr.api import create_app
-from lichtjahr.config import Settings
-from lichtjahr.printing import BUNDLED_DIR, PrinterRegistry, PrintError, make_print_pdf, preflight
+from calendear.api import create_app
+from calendear.config import Settings
+from calendear.printing import BUNDLED_DIR, PrinterRegistry, PrintError, make_print_pdf, preflight
 
 MM = 72 / 25.4
 
@@ -128,7 +128,7 @@ def test_print_export_api(tmp_path):
     assert any(p["id"] == "fogra39" and p["available"] for p in c.get("/api/printers").json())
     files = {"file": ("Familienkalender-2027-Druck.pdf", page_pdf(), "application/pdf")}
     assert c.post(f"/api/projects/{pid}/export/print", data={"printer": "fogra39"}, files=files).status_code == 423   # ohne Sperre
-    H = {"X-Lichtjahr-Session": c.post(f"/api/projects/{pid}/lock", json={}).json()["session"]}
+    H = {"X-CalenDear-Session": c.post(f"/api/projects/{pid}/lock", json={}).json()["session"]}
     r = c.post(f"/api/projects/{pid}/export/print", headers=H, data={"printer": "fogra39", "title": "Familienkalender 2027"},
                files={"file": ("Familienkalender-2027-Druck.pdf", page_pdf(), "application/pdf")})
     assert r.status_code == 200, r.text
@@ -137,7 +137,7 @@ def test_print_export_api(tmp_path):
     assert (root / "Export" / "Familienkalender-2027-Druck.pdf").read_bytes()[:8] == b"%PDF-1.3"
     d = c.get(f"/api/projects/{pid}/export/Familienkalender-2027-Druck.pdf")
     assert d.status_code == 200 and d.content[:8] == b"%PDF-1.3"
-    assert c.get(f"/api/projects/{pid}/export/..%2Flichtjahr.json").status_code == 404
+    assert c.get(f"/api/projects/{pid}/export/..%2Fcalendear.json").status_code == 404
     bad = c.post(f"/api/projects/{pid}/export/print", headers=H, data={"printer": "gibtsnicht"}, files={"file": ("x.pdf", page_pdf(), "application/pdf")})
     assert bad.status_code == 400
     with open(f"{BUNDLED_DIR}/PSO_Uncoated_ISO12647_bas.icc", "rb") as fh:
@@ -180,7 +180,7 @@ def test_icc_v4_only_with_pdfx4(fogra39):
 
 
 def test_softproof_image_colors_and_gamut_warning(fogra39):
-    from lichtjahr.printing import gamut_mask, proof_colors, proof_image
+    from calendear.printing import gamut_mask, proof_colors, proof_image
     im = Image.new("RGB", (300, 50), (150, 120, 100))                         # Braun: druckbar
     ImageDraw.Draw(im).rectangle([0, 0, 99, 49], fill=(0, 255, 0))           # Neongrün: außerhalb
     ImageDraw.Draw(im).rectangle([200, 0, 299, 49], fill=(255, 255, 255))    # Weiß: Papier
@@ -205,7 +205,7 @@ def test_softproof_api(tmp_path):
     from conftest import photo_bytes
     c = TestClient(create_app(Settings(data_dir=str(tmp_path / "d"), cache_dir=str(tmp_path / "c"))), base_url="http://localhost")
     pid = c.post("/api/projects", json={"path": str(tmp_path / "K"), "calendarYear": 2027}).json()["id"]
-    H = {"X-Lichtjahr-Session": c.post(f"/api/projects/{pid}/lock", json={}).json()["session"]}
+    H = {"X-CalenDear-Session": c.post(f"/api/projects/{pid}/lock", json={}).json()["session"]}
     aid = c.post(f"/api/projects/{pid}/assets", headers=H, data={"month": "0"}, files={"file": ("a.jpg", photo_bytes(color=(0, 255, 0)), "image/jpeg")}).json()["id"]
     r = c.get(f"/api/projects/{pid}/assets/{aid}/proof?printer=fogra39&size=200&paper=1&gamut=1")
     assert r.status_code == 200 and r.headers["content-type"] == "image/jpeg"
@@ -226,7 +226,7 @@ def test_rich_black_is_darkest_neutral_within_ink_limit(tmp_path):
     """Tiefschwarz aus dem Profil: deutlich dunkler als reines K, neutral, innerhalb des Farbauftrags."""
     import numpy as np
     from PIL import ImageCms
-    from lichtjahr.printing import RICH_TAC, rich_black
+    from calendear.printing import RICH_TAC, rich_black
     reg = PrinterRegistry(str(tmp_path))
     for p in (reg.get("fogra39"), reg.get("fogra47")):
         rb = rich_black(p)

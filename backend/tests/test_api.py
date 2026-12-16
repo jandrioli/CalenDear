@@ -5,8 +5,8 @@ import pytest
 from fastapi.testclient import TestClient
 
 from conftest import photo_bytes, put
-from lichtjahr.api import create_app
-from lichtjahr.config import Credentials, Settings
+from calendear.api import create_app
+from calendear.config import Credentials, Settings
 
 
 def client(tmp_path, token=None):
@@ -26,10 +26,10 @@ def test_full_flow(tmp_path):
     assert c.post(f"/api/projects/{pid}/scan").status_code == 423
     lock = c.post(f"/api/projects/{pid}/lock", json={"holder": "Anna"}).json()
     sid = lock["session"]
-    H = {"X-Lichtjahr-Session": sid}
+    H = {"X-CalenDear-Session": sid}
 
     # zweiter Client sieht, wer bearbeitet
-    other = c.post(f"/api/projects/{pid}/lock", json={"holder": "Bernd"}, headers={"X-Lichtjahr-Session": "zweiter"})
+    other = c.post(f"/api/projects/{pid}/lock", json={"holder": "Bernd"}, headers={"X-CalenDear-Session": "zweiter"})
     assert other.status_code == 423 and other.json()["lock"]["holder"] == "Anna"
 
     put(str(root), "Fotos/02 Februar/schnee.jpg", photo_bytes())
@@ -87,7 +87,7 @@ def test_save_export_upload_duplicate_and_draft(tmp_path):
     c = client(tmp_path)
     root = tmp_path / "K"
     pid = c.post("/api/projects", json={"path": str(root), "calendarYear": 2027}).json()["id"]
-    H = {"X-Lichtjahr-Session": c.post(f"/api/projects/{pid}/lock", json={}).json()["session"]}
+    H = {"X-CalenDear-Session": c.post(f"/api/projects/{pid}/lock", json={}).json()["session"]}
     f = {"file": ("see.jpg", photo_bytes(), "image/jpeg")}
     a = c.post(f"/api/projects/{pid}/assets", headers=H, data={"month": "6"}, files=f).json()
     again = c.post(f"/api/projects/{pid}/assets", headers=H, data={"month": "1"}, files={"file": ("see.jpg", photo_bytes(), "image/jpeg")}).json()
@@ -111,7 +111,7 @@ def test_save_export_upload_duplicate_and_draft(tmp_path):
 
 
 def test_serve_with_path_registers_project(tmp_path, monkeypatch, capsys):
-    from lichtjahr import cli
+    from calendear import cli
 
     root = tmp_path / "Kalender"
     base = ["--data-dir", str(tmp_path / "d"), "--cache-dir", str(tmp_path / "c")]
@@ -143,7 +143,7 @@ def test_languages_messages_and_folder_names(tmp_path):
     de = c.post("/api/projects", json={"path": str(tmp_path / "Kalender"), "calendarYear": 2027}, headers={"Accept-Language": "de-DE,de;q=0.9"})
     assert de.json()["title"] == "Familienkalender" and (tmp_path / "Kalender" / "Fotos" / "03 März").is_dir()
     pid = en.json()["id"]
-    H = {"X-Lichtjahr-Session": c.post(f"/api/projects/{pid}/lock", json={}).json()["session"]}
+    H = {"X-CalenDear-Session": c.post(f"/api/projects/{pid}/lock", json={}).json()["session"]}
     put(str(tmp_path / "Calendar"), "Photos/02 February/snow.jpg", photo_bytes())
     assert len(c.post(f"/api/projects/{pid}/scan", headers=H).json()["added"]) == 1
     a = c.get(f"/api/projects/{pid}/assets").json()[0]
@@ -159,7 +159,7 @@ def test_languages_messages_and_folder_names(tmp_path):
 @pytest.mark.parametrize("timeline", [False, True])
 def test_immich_album_and_original_import(tmp_path, monkeypatch, timeline):
     import httpx
-    from lichtjahr import immich
+    from calendear import immich
 
     aid = "12345678-1234-4234-8234-123456789abc"
     album = "12345678-1234-4234-8234-123456789abd"
@@ -191,7 +191,7 @@ def test_immich_album_and_original_import(tmp_path, monkeypatch, timeline):
     pid = c.post("/api/projects", json={"path": str(root), "calendarYear": 2027, "language": "de"}).json()["id"]
     base = f"/api/projects/{pid}/immich"
     assert c.post(f"{base}/albums/{album}").status_code == 423
-    headers = {"X-Lichtjahr-Session": c.post(f"/api/projects/{pid}/lock", json={}).json()["session"]}
+    headers = {"X-CalenDear-Session": c.post(f"/api/projects/{pid}/lock", json={}).json()["session"]}
     assert c.post(f"{base}/albums/{album}", headers=headers).status_code == 503
     monkeypatch.setattr(immich, "client", lambda creds: httpx.Client(
         base_url="https://immich.example.org", headers={"x-api-key": "test-key"}, transport=httpx.MockTransport(reply)))
@@ -205,7 +205,7 @@ def test_immich_album_and_original_import(tmp_path, monkeypatch, timeline):
 
 
 def test_immich_connection(tmp_path, monkeypatch):
-    from lichtjahr import immich
+    from calendear import immich
 
     c = client(tmp_path)
     path = "/api/immich/connection"

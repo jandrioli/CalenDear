@@ -1,6 +1,6 @@
 import pytest
 
-from lichtjahr.storage import AlreadyExists, Conflict, LocalStorage, StorageError
+from calendear.storage import AlreadyExists, Conflict, LocalStorage, StorageError
 
 
 def test_create_exclusive_and_replace(tmp_path):

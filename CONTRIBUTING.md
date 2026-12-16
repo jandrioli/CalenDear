@@ -1,11 +1,11 @@
-# Contributing to Lichtjahr
+# Contributing to CalenDear
 
-Great that you want to help! Lichtjahr is a small project with a clear goal: making the yearly family
+Great that you want to help! CalenDear is a small project with a clear goal: making the yearly family
 photo calendar as pleasant as possible – from the photo folder to the PDF for the print shop.
 
 ## Reporting bugs and sharing ideas
 
-- **Bugs:** Please open an [issue](https://github.com/jo-tud/Lichtjahr/issues/new/choose) with your browser,
+- **Bugs:** Please open an [issue](https://github.com/jandrioli/CalenDear/issues/new/choose) with your browser,
   device and the steps that lead to the bug. A screenshot almost always helps.
 - **Ideas:** Issues are welcome for these, too. Ideally, describe *what* you want to achieve when making
   your calendar, not just which button is missing.
@@ -16,8 +16,8 @@ Issues and pull requests are welcome in English or German.
 ## Setting up the project
 
 ```sh
-git clone https://github.com/jo-tud/Lichtjahr.git
-cd Lichtjahr
+git clone https://github.com/jandrioli/CalenDear.git
+cd CalenDear
 ```
 
 ### User interface (`prototyp/`)
@@ -53,13 +53,13 @@ The app is available in English (the default) and German.
   and lists missing translations as well as visible text that still looks German.
 - The printed calendar has its own language setting (month names, weekdays, holidays, photo index),
   separate from the UI language. Keep both in mind when you add text that ends up on the page.
-- The local service follows the same pattern for its messages (`backend/lichtjahr/i18n.py`).
+- The local service follows the same pattern for its messages (`backend/calendear/i18n.py`).
 - Documentation: `README.md` and `backend/README.md` are in English, with German versions in
   `README.de.md` and `backend/README.de.md`. Please update both when features change.
 
 ### Website (`site/`)
 
-The landing page at `https://jo-tud.github.io/Lichtjahr/` is plain HTML and CSS in `site/`: `index.html` in English,
+The landing page at `https://jandrioli.github.io/CalenDear/` is plain HTML and CSS in `site/`: `index.html` in English,
 `de/index.html` in German – please keep both in step. The Pages workflow adds the app under `/app/` and
 `docs/images/` under `/images/`. The page loads nothing from third parties (Jost lies in `site/assets/`, the
 body text uses the system font); please keep it that way.
@@ -73,16 +73,16 @@ pip install -e '.[dev]'
 pytest
 ```
 
-- All file access goes through the storage adapter (`lichtjahr/storage/`), never directly via `open()`.
+- All file access goes through the storage adapter (`calendear/storage/`), never directly via `open()`.
   That is what lets the same code work on a local folder and on WebDAV/Nextcloud.
 - Changes to the manifest go through `Project.save()`/`update()` with a revision; never around the lock.
 - New features come with tests. The lock tests start several processes – please don't weaken them.
-- Print PDF (`lichtjahr/printing.py`, tests in `tests/test_printing.py`): only check in ICC profiles that may
-  be freely redistributed (see `lichtjahr/icc/README.md`); ECI and Adobe profiles do not belong in the repository.
+- Print PDF (`calendear/printing.py`, tests in `tests/test_printing.py`): only check in ICC profiles that may
+  be freely redistributed (see `calendear/icc/README.md`); ECI and Adobe profiles do not belong in the repository.
 - The parity test in `tests/test_adjust.py` runs the app's photo enhancement JavaScript in **Node.js** and compares
   it with numpy; without `node` on the PATH it is skipped.
 - The face tests and the backlight/noise tests (`tests/test_detail.py`) need OpenCV (installed with the package). The recognition tests download the SFace model (10 MB)
-  on the first run and keep it in `.pytest_cache`; offline, point `LICHTJAHR_SFACE` to the file
+  on the first run and keep it in `.pytest_cache`; offline, point `CALENDEAR_SFACE` to the file
   `face_recognition_sface_2021dec_int8.onnx`. Without the model, or if the path is wrong, they are skipped.
 
 ## Checks before a pull request
@@ -113,7 +113,7 @@ used: such an error only shows up at runtime, in the one flow that needs the nam
 
 ## Releases
 
-1. Run `tools/version.sh X.Y.Z`. It sets the version in `backend/lichtjahr/__init__.py` (the package reads it
+1. Run `tools/version.sh X.Y.Z`. It sets the version in `backend/calendear/__init__.py` (the package reads it
    from there) and in the download links and example outputs of the READMEs and the website. Then turn the
    `[Unreleased]` section of `CHANGELOG.md` into `## [X.Y.Z] – date`.
 2. `tools/package.sh --check` builds the package with the app inside and the download ZIP with the start
@@ -123,8 +123,8 @@ used: such an error only shows up at runtime, in the one flow that needs the nam
    “Run workflow”, which sets the tag itself. It builds again and publishes ZIP and package with the changelog
    section as release notes.
 
-CI checks the syntax of `start/lichtjahr.sh` and starts the packaged service on Linux; changes to
-`start/Lichtjahr.bat` or the macOS behavior should be tried on the real system.
+CI checks the syntax of `start/calendear.sh` and starts the packaged service on Linux; changes to
+`start/CalenDear.bat` or the macOS behavior should be tried on the real system.
 
 ## License
 

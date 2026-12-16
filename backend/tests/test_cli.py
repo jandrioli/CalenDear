@@ -4,8 +4,8 @@ import os
 
 import pytest
 
-from lichtjahr import cli, config
-from lichtjahr.i18n import pick
+from calendear import cli, config
+from calendear.i18n import pick
 
 
 def free_port() -> int:
@@ -166,8 +166,8 @@ def test_probe_nothing_there():
 
 def test_health_names_the_instance(tmp_path):
     from fastapi.testclient import TestClient
-    from lichtjahr.api import create_app
-    from lichtjahr.config import Settings
+    from calendear.api import create_app
+    from calendear.config import Settings
     st = Settings.default(str(tmp_path / "d"), str(tmp_path / "c"))
     assert TestClient(create_app(st), base_url="http://localhost").get("/api/health").json()["instance"] == st.instance
 
@@ -180,15 +180,15 @@ def test_default_dirs_per_platform(monkeypatch, tmp_path):
         monkeypatch.delenv(var, raising=False)
     n = os.path.normpath                                                  # Trenner wie auf dem jeweiligen System
     data, cache = config.default_dirs("darwin")
-    assert n(data) == str(tmp_path / "Library" / "Application Support" / "Lichtjahr")
-    assert n(cache) == str(tmp_path / "Library" / "Caches" / "Lichtjahr")
+    assert n(data) == str(tmp_path / "Library" / "Application Support" / "CalenDear")
+    assert n(cache) == str(tmp_path / "Library" / "Caches" / "CalenDear")
     data, cache = config.default_dirs("win32")
-    assert data == os.path.join(str(tmp_path / "AppData" / "Local"), "Lichtjahr")
+    assert data == os.path.join(str(tmp_path / "AppData" / "Local"), "CalenDear")
     assert cache == os.path.join(data, "Cache")
-    assert n(config.default_dirs("linux")[0]) == str(tmp_path / ".local" / "share" / "lichtjahr")
+    assert n(config.default_dirs("linux")[0]) == str(tmp_path / ".local" / "share" / "calendear")
     # Wer den alten Ordner schon hat, behält ihn
-    (tmp_path / ".local" / "share" / "lichtjahr").mkdir(parents=True)
-    assert n(config.default_dirs("darwin")[0]) == str(tmp_path / ".local" / "share" / "lichtjahr")
+    (tmp_path / ".local" / "share" / "calendear").mkdir(parents=True)
+    assert n(config.default_dirs("darwin")[0]) == str(tmp_path / ".local" / "share" / "calendear")
 
 
 def test_windows_locale_counts_as_german():

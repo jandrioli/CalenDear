@@ -3,9 +3,9 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "lichtjahr"
+name = "calendear"
 dynamic = ["version"]
-description = "Local service for Lichtjahr, the family photo wall calendar: project folders, photos by month, print PDF with color management"
+description = "Local service for CalenDear, the family photo wall calendar: project folders, photos by month, print PDF with color management"
 readme = "README.md"
 license = { text = "MIT" }
 requires-python = ">=3.11"
@@ -27,16 +27,16 @@ dev = ["pytest>=8", "wsgidav>=4.3", "cheroot>=10", "pillow-heif>=0.16"]
 heic = ["pillow-heif>=0.16"]       # HEIC/HEIF vom iPhone (bringt libheif mit, LGPL)
 
 [project.scripts]
-lichtjahr = "lichtjahr.cli:main"
+calendear = "calendear.cli:main"
 
 [tool.setuptools.dynamic]
-version = { attr = "lichtjahr.__version__" }   # einzige Stelle für die Versionsnummer
+version = { attr = "calendear.__version__" }   # einzige Stelle für die Versionsnummer
 
 [tool.setuptools.packages.find]
-include = ["lichtjahr*"]
+include = ["calendear*"]
 
 [tool.setuptools.package-data]
-lichtjahr = ["static/*.html", "icc/*.icc", "icc/*.md", "icc/*.txt", "models/*.onnx", "models/*.md", "models/*.txt"]
+calendear = ["static/*.html", "icc/*.icc", "icc/*.md", "icc/*.txt", "models/*.onnx", "models/*.md", "models/*.txt"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

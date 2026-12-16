@@ -5,8 +5,8 @@ import time
 
 from fastapi.testclient import TestClient
 
-from lichtjahr.api import create_app
-from lichtjahr.config import Settings
+from calendear.api import create_app
+from calendear.config import Settings
 
 
 def two_people(tmp_path):
@@ -15,7 +15,7 @@ def two_people(tmp_path):
     pid = anna.post("/api/projects", json={"path": str(root), "calendarYear": 2027}).json()["id"]
     bernd = TestClient(create_app(Settings(data_dir=str(tmp_path / "b"), cache_dir=str(tmp_path / "bc"))), base_url="http://localhost")
     assert bernd.post("/api/projects/open", json={"path": str(root)}).status_code == 200
-    a = {"X-Lichtjahr-Session": anna.post(f"/api/projects/{pid}/lock", json={"holder": "Anna"}).json()["session"]}
+    a = {"X-CalenDear-Session": anna.post(f"/api/projects/{pid}/lock", json={"holder": "Anna"}).json()["session"]}
     assert bernd.post(f"/api/projects/{pid}/lock", json={"holder": "Bernd"}).status_code == 423
     return anna, bernd, pid, a, root
 
@@ -23,7 +23,7 @@ def two_people(tmp_path):
 def test_request_answer_and_hand_over(tmp_path):
     anna, bernd, pid, a, _ = two_people(tmp_path)
     r = bernd.post(f"/api/projects/{pid}/lock/request", json={"holder": "Bernd"}).json()
-    b = {"X-Lichtjahr-Session": r["session"]}
+    b = {"X-CalenDear-Session": r["session"]}
     assert r["request"]["mine"] and r["request"]["status"] == "open"
     seen = anna.post(f"/api/projects/{pid}/lock/heartbeat", headers=a, json={}).json()["request"]
     assert seen["name"] == "Bernd" and not seen["mine"]               # Anna sieht die Anfrage beim Lebenszeichen
@@ -41,17 +41,17 @@ def test_request_answer_and_hand_over(tmp_path):
 def test_force_only_after_waiting_and_not_after_decline(tmp_path):
     anna, bernd, pid, a, root = two_people(tmp_path)
     assert bernd.post(f"/api/projects/{pid}/lock/force", json={"holder": "Bernd"}).status_code == 409   # ohne Anfrage
-    b = {"X-Lichtjahr-Session": bernd.post(f"/api/projects/{pid}/lock/request", json={"holder": "Bernd"}).json()["session"]}
+    b = {"X-CalenDear-Session": bernd.post(f"/api/projects/{pid}/lock/request", json={"holder": "Bernd"}).json()["session"]}
     assert bernd.post(f"/api/projects/{pid}/lock/force", headers=b, json={"holder": "Bernd"}).status_code == 409   # zu früh
     old = time.time() - 60
-    os.utime(root / ".lichtjahr" / "handover.json", (old, old))       # eine Minute ohne Antwort
+    os.utime(root / ".calendear" / "handover.json", (old, old))       # eine Minute ohne Antwort
     r = bernd.post(f"/api/projects/{pid}/lock/force", headers=b, json={"holder": "Bernd"})
     assert r.status_code == 200 and r.json()["lock"]["holder"] == "Bernd"
     assert anna.post(f"/api/projects/{pid}/lock/heartbeat", headers=a, json={}).status_code == 423
     # Ablehnen: dann gibt es kein Übernehmen, nur eine neue Anfrage
-    a2 = {"X-Lichtjahr-Session": anna.post(f"/api/projects/{pid}/lock/request", json={"holder": "Anna"}).json()["session"]}
+    a2 = {"X-CalenDear-Session": anna.post(f"/api/projects/{pid}/lock/request", json={"holder": "Anna"}).json()["session"]}
     bernd.post(f"/api/projects/{pid}/lock/answer", headers=b, json={"status": "declined"})
-    os.utime(root / ".lichtjahr" / "handover.json", (old, old))
+    os.utime(root / ".calendear" / "handover.json", (old, old))
     assert anna.post(f"/api/projects/{pid}/lock/force", headers=a2, json={"holder": "Anna"}).status_code == 409
 
 

@@ -1,4 +1,4 @@
-# Lichtjahr – local service
+# CalenDear – local service
 
 **English** · [Deutsch](README.de.md)
 
@@ -6,11 +6,11 @@ The service works directly in a **project folder** on your computer. It reads th
 folders, creates thumbnails, saves the design state and protects the project with an editing lock. The
 app in the browser talks to it through an HTTP API.
 
-The service also serves the app itself: start `lichtjahr serve` and the app opens in your browser.
+The service also serves the app itself: start `calendear serve` and the app opens in your browser.
 
 ## Installation
 
-Without a terminal: download the ZIP from the [latest release](https://github.com/jo-tud/Lichtjahr/releases/latest)
+Without a terminal: download the ZIP from the [latest release](https://github.com/jandrioli/CalenDear/releases/latest)
 and double-click the start script (see the [main README](../README.md#quick-start)). The scripts use
 [uv](https://docs.astral.sh/uv/), which also provides Python, and run the packaged service including the app
 and HEIC support.
@@ -29,8 +29,8 @@ pip install -e ".[heic]"     # optional: HEIC/HEIF photos from the iPhone (pillo
 
 ```sh
 # Start the service – reachable from this computer only
-lichtjahr serve
-# → Lichtjahr 1.6.3 is running: http://localhost:8470/   (opens the browser; --no-browser to skip)
+calendear serve
+# → CalenDear 1.6.3 is running: http://localhost:8470/   (opens the browser; --no-browser to skip)
 ```
 
 Starting it a second time only opens the browser again, with the access key and the named project if
@@ -42,8 +42,8 @@ The first time you open it, the app asks for the project folder: create a new on
 created along with it) or open an existing one. Alternatively, on the command line:
 
 ```sh
-lichtjahr init ~/Pictures/Calendar-2027 --year 2027   # create a project
-lichtjahr serve ~/Pictures/Calendar-2027              # start the service and open this project right away
+calendear init ~/Pictures/Calendar-2027 --year 2027   # create a project
+calendear serve ~/Pictures/Calendar-2027              # start the service and open this project right away
 ```
 
 After that, just put photos into the month folders – bit by bit and with other programs, too. The app
@@ -58,15 +58,15 @@ hand): new files are added, moved ones are recognized, missing ones are reported
 | Assign a photo to another month | The file moves to that month's folder (also on "Undo") |
 | Copy for an additional month | A separate file in the second month folder |
 | Remove a photo | Only set aside, the file stays where it is; you can bring it back at any time |
-| Design, captions, favorites | `lichtjahr.json`, saved automatically |
+| Design, captions, favorites | `calendear.json`, saved automatically |
 | Create Print PDF | `Export/Family-Calendar-2027-Print.pdf` (PDF/X-1a or PDF/X-4, with check report) |
 | Create Draft PDF | `Export/Family-Calendar-2027-Draft.pdf` |
 
 ### From your phone on the home network
 
 ```sh
-lichtjahr serve --host 0.0.0.0
-# → Lichtjahr 1.6.3 is running: http://192.168.178.20:8470/?token=…
+calendear serve --host 0.0.0.0
+# → CalenDear 1.6.3 is running: http://192.168.178.20:8470/?token=…
 ```
 
 As soon as the service is reachable on the network, it requires an access key. The key is generated
@@ -81,7 +81,7 @@ Without a key, the service only answers on `localhost` or `127.0.0.1` and reject
 
 Only one window can edit at a time; others show "View only" and take over automatically as soon as the
 project is free. While viewing, changes are locked in the interface, and the window reloads the editor's state
-whenever `lichtjahr.json` changes (it compares a short `stamp` from the lock status: ETag on WebDAV, modification
+whenever `calendear.json` changes (it compares a short `stamp` from the lock status: ETag on WebDAV, modification
 time and size on disk). Closing a window releases the lock immediately; if a device is simply left lying around,
 the lock expires after 2 minutes without a sign of life. If the lock is lost while you are working (the
 computer was asleep and someone else has taken over in the meantime), the app saves the latest state on
@@ -91,14 +91,14 @@ this computer and offers it the next time you open the project.
 
 ```text
 Calendar-2027/
-├── lichtjahr.json          Manifest: photos, design state, revision (schema version 1)
+├── calendear.json          Manifest: photos, design state, revision (schema version 1)
 ├── Photos/
 │   ├── 01 January/         one candidate folder per month – empty folders are valid
 │   ├── …
 │   ├── 12 December/
 │   └── No month/
 ├── Export/                 finished PDFs
-└── .lichtjahr/
+└── .calendear/
     ├── lock.json           editing lock
     ├── journal.jsonl       journal for file moves
     └── fonts/              fonts chosen for this calendar (see Fonts)
@@ -112,16 +112,16 @@ them):
 
 | System  | Data                                   | Cache                              |
 |---------|----------------------------------------|------------------------------------|
-| Linux   | `~/.local/share/lichtjahr`             | `~/.cache/lichtjahr`               |
-| macOS   | `~/Library/Application Support/Lichtjahr` | `~/Library/Caches/Lichtjahr`    |
-| Windows | `%LOCALAPPDATA%\Lichtjahr`             | `%LOCALAPPDATA%\Lichtjahr\Cache`   |
+| Linux   | `~/.local/share/calendear`             | `~/.cache/calendear`               |
+| macOS   | `~/Library/Application Support/CalenDear` | `~/Library/Caches/CalenDear`    |
+| Windows | `%LOCALAPPDATA%\CalenDear`             | `%LOCALAPPDATA%\CalenDear\Cache`   |
 
-If `~/.local/share/lichtjahr` already exists (earlier versions used it everywhere), it keeps being used.
+If `~/.local/share/calendear` already exists (earlier versions used it everywhere), it keeps being used.
 
 ## Print PDF
 
 `POST /api/projects/{id}/export/print` accepts the PDF from the app (photos as sRGB JPEG, everything else
-CMYK) and a print profile (`lichtjahr/printing.py`):
+CMYK) and a print profile (`calendear/printing.py`):
 
 1. Photos converted to CMYK with Pillow/LittleCMS using the ICC profile, as CMYK JPEG without the Adobe convention (all PDF viewers show it the same way)
 2. Form field `standard`: `x1a` (default) for PDF/X-1a:2001 – PDF 1.3 without object streams, OutputIntent with embedded profile, `GTS_PDFXVersion`, `Trapped`, dates (pikepdf/qpdf) – or `x4` for PDF/X-4: PDF 1.6 with the same entries plus XMP metadata (`pdfxid:GTS_PDFXVersion`, document and instance ID, version, rendition class)
@@ -130,7 +130,7 @@ CMYK) and a print profile (`lichtjahr/printing.py`):
 
 **Photo recipes and print adaptation:** The app compiles each photo's adjustments into a 3×3 color matrix and a tone curve; the preview applies them as an SVG filter, the app applies them to the pixels it sends, and the service (numpy) applies the same numbers to photos rendered from the original and in the soft proof. With the form field `tune=true`, the print adaptation curve is folded in and the service sharpens on luminance (`UnsharpMask`, strength from the profile).
 
-**Backlight and noise** (`lichtjahr/detail.py`, needs OpenCV): both act locally, so they run in the service, before the recipe. Backlight: five synthetic exposures (−1 to +3 stops) of the photo are blended by exposure fusion (Mertens, with the pyramid stopping at about 32 pixels so the effect stays local), always on a 1600-pixel version; the result is a brightness map that is transferred edge-aware (guided filter) to any size, so preview and print match. It mostly brightens: darkening is limited and near-white areas are left alone, so a bright sky does not turn gray. Noise: strength from the measured noise (Immerkær, also per brightness level), color noise reduced firmly at half size, luminance gently (non-local means). Where the brightness map lifts the photo afterwards, noise becomes visible by the same factor; the strength therefore varies per pixel (two non-local-means results of different strength, blended by the wanted strength), so lifted shadows get cleaned harder while the rest keeps its detail. **Texture** (`t`, −1 … +1): fine detail (what a guided filter with radius ≈ 1/600 of the long edge and small ε removes) is scaled at full resolution; soft coring at 3× the measured noise (scaled by the local lift) keeps noise from being amplified, strong edges stay in the base layer so there are no halos, faces get half when strengthening. **Print sharpening** (`detail.sharpen`, used for the Print PDF with *Adapt photos to paper and print* and the loupe): unsharp mask on luminance only, soft coring at 3× the measured noise, overshoot limited to the 3×3 neighbourhood range plus 15 %. **Local highlights, shadows, clarity:** with the service the app sends these as part of `fx` (`h`, `s`, `c`, −1 … +1) instead of folding them into the tone curve. Highlights and shadows act on an edge-aware base layer (guided filter on luminance in stops), i.e. by lighting, so surfaces such as dark skin keep their brightness; near-white stays white. Clarity uses the fast local Laplacian filter (Paris et al. 2011, Aubry et al. 2014) on the mid bands only (about 1/200 to 1/20 of the long edge), so fine texture and noise stay and large edges get no halos. Everything local, fusion included, ends up in one brightness map on 1600 px that is transferred to the target size; lifted values get a soft shoulder instead of clipping. Face guard: a face is never lifted more than the median lift of what is lifted around it (hair, neck, clothing), and backlight is detected from pixels outside the faces plus each face's lighting ratio (brightest 5 % over median in linear light, independent of skin tone). The setting travels as `fx=f0.40n0.30h-0.20s0.35c0.25t0.30` on thumbnails, soft proof and the original, and as `/FX` in the `/LJSource` entry of the Print PDF. `POST /quality` measures noise and backlight per photo and suggests a strength; it is cached per checksum.
+**Backlight and noise** (`calendear/detail.py`, needs OpenCV): both act locally, so they run in the service, before the recipe. Backlight: five synthetic exposures (−1 to +3 stops) of the photo are blended by exposure fusion (Mertens, with the pyramid stopping at about 32 pixels so the effect stays local), always on a 1600-pixel version; the result is a brightness map that is transferred edge-aware (guided filter) to any size, so preview and print match. It mostly brightens: darkening is limited and near-white areas are left alone, so a bright sky does not turn gray. Noise: strength from the measured noise (Immerkær, also per brightness level), color noise reduced firmly at half size, luminance gently (non-local means). Where the brightness map lifts the photo afterwards, noise becomes visible by the same factor; the strength therefore varies per pixel (two non-local-means results of different strength, blended by the wanted strength), so lifted shadows get cleaned harder while the rest keeps its detail. **Texture** (`t`, −1 … +1): fine detail (what a guided filter with radius ≈ 1/600 of the long edge and small ε removes) is scaled at full resolution; soft coring at 3× the measured noise (scaled by the local lift) keeps noise from being amplified, strong edges stay in the base layer so there are no halos, faces get half when strengthening. **Print sharpening** (`detail.sharpen`, used for the Print PDF with *Adapt photos to paper and print* and the loupe): unsharp mask on luminance only, soft coring at 3× the measured noise, overshoot limited to the 3×3 neighbourhood range plus 15 %. **Local highlights, shadows, clarity:** with the service the app sends these as part of `fx` (`h`, `s`, `c`, −1 … +1) instead of folding them into the tone curve. Highlights and shadows act on an edge-aware base layer (guided filter on luminance in stops), i.e. by lighting, so surfaces such as dark skin keep their brightness; near-white stays white. Clarity uses the fast local Laplacian filter (Paris et al. 2011, Aubry et al. 2014) on the mid bands only (about 1/200 to 1/20 of the long edge), so fine texture and noise stay and large edges get no halos. Everything local, fusion included, ends up in one brightness map on 1600 px that is transferred to the target size; lifted values get a soft shoulder instead of clipping. Face guard: a face is never lifted more than the median lift of what is lifted around it (hair, neck, clothing), and backlight is detected from pixels outside the faces plus each face's lighting ratio (brightest 5 % over median in linear light, independent of skin tone). The setting travels as `fx=f0.40n0.30h-0.20s0.35c0.25t0.30` on thumbnails, soft proof and the original, and as `/FX` in the `/LJSource` entry of the Print PDF. `POST /quality` measures noise and backlight per photo and suggests a strength; it is cached per checksum.
 
 **Wide color:** For each photo the app writes a `/LJSource` entry into the image dictionary (asset ID, matrix from
 target pixel to photo pixel, background and semi-transparent panels). If the original carries an RGB profile other than
@@ -139,17 +139,17 @@ photo's own color space and converts from that profile straight to CMYK; the rep
 Otherwise the app's sRGB rendering is used. The entry is removed from the print PDF either way. Thumbnails keep the
 photo's profile, so browsers show the colors correctly and the soft proof starts from the real color space.
 
-Print profiles: bundled under `lichtjahr/icc/` (basICColor, zlib license); your own ICC files via
+Print profiles: bundled under `calendear/icc/` (basICColor, zlib license); your own ICC files via
 `POST /api/printers` (stored in the data folder under `printers/`). The profile must be a CMYK output
 profile; ICC version 4 profiles only work with PDF/X-4. The printing condition (e.g. FOGRA51) is detected from the description or the
 measurement data.
 
-This is checked by Lichtjahr's own preflight, not by a certified tool such as Acrobat Preflight.
+This is checked by CalenDear's own preflight, not by a certified tool such as Acrobat Preflight.
 
 ## Fonts
 
 The app sets text itself (widths from the font) and embeds each font as TrueType with WinAnsi encoding, in the
-Draft PDF and the Print PDF alike. `lichtjahr/fonts.py` therefore brings every font into that shape before it
+Draft PDF and the Print PDF alike. `calendear/fonts.py` therefore brings every font into that shape before it
 goes into the project (fontTools): variable fonts are pinned to the weight (400 for regular, 600 or the nearest
 available for bold), CFF outlines are converted to TrueType, the font is reduced to the characters the calendar
 prints (Latin-1 plus the Windows-1252 extras), and fonts whose OS/2 `fsType` says *Restricted License* are refused.
@@ -157,12 +157,12 @@ prints (Latin-1 plus the Windows-1252 extras), and fonts whose OS/2 `fsType` say
 - **Google Fonts:** `GET /api/fonts/google` returns the directory (from `fonts.google.com/metadata/fonts`, kept for
   a week in the cache folder, the last copy is used when offline). Only when someone picks a family does the
   service ask Google for it (TrueType via the CSS API), prepare it and keep it in the cache folder for previews.
-- **In the project:** chosen fonts are stored in `.lichtjahr/fonts/` with an index `fonts.json`, so everyone working on
+- **In the project:** chosen fonts are stored in `.calendear/fonts/` with an index `fonts.json`, so everyone working on
   the calendar has them, also offline. The design state only refers to them (`doc.fonts.head`, `doc.fonts.text`).
 
 ## Nextcloud and other WebDAV servers
 
-`lichtjahr/storage/webdav.py` implements the same storage interface as the local folder. The two atomic
+`calendear/storage/webdav.py` implements the same storage interface as the local folder. The two atomic
 primitives the lock and the manifest rely on are evaluated **by the server**, so they hold across computers:
 
 | Operation | WebDAV request |
@@ -175,7 +175,7 @@ primitives the lock and the manifest rely on are evaluated **by the server**, so
 The server must issue a new ETag for every change and evaluate conditional requests; Nextcloud and ownCloud
 do. Create or open a project with `url`, `username` and `password` instead of `path`
 (`POST /api/projects`, `POST /api/projects/open`). The service checks the login and stores the credentials in
-`credentials.json` in its data folder (mode 0600). They never appear in `lichtjahr.json`, `projects.json` or
+`credentials.json` in its data folder (mode 0600). They never appear in `calendear.json`, `projects.json` or
 any API response; forgetting a project removes them again. Plain `http://` is only accepted for addresses on
 your own network. Thumbnails are cached locally, so every photo is downloaded once per change.
 
@@ -230,7 +230,7 @@ The running service shows the complete description at `http://localhost:8470/api
 | GET / POST | `/api/projects/{id}/assets` | List / upload photos (`month` 0–11; response includes `duplicate`) |
 | GET | `/api/projects/{id}/assets/{aid}/thumb?size=360&fx=` | Thumbnail; with `fx` (e.g. `f0.6n0.3`) with backlight fusion and noise reduction (cached) |
 | GET | `/api/projects/{id}/assets/{aid}/original?fx=` | Original file; with `fx` as a full-size JPEG with backlight fusion and noise reduction |
-| GET | `/api/projects/{id}/assets/{aid}/loupe?cx=&cy=&w=&h=&scale=&pw=&fx=&adj=&printer=&tune=&proof=&paper=` | Print loupe: `w` × `h` print pixels around (`cx`, `cy`) (fractions of the photo), `scale` print pixels per photo pixel (`pw`: photo width as the app knows it); rendered like the Print PDF from the full-size original with `fx`, recipe, print adaptation and sharpening, with `proof` as soft proof. The header `X-Lichtjahr-Box` gives the shown area (moved inwards at the edges); the last two full-size versions stay in memory |
+| GET | `/api/projects/{id}/assets/{aid}/loupe?cx=&cy=&w=&h=&scale=&pw=&fx=&adj=&printer=&tune=&proof=&paper=` | Print loupe: `w` × `h` print pixels around (`cx`, `cy`) (fractions of the photo), `scale` print pixels per photo pixel (`pw`: photo width as the app knows it); rendered like the Print PDF from the full-size original with `fx`, recipe, print adaptation and sharpening, with `proof` as soft proof. The header `X-CalenDear-Box` gives the shown area (moved inwards at the edges); the last two full-size versions stay in memory |
 | POST | `/api/projects/{id}/quality` | Noise and backlight of the given photos (`{ids: [...]}`) with a suggested strength (`fusion`, `denoise`, 0 = not needed), cached per checksum; `available: false` without OpenCV |
 | POST | `/api/projects/{id}/assets/{aid}/move` / `copy` | Change month / copy explicitly |
 | POST | `/api/projects/{id}/export/print` | Print PDF (`standard=x1a` or `x4`) with color profile and check report |
@@ -250,9 +250,9 @@ The running service shows the complete description at `http://localhost:8470/api
 | POST | `/api/projects/{id}/immich/assets/{assetId}` | Import an Immich original into the month folder (`{month}`, `null` = month taken; lock required; at most 100 MiB) |
 | GET | `/api/fonts/google/{family}` (`/{cut}.ttf`) | Download and prepare a Google font for the preview (cached): files, missing characters, URLs |
 | GET / POST | `/api/projects/{id}/fonts` | Fonts in the project / add one: form field `google` (family) or files `regular` (+ optional `bold`) |
-| GET | `/api/projects/{id}/fonts/{file}` | A font file from `.lichtjahr/fonts/` |
+| GET | `/api/projects/{id}/fonts/{file}` | A font file from `.calendear/fonts/` |
 
-Writing calls need the `X-Lichtjahr-Session` header with the session from acquiring the lock.
+Writing calls need the `X-CalenDear-Session` header with the session from acquiring the lock.
 
 ## Tests
 

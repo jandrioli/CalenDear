@@ -9,9 +9,9 @@ from fastapi.testclient import TestClient
 from PIL import Image, ImageEnhance
 
 from conftest import put
-from lichtjahr import faces
-from lichtjahr.api import create_app
-from lichtjahr.config import Settings
+from calendear import faces
+from calendear.api import create_app
+from calendear.config import Settings
 
 DATA = os.path.join(os.path.dirname(__file__), "data")
 pytestmark = pytest.mark.skipif(not faces.available(), reason="OpenCV fehlt")
@@ -19,12 +19,12 @@ pytestmark = pytest.mark.skipif(not faces.available(), reason="OpenCV fehlt")
 
 @pytest.fixture(scope="session")
 def model_dir(request):
-    """Modell aus LICHTJAHR_SFACE (Pfad) oder einmal laden und im pytest-Cache behalten; ohne Modell wird übersprungen."""
+    """Modell aus CALENDEAR_SFACE (Pfad) oder einmal laden und im pytest-Cache behalten; ohne Modell wird übersprungen."""
     d = str(request.config.cache.mkdir("sface"))
-    given = os.environ.get("LICHTJAHR_SFACE")
+    given = os.environ.get("CALENDEAR_SFACE")
     if given:
         if not os.path.isfile(given) or os.path.getsize(given) != faces.REC_SIZE:
-            pytest.skip(f"LICHTJAHR_SFACE zeigt nicht auf das Modell {faces.REC_FILE}: {given}")
+            pytest.skip(f"CALENDEAR_SFACE zeigt nicht auf das Modell {faces.REC_FILE}: {given}")
         os.makedirs(os.path.dirname(faces.recognizer_path(d)), exist_ok=True)
         shutil.copy(given, faces.recognizer_path(d))
     elif not faces.recognizer_ready(d):
@@ -62,7 +62,7 @@ def test_api_people(tmp_path, model_dir):
     c = TestClient(create_app(settings), base_url="http://localhost")
     root = tmp_path / "K"
     pid = c.post("/api/projects", json={"path": str(root), "calendarYear": 2027}).json()["id"]
-    H = {"X-Lichtjahr-Session": c.post(f"/api/projects/{pid}/lock", json={}).json()["session"]}
+    H = {"X-CalenDear-Session": c.post(f"/api/projects/{pid}/lock", json={}).json()["session"]}
     put(str(root), "Photos/07 July/crew.jpg", open(os.path.join(DATA, "crew.jpg"), "rb").read())
     c.post(f"/api/projects/{pid}/scan", headers=H)
     aid = c.get(f"/api/projects/{pid}/manifest").json()["assets"][0]["id"]

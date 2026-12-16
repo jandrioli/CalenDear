@@ -47,7 +47,7 @@ PROPFIND_BODY = (b'<?xml version="1.0" encoding="utf-8"?><d:propfind xmlns:d="DA
 
 
 class ServerLocked(StorageError):
-    """Der Server (etwa Nextcloud) hält die Datei selbst gesperrt (HTTP 423), nicht Lichtjahr."""
+    """Der Server (etwa Nextcloud) hält die Datei selbst gesperrt (HTTP 423), nicht CalenDear."""
 
 
 class WebDavStorage:
@@ -76,7 +76,7 @@ class WebDavStorage:
         self._base_path = urlsplit(self.url).path
         self.client = httpx.Client(auth=(username, password) if username else None, timeout=timeout,
                                    follow_redirects=False, transport=transport,
-                                   headers={"User-Agent": "Lichtjahr", "OCS-APIRequest": "true"})
+                                   headers={"User-Agent": "CalenDear", "OCS-APIRequest": "true"})
 
     # -- Hilfen -----------------------------------------------------------------------------
     def describe(self) -> str:

@@ -9,11 +9,11 @@ from fastapi.testclient import TestClient
 
 from conftest import photo_bytes, put
 from davserver import PASSWORD, USER
-from lichtjahr.api import create_app
-from lichtjahr.config import Settings
-from lichtjahr.lock import Locked, LockLost, ProjectLock
-from lichtjahr.storage import AlreadyExists, Conflict, NotFound, StorageError
-from lichtjahr.storage.webdav import WebDavStorage
+from calendear.api import create_app
+from calendear.config import Settings
+from calendear.lock import Locked, LockLost, ProjectLock
+from calendear.storage import AlreadyExists, Conflict, NotFound, StorageError
+from calendear.storage.webdav import WebDavStorage
 
 
 @pytest.fixture
@@ -126,11 +126,11 @@ def test_api_webdav_project_keeps_password_out_of_project(dav, tmp_path):
     if os.name == "posix":                                              # Dateirechte gibt es so nur unter Unix
         assert stat.S_IMODE(os.stat(cred).st_mode) == 0o600
     assert PASSWORD not in open(os.path.join(settings.data_dir, "projects.json")).read()
-    assert PASSWORD not in open(os.path.join(folder, "lichtjahr.json")).read()
+    assert PASSWORD not in open(os.path.join(folder, "calendear.json")).read()
     assert PASSWORD not in c.get("/api/projects").text + c.get(f"/api/projects/{pid}").text
     # Neustart des Dienstes: Projekt öffnet sich mit den gespeicherten Zugangsdaten
     c2 = TestClient(create_app(settings), base_url="http://localhost")
-    H = {"X-Lichtjahr-Session": c2.post(f"/api/projects/{pid}/lock", json={}).json()["session"]}
+    H = {"X-CalenDear-Session": c2.post(f"/api/projects/{pid}/lock", json={}).json()["session"]}
     put(folder, "Photos/02 February/snow.jpg", photo_bytes())
     assert len(c2.post(f"/api/projects/{pid}/scan", headers=H).json()["added"]) == 1
     up = c2.post(f"/api/projects/{pid}/assets", headers=H, data={"month": "6"}, files={"file": ("lake.jpg", photo_bytes(color=(0, 90, 200)), "image/jpeg")})
@@ -148,7 +148,7 @@ def test_api_webdav_project_keeps_password_out_of_project(dav, tmp_path):
 
 def test_server_lock_423_is_retried_then_explained(monkeypatch):
     import httpx
-    from lichtjahr.storage.webdav import ServerLocked
+    from calendear.storage.webdav import ServerLocked
     calls = []
 
     def handler(request):
@@ -158,11 +158,11 @@ def test_server_lock_423_is_retried_then_explained(monkeypatch):
         return httpx.Response(201, headers={"ETag": '"e1"'})
     s = WebDavStorage("https://cloud.example.org/remote.php/dav/files/anna/K", USER, PASSWORD, transport=httpx.MockTransport(handler))
     monkeypatch.setattr(WebDavStorage, "RETRY_LOCKED", (0, 0, 0))
-    assert s.create_exclusive(".lichtjahr/lock.json", b"{}") == '"e1"' and calls == ["PUT"] * 3
+    assert s.create_exclusive(".calendear/lock.json", b"{}") == '"e1"' and calls == ["PUT"] * 3
     stuck = WebDavStorage("https://cloud.example.org/remote.php/dav/files/anna/K", USER, PASSWORD,
                           transport=httpx.MockTransport(lambda r: httpx.Response(423)))
     with pytest.raises(ServerLocked, match="423"):
-        stuck.replace(".lichtjahr/lock.json", b"{}", if_match='"e0"')
+        stuck.replace(".calendear/lock.json", b"{}", if_match='"e0"')
 
 
 def test_reads_retry_once_when_the_connection_drops(monkeypatch):
@@ -195,15 +195,15 @@ def test_reads_retry_once_when_the_connection_drops(monkeypatch):
 def test_lock_age_comes_from_the_server_clock(store):
     """Über WebDAV misst die Sperre das Alter mit der Uhr des Servers (Last-Modified gegen Date)."""
     import json as _json
-    store.makedirs(".lichtjahr")
+    store.makedirs(".calendear")
     t = time.time() - 900                    # Zeitstempel einer Uhr, die 15 Minuten nachgeht
-    store.write(".lichtjahr/lock.json", _json.dumps({"session": "a", "holder": "Anna", "device": "pc", "created": t,
+    store.write(".calendear/lock.json", _json.dumps({"session": "a", "holder": "Anna", "device": "pc", "created": t,
                                                      "heartbeat": t, "expires": t + 120}).encode())
-    assert store.age(".lichtjahr/lock.json") < 5
+    assert store.age(".calendear/lock.json") < 5
     with pytest.raises(Locked):
         ProjectLock(store).acquire("b", "Bernd")
     with pytest.raises(NotFound):
-        store.age(".lichtjahr/gibtsnicht.json")
+        store.age(".calendear/gibtsnicht.json")
 
 
 def test_version_changes_with_every_write(store):

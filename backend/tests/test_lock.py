@@ -4,8 +4,8 @@ import time
 
 import pytest
 
-from lichtjahr.lock import Locked, LockLost, ProjectLock
-from lichtjahr.storage import LocalStorage
+from calendear.lock import Locked, LockLost, ProjectLock
+from calendear.storage import LocalStorage
 
 
 def test_second_client_sees_lock_and_owner(tmp_path):
@@ -133,7 +133,7 @@ def _skewed(lock, session, offset):
     """Sperre so schreiben, als ginge die Uhr des Besitzers um ``offset`` Sekunden falsch."""
     import json as _json
     now = time.time() + offset
-    lock.storage.write(".lichtjahr/lock.json", _json.dumps(
+    lock.storage.write(".calendear/lock.json", _json.dumps(
         {"session": session, "holder": "Anna", "device": "anna-pc", "created": now, "heartbeat": now, "expires": now + lock.lease}).encode())
 
 
@@ -141,7 +141,7 @@ def test_wrong_clocks_do_not_steal_or_keep_locks(tmp_path):
     """Ob eine fremde Sperre verwaist ist, entscheidet die Uhr des Speichers, nicht die Rechneruhren."""
     import os
     store = LocalStorage(str(tmp_path))
-    store.makedirs(".lichtjahr")
+    store.makedirs(".calendear")
     lock = ProjectLock(store, lease=60)
     _skewed(lock, "a", -600)                 # Annas Uhr geht 10 Minuten nach: Zeitstempel wirken abgelaufen …
     with pytest.raises(Locked) as e:         # … aber sie hat gerade geschrieben: keine Übernahme
@@ -149,5 +149,5 @@ def test_wrong_clocks_do_not_steal_or_keep_locks(tmp_path):
     assert e.value.age is not None and e.value.age < 5
     _skewed(lock, "a", +3600)                # Uhr geht eine Stunde vor: Zeitstempel wirken frisch …
     old = time.time() - 120
-    os.utime(tmp_path / ".lichtjahr" / "lock.json", (old, old))   # … aber seit 2 Minuten kein Lebenszeichen
+    os.utime(tmp_path / ".calendear" / "lock.json", (old, old))   # … aber seit 2 Minuten kein Lebenszeichen
     assert lock.acquire("b", "Bernd").session == "b"

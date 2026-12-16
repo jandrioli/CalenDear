@@ -1,4 +1,4 @@
-"""Befehlszeile: ``lichtjahr serve`` startet den Dienst, ``lichtjahr init`` legt ein Projekt an."""
+"""Befehlszeile: ``calendear serve`` startet den Dienst, ``calendear init`` legt ein Projekt an."""
 
 from __future__ import annotations
 
@@ -53,7 +53,7 @@ def _url_host(host: str, for_browser: bool = False) -> str:
 
 
 def _probe(host: str, port: int) -> dict | None:
-    """Antwort von /api/health, wenn dort Lichtjahr läuft, sonst None."""
+    """Antwort von /api/health, wenn dort CalenDear läuft, sonst None."""
     import json
     import urllib.request
     target = "127.0.0.1" if host in ("", "localhost", "0.0.0.0") else "::1" if host == "::" else host
@@ -180,7 +180,7 @@ def cmd_serve(args: argparse.Namespace) -> int:
         try:
             s = Project.open(LocalStorage(args.path), "").summary()
         except ProjectError as e:
-            print(_t("{path}: {error}  Neues Projekt mit „lichtjahr init {path}“ anlegen.", path=args.path, error=e), file=sys.stderr)
+            print(_t("{path}: {error}  Neues Projekt mit „calendear init {path}“ anlegen.", path=args.path, error=e), file=sys.stderr)
             return 1
         Registry(settings).remember({"id": s["id"], "title": s["title"], "calendarYear": s["calendarYear"], "storage": s["storage"]})
         query["projekt"] = s["id"]
@@ -192,14 +192,14 @@ def cmd_serve(args: argparse.Namespace) -> int:
     if mine:                                         # schon gestartet (z. B. zweimal doppelgeklickt): dorthin
         info, health = mine
         if health.get("version") != __version__:
-            print(_t("Lichtjahr {version} läuft noch in einem anderen Fenster. Bitte dort beenden und dann neu starten.",
+            print(_t("CalenDear {version} läuft noch in einem anderen Fenster. Bitte dort beenden und dann neu starten.",
                      version=health.get("version", "?")), file=sys.stderr)
             return 1
         q = dict(query)
         if info.get("token"):
             q["token"] = info["token"]
         url = f"http://{_url_host(info.get('host', args.host), True)}:{info['port']}/"
-        print(_t("Lichtjahr {version} läuft bereits: {url}", version=__version__, url=url))
+        print(_t("CalenDear {version} läuft bereits: {url}", version=__version__, url=url))
         if not args.no_browser:
             webbrowser.open(url + ("?" + urlencode(q) if q else ""))
         return 0
@@ -216,7 +216,7 @@ def cmd_serve(args: argparse.Namespace) -> int:
         print(_t("Port {port} ist belegt, und kein freier in der Nähe gefunden. Mit --port einen anderen wählen.", port=args.port), file=sys.stderr)
         return 1
     if port != args.port:
-        print(_t("Port {old} ist belegt, Lichtjahr nimmt {new}.", old=args.port, new=port))
+        print(_t("Port {old} ist belegt, CalenDear nimmt {new}.", old=args.port, new=port))
 
     if not _is_loopback(args.host) and not token:
         token = settings.token = secrets.token_urlsafe(16)
@@ -226,7 +226,7 @@ def cmd_serve(args: argparse.Namespace) -> int:
     app = create_app(settings, static_dir=args.static or _repo_static())
     suffix = "?" + urlencode(query) if query else ""
     shown = _url_host(args.host)
-    print(_t("Lichtjahr {version} läuft: {url}", version=__version__, url=f"http://{shown}:{port}/{suffix}"))
+    print(_t("CalenDear {version} läuft: {url}", version=__version__, url=f"http://{shown}:{port}/{suffix}"))
     if not _is_loopback(args.host):
         print(_t("Diese Adresse (mit Schlüssel) auf dem Handy öffnen; sie gilt nur in eurem Netz."))
     print(_t("API-Dokumentation: {url}", url=f"http://{shown}:{port}/api/docs"))
@@ -262,7 +262,7 @@ def cmd_init(args: argparse.Namespace) -> int:
 
 
 def with_default_command(argv: list[str]) -> list[str]:
-    """Ohne Befehl gilt „serve“, auch mit Optionen davor oder danach (``lichtjahr --data-dir X --no-browser``)."""
+    """Ohne Befehl gilt „serve“, auch mit Optionen davor oder danach (``calendear --data-dir X --no-browser``)."""
     i = 0
     while i < len(argv) and argv[i] in ("--data-dir", "--cache-dir") or i < len(argv) and argv[i].startswith(("--data-dir=", "--cache-dir=")):
         i += 1 if "=" in argv[i] else 2
@@ -278,8 +278,8 @@ def main(argv: list[str] | None = None) -> None:
         except (AttributeError, ValueError):
             pass
     set_lang(system_lang())                            # vor dem Parser, damit auch die Hilfe übersetzt ist
-    parser = argparse.ArgumentParser(prog="lichtjahr", description=_t("Lokaler Dienst für den Familien-Fotokalender."))
-    parser.add_argument("--version", action="version", version=f"lichtjahr {__version__}")
+    parser = argparse.ArgumentParser(prog="calendear", description=_t("Lokaler Dienst für den Familien-Fotokalender."))
+    parser.add_argument("--version", action="version", version=f"calendear {__version__}")
     parser.add_argument("--data-dir", help=_t("Ort für Projektliste und Entwürfe (Standard je nach Betriebssystem, siehe README)"))
     parser.add_argument("--cache-dir", help=_t("Ort für Vorschaubilder (Standard je nach Betriebssystem)"))
     sub = parser.add_subparsers(dest="cmd")

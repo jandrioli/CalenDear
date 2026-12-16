@@ -1,4 +1,4 @@
-# Lichtjahr – lokaler Dienst
+# CalenDear – lokaler Dienst
 
 [English](README.md) · **Deutsch**
 
@@ -6,11 +6,11 @@ Der Dienst arbeitet direkt in einem **Projektordner** auf deinem Rechner. Er lie
 Monatsordnern, erzeugt Vorschaubilder, speichert den Gestaltungsstand und schützt das Projekt mit einer
 Bearbeitungssperre. Die Oberfläche im Browser spricht über eine HTTP-Schnittstelle mit ihm.
 
-Der Dienst liefert die Oberfläche gleich mit aus: `lichtjahr serve` starten, und die App öffnet sich im Browser.
+Der Dienst liefert die Oberfläche gleich mit aus: `calendear serve` starten, und die App öffnet sich im Browser.
 
 ## Installation
 
-Ohne Terminal: das ZIP aus dem [aktuellen Release](https://github.com/jo-tud/Lichtjahr/releases/latest)
+Ohne Terminal: das ZIP aus dem [aktuellen Release](https://github.com/jandrioli/CalenDear/releases/latest)
 herunterladen und das Startskript doppelklicken (siehe [Haupt-README](../README.de.md#schnellstart)). Die Skripte
 nutzen [uv](https://docs.astral.sh/uv/), das auch Python mitbringt, und starten den fertig gepackten Dienst
 samt Oberfläche und HEIC-Unterstützung.
@@ -29,8 +29,8 @@ pip install -e ".[heic]"     # optional: HEIC/HEIF-Fotos vom iPhone (pillow-heif
 
 ```sh
 # Dienst starten – nur auf diesem Rechner erreichbar
-lichtjahr serve
-# → Lichtjahr 1.6.3 läuft: http://localhost:8470/   (öffnet den Browser; --no-browser verhindert das)
+calendear serve
+# → CalenDear 1.6.3 läuft: http://localhost:8470/   (öffnet den Browser; --no-browser verhindert das)
 ```
 
 Ein zweiter Start öffnet nur den Browser erneut, mit Zugriffsschlüssel und gegebenenfalls dem genannten
@@ -42,8 +42,8 @@ Beim ersten Öffnen fragt die App nach dem Projektordner: neu anlegen (die Monat
 oder einen vorhandenen öffnen. Alternativ auf der Befehlszeile:
 
 ```sh
-lichtjahr init ~/Bilder/Kalender-2027 --year 2027   # Projekt anlegen
-lichtjahr serve ~/Bilder/Kalender-2027              # Dienst starten und dieses Projekt gleich öffnen
+calendear init ~/Bilder/Kalender-2027 --year 2027   # Projekt anlegen
+calendear serve ~/Bilder/Kalender-2027              # Dienst starten und dieses Projekt gleich öffnen
 ```
 
 Danach Fotos einfach in die Monatsordner legen, auch nach und nach und mit anderen Programmen. Die App
@@ -58,15 +58,15 @@ Hand): neue Dateien kommen dazu, verschobene werden wiedererkannt, fehlende geme
 | Foto einem anderen Monat zuordnen | Die Datei wandert in dessen Ordner (auch bei „Rückgängig“) |
 | Kopie für einen weiteren Monat | Eigene Datei im zweiten Monatsordner |
 | Foto entfernen | Nur aussortiert, die Datei bleibt liegen; „zurückholen“ geht jederzeit |
-| Gestalten, Bildtexte, Favoriten | `lichtjahr.json`, automatisch gespeichert |
+| Gestalten, Bildtexte, Favoriten | `calendear.json`, automatisch gespeichert |
 | Druck-PDF erzeugen | `Export/Familienkalender-2027-Druck.pdf` (PDF/X-1a oder PDF/X-4, mit Prüfbericht) |
 | PDF-Entwurf erzeugen | `Export/Familienkalender-2027-Entwurf.pdf` |
 
 ### Vom Handy im Heimnetz
 
 ```sh
-lichtjahr serve --host 0.0.0.0
-# → Lichtjahr 1.6.3 läuft: http://192.168.178.20:8470/?token=…
+calendear serve --host 0.0.0.0
+# → CalenDear 1.6.3 läuft: http://192.168.178.20:8470/?token=…
 ```
 
 Sobald der Dienst im Netz erreichbar ist, verlangt er einen Zugriffsschlüssel. Er wird automatisch erzeugt
@@ -81,7 +81,7 @@ Ohne Schlüssel antwortet der Dienst nur unter `localhost` bzw. `127.0.0.1` und 
 
 Bearbeiten kann immer nur ein Fenster; weitere zeigen „Nur ansehen“ und übernehmen automatisch, sobald das
 Projekt frei ist. Beim Ansehen ist Ändern in der Oberfläche gesperrt, und das Fenster lädt den Stand der
-bearbeitenden Person, sobald sich `lichtjahr.json` ändert (es vergleicht einen kurzen `stamp` aus dem Sperrstatus:
+bearbeitenden Person, sobald sich `calendear.json` ändert (es vergleicht einen kurzen `stamp` aus dem Sperrstatus:
 ETag bei WebDAV, Änderungszeit und Größe auf der Festplatte). Wer ein Fenster schließt, gibt die Sperre sofort frei; bleibt ein Gerät einfach liegen,
 läuft sie nach 2 Minuten ohne Lebenszeichen ab. Geht die Sperre während der Arbeit verloren (Rechner war im
 Ruhezustand, inzwischen hat jemand anderes übernommen), sichert die App den letzten Stand auf diesem Rechner
@@ -91,14 +91,14 @@ und bietet ihn beim nächsten Öffnen an.
 
 ```text
 Kalender-2027/
-├── lichtjahr.json          Manifest: Fotos, Gestaltungsstand, Revision (Schema-Version 1)
+├── calendear.json          Manifest: Fotos, Gestaltungsstand, Revision (Schema-Version 1)
 ├── Fotos/
 │   ├── 01 Januar/          ein Kandidatenordner je Monat – leere Ordner sind gültig
 │   ├── …
 │   ├── 12 Dezember/
 │   └── Ohne Monat/
 ├── Export/                 fertige PDFs
-└── .lichtjahr/
+└── .calendear/
     ├── lock.json           Bearbeitungssperre
     ├── journal.jsonl       Journal für Dateiverschiebungen
     └── fonts/              für diesen Kalender gewählte Schriften (siehe Schriften)
@@ -112,16 +112,16 @@ Rechner (`--data-dir` und `--cache-dir` ändern das):
 
 | System  | Daten                                  | Cache                              |
 |---------|----------------------------------------|------------------------------------|
-| Linux   | `~/.local/share/lichtjahr`             | `~/.cache/lichtjahr`               |
-| macOS   | `~/Library/Application Support/Lichtjahr` | `~/Library/Caches/Lichtjahr`    |
-| Windows | `%LOCALAPPDATA%\Lichtjahr`             | `%LOCALAPPDATA%\Lichtjahr\Cache`   |
+| Linux   | `~/.local/share/calendear`             | `~/.cache/calendear`               |
+| macOS   | `~/Library/Application Support/CalenDear` | `~/Library/Caches/CalenDear`    |
+| Windows | `%LOCALAPPDATA%\CalenDear`             | `%LOCALAPPDATA%\CalenDear\Cache`   |
 
-Gibt es `~/.local/share/lichtjahr` schon (frühere Versionen nutzten den Ort überall), bleibt es dabei.
+Gibt es `~/.local/share/calendear` schon (frühere Versionen nutzten den Ort überall), bleibt es dabei.
 
 ## Druck-PDF
 
 `POST /api/projects/{id}/export/print` nimmt das PDF der Oberfläche (Fotos als sRGB-JPEG, alles andere CMYK) und
-ein Druckprofil entgegen (`lichtjahr/printing.py`):
+ein Druckprofil entgegen (`calendear/printing.py`):
 
 1. Fotos mit Pillow/LittleCMS über das ICC-Profil nach CMYK, als CMYK-JPEG ohne Adobe-Konvention (alle PDF-Leser zeigen es gleich)
 2. Formularfeld `standard`: `x1a` (Standard) für PDF/X-1a:2001 – PDF 1.3 ohne Objektströme, OutputIntent mit eingebettetem Profil, `GTS_PDFXVersion`, `Trapped`, Datumsangaben (pikepdf/qpdf) – oder `x4` für PDF/X-4: PDF 1.6 mit denselben Angaben und zusätzlich XMP-Metadaten (`pdfxid:GTS_PDFXVersion`, Dokument- und Instanz-ID, Version, Ausgabeart)
@@ -130,7 +130,7 @@ ein Druckprofil entgegen (`lichtjahr/printing.py`):
 
 **Rezepte und Druckausgleich:** Die Oberfläche rechnet die Anpassungen eines Fotos in eine 3×3-Farbmatrix und eine Tonkurve um; die Vorschau wendet sie als SVG-Filter an, die Oberfläche auf die gesendeten Pixel, und der Dienst (numpy) dieselben Zahlen auf Fotos aus dem Original und in der Druckansicht. Mit dem Formularfeld `tune=true` kommt die Kurve des Druckausgleichs dazu, und der Dienst schärft auf der Helligkeit (`UnsharpMask`, Stärke aus dem Profil).
 
-**Gegenlicht und Rauschen** (`lichtjahr/detail.py`, braucht OpenCV): Beides wirkt örtlich und läuft deshalb im Dienst, vor dem Rezept. Gegenlicht: Fünf künstliche Belichtungen (−1 bis +3 Blenden) des Fotos werden per Belichtungsfusion gemischt (Mertens, die Pyramide endet bei etwa 32 Pixeln, damit die Wirkung örtlich bleibt), immer auf einer Fassung mit 1600 Pixeln; heraus kommt eine Helligkeitskarte, die kantentreu (Guided Filter) auf jede Größe übertragen wird, damit Vorschau und Druck übereinstimmen. Sie hellt vor allem auf: Abdunkeln ist begrenzt, fast weiße Flächen bleiben unberührt, ein heller Himmel wird nicht grau. Rauschen: Stärke nach dem gemessenen Rauschen (Immerkær, auch je Helligkeitsstufe), Farbrauschen kräftig auf halber Größe, Helligkeitsrauschen behutsam (Non-Local Means). Wo die Helligkeitskarte das Foto danach aufhellt, wird das Rauschen um denselben Faktor sichtbarer; die Stärke ändert sich deshalb je Bildpunkt (zwei Non-Local-Means-Ergebnisse verschiedener Stärke, gemischt nach der gewünschten Stärke): Aufgehellte Schatten werden kräftiger entrauscht, der Rest behält seine Details. **Struktur** (`t`, −1 … +1): Feindetail (was ein Guided Filter mit Radius ≈ 1/600 der langen Seite und kleinem ε entfernt) wird in voller Auflösung skaliert; weiches Coring beim Dreifachen des gemessenen Rauschens (mal der örtlichen Aufhellung) verhindert, dass Rauschen verstärkt wird, starke Kanten bleiben in der Basisschicht, also keine Lichthöfe, Gesichter bekommen beim Betonen die Hälfte. **Druckschärfung** (`detail.sharpen`, für das Druck-PDF mit *Fotos an Papier und Druck anpassen* und die Lupe): Unscharfmaskierung nur auf der Helligkeit, weiches Coring beim Dreifachen des gemessenen Rauschens, Überschwingen begrenzt auf den Bereich der 3×3-Nachbarschaft plus 15 %. **Lichter, Tiefen, Klarheit örtlich:** Mit dem Dienst schickt die Oberfläche diese als Teil von `fx` (`h`, `s`, `c`, −1 … +1), statt sie in die Tonkurve zu rechnen. Lichter und Tiefen wirken auf eine kantentreue Basisschicht (Guided Filter auf der Helligkeit in Blenden), also nach Beleuchtung: Oberflächen wie dunkle Haut behalten ihre Helligkeit, fast Weißes bleibt weiß. Klarheit nutzt den schnellen lokalen Laplace-Filter (Paris et al. 2011, Aubry et al. 2014) nur in den mittleren Bändern (etwa 1/200 bis 1/20 der langen Seite): feine Strukturen und Rauschen bleiben, große Kanten bekommen keine Lichthöfe. Alles Örtliche, die Fusion eingeschlossen, landet in einer Helligkeitskarte auf 1600 Pixeln, die auf die Zielgröße übertragen wird; Aufgehelltes bekommt eine weiche Schulter statt abgeschnittener Lichter. Gesichtsschutz: Ein Gesicht wird nie stärker aufgehellt als der Median dessen, was um es herum aufgehellt wird (Haare, Hals, Kleidung), und Gegenlicht wird aus Pixeln außerhalb der Gesichter erkannt, dazu das Lichtverhältnis je Gesicht (hellste 5 % zum Median in linearem Licht, unabhängig vom Hautton). Die Einstellung reist als `fx=f0.40n0.30h-0.20s0.35c0.25t0.30` an Vorschau, Softproof und Original mit und als `/FX` im Eintrag `/LJSource` des Druck-PDFs. `POST /quality` misst je Foto Rauschen und Gegenlicht und schlägt eine Stärke vor; zwischengespeichert nach Prüfsumme.
+**Gegenlicht und Rauschen** (`calendear/detail.py`, braucht OpenCV): Beides wirkt örtlich und läuft deshalb im Dienst, vor dem Rezept. Gegenlicht: Fünf künstliche Belichtungen (−1 bis +3 Blenden) des Fotos werden per Belichtungsfusion gemischt (Mertens, die Pyramide endet bei etwa 32 Pixeln, damit die Wirkung örtlich bleibt), immer auf einer Fassung mit 1600 Pixeln; heraus kommt eine Helligkeitskarte, die kantentreu (Guided Filter) auf jede Größe übertragen wird, damit Vorschau und Druck übereinstimmen. Sie hellt vor allem auf: Abdunkeln ist begrenzt, fast weiße Flächen bleiben unberührt, ein heller Himmel wird nicht grau. Rauschen: Stärke nach dem gemessenen Rauschen (Immerkær, auch je Helligkeitsstufe), Farbrauschen kräftig auf halber Größe, Helligkeitsrauschen behutsam (Non-Local Means). Wo die Helligkeitskarte das Foto danach aufhellt, wird das Rauschen um denselben Faktor sichtbarer; die Stärke ändert sich deshalb je Bildpunkt (zwei Non-Local-Means-Ergebnisse verschiedener Stärke, gemischt nach der gewünschten Stärke): Aufgehellte Schatten werden kräftiger entrauscht, der Rest behält seine Details. **Struktur** (`t`, −1 … +1): Feindetail (was ein Guided Filter mit Radius ≈ 1/600 der langen Seite und kleinem ε entfernt) wird in voller Auflösung skaliert; weiches Coring beim Dreifachen des gemessenen Rauschens (mal der örtlichen Aufhellung) verhindert, dass Rauschen verstärkt wird, starke Kanten bleiben in der Basisschicht, also keine Lichthöfe, Gesichter bekommen beim Betonen die Hälfte. **Druckschärfung** (`detail.sharpen`, für das Druck-PDF mit *Fotos an Papier und Druck anpassen* und die Lupe): Unscharfmaskierung nur auf der Helligkeit, weiches Coring beim Dreifachen des gemessenen Rauschens, Überschwingen begrenzt auf den Bereich der 3×3-Nachbarschaft plus 15 %. **Lichter, Tiefen, Klarheit örtlich:** Mit dem Dienst schickt die Oberfläche diese als Teil von `fx` (`h`, `s`, `c`, −1 … +1), statt sie in die Tonkurve zu rechnen. Lichter und Tiefen wirken auf eine kantentreue Basisschicht (Guided Filter auf der Helligkeit in Blenden), also nach Beleuchtung: Oberflächen wie dunkle Haut behalten ihre Helligkeit, fast Weißes bleibt weiß. Klarheit nutzt den schnellen lokalen Laplace-Filter (Paris et al. 2011, Aubry et al. 2014) nur in den mittleren Bändern (etwa 1/200 bis 1/20 der langen Seite): feine Strukturen und Rauschen bleiben, große Kanten bekommen keine Lichthöfe. Alles Örtliche, die Fusion eingeschlossen, landet in einer Helligkeitskarte auf 1600 Pixeln, die auf die Zielgröße übertragen wird; Aufgehelltes bekommt eine weiche Schulter statt abgeschnittener Lichter. Gesichtsschutz: Ein Gesicht wird nie stärker aufgehellt als der Median dessen, was um es herum aufgehellt wird (Haare, Hals, Kleidung), und Gegenlicht wird aus Pixeln außerhalb der Gesichter erkannt, dazu das Lichtverhältnis je Gesicht (hellste 5 % zum Median in linearem Licht, unabhängig vom Hautton). Die Einstellung reist als `fx=f0.40n0.30h-0.20s0.35c0.25t0.30` an Vorschau, Softproof und Original mit und als `/FX` im Eintrag `/LJSource` des Druck-PDFs. `POST /quality` misst je Foto Rauschen und Gegenlicht und schlägt eine Stärke vor; zwischengespeichert nach Prüfsumme.
 
 **Großer Farbraum:** Zu jedem Foto schreibt die Oberfläche einen Eintrag `/LJSource` ins Bildobjekt (Asset-ID, Matrix
 von Zielpixel zu Fotopixel, Hintergrund und halbtransparente Flächen). Hat das Original ein anderes RGB-Profil als sRGB
@@ -139,14 +139,14 @@ des Fotos und rechnet von diesem Profil direkt nach CMYK um; der Bericht nennt, 
 sRGB-Fassung der Oberfläche. Der Eintrag wird in jedem Fall aus dem Druck-PDF entfernt. Vorschaubilder behalten das
 Profil des Fotos: Browser zeigen die Farben richtig, und die Druckansicht rechnet vom echten Farbraum aus.
 
-Druckprofile: mitgeliefert unter `lichtjahr/icc/` (basICColor, zlib-Lizenz), eigene ICC-Dateien über
+Druckprofile: mitgeliefert unter `calendear/icc/` (basICColor, zlib-Lizenz), eigene ICC-Dateien über
 `POST /api/printers` (landen im Datenordner unter `printers/`). Das Profil muss ein CMYK-Ausgabeprofil sein;
 Profile der ICC-Version 4 gehen nur mit PDF/X-4. Die Druckbedingung (z. B. FOGRA51) wird aus Beschreibung oder Messdaten erkannt.
 
 ## Schriften
 
 Die Oberfläche setzt Text selbst (Breiten aus der Schrift) und bettet jede Schrift als TrueType mit
-WinAnsi-Kodierung ein, im PDF-Entwurf wie im Druck-PDF. `lichtjahr/fonts.py` bringt deshalb jede Schrift in diese
+WinAnsi-Kodierung ein, im PDF-Entwurf wie im Druck-PDF. `calendear/fonts.py` bringt deshalb jede Schrift in diese
 Form, bevor sie ins Projekt kommt (fontTools): Variable Schriften werden auf die Strichstärke festgelegt (400 für
 normal, 600 oder der nächste vorhandene Schnitt für fett), CFF-Umrisse werden in TrueType umgerechnet, die Schrift
 wird auf die Zeichen reduziert, die der Kalender druckt (Latin-1 und die Sonderzeichen von Windows-1252), und
@@ -155,12 +155,12 @@ Schriften, deren OS/2-`fsType` *Restricted License* sagt, werden abgelehnt.
 - **Google Fonts:** `GET /api/fonts/google` liefert das Verzeichnis (von `fonts.google.com/metadata/fonts`, eine Woche
   im Zwischenspeicher, ohne Internet gilt der letzte Stand). Erst wenn jemand eine Familie auswählt, fragt der
   Dienst Google danach (TrueType über die CSS-Schnittstelle), bereitet sie auf und hält sie für die Vorschau bereit.
-- **Im Projekt:** Gewählte Schriften liegen in `.lichtjahr/fonts/` mit dem Verzeichnis `fonts.json` – so haben sie
+- **Im Projekt:** Gewählte Schriften liegen in `.calendear/fonts/` mit dem Verzeichnis `fonts.json` – so haben sie
   alle, die mitarbeiten, auch ohne Internet. Der Gestaltungsstand verweist nur darauf (`doc.fonts.head`, `doc.fonts.text`).
 
 ## Nextcloud und andere WebDAV-Server
 
-`lichtjahr/storage/webdav.py` bietet dieselbe Speicher-Schnittstelle wie der lokale Ordner. Die beiden atomaren
+`calendear/storage/webdav.py` bietet dieselbe Speicher-Schnittstelle wie der lokale Ordner. Die beiden atomaren
 Grundoperationen, auf denen Sperre und Manifest beruhen, wertet **der Server** aus, damit sie auch zwischen
 Rechnern halten:
 
@@ -174,7 +174,7 @@ Rechnern halten:
 Der Server muss bei jeder Änderung ein neues ETag vergeben und bedingte Anfragen auswerten; Nextcloud und
 ownCloud tun das. Projekte werden mit `url`, `username` und `password` statt `path` angelegt oder geöffnet
 (`POST /api/projects`, `POST /api/projects/open`). Der Dienst prüft die Anmeldung und legt die Zugangsdaten in
-`credentials.json` im Datenordner ab (Rechte 0600). Sie stehen nie in `lichtjahr.json`, `projects.json` oder in
+`credentials.json` im Datenordner ab (Rechte 0600). Sie stehen nie in `calendear.json`, `projects.json` oder in
 einer Antwort der Schnittstelle; „Projekt vergessen“ entfernt sie wieder. Unverschlüsseltes `http://` geht nur
 für Adressen im eigenen Netz. Vorschaubilder liegen im lokalen Cache, jedes Foto wird je Änderung einmal geladen.
 
@@ -231,7 +231,7 @@ Die vollständige Beschreibung zeigt der laufende Dienst unter `http://localhost
 | GET / POST | `/api/projects/{id}/assets` | Fotos auflisten / hochladen (`month` 0–11; Antwort mit `duplicate`) |
 | GET | `/api/projects/{id}/assets/{aid}/thumb?size=360&fx=` | Vorschaubild; mit `fx` (z. B. `f0.6n0.3`) mit Gegenlicht-Fusion und Rauschminderung (zwischengespeichert) |
 | GET | `/api/projects/{id}/assets/{aid}/original?fx=` | Originaldatei; mit `fx` als JPEG in voller Größe mit Gegenlicht-Fusion und Rauschminderung |
-| GET | `/api/projects/{id}/assets/{aid}/loupe?cx=&cy=&w=&h=&scale=&pw=&fx=&adj=&printer=&tune=&proof=&paper=` | Drucklupe: `w` × `h` Druckpixel um (`cx`, `cy`) (Bruchteile des Fotos), `scale` Druckpixel je Fotopixel (`pw`: Fotobreite, wie die Oberfläche sie kennt); gerechnet wie das Druck-PDF aus dem Original in voller Größe mit `fx`, Rezept, Druckausgleich und Schärfung, mit `proof` als Softproof. Der Header `X-Lichtjahr-Box` nennt den gezeigten Bereich (am Rand eingerückt); die letzten zwei Fassungen in voller Größe bleiben im Speicher |
+| GET | `/api/projects/{id}/assets/{aid}/loupe?cx=&cy=&w=&h=&scale=&pw=&fx=&adj=&printer=&tune=&proof=&paper=` | Drucklupe: `w` × `h` Druckpixel um (`cx`, `cy`) (Bruchteile des Fotos), `scale` Druckpixel je Fotopixel (`pw`: Fotobreite, wie die Oberfläche sie kennt); gerechnet wie das Druck-PDF aus dem Original in voller Größe mit `fx`, Rezept, Druckausgleich und Schärfung, mit `proof` als Softproof. Der Header `X-CalenDear-Box` nennt den gezeigten Bereich (am Rand eingerückt); die letzten zwei Fassungen in voller Größe bleiben im Speicher |
 | POST | `/api/projects/{id}/quality` | Rauschen und Gegenlicht der angegebenen Fotos (`{ids: [...]}`) mit vorgeschlagener Stärke (`fusion`, `denoise`, 0 = nicht nötig), je Prüfsumme zwischengespeichert; ohne OpenCV `available: false` |
 | POST | `/api/projects/{id}/assets/{aid}/move` / `copy` | Monat wechseln / ausdrücklich kopieren |
 | POST | `/api/projects/{id}/export/print` | Druck-PDF (`standard=x1a` oder `x4`) mit Farbprofil und Prüfbericht |
@@ -251,9 +251,9 @@ Die vollständige Beschreibung zeigt der laufende Dienst unter `http://localhost
 | POST | `/api/projects/{id}/immich/assets/{assetId}` | Immich-Original in den Monatsordner übernehmen (`{month}`, `null` = Aufnahmemonat; Sperre nötig; höchstens 100 MiB) |
 | GET | `/api/fonts/google/{family}` (`/{cut}.ttf`) | Eine Google-Schrift für die Vorschau laden und aufbereiten (zwischengespeichert): Dateien, fehlende Zeichen, Adressen |
 | GET / POST | `/api/projects/{id}/fonts` | Schriften im Projekt / eine hinzufügen: Formularfeld `google` (Familie) oder Dateien `regular` (+ optional `bold`) |
-| GET | `/api/projects/{id}/fonts/{file}` | Eine Schriftdatei aus `.lichtjahr/fonts/` |
+| GET | `/api/projects/{id}/fonts/{file}` | Eine Schriftdatei aus `.calendear/fonts/` |
 
-Schreibende Aufrufe brauchen die Kopfzeile `X-Lichtjahr-Session` mit der Sitzung aus dem Sperr-Erwerb.
+Schreibende Aufrufe brauchen die Kopfzeile `X-CalenDear-Session` mit der Sitzung aus dem Sperr-Erwerb.
 
 ## Tests
 

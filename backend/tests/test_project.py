@@ -4,9 +4,9 @@ import pytest
 from PIL import Image
 
 from conftest import photo_bytes, put
-from lichtjahr.lock import LockLost
-from lichtjahr.project import Project, ProjectError, RevisionConflict
-from lichtjahr.schema import MONTHS, month_dir
+from calendear.lock import LockLost
+from calendear.project import Project, ProjectError, RevisionConflict
+from calendear.schema import MONTHS, month_dir
 
 
 def test_new_project_has_empty_month_folders(project):

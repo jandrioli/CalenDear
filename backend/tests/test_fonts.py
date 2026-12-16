@@ -14,9 +14,9 @@ from fontTools.ttLib import TTFont
 from fontTools.ttLib.tables.TupleVariation import TupleVariation
 from fastapi.testclient import TestClient
 
-from lichtjahr import fonts
-from lichtjahr.api import create_app
-from lichtjahr.config import Settings
+from calendear import fonts
+from calendear.api import create_app
+from calendear.config import Settings
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 CHARS = fonts.NEEDED + " !?ÉéèàçñÅå€„“"
@@ -141,12 +141,12 @@ def test_api_upload_lists_and_serves_project_fonts(tmp_path):
     pid = c.post("/api/projects", json={"path": str(tmp_path / "K"), "calendarYear": 2027}).json()["id"]
     up = {"regular": ("Testschrift.otf", built("otf"), "font/otf")}
     assert c.post(f"/api/projects/{pid}/fonts", files=up).status_code == 423        # nur mit Sperre
-    H = {"X-Lichtjahr-Session": c.post(f"/api/projects/{pid}/lock", json={}).json()["session"]}
+    H = {"X-CalenDear-Session": c.post(f"/api/projects/{pid}/lock", json={}).json()["session"]}
     r = c.post(f"/api/projects/{pid}/fonts", headers=H, files={**up, "bold": ("B.ttf", built("ttf", variable=True), "font/ttf")})
     assert r.status_code == 200, r.text
     e = r.json()
     assert e["family"] == "Testschrift" and e["source"] == "upload" and set(e["files"]) == {"regular", "bold"}
-    assert os.path.exists(tmp_path / "K" / ".lichtjahr" / "fonts" / e["files"]["regular"])
+    assert os.path.exists(tmp_path / "K" / ".calendear" / "fonts" / e["files"]["regular"])
     assert c.get(f"/api/projects/{pid}/fonts").json()["fonts"] == [e]
     f = c.get(f"/api/projects/{pid}/fonts/{e['files']['bold']}")
     assert f.status_code == 200 and f.headers["content-type"] == "font/ttf" and "glyf" in TTFont(io.BytesIO(f.content))

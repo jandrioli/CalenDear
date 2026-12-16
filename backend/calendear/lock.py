@@ -34,7 +34,7 @@ class LockError(Exception):
 
 class Locked(LockError):
     def __init__(self, info: "LockInfo", age: float | None = None) -> None:
-        super().__init__(_t("Gesperrt durch {holder} auf {device}", holder=info.holder, device=info.device))
+        super().__init__(_t("Locked by {holder} on {device}", holder=info.holder, device=info.device))
         self.info = info
         self.age = age
 
@@ -131,7 +131,7 @@ class ProjectLock:
     def heartbeat(self, session: str, holder: str | None = None) -> LockInfo:
         info, etag = self.read()
         if info is None or info.session != session:
-            raise LockLost(_t("Die Sperre gehört nicht mehr dieser Sitzung."))
+            raise LockLost(_t("The lock no longer belongs to this session."))
         try:
             self.storage.replace(LOCK_PATH, self._payload(session, holder or info.holder, info.created), if_match=etag)
         except Conflict as e:
@@ -140,7 +140,7 @@ class ProjectLock:
             current, _ = self.read()
             if current is not None and current.session == session and not current.expired:
                 return current
-            raise LockLost(_t("Die Sperre wurde zwischenzeitlich verändert.")) from e
+            raise LockLost(_t("The lock was changed in the meantime.")) from e
         return self.read()[0]  # type: ignore[return-value]
 
     def release(self, session: str) -> None:
@@ -156,7 +156,7 @@ class ProjectLock:
         """Für Schreibzugriffe: Sperre muss dieser Sitzung gehören und gültig sein."""
         info, _ = self.read()
         if not session or info is None or info.session != session:
-            raise LockLost(_t("Zum Ändern zuerst die Bearbeitungssperre erwerben."))
+            raise LockLost(_t("Acquire the editing lock before making changes."))
         if info.expired:
             # Abgelaufen, aber niemand hat übernommen (Ruhezustand, eingefrorener Tab): erneuern statt verlieren
             return self.heartbeat(session)
@@ -218,7 +218,7 @@ class Handover:
     def answer(self, holder_session: str, status: str, minutes: int | None = None) -> None:
         info, _ = self.lock.read()
         if not holder_session or info is None or info.session != holder_session:
-            raise LockLost(_t("Die Sperre gehört nicht mehr dieser Sitzung."))
+            raise LockLost(_t("The lock no longer belongs to this session."))
         req, _ = self.read()
         if not req:
             return
@@ -229,14 +229,14 @@ class Handover:
         """Bearbeitung an die Anfragende übergeben: die Sperre gehört sofort ihrer Sitzung."""
         info, etag = self.lock.read()
         if not holder_session or info is None or info.session != holder_session:
-            raise LockLost(_t("Die Sperre gehört nicht mehr dieser Sitzung."))
+            raise LockLost(_t("The lock no longer belongs to this session."))
         req, _ = self.read()
         if not req:
-            raise LockError(_t("Es liegt keine Anfrage vor."))
+            raise LockError(_t("There is no request."))
         try:
             self.storage.replace(LOCK_PATH, self.lock._payload(req["session"], req.get("name") or "?"), if_match=etag)
         except Conflict as e:
-            raise LockLost(_t("Die Sperre wurde zwischenzeitlich verändert.")) from e
+            raise LockLost(_t("The lock was changed in the meantime.")) from e
         req.update(status="granted")
         self._write(req)
         return self.lock.read()[0]  # type: ignore[return-value]
@@ -245,11 +245,11 @@ class Handover:
         """Übernehmen ohne Zustimmung – nur nach einer eigenen, lange genug unbeantworteten Anfrage."""
         req, age = self.read()
         if not req or req.get("session") != session or req.get("status") not in ("open", "later"):
-            raise LockError(_t("Zuerst die Bearbeitung anfragen."))
+            raise LockError(_t("Request editing first."))
         if age is None:                         # Speicher ohne Änderungszeit: dann eben mit der eigenen Uhr
             age = time.time() - float(req.get("asked") or time.time())
         if age < self._wait(req):
-            raise LockError(_t("Bitte noch etwas auf eine Antwort warten."))
+            raise LockError(_t("Please wait a little longer for an answer."))
         info, etag = self.lock.read()
         payload = self.lock._payload(session, name or req.get("name") or "?")
         try:
@@ -258,7 +258,7 @@ class Handover:
             else:
                 self.storage.replace(LOCK_PATH, payload, if_match=etag)
         except (Conflict, AlreadyExists) as e:
-            raise LockError(_t("Die Sperre wurde zwischenzeitlich verändert.")) from e
+            raise LockError(_t("The lock was changed in the meantime.")) from e
         req.update(status="forced")
         self._write(req)
         return self.lock.read()[0]  # type: ignore[return-value]

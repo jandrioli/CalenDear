@@ -85,7 +85,7 @@ function schoolMonth(year, m) {
     if (b < first || a > last) continue;
     const from = a < first ? 1 : +a.slice(8), to = b > last ? daysIn(year, m) : +b.slice(8);
     for (let d = from; d <= to; d++) days.set(d, name);
-    ranges.push(from === to ? _tc('{d}. {name}', { d: from, name: _tc(name) }) : _tc('{a}.–{b}. {name}', { a: from, b: to, name: _tc(name) }));
+    ranges.push(from === to ? _tc('{d} {name}', { d: from, name: _tc(name) }) : _tc('{a}–{b} {name}', { a: from, b: to, name: _tc(name) }));
   }
   return { days, ranges };
 }
@@ -105,8 +105,8 @@ function monthInfo(year, m, c) {
   const bd = c.bd === 'off' ? new Map() : birthdaysOf(year, m), names = [];
   // Namenszeile: Feiertage, Geburtstage und Ferien je nach eigener Einstellung
   for (let d = 1; d <= daysIn(year, m); d++) {
-    const h = hol.get(`${m}-${d}`); if (h && c.names) names.push(_tc('{d}. {name}', { d, name: _tc(h) }));
-    if (c.bd === 'names' && bd.has(d)) names.push(_tc('{d}. {name}', { d, name: bd.get(d).join(', ') }));
+    const h = hol.get(`${m}-${d}`); if (h && c.names) names.push(_tc('{d} {name}', { d, name: _tc(h) }));
+    if (c.bd === 'names' && bd.has(d)) names.push(_tc('{d} {name}', { d, name: bd.get(d).join(', ') }));
   }
   if (schoolNamed(c)) names.push(...sch.ranges);
   return { hol, sch, bd, names };
@@ -150,7 +150,7 @@ const wdLabel = (wd, dow, o) => (o.wd === 1 ? wd[dow].slice(0, 1) : wd[dow]);
 
 // Monatstitel in vier Varianten. stack: Jahr unter den Monat (für die schmale Spalte). Ergebnis mit Breite und Grundlinie.
 function calTitle(m, year, ts, color, o, stack = false) {
-  const mn = MONTH_NAMES[calLang()][m], items = [];
+  const mn = monthNames(calLang())[m], items = [];
   if (o.title === 'caps') {
     const s = Math.max(ts * .58, CAL_MIN_TEXT), ls = s * .16, a = mn.toUpperCase(), b = String(year), base = s * .72;
     items.push(TL(0, base, a, 'hbold', s, color, ls));
@@ -190,7 +190,7 @@ function namesBlock(items, names, w, f, hgt, color) {
 }
 
 function calH(year, m, f, c) {
-  const o = calOpts(c), n = daysIn(year, m), info = monthInfo(year, m, c), items = [], wd = WEEKDAYS2[calLang()];
+  const o = calOpts(c), n = daysIn(year, m), info = monthInfo(year, m, c), items = [], wd = weekdays2(calLang());
   const ns = Math.max(4.4 * f, CAL_MIN_NUM), ws = Math.max(ns * .5, CAL_MIN_TEXT), ks = Math.max(ns * .42, CAL_MIN_TEXT);
   let cw = 2 * digitAdvance('bold') * ns + .5 * ns;
   let wg = o.weeks === 'gap' ? cw * .5 : o.weeks === 'line' ? cw * .4 : 0;
@@ -204,7 +204,7 @@ function calH(year, m, f, c) {
   let x = 0;
   for (let d = 1; d <= n; d++) {
     const dow = new Date(year, m, d).getDay(), h = info.hol.get(`${m}-${d}`), sp = dow === 0 || !!h, { fill, font } = dayStyle(c, o, sp);
-    if (c.kw && (dow === 1 || d === 1)) items.push(T(x + cw / 2, top - kwH * .35 + (o.wd ? 0 : ns * .1), _tc('KW {n}', { n: isoWeek(year, m, d) }), 'regular', ks, c.color, 'middle'));
+    if (c.kw && (dow === 1 || d === 1)) items.push(T(x + cw / 2, top - kwH * .35 + (o.wd ? 0 : ns * .1), _tc('Wk {n}', { n: isoWeek(year, m, d) }), 'regular', ks, c.color, 'middle'));
     if (o.wd) items.push(T(x + cw / 2, yWd, wdLabel(wd, dow, o), sp && c.hi === 'bold' ? 'bold' : 'regular', ws, fill, 'middle'));
     items.push(...tnum(x + cw / 2, y2, d, font, ns, fill));
     if (bdMarked(info, d, c)) items.push(bdDot(x + cw / 2 + numWidth(d, font, ns) / 2 - ns * .2, y2, ns, c.color));
@@ -221,7 +221,7 @@ function calH(year, m, f, c) {
   return { w, h: hgt, items };
 }
 function calV(year, m, f, c) {
-  const o = calOpts(c), n = daysIn(year, m), info = monthInfo(year, m, c), items = [], wd = WEEKDAYS2[calLang()];
+  const o = calOpts(c), n = daysIn(year, m), info = monthInfo(year, m, c), items = [], wd = weekdays2(calLang());
   const ns = Math.max(4 * f, CAL_MIN_NUM), ws = Math.max(ns * .62, CAL_MIN_TEXT), ls = Math.max(2.3 * f, CAL_MIN_TEXT), ks = Math.max(1.9 * f, CAL_MIN_TEXT);
   const rh = ns * 1.25, gap = o.weeks === 'gap' ? rh * .5 : o.weeks === 'line' ? rh * .5 : 0;
   const x0 = (c.kw ? ks * 2.6 : 0) + (info.sch.days.size ? 1.6 * f : 0);
@@ -254,14 +254,14 @@ function calV(year, m, f, c) {
   return { w, h: hgt, items: items.concat(extra) };
 }
 function calG(year, m, f, c) {
-  const o = calOpts(c), n = daysIn(year, m), info = monthInfo(year, m, c), items = [], wd = WEEKDAYS2[calLang()];
+  const o = calOpts(c), n = daysIn(year, m), info = monthInfo(year, m, c), items = [], wd = weekdays2(calLang());
   const ns = Math.max(3.8 * f, CAL_MIN_NUM), ws = Math.max(ns * .6, CAL_MIN_TEXT), ks = Math.max(1.9 * f, CAL_MIN_TEXT);
   const cw = Math.max(7.4 * f, 2 * digitAdvance('bold') * ns + .55 * ns), rh = Math.max(6 * f, ns * 1.55), kx = c.kw ? ks * 2.6 : 0;
   const title = calTitle(m, year, 6.4 * f, c.color, o);
   items.push(...title.items);
   const og = { ...o, wd: o.wd || 1 };                                  // im Raster braucht es die Wochentage immer
   const yh = title.base + ws * 1.9;
-  if (c.kw) items.push(T(0, yh, _tc('KW'), 'regular', ks, c.color));
+  if (c.kw) items.push(T(0, yh, _tc('Wk'), 'regular', ks, c.color));
   [1, 2, 3, 4, 5, 6, 0].forEach((dow, i) =>
     items.push(T(kx + i * cw + cw / 2, yh, wdLabel(wd, dow, og), 'regular', ws, i === 6 && c.hi === 'red' ? 'red' : c.color, 'middle')));
   if (o.weeks === 'line') items.push(rule(kx, yh + ws * .45, 7 * cw, .2, c.color));
@@ -284,7 +284,7 @@ function calG(year, m, f, c) {
 // Doppelraster: zwei Wochen nebeneinander (14 Spalten, meist drei Zeilen) – breit und flach, passt unter ein
 // Motiv, wo ein Raster zu hoch und eine Leiste zu lang wäre
 function calW(year, m, f, c) {
-  const o = calOpts(c), n = daysIn(year, m), info = monthInfo(year, m, c), items = [], wd = WEEKDAYS2[calLang()];
+  const o = calOpts(c), n = daysIn(year, m), info = monthInfo(year, m, c), items = [], wd = weekdays2(calLang());
   const ns = Math.max(4.1 * f, CAL_MIN_NUM), ws = Math.max(ns * .6, CAL_MIN_TEXT), ks = Math.max(1.9 * f, CAL_MIN_TEXT);
   const cw = Math.max(7.4 * f, 2 * digitAdvance('bold') * ns + .5 * ns), rh = Math.max(6.3 * f, ns * 1.55), kx = c.kw ? ks * 2.6 : 0;
   // „Wochen trennen“: Abstand oder Linie zwischen den beiden Wochen einer Zeile, bei „nicht“ 14 Spalten am Stück
@@ -294,7 +294,7 @@ function calW(year, m, f, c) {
   const og = { ...o, wd: o.wd || 1 };
   const yh = title.base + ws * 1.9;
   for (const hx of [0, half]) {
-    if (c.kw) items.push(T(hx, yh, _tc('KW'), 'regular', ks, c.color));
+    if (c.kw) items.push(T(hx, yh, _tc('Wk'), 'regular', ks, c.color));
     [1, 2, 3, 4, 5, 6, 0].forEach((dow, i) =>
       items.push(T(hx + kx + i * cw + cw / 2, yh, wdLabel(wd, dow, og), 'regular', ws, i === 6 && c.hi === 'red' ? 'red' : c.color, 'middle')));
   }
@@ -412,8 +412,8 @@ function birthdayLines() {
   return (S.doc.birthdays || []).filter(b => b.name && +b.d >= 1 && +b.m >= 1 && +b.m <= 12)
     .sort((a, b) => (a.m - b.m) || (a.d - b.d))
     .map(b => {
-      const age = b.y ? S.doc.year - +b.y : 0, v = { d: +b.d, month: MONTH_NAMES[calLang()][b.m - 1], name: b.name, age };
-      return age > 0 ? _tc('{d}. {month}: {name} (wird {age})', v) : _tc('{d}. {month}: {name}', v);
+      const age = b.y ? S.doc.year - +b.y : 0, v = { d: +b.d, month: monthNames(calLang())[b.m - 1], name: b.name, age };
+      return age > 0 ? _tc('{month} {d}: {name} (turns {age})', v) : _tc('{month} {d}: {name}', v);
     });
 }
 /* Register (doc.indexMode):
@@ -534,7 +534,7 @@ function entryLayoutAt(o, keys, k) {
     return { k: key, caps: caps.filter(c => c[0] != null), lines, h: top ? mh + 2 * f + textH : Math.max(mh, textH) };
   });
   const bl = birthdayLines();
-  if (bl.length) { const lines = bl.flatMap(l => wrap(l, 'regular', ls, cellW)).map(l => [null, l, 0]); entries.push({ k: null, label: _tc('Geburtstage'), caps: [], lines, h: labelH + lines.length * lh + f }); }
+  if (bl.length) { const lines = bl.flatMap(l => wrap(l, 'regular', ls, cellW)).map(l => [null, l, 0]); entries.push({ k: null, label: _tc('Birthdays'), caps: [], lines, h: labelH + lines.length * lh + f }); }
   // Zeilen auf Seiten verteilen; beim Einpassen gleichmäßig (nicht die erste Seite voll, die letzte fast leer)
   const rows = []; for (let i = 0; i < entries.length; i += cols) rows.push(entries.slice(i, i + cols));
   const pages = []; let cur = [], y = mt + 20 * f, onPage = 0;
@@ -565,7 +565,7 @@ function textLayout() {
     blocks.push({ gap: true });
   }
   const bl = birthdayLines();
-  if (bl.length) { blocks.push({ head: true, lines: [_tc('Geburtstage')] }); for (const l of bl) blocks.push({ head: false, lines: wrap(l, 'regular', bs, colW) }); }
+  if (bl.length) { blocks.push({ head: true, lines: [_tc('Birthdays')] }); for (const l of bl) blocks.push({ head: false, lines: wrap(l, 'regular', bs, colW) }); }
   const pages = []; let cur = [], col = 0, top = mt + 20 * f, y = top;
   const nextCol = () => { col++; if (col >= cols) { pages.push(cur); cur = []; col = 0; top = mt + 12 * f; } y = top; };
   for (const b of blocks) {
@@ -588,7 +588,7 @@ function schoolSourceNote() {
   let date = SCHOOL_SOURCE.fetched;
   const dm = /^(\d{1,2})\.(\d{1,2})\.(\d{4})$/.exec(date);
   if (dm && calLang() !== 'de') date = new Date(+dm[3], dm[2] - 1, +dm[1]).toLocaleDateString(locale(calLang()), { day: 'numeric', month: 'long', year: 'numeric' });
-  return _tc('Schulferien: {name} ({url}), {license}, Stand {date}, ohne Gewähr.', { name: SCHOOL_SOURCE.name, url: SCHOOL_SOURCE.url.replace('https://www.', ''), license: SCHOOL_SOURCE.license, date });
+  return _tc('School holidays: {name} ({url}), {license}, as of {date}, no guarantee.', { name: SCHOOL_SOURCE.name, url: SCHOOL_SOURCE.url.replace('https://www.', ''), license: SCHOOL_SOURCE.license, date });
 }
 // Schleier über dem Hintergrund des Registers: hell (schwarze Schrift) oder dunkel (weiße Schrift)
 const VEILS = { light: 'white', dark: 'black' };
@@ -625,12 +625,12 @@ function indexItems(p) {
   const small = (mm) => Math.max(IX_MIN_TEXT, mm);       // gedruckter Text nie unter 6 pt, auch bei kleinen Formaten
   if (n === 1) {
     group(() => {
-      items.push(T(mg, mt + 9 * f * .74, doc.indexTitle || _tc('Bildregister'), 'hbold', 9 * f, col));
-      items.push(T(mg, mt + 9 * f * .74 + Math.max(6 * f, small(3.2 * f) * 1.1), _tc('Familienkalender {year}', { year: doc.year }), 'hregular', small(3.2 * f), col));
+      items.push(T(mg, mt + 9 * f * .74, doc.indexTitle || _tc('Photo index'), 'hbold', 9 * f, col));
+      items.push(T(mg, mt + 9 * f * .74 + Math.max(6 * f, small(3.2 * f) * 1.1), _tc('Family Calendar {year}', { year: doc.year }), 'hregular', small(3.2 * f), col));
     });
     // Hinweis auf leerer Seite richtet sich an die Bearbeiter, daher in der Sprache der Oberfläche
-    if (!list.length) { group(() => items.push(T(mg, mt + 30 * f, g.text ? _t('Noch kein Text. Rechts unter „Register“ schreiben.') : _t('Noch keine Fotos auf den Seiten.'), 'regular', 3.5 * f, col))); return done(); }
-  } else group(() => items.push(T(mg, mt + 6 * f * .74, _tc('{title} (Fortsetzung)', { title: doc.indexTitle || _tc('Bildregister') }), 'hbold', 6 * f, col)));
+    if (!list.length) { group(() => items.push(T(mg, mt + 30 * f, g.text ? _t('No text yet. Write it on the right under “Photo index”.') : _t('No photos on the pages yet.'), 'regular', 3.5 * f, col))); return done(); }
+  } else group(() => items.push(T(mg, mt + 6 * f * .74, _tc('{title} (continued)', { title: doc.indexTitle || _tc('Photo index') }), 'hbold', 6 * f, col)));
   // Quellenhinweis zu den Schulferien auf der letzten Registerseite
   if (n === L.length && S.doc.cal.school && hasSchoolData()) group(() => items.push(T(mg, doc.h - mg * .55, schoolSourceNote(), 'regular', small(2 * f), col)));
   if (g.text) {
@@ -765,7 +765,7 @@ function svgPage(p, o = {}) {
           // feine, durchgezogene Kontur des sichtbaren Rahmens; gestrichelt sind nur Beschnitt- und Hilfslinien
           `<rect x="${vis.x + .3}" y="${vis.y + .3}" width="${Math.max(0, vis.w - .6)}" height="${Math.max(0, vis.h - .6)}" fill="none" stroke="${pastel(it.slot, 68)}" stroke-width="0.6"/>` +
           `<path d="M${cx - s} ${cy}h${2 * s}M${cx} ${cy - s}v${2 * s}" stroke="#7d8793" stroke-width="${s * .18}" stroke-linecap="round"/>` +
-          (vis.w > 60 ? `<text x="${cx}" y="${cy + s * 2.2}" font-size="${Math.min(5, s * .7)}" fill="#6b7580" text-anchor="middle">${esc(_t('Foto hierher ziehen'))}</text>` : '') + `</g>`;
+          (vis.w > 60 ? `<text x="${cx}" y="${cy + s * 2.2}" font-size="${Math.min(5, s * .7)}" fill="#6b7580" text-anchor="middle">${esc(_t('Drag a photo here'))}</text>` : '') + `</g>`;
       }
       case 'block': {
         const inner = it.items.map(x => emit(x, small)).join('');
@@ -805,7 +805,7 @@ function svgPage(p, o = {}) {
     // Angeschnittene Gesichter: gestrichelter Rahmen um das Gesicht
     for (const f of pageFaces(p)) if (f.shown > .1 && f.shown < .9) {
       const r = intersect(f, f.vis);
-      over += `<rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" rx="${Math.min(r.w, r.h) * .2}" fill="none" stroke="#d68910" stroke-width=".5" stroke-dasharray="1.5 1" pointer-events="none"><title>${esc(_t('Gesicht am Rand angeschnitten'))}</title></rect>`;
+      over += `<rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" rx="${Math.min(r.w, r.h) * .2}" fill="none" stroke="#d68910" stroke-width=".5" stroke-dasharray="1.5 1" pointer-events="none"><title>${esc(_t('Face cut off at the edge'))}</title></rect>`;
     }
     if (o.showBleed) {
       over += `<path d="M${-b} ${-b}h${W + 2 * b}v${H + 2 * b}h${-(W + 2 * b)}zM0 0v${H}h${W}v${-H}z" fill-rule="evenodd" fill="#ffffff" fill-opacity="0.55" pointer-events="none"/>`;

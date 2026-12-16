@@ -59,7 +59,7 @@ class LocalStorage:
     def _abs(self, path: str) -> str:
         p = os.path.normpath(os.path.join(self.root, *path.split("/")))
         if p != self.root and not p.startswith(self.root + os.sep):
-            raise StorageError(_t("Pfad außerhalb des Projektordners: {path}", path=path))
+            raise StorageError(_t("Path outside the project folder: {path}", path=path))
         return p
 
     @staticmethod
@@ -206,9 +206,9 @@ class LocalStorage:
                 try:
                     current = etag_of(self._read_bytes(p))
                 except FileNotFoundError as e:
-                    raise Conflict(_t("{path} existiert nicht mehr", path=path)) from e
+                    raise Conflict(_t("{path} no longer exists", path=path)) from e
                 if current != if_match:
-                    raise Conflict(_t("{path} wurde zwischenzeitlich geändert", path=path))
+                    raise Conflict(_t("{path} was changed in the meantime", path=path))
             self._atomic_write(p, data)
         return etag_of(data)
 
@@ -218,7 +218,7 @@ class LocalStorage:
             if if_match is not None:
                 try:
                     if etag_of(self._read_bytes(p)) != if_match:
-                        raise Conflict(_t("{path} wurde zwischenzeitlich geändert", path=path))
+                        raise Conflict(_t("{path} was changed in the meantime", path=path))
                 except FileNotFoundError as e:
                     raise NotFound(path) from e
             try:

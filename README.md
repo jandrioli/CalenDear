@@ -357,7 +357,7 @@ GitHub Pages), it works in the browser only, as before.
 | [`prototyp/`](prototyp) | The user interface: vanilla JavaScript with no framework and no build dependencies. Pages are described in millimeters and drawn from that as SVG (editor) and as PDF (export). Its own CMYK JPEG encoder and PDF writer. |
 | [`backend/`](backend) | The local service: Python, FastAPI, Pillow. Storage adapter with atomic operations, project lock with lease, manifest with revision and ETag, journal for file moves. |
 | [`docs/`](docs) | UX review and the images for this README. |
-| [`tools/`](tools) | `screenshots.cjs` and `screenshots-dienst.cjs` create the images in `docs/images/` (English) and `docs/images/de/` (German), `e2e-dienst.cjs` tests the app and the service together in the browser, `i18n-check.cjs` finds missing English translations in the browser, `i18n-keys.cjs` checks them in CI, `package.sh` builds the download ZIP and the wheel (`--check` starts it once). |
+| [`tools/`](tools) | `screenshots.cjs` and `screenshots-dienst.cjs` create the images in `docs/images/` (English) and `docs/images/de/` (German), `e2e-dienst.cjs` tests the app and the service together in the browser, `i18n.cjs` collects the texts for translation and checks the PO files (also in CI), `i18n-check.cjs` finds missing translations in the browser, `package.sh` builds the download ZIP and the wheel (`--check` starts it once). |
 
 <details>
 <summary>Prototype files</summary>
@@ -365,7 +365,7 @@ GitHub Pages), it works in the browser only, as before.
 | File | Contents |
 |---|---|
 | `src/style.css`, `src/body.html` | User interface |
-| `src/i18n.js`, `src/i18n/en_*.js` | Language switching and the English dictionaries |
+| `src/i18n.js`, `locales/*.po` | Language selection and the translations (gettext PO files) |
 | `src/a1_core.js` | Formats, colors, holidays, templates, state, undo, saving |
 | `src/a2_photos.js` | Import, EXIF, month detection, sample pictures |
 | `src/a3_render.js` | Geometry in mm, calendar grid, photo index, SVG rendering, binding |

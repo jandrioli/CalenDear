@@ -12,9 +12,9 @@ function wallViews() {
     if (isBack(k)) continue;
     const both = mode === 'alternative' && v.part === 'front' && S.pages[k + '-b'], month = `${MONTHS[v.month]} ${S.doc.year}`;
     out.push({ main: k, upper: null,
-      label: v.month == null ? pageLabel(k) : v.part === 'more' ? _t('{month} {year}, weiteres Motiv', { month: MONTHS[v.month], year: S.doc.year }) : both ? `${month} · ${_t('Motiv A')}` : month });
+      label: v.month == null ? pageLabel(k) : v.part === 'more' ? _t('{month} {year}, extra photo', { month: MONTHS[v.month], year: S.doc.year }) : both ? `${month} · ${_t('Photo A')}` : month });
     // Zwei Motive je Monat: Blättern zeigt nach Motiv A die Rückseite desselben Blatts (Motiv B), dann den nächsten Monat
-    if (both) out.push({ main: k + '-b', upper: null, turn: k, label: `${month} · ${_t('Motiv B')}` });
+    if (both) out.push({ main: k + '-b', upper: null, turn: k, label: `${month} · ${_t('Photo B')}` });
   }
   return out;
 }
@@ -27,17 +27,17 @@ function openWall() {
   const views = wallViews(); if (!views.length) return;
   const i = views.findIndex(v => v.main === ui.page || v.upper === ui.page);
   wall.i = i >= 0 ? i : Math.max(0, views.findIndex(v => pageMonth(v.main) != null));
-  const el = document.createElement('div'); el.className = 'wall'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', _t('Kalender an der Wand'));
+  const el = document.createElement('div'); el.className = 'wall'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', _t('Calendar on the wall'));
   el.innerHTML = `<div class="wall-light" aria-hidden="true"></div>
-    <button class="wall-close" data-wall="close" aria-label="${esc(_t('Schließen'))}">×</button>
-    ${typeof proofAvailable === 'function' && proofAvailable() ? `<button class="wall-proof" data-wall="proof" aria-pressed="${!!ui.proof}" title="${esc(_t('Farben so zeigen, wie sie mit dem Druckprofil gedruckt aussehen (Softproof)'))}">${esc(_t('Druckansicht'))}</button>` : ''}
+    <button class="wall-close" data-wall="close" aria-label="${esc(_t('Close'))}">×</button>
+    ${typeof proofAvailable === 'function' && proofAvailable() ? `<button class="wall-proof" data-wall="proof" aria-pressed="${!!ui.proof}" title="${esc(_t('Show colors the way they will look printed with the print profile (soft proof)'))}">${esc(_t('Print preview'))}</button>` : ''}
     <div class="wall-stage"><div class="wall-cal" id="wallCal"></div></div>
     <div class="wall-nav">
-      <button class="wall-btn" data-wall="prev" aria-label="${esc(_t('Vorheriger Monat'))}">‹</button>
+      <button class="wall-btn" data-wall="prev" aria-label="${esc(_t('Previous month'))}">‹</button>
       <div class="wall-label"><b id="wallLabel"></b><span id="wallCount"></span></div>
-      <button class="wall-btn" data-wall="next" aria-label="${esc(_t('Nächster Monat'))}">›</button>
+      <button class="wall-btn" data-wall="next" aria-label="${esc(_t('Next month'))}">›</button>
     </div>
-    <div class="wall-hint">${esc(matchMedia('(pointer: coarse)').matches ? _t('Wischen oder aufs Blatt tippen zum Umblättern') : _t('Aufs Blatt klicken, wischen oder Pfeiltasten zum Umblättern · Esc schließt'))}</div>`;
+    <div class="wall-hint">${esc(matchMedia('(pointer: coarse)').matches ? _t('Swipe or tap the sheet to turn the page') : _t('Click the sheet, swipe or use the arrow keys to turn the page · Esc closes'))}</div>`;
   document.body.appendChild(el); wall.el = el;
   document.documentElement.classList.add('wall-open');
   el.addEventListener('click', (e) => {

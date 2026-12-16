@@ -180,11 +180,11 @@ def cmd_serve(args: argparse.Namespace) -> int:
         try:
             s = Project.open(LocalStorage(args.path), "").summary()
         except ProjectError as e:
-            print(_t("{path}: {error}  Neues Projekt mit „calendear init {path}“ anlegen.", path=args.path, error=e), file=sys.stderr)
+            print(_t("{path}: {error}  Create a new project with “calendear init {path}”.", path=args.path, error=e), file=sys.stderr)
             return 1
         Registry(settings).remember({"id": s["id"], "title": s["title"], "calendarYear": s["calendarYear"], "storage": s["storage"]})
         query["projekt"] = s["id"]
-        print(_t("Projekt: {title} {year} ({location})", title=s["title"], year=s["calendarYear"], location=s["storage"]["location"]))
+        print(_t("Project: {title} {year} ({location})", title=s["title"], year=s["calendarYear"], location=s["storage"]["location"]))
 
     # Zuerst nach der eigenen Instanz sehen (vor dem Binden: unter macOS gelänge das Binden an 127.0.0.1 auch
     # neben einer Instanz, die auf allen Adressen lauscht)
@@ -192,14 +192,14 @@ def cmd_serve(args: argparse.Namespace) -> int:
     if mine:                                         # schon gestartet (z. B. zweimal doppelgeklickt): dorthin
         info, health = mine
         if health.get("version") != __version__:
-            print(_t("CalenDear {version} läuft noch in einem anderen Fenster. Bitte dort beenden und dann neu starten.",
+            print(_t("CalenDear {version} is still running in another window. Please quit it there and start again.",
                      version=health.get("version", "?")), file=sys.stderr)
             return 1
         q = dict(query)
         if info.get("token"):
             q["token"] = info["token"]
         url = f"http://{_url_host(info.get('host', args.host), True)}:{info['port']}/"
-        print(_t("CalenDear {version} läuft bereits: {url}", version=__version__, url=url))
+        print(_t("CalenDear {version} is already running: {url}", version=__version__, url=url))
         if not args.no_browser:
             webbrowser.open(url + ("?" + urlencode(q) if q else ""))
         return 0
@@ -210,27 +210,27 @@ def cmd_serve(args: argparse.Namespace) -> int:
             if sock:
                 break
     except OSError as e:
-        print(_t("Die Adresse {host} lässt sich auf diesem Rechner nicht nutzen: {error}", host=args.host, error=e.strerror or e), file=sys.stderr)
+        print(_t("The address {host} can't be used on this computer: {error}", host=args.host, error=e.strerror or e), file=sys.stderr)
         return 1
     if sock is None:
-        print(_t("Port {port} ist belegt, und kein freier in der Nähe gefunden. Mit --port einen anderen wählen.", port=args.port), file=sys.stderr)
+        print(_t("Port {port} is in use and no free port was found nearby. Choose another one with --port.", port=args.port), file=sys.stderr)
         return 1
     if port != args.port:
-        print(_t("Port {old} ist belegt, CalenDear nimmt {new}.", old=args.port, new=port))
+        print(_t("Port {old} is in use, CalenDear uses {new}.", old=args.port, new=port))
 
     if not _is_loopback(args.host) and not token:
         token = settings.token = secrets.token_urlsafe(16)
-        print(_t("Hinweis: Der Dienst ist im Netz erreichbar ({host}). Zugriff nur mit Schlüssel.", host=args.host))
+        print(_t("Note: the service is reachable on the network ({host}). Access only with the key.", host=args.host))
     if token:
         query["token"] = token
     app = create_app(settings, static_dir=args.static or _repo_static())
     suffix = "?" + urlencode(query) if query else ""
     shown = _url_host(args.host)
-    print(_t("CalenDear {version} läuft: {url}", version=__version__, url=f"http://{shown}:{port}/{suffix}"))
+    print(_t("CalenDear {version} is running: {url}", version=__version__, url=f"http://{shown}:{port}/{suffix}"))
     if not _is_loopback(args.host):
-        print(_t("Diese Adresse (mit Schlüssel) auf dem Handy öffnen; sie gilt nur in eurem Netz."))
-    print(_t("API-Dokumentation: {url}", url=f"http://{shown}:{port}/api/docs"))
-    print(_t("Dieses Fenster offen lassen, solange du am Kalender arbeitest. Beenden mit Strg+C oder Fenster schließen."))
+        print(_t("Open this address (including the key) on your phone; it only works on your home network."))
+    print(_t("API documentation: {url}", url=f"http://{shown}:{port}/api/docs"))
+    print(_t("Keep this window open while you work on the calendar. To quit, press Ctrl+C or close the window."))
     running.write({"instance": settings.instance, "pid": os.getpid(), "host": args.host, "port": port,
                    "token": token, "version": __version__})
     try:
@@ -252,12 +252,12 @@ def cmd_init(args: argparse.Namespace) -> int:
     os.makedirs(storage.root, exist_ok=True)
     settings = Settings.default(args.data_dir, args.cache_dir)
     lang = args.language or system_lang()
-    title = args.title or _t("Familienkalender")
+    title = args.title or _t("Family Calendar")
     p = Project.create(storage, "", title=title, calendar_year=args.year, source_year=args.source_year or args.year - 1, language=lang)
     s = p.summary()
     Registry(settings).remember({"id": s["id"], "title": s["title"], "calendarYear": s["calendarYear"], "storage": s["storage"]})
-    print(_t("Projekt „{title}“ für {year} angelegt in {root}", title=title, year=args.year, root=storage.root))
-    print(_t("Fotos in die Monatsordner unter {photos}/ legen oder später in der App hinzufügen.", photos=s["storage"]["folders"]["photos"]))
+    print(_t("Project “{title}” for {year} created in {root}", title=title, year=args.year, root=storage.root))
+    print(_t("Put photos into the month folders under {photos}/ or add them later in the app.", photos=s["storage"]["folders"]["photos"]))
     return 0
 
 
@@ -278,27 +278,27 @@ def main(argv: list[str] | None = None) -> None:
         except (AttributeError, ValueError):
             pass
     set_lang(system_lang())                            # vor dem Parser, damit auch die Hilfe übersetzt ist
-    parser = argparse.ArgumentParser(prog="calendear", description=_t("Lokaler Dienst für den Familien-Fotokalender."))
+    parser = argparse.ArgumentParser(prog="calendear", description=_t("Local service for the family photo calendar."))
     parser.add_argument("--version", action="version", version=f"calendear {__version__}")
-    parser.add_argument("--data-dir", help=_t("Ort für Projektliste und Entwürfe (Standard je nach Betriebssystem, siehe README)"))
-    parser.add_argument("--cache-dir", help=_t("Ort für Vorschaubilder (Standard je nach Betriebssystem)"))
+    parser.add_argument("--data-dir", help=_t("Where the project list and drafts are kept (default depends on the operating system, see README)"))
+    parser.add_argument("--cache-dir", help=_t("Where thumbnails are kept (default depends on the operating system)"))
     sub = parser.add_subparsers(dest="cmd")
 
-    s = sub.add_parser("serve", help=_t("Dienst starten (Standard: nur auf diesem Rechner erreichbar)"))
-    s.add_argument("path", nargs="?", help=_t("Projektordner, der beim Start gleich geöffnet wird"))
-    s.add_argument("--host", default="127.0.0.1", help=_t("Bind-Adresse; 0.0.0.0 für Zugriff aus dem Heimnetz"))
+    s = sub.add_parser("serve", help=_t("Start the service (default: reachable from this computer only)"))
+    s.add_argument("path", nargs="?", help=_t("Project folder to open right away"))
+    s.add_argument("--host", default="127.0.0.1", help=_t("Bind address; 0.0.0.0 for access from your home network"))
     s.add_argument("--port", type=int, default=8470)
-    s.add_argument("--token", help=_t("Zugriffsschlüssel; wird bei Netzzugriff automatisch erzeugt"))
-    s.add_argument("--static", help=_t("Ordner mit der Oberfläche (Standard: im Paket bzw. prototyp/dist)"))
-    s.add_argument("--no-browser", action="store_true", help=_t("Browser nicht automatisch öffnen"))
+    s.add_argument("--token", help=_t("Access key; generated automatically for network access"))
+    s.add_argument("--static", help=_t("Folder with the app (default: inside the package or prototyp/dist)"))
+    s.add_argument("--no-browser", action="store_true", help=_t("Don’t open the browser automatically"))
     s.set_defaults(func=cmd_serve)
 
-    i = sub.add_parser("init", help=_t("Neues Projekt in einem Ordner anlegen"))
+    i = sub.add_parser("init", help=_t("Create a new project in a folder"))
     i.add_argument("path")
-    i.add_argument("--year", type=int, default=date.today().year + 1, help=_t("Kalenderjahr (Standard: nächstes Jahr)"))
-    i.add_argument("--source-year", type=int, help=_t("Jahr, aus dem die Fotos stammen (Standard: Kalenderjahr − 1)"))
-    i.add_argument("--title", help=_t("Titel (Standard: „Family Calendar“ bzw. „Familienkalender“)"))
-    i.add_argument("--language", choices=["en", "de"], help=_t("Sprache der Ordnernamen (Standard: Systemsprache)"))
+    i.add_argument("--year", type=int, default=date.today().year + 1, help=_t("Calendar year (default: next year)"))
+    i.add_argument("--source-year", type=int, help=_t("Year the photos are from (default: calendar year − 1)"))
+    i.add_argument("--title", help=_t("Title (default: “Family Calendar”)"))
+    i.add_argument("--language", choices=["en", "de"], help=_t("Language of the folder names (default: system language)"))
     i.set_defaults(func=cmd_init)
 
     args = parser.parse_args(with_default_command(list(sys.argv[1:] if argv is None else argv)))

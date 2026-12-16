@@ -8,10 +8,10 @@
   Sie ist eine Richtschnur, keine starre Vorgabe: Eigene bessere Lösungen sind erwünscht, Abweichungen
   und Einwände kurz begründen.
 - Antworten an den Nutzer auf Deutsch.
-- Sprachen: Englisch ist Standard für App und Doku, Deutsch gleichwertig. In der Oberfläche stehen die Texte
-  deutsch im Quelltext und sind der Schlüssel für `_t()` (Oberfläche) bzw. `_tc()` (gedruckter Kalender);
-  englische Wörterbücher in `prototyp/src/i18n/en_*.js`, im Dienst `backend/calendear/i18n.py`. Neue Texte immer
-  mit Übersetzung anlegen; `node tools/i18n-check.cjs` findet Lücken. README.md (Englisch) und README.de.md
+- Sprachen: Texte stehen englisch im Quelltext und sind die Message-ID für `_t()` (Oberfläche) bzw. `_tc()`
+  (gedruckter Kalender), dazu `_tn` (Plural), `_tp` (Kontext), `_N` (nur markieren); Übersetzungen als gettext-PO in
+  `prototyp/locales/` und `backend/calendear/locales/`. Nach Textänderungen `node tools/i18n.cjs extract` und
+  `de.po` ergänzen; `node tools/i18n.cjs check` und `node tools/i18n-check.cjs` finden Lücken. README.md (Englisch) und README.de.md
   gemeinsam pflegen, ebenso backend/README.md und backend/README.de.md.
 - Andere Programme im README nicht abwertend vergleichen; nur die Erfahrung beim Kalendermachen beschreiben.
 

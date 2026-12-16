@@ -129,7 +129,7 @@ def download_recognizer(data_dir: str, url: str = REC_URL) -> None:
                     digest.update(chunk)
                     fh.write(chunk)
         if digest.hexdigest() != REC_SHA256:
-            raise ValueError(_t("Das heruntergeladene Modell ist beschädigt (Prüfsumme stimmt nicht). Bitte noch einmal versuchen."))
+            raise ValueError(_t("The downloaded model is damaged (checksum mismatch). Please try again."))
         os.replace(tmp, path)
     finally:
         if os.path.exists(tmp):

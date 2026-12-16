@@ -36,7 +36,7 @@ version = { attr = "calendear.__version__" }   # einzige Stelle für die Version
 include = ["calendear*"]
 
 [tool.setuptools.package-data]
-calendear = ["static/*.html", "icc/*.icc", "icc/*.md", "icc/*.txt", "models/*.onnx", "models/*.md", "models/*.txt"]
+calendear = ["static/*.html", "icc/*.icc", "icc/*.md", "icc/*.txt", "models/*.onnx", "models/*.md", "models/*.txt", "locales/*.po", "locales/*.pot"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

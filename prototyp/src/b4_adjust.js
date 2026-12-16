@@ -344,8 +344,8 @@ function detailChecks() {
   refreshQuality(ids, () => { if (ui.view === 'print') renderPrint(); });
   const { back, noisy } = detailNeeds(ids), out = [];
   const page = (id) => (u[id] || [])[0];
-  if (back.length) out.push(['warn', back.length === 1 ? _t('1 Foto im Gegenlicht: das Motiv ist zu dunkel') : _t('{n} Fotos im Gegenlicht: das Motiv ist zu dunkel', { n: back.length }), page(back[0]), { act: 'fixbacklight', label: _t('Aufhellen') }]);
-  if (noisy.length) out.push(['warn', noisy.length === 1 ? _t('1 Foto ist stark verrauscht') : _t('{n} Fotos sind stark verrauscht', { n: noisy.length }), page(noisy[0]), { act: 'fixnoise', label: _t('Rauschen mindern') }]);
+  if (back.length) out.push(['warn', _tn('{n} photo is backlit: the subject is too dark', '{n} photos are backlit: the subject is too dark', back.length), page(back[0]), { act: 'fixbacklight', label: _t('Brighten') }]);
+  if (noisy.length) out.push(['warn', _tn('{n} photo is very noisy', '{n} photos are very noisy', noisy.length), page(noisy[0]), { act: 'fixnoise', label: _t('Reduce noise') }]);
   return out;
 }
 // Vorschlag des Dienstes als eigenen Wert übernehmen
@@ -421,28 +421,28 @@ function outlierMonths() {
 
 // Dialog „Alle Monate angleichen“: zwölf Monate auf einen Blick, Regler für den Anteil, gedrückt halten für vorher
 async function openMatchDialog() {
-  const bar = busy(_t('Monate werden verglichen'), '');
+  const bar = busy(_t('Comparing months'), '');
   if (facesReady()) await loadFaces(Object.keys(usage()));
   const before = JSON.stringify(S.doc.adjust || {});
   let tones;
   try { tones = await monthTones(); } finally { bar.close(); }
-  if (Object.keys(tones).length < 2) { toast(_t('Dafür braucht es Fotos auf mindestens zwei Monatsseiten.')); return; }
+  if (Object.keys(tones).length < 2) { toast(_t('This needs photos on at least two month pages.')); return; }
   const keys = Object.keys(tones);
   let amount = .5;
   const el = document.createElement('div'); el.className = 'busy'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true');
   const grid = () => keys.map(k => `<figure><div class="mt">${svgPage(S.pages[k], { mode: 'thumb' })}</div><figcaption>${esc(pageLabel(k))}</figcaption></figure>`).join('');
-  el.innerHTML = `<div class="card match-card"><h2>${_t('Alle Monate angleichen')}</h2>
-    <p class="hint">${_t('Belichtung und Farbstimmung der Monate werden einander angenähert. Die Jahreszeiten bleiben erkennbar, der Kalender wirkt wie aus einem Guss.')}</p>
+  el.innerHTML = `<div class="card match-card"><h2>${_t('Match all months')}</h2>
+    <p class="hint">${_t('Exposure and color mood of the months are brought closer together. The seasons stay recognizable, and the calendar looks all of a piece.')}</p>
     <div class="match-grid">${grid()}</div>
-    <div class="row match-ctl"><label class="adj strength" style="flex:1"><span>${_t('Angleichen')}<output>50 %</output></span><input type="range" min="0" max="1" step="0.05" value=".5" id="matchAmt"></label>
-      <button class="btn" data-hold-match>${_t('Vorher')}</button></div>
-    <div class="row"><button class="btn primary" data-ok>${_t('Übernehmen')}</button><button class="btn" data-cancel>${_t('Abbrechen')}</button></div></div>`;
+    <div class="row match-ctl"><label class="adj strength" style="flex:1"><span>${_t('Match')}<output>50 %</output></span><input type="range" min="0" max="1" step="0.05" value=".5" id="matchAmt"></label>
+      <button class="btn" data-hold-match>${_t('Before')}</button></div>
+    <div class="row"><button class="btn primary" data-ok>${_t('Apply')}</button><button class="btn" data-cancel>${_t('Cancel')}</button></div></div>`;
   const redraw = () => { el.querySelector('.match-grid').innerHTML = grid(); };
   const apply = () => { S.doc.adjust = JSON.parse(before); if (amount > 0) applyMatch(tones, amount); redraw(); };
   const done = (ok) => {
     document.removeEventListener('keydown', key, true); el.remove();
     if (apply._t) { clearTimeout(apply._t); apply._t = 0; if (ok) apply(); }   // Regler gerade bewegt: den letzten Stand nehmen
-    if (ok) { commit(); renderAll(); toast(_t('Monate angeglichen. Jedes Foto lässt sich weiter einzeln nachregeln.'), 5000, { label: _t('Rückgängig'), fn: undo }); }
+    if (ok) { commit(); renderAll(); toast(_t('Months matched. Each photo can still be fine-tuned individually.'), 5000, { label: _t('Undo'), fn: undo }); }
     else { S.doc.adjust = JSON.parse(before); renderAll(); }
   };
   const key = (e) => { if (e.key === 'Escape') { e.stopPropagation(); done(false); } };

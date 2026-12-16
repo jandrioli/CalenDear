@@ -22,7 +22,7 @@ WHEEL="$OUT/calendear-$VERSION-py3-none-any.whl"
 python3 - "$WHEEL" <<'PY'
 import sys, zipfile
 names = zipfile.ZipFile(sys.argv[1]).namelist()
-for need in ("calendear/static/index.html", "calendear/models/face_detection_yunet_2023mar.onnx", "calendear/icc/README.md"):
+for need in ("calendear/static/index.html", "calendear/models/face_detection_yunet_2023mar.onnx", "calendear/icc/README.md", "calendear/locales/de.po"):
     assert need in names, f"{need} fehlt im Paket"
 PY
 

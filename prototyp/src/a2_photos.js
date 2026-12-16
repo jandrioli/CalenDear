@@ -83,6 +83,12 @@ function scaleToBlob(bmp, max, q) {
   x.drawImage(srcOf(bmp), 0, 0, c.width, c.height);
   return new Promise(r => c.toBlob(r, 'image/jpeg', q));
 }
+// Where a photo's month came from (ph.src), shown in the photo details. Projects saved before the texts
+// were English store the German label; those are mapped to the English text first.
+const PHOTO_SOURCE_OLD = { 'keine Angabe': 'unknown', 'Ordnername': 'folder name', 'Aufnahmedatum (EXIF)': 'date taken (EXIF)',
+  'Dateiname': 'file name', 'Beispiel': 'Sample', 'Kopie': 'copy', 'von Hand': 'set by hand',
+  'Ordner „Ohne Monat“': 'Folder “No month”', 'Monatsordner': 'Month folder', 'Aufnahmedatum': 'Capture date' };
+const photoSourceLabel = (src) => _t(PHOTO_SOURCE_OLD[src] || src || 'unknown');
 function setUrls(id, prev, thumb) {
   if (RT.prev[id]) URL.revokeObjectURL(RT.prev[id]);
   if (RT.thumb[id]) URL.revokeObjectURL(RT.thumb[id]);
@@ -92,32 +98,32 @@ const IMG_RE = /\.(jpe?g|png|webp|gif|avif|heic|heif|tiff?)$/i;
 
 async function importFiles(list) {
   const files = list.filter(f => (f.type && f.type.startsWith('image/')) || IMG_RE.test(f.name));
-  if (!files.length) { toast(_t('Keine Bilddateien gefunden.')); return; }
-  if (SVC.pid && SVC.readOnly) { toast(_t('Nur ansehen: Fotos hinzufügen geht erst, wenn das Projekt frei ist.'), 6000); return; }
+  if (!files.length) { toast(_t('No image files found.')); return; }
+  if (SVC.pid && SVC.readOnly) { toast(_t('View only: you can add photos once the project is free.'), 6000); return; }
   const known = new Set(Object.values(S.photos).map(p => p.name + '|' + p.size));
   const todo = files.filter(f => !known.has(f.name + '|' + f.size));
   let skipped = files.length - todo.length, done = 0;
   const failed = [];
-  const bar = busy(_t('Fotos werden eingelesen'), _t('{n} von {total}', { n: 0, total: todo.length }));
+  const bar = busy(_t('Importing photos'), _t('{n} of {total}', { n: 0, total: todo.length }));
   const worker = async () => {
     while (todo.length) {
       const f = todo.shift();
       try { if (await importOne(f) === 'dup') { skipped++; done--; } } catch (e) { failed.push(f.name); }
-      done++; bar.update(done / (done + todo.length), _t('{n} von {total}', { n: done, total: done + todo.length }));
+      done++; bar.update(done / (done + todo.length), _t('{n} of {total}', { n: done, total: done + todo.length }));
     }
   };
   await Promise.all([worker(), worker(), worker()]);
   bar.close();
   commit(); renderAll();
   const ok = done - failed.length;
-  let msg = ok === 1 ? _t('1 Foto eingelesen.') : _t('{n} Fotos eingelesen.', { n: ok });
-  if (skipped) msg += ' ' + (skipped === 1 ? _t('1 war schon da.') : _t('{n} waren schon da.', { n: skipped }));
+  let msg = _tn('{n} photo imported.', '{n} photos imported.', ok);
+  if (skipped) msg += ' ' + _tn('{n} was already there.', '{n} were already there.', skipped);
   // Fehlgeschlagene Dateien mit Namen und Abhilfe im Fotobereich zeigen
   ui.importErrors = failed;
-  if (failed.length) msg += ' ' + (failed.length === 1 ? _t('1 Datei ließ sich nicht öffnen, Details oben.') : _t('{n} Dateien ließen sich nicht öffnen, Details oben.', { n: failed.length }));
+  if (failed.length) msg += ' ' + _tn('{n} file couldn’t be opened, see details above.', '{n} files couldn’t be opened, see details above.', failed.length);
   const empty = pageKeys().some(k => pageMonth(k) != null && visibleSlots(S.pages[k]).some(s => !s.photo || !S.photos[s.photo]));
   renderAll();
-  toast(msg, 7000, done - failed.length > 0 && empty ? { label: _t('Kalender automatisch gestalten'), fn: autoDesign } : null);
+  toast(msg, 7000, done - failed.length > 0 && empty ? { label: _t('Design calendar automatically'), fn: autoDesign } : null);
 }
 async function importOne(file) {
   const id = uid();
@@ -126,10 +132,10 @@ async function importOne(file) {
   let ex = null; try { ex = await exifDate(file); } catch (e) { /* ohne EXIF */ }
   const nm = dateFromName(file.name);
   const date = ex || nm;
-  let month = -1, src = 'keine Angabe';
-  if (fm != null) { month = fm; src = 'Ordnername'; }
-  else if (ex) { month = ex.getMonth(); src = 'Aufnahmedatum (EXIF)'; }
-  else if (nm) { month = nm.getMonth(); src = 'Dateiname'; }
+  let month = -1, src = _N('unknown');
+  if (fm != null) { month = fm; src = _N('folder name'); }
+  else if (ex) { month = ex.getMonth(); src = _N('date taken (EXIF)'); }
+  else if (nm) { month = nm.getMonth(); src = _N('file name'); }
   if (SVC.pid) return serviceImportOne(file, month);   // Datei landet im Monatsordner des Projekts
   const bmp = await decodeImage(file);
   const w = bmp.width, h = bmp.height;
@@ -255,22 +261,22 @@ function roundRect(ctx, x, y, w, h, r) {
   ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
 }
 const DEMO_CAPTIONS = [
-  ['Schneespaziergang am Waldrand', 'Rodeln am Kirchberg', 'Winterwald', 'Raureif am Morgen'],
-  ['Fasching bei den Großeltern', 'Eisiger Morgen', 'Spuren im Schnee'],
-  ['Erste Krokusse', 'Frühlingswiese', 'Radtour an die Mühle', 'Kirschblüte im Garten'],
-  ['Ostern im Garten', 'Aprilwetter', 'Osterfeuer'],
-  ['Maiwanderung', 'Löwenzahnwiese', 'Picknick am Bach', 'Geburtstag im Grünen'],
-  ['Am Badesee', 'Sommerabend auf der Terrasse', 'Zelten'],
-  ['Ostsee', 'Sandburg', 'Abendsonne am Strand', 'Leuchtturm'],
-  ['Berghütte', 'Gipfelglück', 'Heuernte'],
-  ['Schulanfang', 'Spätsommer', 'Apfelernte', 'Federweißer'],
-  ['Herbstwald', 'Drachen steigen', 'Kastanien sammeln'],
-  ['Nebelmorgen', 'Laternenumzug', 'Novemberlicht'],
-  ['Plätzchen backen', 'Erster Schnee', 'Weihnachtsspaziergang', 'Bescherung'],
+  [_N('Snowy walk at the edge of the woods'), _N('Sledding on Church Hill'), _N('Winter forest'), _N('Morning frost')],
+  [_N('Carnival at Grandma and Grandpa\'s'), _N('Icy morning'), _N('Tracks in the snow')],
+  [_N('First crocuses'), _N('Spring meadow'), _N('Bike ride to the mill'), _N('Cherry blossoms in the garden')],
+  [_N('Easter in the garden'), _N('April showers'), _N('Easter bonfire')],
+  [_N('May hike'), _N('Dandelion meadow'), _N('Picnic by the stream'), _N('Birthday outdoors')],
+  [_N('At the lake'), _N('Summer evening on the patio'), _N('Camping')],
+  [_N('Baltic Sea'), _N('Sandcastle'), _N('Evening sun on the beach'), _N('Lighthouse')],
+  [_N('Mountain hut'), _N('On top of the world'), _N('Hay harvest')],
+  [_N('First day of school'), _N('Late summer'), _N('Apple picking'), _N('New wine')],
+  [_N('Autumn forest'), _N('Flying kites'), _N('Collecting chestnuts')],
+  [_N('Foggy morning'), _N('Lantern parade'), _N('November light')],
+  [_N('Baking cookies'), _N('First snow'), _N('Christmas walk'), _N('Opening presents')],
 ];
 const DEMO_W = 6000, DEMO_H = 4000;
 async function makeDemoPhotos() {
-  const bar = busy(_t('Beispielprojekt wird vorbereitet'), _t('Bilder werden gezeichnet …'));
+  const bar = busy(_t('Preparing sample project'), _t('Drawing pictures …'));
   let n = 0, total = DEMO_CAPTIONS.flat().length;
   for (let m = 0; m < 12; m++) {
     for (let i = 0; i < DEMO_CAPTIONS[m].length; i++) {
@@ -287,9 +293,9 @@ async function makeDemoPhotos() {
       const thumb = await new Promise(r => t.toBlob(r, 'image/jpeg', .8));
       setUrls(id, prev, thumb);
       const d = new Date(new Date().getFullYear(), m, 3 + i * 6);
-      S.photos[id] = { id, name: `${_t('Beispiel')}_${MONTHS_SHORT[m]}_${i + 1}.jpg`, size: 0, path: '', w, h, month: m, src: 'Beispiel', date: isoDate(d), caption: _t(DEMO_CAPTIONS[m][i]), fav: i === 0, demo: { seed, m } };
+      S.photos[id] = { id, name: `${_t('Sample')}_${MONTHS_SHORT[m]}_${i + 1}.jpg`, size: 0, path: '', w, h, month: m, src: _N('Sample'), date: isoDate(d), caption: _t(DEMO_CAPTIONS[m][i]), fav: i === 0, demo: { seed, m } };
       await DB.put('blobs', id, { prev, thumb });
-      n++; bar.update(n / total, _t('{n} von {total}', { n, total }));
+      n++; bar.update(n / total, _t('{n} of {total}', { n, total }));
     }
   }
   bar.close();

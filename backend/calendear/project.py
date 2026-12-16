@@ -48,7 +48,7 @@ class ProjectExists(ProjectError):
 
 class RevisionConflict(ProjectError):
     def __init__(self, current: int) -> None:
-        super().__init__(_t("Das Projekt wurde inzwischen geändert (Revision {revision}).", revision=current))
+        super().__init__(_t("The project was changed in the meantime (revision {revision}).", revision=current))
         self.current = current
 
 
@@ -102,8 +102,8 @@ class Project:
     def create(cls, storage: Storage, cache_dir: str, *, title: str, calendar_year: int, source_year: int,
                format: dict | None = None, language: str = "de") -> "Project":
         if storage.exists(MANIFEST):
-            raise ProjectExists(_t("In diesem Ordner gibt es schon ein CalenDear-Projekt."))
-        language = lang_of(language)
+            raise ProjectExists(_t("This folder already contains a CalenDear project."))
+        language = language if language in PHOTO_DIRS else "en"     # folder names exist in English and German
         for m in [*range(12), None]:
             storage.makedirs(month_dir(m, language))
         storage.makedirs(EXPORT_DIR)
@@ -115,7 +115,7 @@ class Project:
     @classmethod
     def open(cls, storage: Storage, cache_dir: str) -> "Project":
         if not storage.exists(MANIFEST):
-            raise ProjectError(_t("Hier liegt kein CalenDear-Projekt (calendear.json fehlt)."))
+            raise ProjectError(_t("There is no CalenDear project here (calendear.json is missing)."))
         p = cls(storage, cache_dir)
         p.load()
         return p
@@ -125,13 +125,13 @@ class Project:
         try:
             raw = json.loads(data)
         except ValueError as e:
-            raise ProjectError(_t("calendear.json ist beschädigt: {error}", error=e)) from e
+            raise ProjectError(_t("calendear.json is damaged: {error}", error=e)) from e
         if raw.get("schemaVersion", 0) > SCHEMA_VERSION:
-            raise ProjectError(_t("Das Projekt stammt aus einer neueren CalenDear-Version."))
+            raise ProjectError(_t("The project was created with a newer version of CalenDear."))
         try:
             return Manifest.model_validate(raw), etag
         except ValidationError as e:
-            raise ProjectError(_t("calendear.json ist ungültig: {error}", error=e)) from e
+            raise ProjectError(_t("calendear.json is invalid: {error}", error=e)) from e
 
     def stamp(self) -> str | None:
         """Kurzer Stand von calendear.json, ohne die Datei zu lesen: Wer nur ansieht, lädt neu, wenn er sich ändert."""
@@ -244,8 +244,8 @@ class Project:
         aussortiertes wird wieder aufgenommen. Rückgabe: (Asset, war schon vorhanden)."""
         self.lock.check(session)
         if not is_photo(name):
-            raise ProjectError(_t("{name}: kein unterstütztes Bildformat (JPEG, PNG, WebP, TIFF, GIF).", name=name) +
-                               ("" if HEIF or not name.lower().endswith((".heic", ".heif")) else " " + _t("Für HEIC die Erweiterung installieren: pip install 'calendear[heic]'")))
+            raise ProjectError(_t("{name}: not a supported image format (JPEG, PNG, WebP, TIFF, GIF).", name=name) +
+                               ("" if HEIF or not name.lower().endswith((".heic", ".heif")) else " " + _t("For HEIC, install the extension: pip install 'calendear[heic]'")))
         digest = hashlib.sha256(data).hexdigest()
         man, _ = self.load()
         twin = next((a for a in man.assets if a.contentHash == digest and a.status != "missing"), None)
@@ -299,7 +299,7 @@ class Project:
         man, _ = self.load()
         a = man.asset(asset_id)
         if not a:
-            raise ProjectError(_t("Foto nicht gefunden."))
+            raise ProjectError(_t("Photo not found."))
         if a.month == month and posixpath.dirname(a.path) == month_dir(month, man.language):
             return a
         src = a.path
@@ -328,7 +328,7 @@ class Project:
         man, _ = self.load()
         a = man.asset(asset_id)
         if not a:
-            raise ProjectError(_t("Foto nicht gefunden."))
+            raise ProjectError(_t("Photo not found."))
         dst = unique_name(self.storage, month_dir(month, man.language), posixpath.basename(a.path))
         self.storage.copy(a.path, dst)
         st = self.storage.stat(dst)
@@ -364,13 +364,13 @@ class Project:
             if dst_ok and not src_ok:
                 self._apply_move(session, e["id"], e["dst"], e["month"])
                 self._journal({**{k: e[k] for k in ("op", "id", "src", "dst", "month")}, "state": "done", "recovered": True})
-                notes.append(_t("Verschiebung abgeschlossen: {src} → {dst}", src=e["src"], dst=e["dst"]))
+                notes.append(_t("Move completed: {src} → {dst}", src=e["src"], dst=e["dst"]))
             elif src_ok and not dst_ok:
                 self._journal({**{k: e[k] for k in ("op", "id", "src", "dst", "month")}, "state": "done", "aborted": True})
-                notes.append(_t("Verschiebung nicht ausgeführt, Datei liegt weiter in {src}", src=e["src"]))
+                notes.append(_t("Move not carried out, the file is still in {src}", src=e["src"]))
             else:                                       # beide oder keine da: einmal melden, dann abschließen
                 self._journal({**{k: e[k] for k in ("op", "id", "src", "dst", "month")}, "state": "done", "unclear": True})
-                notes.append(_t("Unklarer Stand, bitte prüfen: {src} / {dst}", src=e["src"], dst=e["dst"]))
+                notes.append(_t("Unclear state, please check: {src} / {dst}", src=e["src"], dst=e["dst"]))
         return notes
 
     # -- Gestaltungsstand und Export --------------------------------------------------------
@@ -390,7 +390,7 @@ class Project:
                 try:
                     man.format = Format.model_validate({**man.format.model_dump(), **{k: v for k, v in format.items() if k in Format.model_fields}})
                 except ValidationError as e:
-                    raise ProjectError(_t("Ungültiges Format: {error}", error=e)) from e
+                    raise ProjectError(_t("Invalid format: {error}", error=e)) from e
             for aid, meta in (assets or {}).items():
                 a = man.asset(aid)
                 if not a:
@@ -406,7 +406,7 @@ class Project:
         self.lock.check(session)
         safe = posixpath.basename(name.replace("\\", "/")).strip()
         if not safe.lower().endswith(".pdf") or safe.startswith("."):
-            raise ProjectError(_t("Export: nur PDF-Dateien."))
+            raise ProjectError(_t("Export: PDF files only."))
         path = f"{EXPORT_DIR}/{safe}"
         self.storage.makedirs(EXPORT_DIR)
         self.storage.replace(path, data, if_match=None)

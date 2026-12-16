@@ -14,7 +14,7 @@ async function peopleStatus() {
 async function loadPeopleFaces(ids, bar) {
   const want = [...new Set(ids.map(id => S.photos[id] && faceAsset(S.photos[id])).filter(a => a && SVC.assets[a] && !(a in PEOPLE.faces)))];
   for (let i = 0; i < want.length; i += 16) {
-    if (bar) bar.update(i / want.length, _t('{n} von {total}', { n: i, total: want.length }));
+    if (bar) bar.update(i / want.length, _t('{n} of {total}', { n: i, total: want.length }));
     const r = await api(PP('/people'), { method: 'POST', body: { ids: want.slice(i, i + 16) } });
     if (!r.ready) return false;
     Object.assign(PEOPLE.faces, r.faces);
@@ -79,33 +79,33 @@ function faceAvatar(x, size = 64) {
 function peopleCard() {
   if (!SVC.pid || S.doc.peopleOff || Object.keys(S.photos).length < 8) return '';
   refreshPeople(() => { if (ui.view === 'photos') renderPhotos(); });
-  if (PEOPLE.ready === false) return `<section class="card cta"><div><h2>${_t('Wer ist wie oft auf den Fotos?')}</h2>
-    <p class="hint">${_t('CalenDear kann Gesichter wiedererkennen und zählen, wer wie oft vorkommt – ganz auf diesem Rechner, nichts verlässt ihn. Dafür einmalig das Erkennungsmodell laden (10 MB).')}</p></div>
-    <div class="row"><button class="btn primary" data-act="peopleload">${_t('Laden und zählen')}</button><button class="btn" data-act="peopleoff">${_t('Nicht jetzt')}</button></div></section>`;
+  if (PEOPLE.ready === false) return `<section class="card cta"><div><h2>${_t('Who appears how often in the photos?')}</h2>
+    <p class="hint">${_t('CalenDear can recognize faces and count who appears how often – entirely on this computer, nothing leaves it. This needs a one-time download of the recognition model (10 MB).')}</p></div>
+    <div class="row"><button class="btn primary" data-act="peopleload">${_t('Download and count')}</button><button class="btn" data-act="peopleoff">${_t('Not now')}</button></div></section>`;
   const g = PEOPLE.groups; if (!g || !g.length) return '';
   const missing = g.filter(x => personInCalendar(x) === 0).length;
-  return `<section class="card cta people-cta"><div><h2>${g.length === 1 ? _t('1 Person mehrfach auf den Fotos') : _t('{n} Personen mehrfach auf den Fotos', { n: g.length })}</h2>
-    <p class="hint">${g.slice(0, 8).map(x => faceAvatar(x.rep, 34)).join('')} ${missing ? (missing === 1 ? _t('1 davon kommt im Kalender noch nicht vor.') : _t('{n} davon kommen im Kalender noch nicht vor.', { n: missing })) : _t('Alle kommen im Kalender vor.')}</p></div>
-    <button class="btn primary" data-act="people">${_t('Ansehen')}</button></section>`;
+  return `<section class="card cta people-cta"><div><h2>${_tn('{n} person appears in several photos', '{n} people appear in several photos', g.length)}</h2>
+    <p class="hint">${g.slice(0, 8).map(x => faceAvatar(x.rep, 34)).join('')} ${missing ? _tn('{n} of them isn’t in the calendar yet.', '{n} of them aren’t in the calendar yet.', missing) : _t('Everyone is in the calendar.')}</p></div>
+    <button class="btn primary" data-act="people">${_t('View')}</button></section>`;
 }
 // Übersicht: wer, wie oft, wie oft im Kalender; Namen vergeben; Fotos einer Person zeigen
 function openPeopleDialog() {
   const g = PEOPLE.groups || []; if (!g.length) return;
   const el = document.createElement('div'); el.className = 'busy'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true');
-  el.innerHTML = `<div class="card people-card"><h2>${_t('Wer ist wie oft auf den Fotos')}</h2>
-    <p class="hint">${_t('Gezählt auf diesem Rechner; im Projekt stehen nur die Namen. Wer im Kalender fehlt, steht oben.')}</p>
+  el.innerHTML = `<div class="card people-card"><h2>${_t('Who appears how often in the photos')}</h2>
+    <p class="hint">${_t('Counted on this computer; only the names are stored in the project. Anyone missing from the calendar is listed first.')}</p>
     <div class="people-grid">${[...g].sort((a, b) => (personInCalendar(a) > 0) - (personInCalendar(b) > 0) || b.assets.size - a.assets.size).map(x => {
       const cal = personInCalendar(x), n = personPhotos(x).length, i = g.indexOf(x);
       return `<div class="person">${faceAvatar(x.rep, 72)}<div><input type="text" value="${esc(x.name)}" placeholder="${esc(_t('Name'))}" data-person="${i}" aria-label="${esc(_t('Name'))}">
-        <span class="small muted">${n === 1 ? _t('auf 1 Foto') : _t('auf {n} Fotos', { n })} · ${cal ? (cal === 1 ? _t('1× im Kalender') : _t('{n}× im Kalender', { n: cal })) : `<b class="bad-text">${_t('noch nicht im Kalender')}</b>`}</span>
-        <button class="linkbtn" data-show="${i}">${_t('Fotos zeigen')}</button></div></div>`; }).join('')}</div>
-    <div class="row"><button class="btn primary" data-ok>${_t('Fertig')}</button></div></div>`;
+        <span class="small muted">${_tn('in {n} photo', 'in {n} photos', n)} · ${cal ? _tn('{n}× in the calendar', '{n}× in the calendar', cal) : `<b class="bad-text">${_t('not in the calendar yet')}</b>`}</span>
+        <button class="linkbtn" data-show="${i}">${_t('Show photos')}</button></div></div>`; }).join('')}</div>
+    <div class="row"><button class="btn primary" data-ok>${_t('Done')}</button></div></div>`;
   const save = () => {
     const named = (S.doc.people || []).filter(p => !g.some(x => x.ref === p.ref));
     el.querySelectorAll('[data-person]').forEach(inp => { const x = g[+inp.dataset.person], name = inp.value.trim(); x.name = name; if (name) named.push({ name, ref: x.ref }); });
     S.doc.people = named; commit();
   };
-  const done = (show) => { save(); document.removeEventListener('keydown', key, true); el.remove(); if (show != null) { ui.personFilter = new Set(personPhotos(g[show])); ui.personName = g[show].name || _t('dieser Person'); setView('photos'); } else renderAll(); };
+  const done = (show) => { save(); document.removeEventListener('keydown', key, true); el.remove(); if (show != null) { ui.personFilter = new Set(personPhotos(g[show])); ui.personName = g[show].name || _t('this person'); setView('photos'); } else renderAll(); };
   const key = (e) => { if (e.key === 'Escape') { e.stopPropagation(); done(); } };
   el.addEventListener('click', (e) => { const s = e.target.closest('[data-show]'); if (s) done(+s.dataset.show); else if (e.target.closest('[data-ok]')) done(); });
   document.addEventListener('keydown', key, true);
@@ -114,5 +114,5 @@ function openPeopleDialog() {
 // Prüfliste: benannte Personen, die im Kalender fehlen
 function peopleChecks() {
   if (!PEOPLE.groups) return [];
-  return PEOPLE.groups.filter(x => x.name && personInCalendar(x) === 0).map(x => ['warn', _t('{name} kommt im Kalender noch nicht vor (auf {n} Fotos)', { name: x.name, n: personPhotos(x).length }), null]);
+  return PEOPLE.groups.filter(x => x.name && personInCalendar(x) === 0).map(x => ['warn', _t('{name} isn’t in the calendar yet (in {n} photos)', { name: x.name, n: personPhotos(x).length }), null]);
 }

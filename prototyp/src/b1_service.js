@@ -30,7 +30,7 @@ async function api(path, { method = 'GET', body, form, keepalive = false } = {})
   let data = null;
   try { data = await r.json(); } catch (e) { /* keine JSON-Antwort */ }
   if (!r.ok) {
-    const err = new Error((data && data.detail) || _t('Der Dienst meldet Fehler {status}.', { status: r.status }));
+    const err = new Error((data && data.detail) || _t('The service reported error {status}.', { status: r.status }));
     err.status = r.status; err.data = data; throw err;
   }
   return data;
@@ -54,14 +54,14 @@ const myName = () => { try { return localStorage.getItem('cd-name') || ''; } cat
 const holderName = () => myName() || deviceName();
 function deviceName() {
   const ua = navigator.userAgent;
-  const dev = /iPhone/.test(ua) ? 'iPhone' : /iPad/.test(ua) ? 'iPad' : /Android/.test(ua) ? 'Android' : /Mac/.test(ua) ? 'Mac' : /Windows/.test(ua) ? 'Windows' : /Linux/.test(ua) ? 'Linux' : _t('Gerät');
+  const dev = /iPhone/.test(ua) ? 'iPhone' : /iPad/.test(ua) ? 'iPad' : /Android/.test(ua) ? 'Android' : /Mac/.test(ua) ? 'Mac' : /Windows/.test(ua) ? 'Windows' : /Linux/.test(ua) ? 'Linux' : _t('device');
   const br = /Edg\//.test(ua) ? 'Edge' : /Firefox\//.test(ua) ? 'Firefox' : /Chrome\//.test(ua) ? 'Chrome' : /Safari\//.test(ua) ? 'Safari' : 'Browser';
-  return _t('{browser} auf {device}', { browser: br, device: dev });
+  return _t('{browser} on {device}', { browser: br, device: dev });
 }
 // Wie lange her; für Sperren das Alter, das der Dienst mit der Uhr des Speichers misst (Rechneruhren können abweichen)
 const lockAgo = (l) => l.age != null ? agoS(l.age) : ago(l.heartbeat);
-const agoS = (sec) => { const s = Math.max(0, Math.round(sec)); return s < 60 ? _t('vor {n} s', { n: s }) : s < 3600 ? _t('vor {n} min', { n: Math.round(s / 60) }) : _t('vor {n} h', { n: Math.round(s / 3600) }); };
-const ago = (t) => { const s = Math.max(0, Math.round(Date.now() / 1000 - t)); return s < 60 ? _t('vor {n} s', { n: s }) : s < 3600 ? _t('vor {n} min', { n: Math.round(s / 60) }) : _t('vor {n} h', { n: Math.round(s / 3600) }); };
+const agoS = (sec) => { const s = Math.max(0, Math.round(sec)); return s < 60 ? _t('{n} s ago', { n: s }) : s < 3600 ? _t('{n} min ago', { n: Math.round(s / 60) }) : _t('{n} h ago', { n: Math.round(s / 3600) }); };
+const ago = (t) => { const s = Math.max(0, Math.round(Date.now() / 1000 - t)); return s < 60 ? _t('{n} s ago', { n: s }) : s < 3600 ? _t('{n} min ago', { n: Math.round(s / 60) }) : _t('{n} h ago', { n: Math.round(s / 3600) }); };
 function setSaveState(text) { const s = $('#saveState'); if (s) s.textContent = text; }
 
 /* ----- Fotos aus dem Projekt ----- */
@@ -74,7 +74,7 @@ function assetUrls(a) {
 // Was die Datei vorgibt (Ordner, Größe, Datum); Bildtext und Favorit pflegt die Oberfläche
 function fileFacts(a) {
   return { name: baseName(a.path), path: a.path, size: a.size, w: a.widthPx, h: a.heightPx, month: a.month ?? -1,
-    src: a.month == null ? 'Ordner „Ohne Monat“' : 'Monatsordner', date: a.captureDate || null, missing: a.status === 'missing',
+    src: a.month == null ? _N('Folder “No month”') : _N('Month folder'), date: a.captureDate || null, missing: a.status === 'missing',
     suggested: a.suggestedMonth ?? null };
 }
 function photoFromAsset(a, old) {
@@ -103,7 +103,7 @@ async function serviceStart() {
   const params = new URLSearchParams(location.search);
   SVC.token = params.get('token');
   let list = [];
-  try { list = await api('projects'); } catch (e) { if (e.status === 401) { showServiceError(_t('Zugriffsschlüssel fehlt oder ist falsch. Bitte die vollständige Adresse aus dem Terminal öffnen, in der „?token=…“ steht.')); return 'stop'; } }
+  try { list = await api('projects'); } catch (e) { if (e.status === 401) { showServiceError(_t('The access key is missing or wrong. Please open the full address from the terminal, the one that contains “?token=…”.')); return 'stop'; } }
   let want = params.get('projekt');
   if (!want) { try { want = localStorage.getItem('cd-project'); } catch (e) { /* egal */ } }
   if (!want && list.length === 1) want = list[0].id;     // nur ein Projekt: gleich öffnen (z. B. neues Gerät)
@@ -136,8 +136,8 @@ async function openProject(pid) {
   try { history.replaceState(history.state, '', u.pathname + u.search + u.hash); } catch (e) { /* egal */ }
   clearInterval(SVC.beat); SVC.beat = setInterval(heartbeat, SVC_BEAT);
   renderServiceBanner();
-  setSaveState(SVC.readOnly ? _t('Nur ansehen') : _t('Im Projektordner gespeichert'));
-  if (notes && notes.length) setTimeout(() => toast(_t('Unterbrochene Dateiverschiebung aufgeräumt: {notes}', { notes: notes.join(' · ') }), 9000), 800);
+  setSaveState(SVC.readOnly ? _t('View only') : _t('Saved in the project folder'));
+  if (notes && notes.length) setTimeout(() => toast(_t('Cleaned up an interrupted file move: {notes}', { notes: notes.join(' · ') }), 9000), 800);
   // Erst die Oberfläche zeigen, dann einen gesicherten Stand anbieten und neue Fotos aus den Ordnern holen
   if (!SVC.readOnly) setTimeout(async () => { await offerDraft(man); serviceScan(false); }, 400);
 }
@@ -191,14 +191,14 @@ async function heartbeat() {
     SVC.lock = r.lock; if (SVC.offline) { SVC.offline = false; scheduleServiceSave(); }
     if (r.request && !r.request.mine && r.request.status === 'open') handoverAsked(r.request);
   }
-  catch (e) { if (e.status === 423) lockLost(); else { SVC.offline = true; setSaveState(e.status === 503 ? _t('Nextcloud sperrt gerade kurz, nächster Versuch gleich …') : _t('Dienst nicht erreichbar')); } }
+  catch (e) { if (e.status === 423) lockLost(); else { SVC.offline = true; setSaveState(e.status === 503 ? _t('Nextcloud is briefly locked, trying again shortly …') : _t('Service unreachable')); } }
   finally { SVC.beating = false; }
 }
 async function retryLock() {
   if (!SVC.readOnly || !SVC.pid) return;
   try {
     const r = await api(PP('/lock'), { method: 'POST', body: { holder: holderName() } });
-    await becomeEditor(r, SVC.request && SVC.request.mine ? _t('{name} hat dir die Bearbeitung übergeben. Du kannst jetzt arbeiten.', { name: (SVC.lock && SVC.lock.holder) || '' }) : _t('Das Projekt ist jetzt frei. Du kannst weiterarbeiten.'));
+    await becomeEditor(r, SVC.request && SVC.request.mine ? _t('{name} handed editing over to you. You can work now.', { name: (SVC.lock && SVC.lock.holder) || '' }) : _t('The project is free now. You can keep working.'));
   } catch (e) {
     if (e.status === 423) { SVC.lock = e.data && e.data.lock; renderServiceBanner(); }
   }
@@ -211,7 +211,7 @@ async function becomeEditor(r, msg) {
   const man = await api(PP('/manifest'));
   applyManifest(man); SVC.stamp = man.stamp || null;
   SVC.readOnly = false; SVC.warnedRO = false;
-  renderServiceBanner(); renderAll(); setSaveState(_t('Im Projektordner gespeichert'));
+  renderServiceBanner(); renderAll(); setSaveState(_t('Saved in the project folder'));
   toast(msg, 6000);
   serviceScan(false);
 }
@@ -224,9 +224,9 @@ async function handoverAsked(req) {
   if (Date.now() - SVC.lastInput > SVC_ASK_IDLE && !SVC.pending) { giveAway(req, true); return; }
   SVC.asking = true;
   const opened = Date.now();
-  const v = await ask({ title: _t('{name} möchte bearbeiten', { name: req.name || _t('Jemand') }),
-    text: _t('Übergeben speichert deinen Stand; danach kannst du nur noch ansehen, bis du die Bearbeitung zurückbekommst.'),
-    buttons: [{ label: _t('Übergeben'), value: 'give', primary: true }, { label: _t('Noch 5 Minuten'), value: 'later' }, { label: _t('Ablehnen'), value: 'declined' }],
+  const v = await ask({ title: _t('{name} would like to edit', { name: req.name || _t('Someone') }),
+    text: _t('Handing over saves your work; after that you can only view until you get editing back.'),
+    buttons: [{ label: _t('Hand over'), value: 'give', primary: true }, { label: _t('5 more minutes'), value: 'later' }, { label: _t('Decline'), value: 'declined' }],
     timeout: { ms: SVC_ASK_IDLE, value: 'give', when: () => SVC.lastInput < opened } });   // keine Antwort, niemand da: übergeben
   SVC.asking = false;
   if (v === 'give') giveAway(req, false);
@@ -241,9 +241,9 @@ async function giveAway(req, auto) {
     const r = await api(PP('/lock/handover'), { method: 'POST' });
     SVC.readOnly = true; SVC.lock = r.lock; SVC.request = null; clearTimeout(SVC.timer); SVC.pending = false;
     startViewing(); renderAll();
-    renderServiceBanner(); setSaveState(_t('Nur ansehen'));
-    toast(auto ? _t('Du warst nicht aktiv: die Bearbeitung ist an {name} übergeben.', { name: req.name }) : _t('Bearbeitung an {name} übergeben.', { name: req.name }), 8000);
-  } catch (e) { toast(_t('Übergeben ging nicht: {error}', { error: e.message }), 6000); }
+    renderServiceBanner(); setSaveState(_t('View only'));
+    toast(auto ? _t('You were away: editing has been handed over to {name}.', { name: req.name }) : _t('Editing handed over to {name}.', { name: req.name }), 8000);
+  } catch (e) { toast(_t('Handing over failed: {error}', { error: e.message }), 6000); }
 }
 // Wer nur ansieht: anfragen, auf Antwort warten, notfalls übernehmen
 async function requestEditing() {
@@ -271,20 +271,20 @@ async function watchTick() {
   finally { SVC.watching = false; }
 }
 async function forceEditing() {
-  const who = (SVC.lock && SVC.lock.holder) || _t('Die andere Person');
-  const ok = await ask({ title: _t('Ohne Zustimmung übernehmen?'),
-    text: _t('{name} hat nicht geantwortet. Wenn du übernimmst, gehen Änderungen dort, die noch nicht gespeichert sind, nicht ins Projekt; sie werden dort gesichert und beim nächsten Öffnen angeboten. Nur tun, wenn das andere Fenster wirklich nicht mehr erreichbar ist.', { name: who }),
-    buttons: [{ label: _t('Trotzdem übernehmen'), value: true, primary: true }, { label: _t('Abbrechen'), value: false }] });
+  const who = (SVC.lock && SVC.lock.holder) || _t('The other person');
+  const ok = await ask({ title: _t('Take over without consent?'),
+    text: _t('{name} has not answered. If you take over, unsaved changes there will not reach the project; they are kept there and offered the next time it is opened. Only do this if the other window really is unreachable.', { name: who }),
+    buttons: [{ label: _t('Take over anyway'), value: true, primary: true }, { label: _t('Cancel'), value: false }] });
   if (!ok) return;
-  try { await becomeEditor(await api(PP('/lock/force'), { method: 'POST', body: { holder: holderName() } }), _t('Du bearbeitest das Projekt jetzt.')); }
+  try { await becomeEditor(await api(PP('/lock/force'), { method: 'POST', body: { holder: holderName() } }), _t('You are now editing the project.')); }
   catch (e) { toast(e.message, 6000); watchTick(); }
 }
 function askName() {
   return new Promise((resolve) => {
     const el = document.createElement('div'); el.className = 'busy'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true');
-    el.innerHTML = `<form class="card"><h2>${_t('Wie heißt du?')}</h2><p class="hint">${_t('Damit die andere Person sieht, wer bearbeiten möchte. Bleibt in diesem Browser gespeichert.')}</p>
-      <div class="field"><label for="myname">${_t('Dein Name')}</label><input id="myname" name="name" required maxlength="40" autocomplete="given-name"></div>
-      <div class="row"><button class="btn primary" type="submit">${_t('Weiter')}</button><button class="btn" type="button" data-cancel>${_t('Abbrechen')}</button></div></form>`;
+    el.innerHTML = `<form class="card"><h2>${_t('What is your name?')}</h2><p class="hint">${_t('So the other person sees who wants to edit. Stays saved in this browser.')}</p>
+      <div class="field"><label for="myname">${_t('Your name')}</label><input id="myname" name="name" required maxlength="40" autocomplete="given-name"></div>
+      <div class="row"><button class="btn primary" type="submit">${_t('Continue')}</button><button class="btn" type="button" data-cancel>${_t('Cancel')}</button></div></form>`;
     const key = (e) => { if (e.key === 'Escape') { e.stopPropagation(); done(null); } };
     const done = (v) => { document.removeEventListener('keydown', key, true); el.remove(); resolve(v); };
     document.addEventListener('keydown', key, true);
@@ -304,7 +304,7 @@ async function lockLost() {
       SVC.recovered = Date.now(); SVC.pending = true; scheduleServiceSave();
       return;
     } catch (e) {
-      if (e.status !== 423) { SVC.offline = true; setSaveState(_t('Dienst nicht erreichbar')); return; }
+      if (e.status !== 423) { SVC.offline = true; setSaveState(_t('Service unreachable')); return; }
     } finally { SVC.checkingLock = false; }
   }
   SVC.readOnly = true; clearTimeout(SVC.timer); SVC.pending = false;
@@ -312,25 +312,25 @@ async function lockLost() {
   try { await api(PP('/draft'), { method: 'PUT', body: { savedAt: new Date().toISOString(), editor: editorState(), assets: photoMeta(true) } }); } catch (e) { /* egal */ }
   try { const r = await api(PP('/lock')); SVC.lock = r.lock; } catch (e) { /* egal */ }
   startViewing(); renderAll();
-  renderServiceBanner(); setSaveState(_t('Nur ansehen'));
-  await ask({ title: _t('Bearbeitung an anderer Stelle'),
-    text: SVC.lock ? _t('Ein anderes Fenster ({holder}) bearbeitet das Projekt jetzt. Dein letzter Stand ist auf diesem Rechner gesichert und wird beim nächsten Öffnen angeboten.', { holder: SVC.lock.holder })
-      : _t('Ein anderes Fenster bearbeitet das Projekt jetzt. Dein letzter Stand ist auf diesem Rechner gesichert und wird beim nächsten Öffnen angeboten.'),
-    buttons: [{ label: _t('Verstanden'), value: true, primary: true }] });
+  renderServiceBanner(); setSaveState(_t('View only'));
+  await ask({ title: _t('Being edited elsewhere'),
+    text: SVC.lock ? _t('Another window ({holder}) is now editing the project. Your latest changes are backed up on this computer and will be offered the next time you open it.', { holder: SVC.lock.holder })
+      : _t('Another window is now editing the project. Your latest changes are backed up on this computer and will be offered the next time you open it.'),
+    buttons: [{ label: _t('Got it'), value: true, primary: true }] });
 }
 async function offerDraft(man) {
   let d = null;
   try { d = await api(PP('/draft')); } catch (e) { return; }
   if (!d || !d.savedAt || !d.editor || Date.parse(d.savedAt) <= Date.parse(man.updated)) return;
   const when = new Date(d.savedAt).toLocaleString(locale(), { dateStyle: 'medium', timeStyle: 'short' });
-  const r = await ask({ title: _t('Gesicherten Stand gefunden'),
-    text: _t('Vom {when} gibt es einen Stand, der nicht mehr ins Projekt gespeichert werden konnte (die Bearbeitung lief zwischenzeitlich woanders). Übernehmen ersetzt die aktuelle Gestaltung.', { when }),
-    buttons: [{ label: _t('Übernehmen'), value: true, primary: true }, { label: _t('Verwerfen'), value: false }] });
+  const r = await ask({ title: _t('Backed-up changes found'),
+    text: _t('There are changes from {when} that could no longer be saved to the project (it was being edited elsewhere in the meantime). Applying them replaces the current design.', { when }),
+    buttons: [{ label: _t('Apply'), value: true, primary: true }, { label: _t('Discard'), value: false }] });
   if (r) {
     S.doc = withDefaults(d.editor.doc); S.pages = d.editor.pages || {}; migrateFill();
     if (!(d.editor.doc || {}).calLang) S.doc.calLang = 'de';
     for (const [id, m] of Object.entries(d.assets || {})) if (S.photos[id]) { if ('caption' in m) S.photos[id].caption = m.caption; if ('favorite' in m) S.photos[id].fav = m.favorite; }
-    ensurePages(); commit(); renderAll(); toast(_t('Gesicherter Stand übernommen.'), 5000, { label: _t('Rückgängig'), fn: undo });
+    ensurePages(); commit(); renderAll(); toast(_t('Backed-up changes applied.'), 5000, { label: _t('Undo'), fn: undo });
   }
   try { await api(PP('/draft'), { method: 'DELETE' }); } catch (e) { /* egal */ }
 }
@@ -351,11 +351,11 @@ function stopViewing() {
   document.body.classList.remove('view-only');
 }
 // Aktionen, die nichts am Kalender ändern; alle anderen sind beim Ansehen gesperrt
-const VIEW_ACTIONS = new Set(['go', 'tab', 'page', 'nextpage', 'prevpage', 'jump', 'tg', 'vzoom', 'wall', 'ltmode', 'lang',
+const VIEW_ACTIONS = new Set(['go', 'tab', 'page', 'nextpage', 'prevpage', 'jump', 'tg', 'vzoom', 'wall', 'ltmode',
   'hidebanner', 'compact', 'bannerphotos', 'clearerr', 'clearsel', 'crop', 'tune', 'adjmore', 'swapcancel', 'export', 'savepdf', 'printexport',
   'people', 'peopleload', 'proof', 'printeradd', 'printerdel', 'loupe', 'loupezoom', 'svcrequest', 'svcforce', 'svcretry', 'svcswitch', 'svcscan', 'immichconfig']);
 // Eingaben, die nur die Anzeige betreffen
-const VIEW_CHANGES = new Set(['pool', 'myname', 'proof', 'proofpaper', 'proofgamut']);
+const VIEW_CHANGES = new Set(['pool', 'lang', 'myname', 'proof', 'proofpaper', 'proofgamut']);
 function editsCalendar(el) {
   const d = el.dataset || {};
   if (!el.closest || el.closest('[role="dialog"]')) return false;
@@ -369,10 +369,10 @@ function resetControl(el) {
 function viewOnlyHint() {
   if (Date.now() - (SVC.hinted || 0) < 2500) return;
   SVC.hinted = Date.now();
-  const who = (SVC.lock && SVC.lock.holder) || _t('Jemand anderes'), q = SVC.request && SVC.request.mine ? SVC.request : null;
-  if (q && q.status !== 'declined') toast(_t('Nur ansehen: Deine Anfrage läuft, {name} wird gefragt.', { name: who }), 5000);
-  else toast(_t('Nur ansehen: {name} bearbeitet gerade. Ändern geht, sobald du die Bearbeitung hast.', { name: who }), 7000,
-    { label: q ? _t('Erneut anfragen') : _t('Bearbeitung anfragen'), fn: requestEditing });
+  const who = (SVC.lock && SVC.lock.holder) || _t('Someone else'), q = SVC.request && SVC.request.mine ? SVC.request : null;
+  if (q && q.status !== 'declined') toast(_t('View only: your request is pending, {name} is being asked.', { name: who }), 5000);
+  else toast(_t('View only: {name} is editing right now. You can make changes once editing is yours.', { name: who }), 7000,
+    { label: q ? _t('Ask again') : _t('Request editing'), fn: requestEditing });
 }
 // Änderung, die doch durchgekommen ist (z. B. eine Taste im Editor), zurücknehmen; ohne eigene Eingabe still
 function refuseEdit() {
@@ -389,7 +389,7 @@ async function liveUpdate() {
   const after = JSON.parse(snap()), same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
   const docChanged = !same(before.doc, after.doc), pages = pageKeys().filter(k => !same(before.pages[k], after.pages[k]));
   if (!docChanged && !pages.length && same(before.photos, after.photos)) return;
-  SVC.live = { at: Date.now(), what: docChanged ? _t('Gestaltung') : pages.length ? pageLabel(pages[0]) + (pages.length > 1 ? ' …' : '') : _t('Fotos') };
+  SVC.live = { at: Date.now(), what: docChanged ? _t('Design') : pages.length ? pageLabel(pages[0]) + (pages.length > 1 ? ' …' : '') : _t('Photos') };
   const tb = $('#tabBody'), st = tb ? tb.scrollTop : 0, sy = window.scrollY;
   renderAll();
   const tb2 = $('#tabBody'); if (tb2) tb2.scrollTop = st; window.scrollTo(0, sy);
@@ -416,11 +416,11 @@ function photoMeta(all = false) {
 function scheduleServiceSave() {
   if (!SVC.pid) return;
   if (SVC.readOnly) {
-    setSaveState(_t('Nur ansehen – nicht gespeichert'));
-    if (!SVC.warnedRO) { SVC.warnedRO = true; toast(_t('Nur ansehen: Änderungen werden nicht gespeichert, solange das Projekt woanders bearbeitet wird.'), 7000); }
+    setSaveState(_t('View only – not saved'));
+    if (!SVC.warnedRO) { SVC.warnedRO = true; toast(_t('View only: changes aren’t saved while the project is being edited elsewhere.'), 7000); }
     return;
   }
-  SVC.pending = true; setSaveState(_t('Ungespeichert …'));
+  SVC.pending = true; setSaveState(_t('Unsaved …'));
   clearTimeout(SVC.timer); SVC.timer = setTimeout(() => serial(serviceSave), 800);
 }
 function flushSave() {
@@ -438,15 +438,15 @@ async function serviceSave() {
       format: { id: S.doc.format, widthMm: S.doc.w, heightMm: S.doc.h, bleedMm: S.doc.bleed }, assets: meta, printerProfileId: S.doc.printer || '' } });
     for (const [id, m] of Object.entries(meta)) Object.assign(SVC.assets[id], m);
     if (SVC.offline) SVC.offline = false;
-    setSaveState(SVC.pending ? _t('Ungespeichert …') : _t('Im Projektordner gespeichert'));
+    setSaveState(SVC.pending ? _t('Unsaved …') : _t('Saved in the project folder'));
     if (touched && ui.view === 'photos') renderPhotos();
   } catch (e) {
     if (e.status === 423) { lockLost(); return; }
     SVC.pending = true;
     if (e instanceof TypeError) {               // Dienst nicht erreichbar: später noch einmal
-      SVC.offline = true; setSaveState(_t('Dienst nicht erreichbar – wird nachgeholt'));
+      SVC.offline = true; setSaveState(_t('Service unreachable – will retry'));
       clearTimeout(SVC.timer); SVC.timer = setTimeout(() => serial(serviceSave), 5000);
-    } else { setSaveState(_t('Speichern fehlgeschlagen')); toast(_t('Speichern fehlgeschlagen: {error}', { error: e.message }), 8000, { label: _t('Noch einmal'), fn: () => serial(serviceSave) }); }
+    } else { setSaveState(_t('Saving failed')); toast(_t('Saving failed: {error}', { error: e.message }), 8000, { label: _t('Try again'), fn: () => serial(serviceSave) }); }
   }
 }
 // Monatswechsel und Kopien der Oberfläche als Dateioperationen nachziehen
@@ -462,7 +462,7 @@ async function syncPhotoFiles() {
       try {
         const c = gotAsset(await api(PP(`/assets/${src}/copy`), { method: 'POST', body: { month: want } }));
         renamePhoto(ph.id, c.id); Object.assign(S.photos[c.id], fileFacts(c)); facts[c.id] = fileFacts(c); touched = true;
-      } catch (e) { if (e.status === 423) throw e; toast(_t('Kopie konnte nicht angelegt werden: {error}', { error: e.message }), 7000); }
+      } catch (e) { if (e.status === 423) throw e; toast(_t('Couldn’t create the copy: {error}', { error: e.message }), 7000); }
       continue;
     }
     if ((a.month ?? null) === want || a.status === 'missing') continue;
@@ -472,7 +472,7 @@ async function syncPhotoFiles() {
     } catch (e) {
       if (e.status === 423) throw e;
       ph.month = a.month ?? -1;                 // Datei liegt weiter im alten Ordner
-      toast(_t('„{name}“ konnte nicht verschoben werden: {error}', { name: ph.name, error: e.message }), 8000);
+      toast(_t('Couldn’t move “{name}”: {error}', { name: ph.name, error: e.message }), 8000);
     }
   }
   // Nur die Dateiangaben nachtragen, nicht den ganzen Zustand: ein gerade laufendes Ziehen bleibt so ein eigener Schritt
@@ -483,11 +483,11 @@ async function syncPhotoFiles() {
 /* ----- Abgleich mit den Monatsordnern ----- */
 function serviceScan(manual) {
   if (!SVC.pid) return Promise.resolve();
-  if (SVC.readOnly) { if (manual) toast(_t('Nur ansehen: Abgleichen geht erst, wenn das Projekt frei ist.')); return Promise.resolve(); }
+  if (SVC.readOnly) { if (manual) toast(_t('View only: you can sync once the project is free.')); return Promise.resolve(); }
   clearTimeout(SVC.timer);
   return serial(async () => {
     await serviceSave();
-    setSaveState(_t('Ordner wird abgeglichen …'));
+    setSaveState(_t('Syncing folders …'));
     SVC.lastScan = Date.now();
     try {
       const rep = await api(PP('/scan'), { method: 'POST' });
@@ -507,25 +507,25 @@ function serviceScan(manual) {
         renderAll();
         prefetchFaces();
       }
-      setSaveState(_t('Im Projektordner gespeichert'));
+      setSaveState(_t('Saved in the project folder'));
       const parts = [];
-      if (rep.added.length) parts.push(plural(rep.added.length, _t('neues Foto'), _t('neue Fotos')));
+      if (rep.added.length) parts.push(plural(rep.added.length, _t('new photo'), _t('new photos')));
       const resorted = new Set([...rep.moved, ...rep.reassigned]).size;
-      if (resorted) parts.push(_t('{n} umsortiert', { n: resorted }));
-      if (rep.changed.length) parts.push(_t('{n} geändert', { n: rep.changed.length }));
-      if (rep.missing.length) parts.push(_t('{n} fehlen', { n: rep.missing.length }));
-      if (parts.length) toast(_t('Projektordner: {changes}.', { changes: parts.join(', ') }), 7000, rep.added.length && ui.view !== 'photos' ? { label: _t('Ansehen'), fn: () => setView('photos') } : null);
-      else if (manual) toast(_t('Alles aktuell: Die Monatsordner und das Projekt stimmen überein.'));
+      if (resorted) parts.push(_t('{n} re-sorted', { n: resorted }));
+      if (rep.changed.length) parts.push(_t('{n} changed', { n: rep.changed.length }));
+      if (rep.missing.length) parts.push(_t('{n} missing', { n: rep.missing.length }));
+      if (parts.length) toast(_t('Project folder: {changes}.', { changes: parts.join(', ') }), 7000, rep.added.length && ui.view !== 'photos' ? { label: _t('View'), fn: () => setView('photos') } : null);
+      else if (manual) toast(_t('All up to date: the month folders and the project match.'));
     } catch (e) {
       if (e.status === 423) { lockLost(); return; }
-      setSaveState(_t('Abgleich fehlgeschlagen')); if (manual) toast(_t('Abgleich fehlgeschlagen: {error}', { error: e.message }), 7000);
+      setSaveState(_t('Sync failed')); if (manual) toast(_t('Sync failed: {error}', { error: e.message }), 7000);
     }
   });
 }
 
 /* ----- Hochladen und Export ----- */
 async function serviceImportOne(file, month) {
-  if (SVC.readOnly) throw new Error('Nur ansehen');
+  if (SVC.readOnly) throw new Error(_t('View only'));
   const fd = new FormData();
   fd.append('file', file, file.name);
   fd.append('month', month < 0 ? 'none' : String(month));
@@ -550,17 +550,17 @@ async function configureImmich() {
   let config;
   try { config = await api('immich/connection'); }
   catch (e) { toast(e.message, 8000); return; }
-  if (!config.editable) { toast(_t('Die Immich-Verbindung kann nur am Rechner mit dem Dienst geändert werden.')); return; }
+  if (!config.editable) { toast(_t('The Immich connection can only be changed on the computer running the service.')); return; }
   const dialog = document.createElement('dialog');
   dialog.className = 'card';
   dialog.setAttribute('aria-labelledby', 'immich-config-title');
   dialog.innerHTML = `<form class="picker-form" autocomplete="off">
-    <h2 id="immich-config-title">${_t('Immich-Verbindung')}</h2>
-    <p class="hint">${_t('Gilt für alle Kalender dieser CalenDear-Installation.')}</p>
-    <div class="field"><label for="immich-origin">${_t('Immich-Adresse')}</label><input id="immich-origin" name="origin" type="url" placeholder="https://immich.example.org" required value="${esc(config.origin || '')}"></div>
-    <div class="field"><label for="immich-key">${_t('Immich-API-Schlüssel')}</label><input id="immich-key" name="key" type="password" autocomplete="new-password" ${config.origin ? '' : 'required'}><span class="hint">${_t('Bei unveränderter Adresse leer lassen, um den bisherigen Schlüssel zu behalten.')}</span></div>
+    <h2 id="immich-config-title">${_t('Immich connection')}</h2>
+    <p class="hint">${_t('Applies to all calendars of this CalenDear installation.')}</p>
+    <div class="field"><label for="immich-origin">${_t('Immich address')}</label><input id="immich-origin" name="origin" type="url" placeholder="https://immich.example.org" required value="${esc(config.origin || '')}"></div>
+    <div class="field"><label for="immich-key">${_t('Immich API key')}</label><input id="immich-key" name="key" type="password" autocomplete="new-password" ${config.origin ? '' : 'required'}><span class="hint">${_t('Leave empty to keep the current key if the address is unchanged.')}</span></div>
     <p class="hint" role="alert"></p>
-    <div class="row"><button class="btn primary" type="submit">${_t('Speichern')}</button><button class="btn" type="button">${_t('Abbrechen')}</button></div>
+    <div class="row"><button class="btn primary" type="submit">${_t('Save')}</button><button class="btn" type="button">${_t('Cancel')}</button></div>
   </form>`;
   const form = dialog.querySelector('form'), save = form.querySelector('[type=submit]');
   dialog.querySelector('[type=button]').onclick = () => dialog.close();
@@ -570,7 +570,7 @@ async function configureImmich() {
     save.disabled = true;
     try {
       await api('immich/connection', { method: 'PUT', body: Object.fromEntries(new FormData(form)) });
-      dialog.close(); toast(_t('Immich-Verbindung gespeichert.'));
+      dialog.close(); toast(_t('Immich connection saved.'));
     } catch (e) { form.querySelector('[role=alert]').textContent = e.message; }
     finally { save.disabled = false; }
   });
@@ -586,32 +586,32 @@ async function serviceImmich(isAlbum) {
   try { ({ origin } = await api('immich/connection')); }
   catch (e) { toast(e.message, 8000); return; }
   if (!active()) return;
-  if (!origin) { toast(_t('Bitte unter Projekt → Immich-Verbindung die Verbindung einrichten.'), 8000); return; }
-  const link = await askText({ title: isAlbum ? _t('Immich-Album importieren') : _t('Immich-Foto einsetzen'), label: isAlbum ? _t('Link zum Immich-Album einfügen') : _t('Link zum Immich-Foto einfügen'),
-    text: isAlbum ? _t('Die Fotos kommen in den Monat, in dem sie aufgenommen wurden.') : _t('Das Foto in Immich öffnen und den Link aus der Adresszeile hier einfügen.'), ok: _t('Importieren'), max: 2000 });
+  if (!origin) { toast(_t('Please set up the connection under Project → Immich connection.'), 8000); return; }
+  const link = await askText({ title: isAlbum ? _t('Import Immich album') : _t('Place Immich photo'), label: isAlbum ? _t('Paste the link to the Immich album') : _t('Paste the link to the Immich photo'),
+    text: isAlbum ? _t('The photos go into the month they were taken in.') : _t('Open the photo in Immich and paste the link from the address bar here.'), ok: _t('Import'), max: 2000 });
   if (link == null || !active()) return;
   const id = immichLinkId(link, isAlbum, origin);
   if (!id) {
-    toast(isAlbum ? _t('Bitte den Link zum Album auf deiner Immich-Instanz einfügen.') :
-      _t('Bitte das einzelne Foto auf deiner Immich-Instanz öffnen und dessen Link einfügen.'));
+    toast(isAlbum ? _t('Please paste the link to the album on your Immich instance.') :
+      _t('Please open the single photo on your Immich instance and paste its link.'));
     return;
   }
-  const bar = busy(_t('Immich-Fotos werden eingelesen'));
+  const bar = busy(_t('Importing Immich photos'));
   let added = 0, duplicates = 0, failed = 0, error, photo;
   const post = (path, body) => serial(() => {
-    if (!active()) throw new Error(_t('Das aktive Projekt hat sich geändert.'));
+    if (!active()) throw new Error(_t('The active project has changed.'));
     return api(`projects/${pid}/immich/${path}`, { method: 'POST', body });
   });
   try {
     const ids = isAlbum ? (await post(`albums/${id}`)).assets : [id];
-    if (!ids.length) { toast(_t('Das Immich-Album enthält keine importierbaren Fotos.'), 8000); return; }
+    if (!ids.length) { toast(_t('The Immich album contains no photos that can be imported.'), 8000); return; }
     for (const [i, assetId] of ids.entries()) {
       if (!active()) break;
       try {
         const result = await post(`assets/${assetId}`, { month: isAlbum ? null : pageMonth(p.key) ?? null });
         if (!active()) break;
         const a = gotAsset(result);
-        if (!usable(a)) throw new Error(_t('Das Foto konnte nicht geöffnet werden.'));
+        if (!usable(a)) throw new Error(_t('The photo could not be opened.'));
         S.photos[a.id] = photoFromAsset(a, S.photos[a.id]);
         photo = a.id;
         if (a.duplicate) duplicates++; else added++;
@@ -629,7 +629,7 @@ async function serviceImmich(isAlbum) {
     await placePhoto(slot, photo);
     return;
   }
-  toast(`${_t('Importiert: {n} · Schon vorhanden: {duplicates} · Fehlgeschlagen: {failed}', { n: added, duplicates, failed })}${error ? ' — ' + error : ''}`, 8000);
+  toast(`${_t('Imported: {n} · Already there: {duplicates} · Failed: {failed}', { n: added, duplicates, failed })}${error ? ' — ' + error : ''}`, 8000);
 }
 async function serviceOriginal(ph, fx = '') {
   const id = SVC.assets[ph.id] ? ph.id : ph.copyOf;
@@ -644,7 +644,7 @@ async function serviceExport(blob, name) {
 }
 async function restoreExcluded() {
   for (const a of Object.values(SVC.assets)) if (usable(a) && !S.photos[a.id]) S.photos[a.id] = photoFromAsset(a);
-  commit(); renderAll(); toast(_t('Aussortierte Fotos sind wieder da.'), 4000, { label: _t('Rückgängig'), fn: undo });
+  commit(); renderAll(); toast(_t('Set-aside photos are back.'), 4000, { label: _t('Undo'), fn: undo });
 }
 // Aussortiert = im Projekt vorhanden, aber nicht (mehr) in der Fotoübersicht
 const excludedCount = () => Object.values(SVC.assets).filter(a => usable(a) && !S.photos[a.id]).length;
@@ -656,18 +656,18 @@ function renderServiceBanner() {
   else {
     const l = SVC.lock;
     b.hidden = false;
-    const q = SVC.request && SVC.request.mine ? SVC.request : null, who = (l && l.holder) || _t('Die andere Person');
-    const live = SVC.live ? ' ' + _t('Zuletzt geändert: {what}, {ago}.', { what: SVC.live.what, ago: agoS((Date.now() - SVC.live.at) / 1000) }) : '';
-    const state = !q ? _t('Du siehst Änderungen live; sobald es frei ist, kannst du hier weiterarbeiten.')
-      : q.status === 'later' ? _t('{name} gibt in {n} Minuten ab.', { name: who, n: q.minutes || 5 })
-      : q.status === 'declined' ? _t('{name} möchte noch weiterarbeiten.', { name: who })
-      : _t('Angefragt – {name} wird gefragt …', { name: who });
+    const q = SVC.request && SVC.request.mine ? SVC.request : null, who = (l && l.holder) || _t('The other person');
+    const live = SVC.live ? ' ' + _t('Last change: {what}, {ago}.', { what: SVC.live.what, ago: agoS((Date.now() - SVC.live.at) / 1000) }) : '';
+    const state = !q ? _t('You see changes live; as soon as it’s free, you can continue here.')
+      : q.status === 'later' ? _t('{name} will hand over in {n} minutes.', { name: who, n: q.minutes || 5 })
+      : q.status === 'declined' ? _t('{name} wants to keep working.', { name: who })
+      : _t('Requested – asking {name} …', { name: who });
     const canForce = q && q.status !== 'declined' && q.forceIn === 0;
-    b.innerHTML = `<p><b>${_t('Nur ansehen.')}</b> ${l ? esc(_t('{holder} bearbeitet das Projekt in einem anderen Fenster (zuletzt aktiv {ago}).', { holder: l.holder, ago: lockAgo(l) })) : _t('Das Projekt wird gerade woanders bearbeitet.')}
+    b.innerHTML = `<p><b>${_t('View only.')}</b> ${l ? esc(_t('{holder} is editing the project in another window (last active {ago}).', { holder: l.holder, ago: lockAgo(l) })) : _t('The project is being edited elsewhere right now.')}
       ${esc(state + live)}</p>
-      ${!q || q.status === 'declined' ? `<button class="btn small primary" data-act="svcrequest">${q ? _t('Erneut anfragen') : _t('Bearbeitung anfragen')}</button>` : ''}
-      ${canForce ? `<button class="btn small danger" data-act="svcforce">${_t('Trotzdem übernehmen …')}</button>` : ''}
-      <button class="btn small" data-act="svcretry">${_t('Jetzt prüfen')}</button>`;
+      ${!q || q.status === 'declined' ? `<button class="btn small primary" data-act="svcrequest">${q ? _t('Ask again') : _t('Request editing')}</button>` : ''}
+      ${canForce ? `<button class="btn small danger" data-act="svcforce">${_t('Take over anyway …')}</button>` : ''}
+      <button class="btn small" data-act="svcretry">${_t('Check now')}</button>`;
   }
   if (typeof renderAll === 'function' && document.body.dataset.view) document.documentElement.style.setProperty('--top-h', ($('.bar').offsetHeight + ($('#banner').hidden ? 0 : $('#banner').offsetHeight) + (b.hidden ? 0 : b.offsetHeight)) + 'px');
 }
@@ -681,17 +681,17 @@ function svcFolders() {
 function serviceCard() {
   const i = SVC.info || {}, loc = i.storage ? i.storage.location : '', shown = shortPath(i.storage ? i.storage.display || loc : '');
   const ex = excludedCount(), fo = svcFolders(), code = (t) => `<code>${esc(t)}</code>`;
-  const state = SVC.readOnly ? _t('<b>Nur ansehen</b>, das Projekt ist woanders geöffnet.') : _t('Du bearbeitest das Projekt ({device}). Andere Fenster können es so lange nur ansehen.', { device: esc(deviceName()) });
-  const missing = !i.missing ? '' : ' ' + (i.missing === 1 ? _t('<b>1 Foto fehlt</b> im Ordner.') : _t('<b>{n} Fotos fehlen</b> im Ordner.', { n: i.missing }));
-  return `<section class="card svc-card"><header><h2>${_t('Projektordner')}</h2><p>${esc(i.title || _t('Kalender'))} ${esc(String(S.doc.year))}</p></header>
+  const state = SVC.readOnly ? _t('<b>View only</b>, the project is open elsewhere.') : _t('You’re editing the project ({device}). Other windows can only view it in the meantime.', { device: esc(deviceName()) });
+  const missing = !i.missing ? '' : ' ' + _tn('<b>{n} photo is missing</b> from the folder.', '<b>{n} photos are missing</b> from the folder.', i.missing);
+  return `<section class="card svc-card"><header><h2>${_t('Project folder')}</h2><p>${esc(i.title || _t('Calendar'))} ${esc(String(S.doc.year))}</p></header>
     <div class="svc-path" title="${esc(loc)}">${i.storage && i.storage.kind === 'webdav' ? ICON_CLOUD : ICON_FOLDER}<code>${esc(shown)}</code></div>
-    <p class="hint">${_t('Fotos liegen in {first} bis {last}. Neue Dateien in diesen Ordnern übernimmt der Abgleich; die Gestaltung steht in {json}, PDFs landen in {export}.',
+    <p class="hint">${_t('Photos live in {first} through {last}. Syncing picks up new files in these folders; the design is stored in {json}, and PDFs go to {export}.',
       { first: code(`${fo.photos}/${fo.months[0]}`), last: code(`${fo.photos}/${fo.months[11]}`), json: code('calendear.json'), export: code(fo.export + '/') })}</p>
     <p class="hint">${state}${missing}</p>
-    <div class="row"><button class="btn" data-act="immichconfig">${_t('Immich-Verbindung')}</button></div>
-    <div class="field"><label for="svc-name">${_t('Dein Name')}</label><input id="svc-name" value="${esc(myName())}" maxlength="40" placeholder="${esc(deviceName())}" data-act-change="myname" autocomplete="given-name">
-      <span class="hint">${_t('Zeigt beim gemeinsamen Arbeiten, wer gerade bearbeitet oder anfragt.')}</span></div>
-    <div class="row"><button class="btn" data-act="svcscan">${_t('Ordner abgleichen')}</button>${ex ? `<button class="btn" data-act="svcrestore">${ex === 1 ? _t('1 aussortiertes Foto zurückholen') : _t('{n} aussortierte Fotos zurückholen', { n: ex })}</button>` : ''}<button class="btn" data-act="svcswitch">${_t('Anderes Projekt …')}</button></div>
+    <div class="row"><button class="btn" data-act="immichconfig">${_t('Immich connection')}</button></div>
+    <div class="field"><label for="svc-name">${_t('Your name')}</label><input id="svc-name" value="${esc(myName())}" maxlength="40" placeholder="${esc(deviceName())}" data-act-change="myname" autocomplete="given-name">
+      <span class="hint">${_t('When working together, shows who is editing or asking.')}</span></div>
+    <div class="row"><button class="btn" data-act="svcscan">${_t('Sync folders')}</button>${ex ? `<button class="btn" data-act="svcrestore">${_tn('Restore {n} set-aside photo', 'Restore {n} set-aside photos', ex)}</button>` : ''}<button class="btn" data-act="svcswitch">${_t('Other project …')}</button></div>
   </section>`;
 }
 // Lange Pfade in der Mitte kürzen: Anfang und der aussagekräftige Schluss bleiben sichtbar
@@ -700,7 +700,7 @@ const ICON_CLOUD = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" 
 const ICON_FOLDER = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5H9l2 2.5h8.5A1.5 1.5 0 0 1 21 9v9.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z"/></svg>';
 function showServiceError(msg) {
   const el = document.createElement('div'); el.className = 'picker';
-  el.innerHTML = `<div class="picker-box"><div class="picker-brand"><span class="cmyk" aria-hidden="true"><i></i><i></i><i></i><i></i></span>CalenDear</div><h1>${_t('Kein Zugriff')}</h1><p class="hint">${esc(msg)}</p></div>`;
+  el.innerHTML = `<div class="picker-box"><div class="picker-brand"><span class="cmyk" aria-hidden="true"><i></i><i></i><i></i><i></i></span>CalenDear</div><h1>${_t('No access')}</h1><p class="hint">${esc(msg)}</p></div>`;
   document.body.appendChild(el);
 }
 
@@ -713,24 +713,24 @@ function projectPicker(list, error = '') {
     const vals = {};                          // Eingaben bleiben beim Wechsel von Reiter oder Sprache erhalten
     const val = (k, def) => esc(k in vals ? vals[k] : def);
     const draw = () => {
-      el.setAttribute('aria-label', _t('Projekt wählen'));
+      el.setAttribute('aria-label', _t('Choose a project'));
       el.innerHTML = `<div class="picker-box">
         <div class="picker-brand"><span class="cmyk" aria-hidden="true"><i></i><i></i><i></i><i></i></span>CalenDear</div>
-        <h1>${list.length ? _t('Welcher Kalender?') : _t('Dein erster Kalender')}</h1>
-        <p class="hint">${_t('Ein Projekt ist ein Ordner auf diesem Rechner oder in deiner Nextcloud, mit einem Unterordner je Monat. Fotos kannst du dort hineinlegen, wann immer du willst.')}</p>
-        <div class="seg picker-tabs">${[...(list.length ? [['list', _t('Zuletzt')]] : []), ['new', _t('Neu anlegen')], ['open', _t('Vorhandenes öffnen')]].map(([v, l]) => `<button aria-pressed="${tab === v}" data-tab="${v}">${l}</button>`).join('')}</div>
+        <h1>${list.length ? _t('Which calendar?') : _t('Your first calendar')}</h1>
+        <p class="hint">${_t('A project is a folder on this computer or in your Nextcloud, with one subfolder per month. Drop photos in there whenever you like.')}</p>
+        <div class="seg picker-tabs">${[...(list.length ? [['list', _t('Recent')]] : []), ['new', _t('Create new')], ['open', _t('Open existing')]].map(([v, l]) => `<button aria-pressed="${tab === v}" data-tab="${v}">${l}</button>`).join('')}</div>
         ${msg ? `<p class="picker-err" role="alert">${esc(msg)}</p>` : ''}
         ${tab === 'list' ? `<div class="picker-list">${list.map(p => `<button class="picker-item" data-pid="${esc(p.id)}"><b>${esc(p.title)} ${esc(String(p.calendarYear))}</b><span title="${esc(p.storage && p.storage.location || '')}">${esc(shortPath(p.storage && (p.storage.display || p.storage.location) || '', 60))}</span></button>`).join('')}</div>` : ''}
-        ${tab !== 'list' ? `<div class="seg picker-where">${[['local', _t('Dieser Rechner')], ['dav', _t('Nextcloud / WebDAV')]].map(([v, l]) => `<button aria-pressed="${where === v}" data-where="${v}">${l}</button>`).join('')}</div>` : ''}
+        ${tab !== 'list' ? `<div class="seg picker-where">${[['local', _t('This computer')], ['dav', _t('Nextcloud / WebDAV')]].map(([v, l]) => `<button aria-pressed="${where === v}" data-where="${v}">${l}</button>`).join('')}</div>` : ''}
         ${tab === 'new' ? `<form class="picker-form" data-form="new">
-          ${where === 'local' ? `<div class="field"><label for="pk-path">${_t('Ordner')}</label><input type="text" id="pk-path" name="path" required value="${val('new:path', _t('~/Bilder/Kalender-{year}', { year }))}" spellcheck="false" autocomplete="off"><span class="hint">${_t('Wird angelegt, falls es ihn noch nicht gibt. {tilde} ist dein Benutzerordner.', { tilde: '<code>~</code>' })}</span></div>` : davFields('new', val, year)}
-          <div class="row"><div class="field" style="flex:1"><label for="pk-title">${_t('Titel')}</label><input type="text" id="pk-title" name="title" value="${val('new:title', _t('Familienkalender'))}"></div>
-          <div class="field" style="width:110px"><label for="pk-year">${_t('Kalenderjahr')}</label><input id="pk-year" name="year" type="number" min="2000" max="2100" value="${val('new:year', year)}"></div></div>
-          <button class="btn primary" type="submit">${_t('Projekt anlegen')}</button></form>` : ''}
+          ${where === 'local' ? `<div class="field"><label for="pk-path">${_t('Folder')}</label><input type="text" id="pk-path" name="path" required value="${val('new:path', _t('~/Pictures/Calendar-{year}', { year }))}" spellcheck="false" autocomplete="off"><span class="hint">${_t('Created if it doesn’t exist yet. {tilde} is your home folder.', { tilde: '<code>~</code>' })}</span></div>` : davFields('new', val, year)}
+          <div class="row"><div class="field" style="flex:1"><label for="pk-title">${_t('Title')}</label><input type="text" id="pk-title" name="title" value="${val('new:title', _t('Family Calendar'))}"></div>
+          <div class="field" style="width:110px"><label for="pk-year">${_t('Calendar year')}</label><input id="pk-year" name="year" type="number" min="2000" max="2100" value="${val('new:year', year)}"></div></div>
+          <button class="btn primary" type="submit">${_t('Create project')}</button></form>` : ''}
         ${tab === 'open' ? `<form class="picker-form" data-form="open">
-          ${where === 'local' ? `<div class="field"><label for="pk-open">${_t('Ordner mit {file}', { file: '<code>calendear.json</code>' })}</label><input type="text" id="pk-open" name="path" required value="${val('open:path', '')}" placeholder="${esc(_t('~/Bilder/Kalender-{year}', { year }))}" spellcheck="false" autocomplete="off"><span class="hint">${_t('Auch ein Ordner, den ihr über Syncthing oder ein Netzlaufwerk teilt.')}</span></div>` : davFields('open', val, year)}
-          <button class="btn primary" type="submit">${_t('Öffnen')}</button></form>` : ''}
-        <div class="picker-foot">${SVC.pid ? `<button class="btn" data-cancel>${_t('Abbrechen')}</button>` : ''}<button class="linkish" data-browser>${_t('Ohne Projektordner im Browser ausprobieren')}</button>${langButton('linkish')}</div>
+          ${where === 'local' ? `<div class="field"><label for="pk-open">${_t('Folder containing {file}', { file: '<code>calendear.json</code>' })}</label><input type="text" id="pk-open" name="path" required value="${val('open:path', '')}" placeholder="${esc(_t('~/Pictures/Calendar-{year}', { year }))}" spellcheck="false" autocomplete="off"><span class="hint">${_t('Also works for a folder you share via Syncthing or a network drive.')}</span></div>` : davFields('open', val, year)}
+          <button class="btn primary" type="submit">${_t('Open')}</button></form>` : ''}
+        <div class="picker-foot">${SVC.pid ? `<button class="btn" data-cancel>${_t('Cancel')}</button>` : ''}<button class="linkish" data-browser>${_t('Try it in the browser without a project folder')}</button>${langPicker('small')}</div>
       </div>`;
       const f = el.querySelector('input'); if (f && !coarse()) f.focus();
     };
@@ -740,16 +740,15 @@ function projectPicker(list, error = '') {
       try { const s = await fn(); await openProject(s.id); finish('open'); }
       catch (e) { msg = e.message; el.classList.remove('working'); draw(); }
     };
+    // Switch the language here and redraw; the general change handler (data-act-change) must not run again
+    el.addEventListener('change', (e) => {
+      if (e.target.dataset.actChange !== 'lang') return;
+      e.stopPropagation();
+      try { setLang(e.target.value); } catch (err) { console.error(err); }
+      draw(); const s = el.querySelector('.langsel'); if (s) s.focus();
+    });
     el.addEventListener('input', (e) => { const fm = e.target.closest('form'); if (fm && e.target.name && e.target.name !== 'password') vals[fm.dataset.form + ':' + e.target.name] = e.target.value; });
     el.addEventListener('click', (e) => {
-      // Sprache hier selbst umschalten und neu zeichnen; der allgemeine Klick-Handler (data-act) soll nicht noch einmal laufen
-      const lg = e.target.closest('[data-act="lang"]');
-      if (lg) {
-        e.stopPropagation();
-        try { setLang(lg.dataset.v); } catch (err) { console.error(err); }
-        draw(); const b = el.querySelector('[data-act="lang"]'); if (b) b.focus();
-        return;
-      }
       const t = e.target.closest('[data-tab]'); if (t) { tab = t.dataset.tab; msg = ''; draw(); return; }
       const w = e.target.closest('[data-where]'); if (w) { where = w.dataset.where; msg = ''; draw(); return; }
       const it = e.target.closest('[data-pid]'); if (it) { tryOpen(async () => ({ id: it.dataset.pid })); return; }
@@ -767,11 +766,11 @@ function projectPicker(list, error = '') {
       // language: Sprache der Ordnernamen im neuen Projekt (Fotos/01 Januar oder Photos/01 January)
       // Liegt dort schon ein Projekt (etwa ein geteilter Kalender), wird es geöffnet statt eine Fehlermeldung zu zeigen
       if (kind === 'new') tryOpen(async () => {
-        try { return await api('projects', { method: 'POST', body: { ...loc, title: String(fd.get('title') || '').trim() || _t('Familienkalender'), calendarYear: +fd.get('year') || year, language: LANG } }); }
+        try { return await api('projects', { method: 'POST', body: { ...loc, title: String(fd.get('title') || '').trim() || _t('Family Calendar'), calendarYear: +fd.get('year') || year, language: LANG } }); }
         catch (err) {
           if (err.status !== 409) throw err;
           const r = await api('projects/open', { method: 'POST', body: loc });
-          setTimeout(() => toast(_t('In diesem Ordner gab es schon einen Kalender. Er ist jetzt geöffnet; neu angelegt wurde nichts.'), 7000), 600);
+          setTimeout(() => toast(_t('This folder already had a calendar. It is open now; nothing new was created.'), 7000), 600);
           return r;
         }
       });
@@ -784,12 +783,12 @@ function projectPicker(list, error = '') {
 
 // Eingaben für einen Ordner in Nextcloud oder auf einem anderen WebDAV-Server
 function davFields(form, val, year) {
-  const ex = _t('https://cloud.example.org/remote.php/dav/files/NAME/Kalender-{year}', { year });
-  return `<div class="field"><label for="pk-url-${form}">${_t('WebDAV-Adresse des Projektordners')}</label><input type="url" id="pk-url-${form}" name="url" required value="${val(form + ':url', '')}" placeholder="${esc(ex)}" spellcheck="false" autocomplete="off">
-      <span class="hint">${form === 'open' ? _t('Für einen geteilten Ordner die eigene WebDAV-Adresse nehmen (Dateien → Einstellungen, unten links) und den Namen anhängen, unter dem der Ordner bei dir erscheint. Die Freigabe braucht das Recht zum Bearbeiten.') : _t('In Nextcloud steht die WebDAV-Adresse unter Dateien → Einstellungen (unten links). Den Ordnernamen hinten anhängen; ein neuer Ordner wird angelegt.')}</span></div>
-    <div class="row"><div class="field" style="flex:1"><label for="pk-user-${form}">${_t('Benutzername')}</label><input type="text" id="pk-user-${form}" name="username" required value="${val(form + ':username', '')}" autocomplete="off" spellcheck="false"></div>
-    <div class="field" style="flex:1"><label for="pk-pass-${form}">${_t('App-Passwort')}</label><input type="password" id="pk-pass-${form}" name="password" required autocomplete="off"></div></div>
-    <p class="hint">${_t('Ein App-Passwort legst du in Nextcloud unter Einstellungen → Sicherheit an; du kannst es jederzeit widerrufen. Der Dienst speichert es nur auf diesem Rechner, nie im Projekt oder im Browser.')}</p>`;
+  const ex = _t('https://cloud.example.org/remote.php/dav/files/NAME/Calendar-{year}', { year });
+  return `<div class="field"><label for="pk-url-${form}">${_t('WebDAV address of the project folder')}</label><input type="url" id="pk-url-${form}" name="url" required value="${val(form + ':url', '')}" placeholder="${esc(ex)}" spellcheck="false" autocomplete="off">
+      <span class="hint">${form === 'open' ? _t('For a shared folder use your own WebDAV address (Files → Settings, bottom left) and append the name the folder has in your files. The share needs edit permission.') : _t('In Nextcloud, the WebDAV address is under Files → Settings (bottom left). Add the folder name at the end; a new folder is created if needed.')}</span></div>
+    <div class="row"><div class="field" style="flex:1"><label for="pk-user-${form}">${_t('User name')}</label><input type="text" id="pk-user-${form}" name="username" required value="${val(form + ':username', '')}" autocomplete="off" spellcheck="false"></div>
+    <div class="field" style="flex:1"><label for="pk-pass-${form}">${_t('App password')}</label><input type="password" id="pk-pass-${form}" name="password" required autocomplete="off"></div></div>
+    <p class="hint">${_t('Create an app password in Nextcloud under Settings → Security; you can revoke it at any time. The service stores it only on this computer, never in the project or the browser.')}</p>`;
 }
 
 /* ----- Ereignisse ----- */
@@ -835,9 +834,9 @@ Object.assign(ACTIONS, {
   svcrestore: () => restoreExcluded(),
   svcsuggest: () => {
     const list = Object.values(S.photos).filter(p => p.month < 0 && p.suggested != null);
-    for (const p of list) { p.month = p.suggested; p.src = 'Aufnahmedatum'; }
+    for (const p of list) { p.month = p.suggested; p.src = _N('Capture date'); }
     commit(); renderPhotos();
-    toast(list.length === 1 ? _t('1 Foto nach Aufnahmedatum einsortiert; die Datei wandert in den Monatsordner.') : _t('{n} Fotos nach Aufnahmedatum einsortiert; die Dateien wandern in die Monatsordner.', { n: list.length }), 6000, { label: _t('Rückgängig'), fn: undo });
+    toast(_tn('Sorted {n} photo by capture date; the file moves into its month folder.', 'Sorted {n} photos by capture date; the files move into the month folders.', list.length), 6000, { label: _t('Undo'), fn: undo });
   },
   svcswitch: async () => {
     await flushSave();

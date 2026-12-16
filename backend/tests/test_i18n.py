@@ -2,10 +2,10 @@ import glob
 import os
 import re
 
-from lichtjahr.i18n import EN, _t, pick, set_lang
-from lichtjahr.printing import BUILTIN
+from calendear.i18n import EN, _t, pick, set_lang
+from calendear.printing import BUILTIN
 
-SRC = os.path.join(os.path.dirname(__file__), "..", "lichtjahr")
+SRC = os.path.join(os.path.dirname(__file__), "..", "calendear")
 
 
 def test_every_message_has_an_english_translation():

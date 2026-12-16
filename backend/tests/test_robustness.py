@@ -9,11 +9,11 @@ import pytest
 from fastapi.testclient import TestClient
 
 from conftest import photo_bytes, put
-from lichtjahr.api import create_app
-from lichtjahr.cli import with_default_command
-from lichtjahr.config import Settings
-from lichtjahr.storage import StorageError
-from lichtjahr.storage.webdav import WebDavStorage
+from calendear.api import create_app
+from calendear.cli import with_default_command
+from calendear.config import Settings
+from calendear.storage import StorageError
+from calendear.storage.webdav import WebDavStorage
 
 
 def setup(tmp_path, token=None):
@@ -25,7 +25,7 @@ def setup(tmp_path, token=None):
 
 
 def locked(c, pid, **hdr):
-    return {**hdr, "X-Lichtjahr-Session": c.post(f"/api/projects/{pid}/lock", json={}, headers=hdr).json()["session"]}
+    return {**hdr, "X-CalenDear-Session": c.post(f"/api/projects/{pid}/lock", json={}, headers=hdr).json()["session"]}
 
 
 def test_month_is_range_checked(tmp_path):
@@ -99,7 +99,7 @@ def test_export_download_works_without_local_path(tmp_path, monkeypatch):
     c, pid, root = setup(tmp_path)
     H = locked(c, pid)
     c.post(f"/api/projects/{pid}/export", headers=H, files={"file": ("K.pdf", b"%PDF-1.4 x", "application/pdf")})
-    from lichtjahr.storage.local import LocalStorage
+    from calendear.storage.local import LocalStorage
     monkeypatch.setattr(LocalStorage, "local_path", lambda self, path: None)       # wie bei WebDAV
     r = c.get(f"/api/projects/{pid}/export/K.pdf")
     assert r.status_code == 200 and r.content == b"%PDF-1.4 x"
@@ -137,7 +137,7 @@ def test_default_command_is_serve():
 
 def test_windows_retries_while_another_process_holds_the_file(monkeypatch):
     """Unter Windows scheitert Ersetzen/Öffnen kurz, solange ein anderer Prozess die Datei offen hat: erneut versuchen."""
-    import lichtjahr.storage.local as local
+    import calendear.storage.local as local
     calls = []
 
     def busy_twice(*args):

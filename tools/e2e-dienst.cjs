@@ -13,7 +13,7 @@ let pw;
 try { pw = require('playwright'); } catch (e) { pw = require('/opt/node22/lib/node_modules/playwright'); }
 
 const ROOT = path.resolve(__dirname, '..');
-const TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'lj-e2e-'));
+const TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'cd-e2e-'));
 const PORT = 8400 + Math.floor(Math.random() * 60);
 const BASE = `http://localhost:${PORT}/`;
 const K = path.join(TMP, 'Kalender 2027');
@@ -70,7 +70,7 @@ async function waitFor(fn, ms = 15000) {
 async function page(browser) {
   // Abläufe auf Deutsch: die Prüfungen erwarten deutsche Ordnernamen (Fotos/03 März) und Knopftexte
   const ctx = await browser.newContext({ viewport: { width: 1400, height: 900 }, locale: 'de-DE' });
-  await ctx.addInitScript(() => { try { localStorage.setItem('lj-lang', 'de'); } catch (e) { /* egal */ } });
+  await ctx.addInitScript(() => { try { localStorage.setItem('cd-lang', 'de'); } catch (e) { /* egal */ } });
   const p = await ctx.newPage();
   p.errors = [];
   p.on('pageerror', e => p.errors.push(e.message));
@@ -81,7 +81,7 @@ const confirmDialog = (p, text) => p.evaluate((t) => { const b = [...document.qu
 
 (async () => {
   makePhotos(path.join(TMP, 'fotos'));
-  const server = spawn('python3', ['-m', 'lichtjahr', '--data-dir', path.join(TMP, 'data'), '--cache-dir', path.join(TMP, 'cache'), 'serve', '--no-browser', '--port', String(PORT)],
+  const server = spawn('python3', ['-m', 'calendear', '--data-dir', path.join(TMP, 'data'), '--cache-dir', path.join(TMP, 'cache'), 'serve', '--no-browser', '--port', String(PORT)],
     { cwd: path.join(ROOT, 'backend'), env: { ...process.env, PYTHONPATH: path.join(ROOT, 'backend') }, stdio: 'inherit' });
   const browser = await pw.chromium.launch();
   try {
@@ -267,7 +267,7 @@ const confirmDialog = (p, text) => p.evaluate((t) => { const b = [...document.qu
     await B.click('[data-fp="apply"]');
     await B.waitForFunction(() => S.doc.fonts.head && FONTSTATE.loaded.head && !FONTSTATE.loading);
     assert.equal(await B.evaluate(() => [S.doc.fonts.head.family, FONTS.hbold.ps, FONTS.regular.ps].join(' ')), 'E2E Serif E2ESerif-Regular Jost-Regular');
-    assert.ok(fs.readdirSync(path.join(K, '.lichtjahr', 'fonts')).includes('upload-e2e-serif-regular.ttf'));
+    assert.ok(fs.readdirSync(path.join(K, '.calendear', 'fonts')).includes('upload-e2e-serif-regular.ttf'));
     await waitFor(async () => ((await manifest()).editor.doc.fonts || {}).head);
 
     step('PDF-Entwurf landet in Export/');
@@ -288,7 +288,7 @@ const confirmDialog = (p, text) => p.evaluate((t) => { const b = [...document.qu
     assert.ok(!printPdf.includes('LJSource'));
 
     step('Sperre verloren: Stand wird gesichert und beim nächsten Öffnen angeboten');
-    const lockFile = path.join(K, '.lichtjahr', 'lock.json');
+    const lockFile = path.join(K, '.calendear', 'lock.json');
     const L = JSON.parse(fs.readFileSync(lockFile)); L.session = 'fremd'; fs.writeFileSync(lockFile, JSON.stringify(L));
     await B.evaluate(() => { S.doc.gap = 4.5; commit(); });
     await B.waitForFunction(() => SVC.readOnly, null, { timeout: 10000 });

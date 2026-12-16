@@ -8,9 +8,9 @@ from fastapi.testclient import TestClient
 from PIL import Image
 
 from conftest import put
-from lichtjahr import faces
-from lichtjahr.api import create_app
-from lichtjahr.config import Settings
+from calendear import faces
+from calendear.api import create_app
+from calendear.config import Settings
 
 DATA = os.path.join(os.path.dirname(__file__), "data")
 pytestmark = pytest.mark.skipif(not faces.available(), reason="OpenCV fehlt")
@@ -47,7 +47,7 @@ def test_api_faces_cached_per_photo(tmp_path):
     c = TestClient(create_app(settings), base_url="http://localhost")
     root = tmp_path / "Kalender"
     pid = c.post("/api/projects", json={"path": str(root), "calendarYear": 2027}).json()["id"]
-    H = {"X-Lichtjahr-Session": c.post(f"/api/projects/{pid}/lock", json={}).json()["session"]}
+    H = {"X-CalenDear-Session": c.post(f"/api/projects/{pid}/lock", json={}).json()["session"]}
     put(str(root), "Photos/07 July/crew.jpg", read("crew.jpg"))
     put(str(root), "Photos/07 July/sky.jpg", _sky())
     c.post(f"/api/projects/{pid}/scan", headers=H)

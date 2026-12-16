@@ -46,15 +46,15 @@ bg.thumbnail((${maxW}, 2000), Image.LANCZOS); bg.save(${JSON.stringify(out)}, 'W
 }
 
 async function shoot(browser, lang, port) {
-  const home = fs.mkdtempSync(path.join(os.tmpdir(), `lj-home-${lang}-`));
-  const srv = spawn('python3', ['-m', 'lichtjahr', '--data-dir', path.join(home, '.data'), '--cache-dir', path.join(home, '.cache'), 'serve', '--no-browser', '--port', String(port)],
+  const home = fs.mkdtempSync(path.join(os.tmpdir(), `cd-home-${lang}-`));
+  const srv = spawn('python3', ['-m', 'calendear', '--data-dir', path.join(home, '.data'), '--cache-dir', path.join(home, '.cache'), 'serve', '--no-browser', '--port', String(port)],
     { cwd: path.join(ROOT, 'backend'), env: { ...process.env, PYTHONPATH: path.join(ROOT, 'backend'), HOME: home }, stdio: 'ignore' });
   try {
     for (let i = 0; i < 50; i++) { try { if ((await fetch(`http://localhost:${port}/api/health`)).ok) break; } catch (e) { /* startet noch */ } await sleep(200); }
     const ctx = await browser.newContext({ viewport: { width: 1280, height: 1000 }, deviceScaleFactor: 2, locale: lang === 'de' ? 'de-DE' : 'en-US' });
-    await ctx.addInitScript((l) => { try { localStorage.setItem('lj-lang', l); } catch (e) { /* egal */ } }, lang);
+    await ctx.addInitScript((l) => { try { localStorage.setItem('cd-lang', l); } catch (e) { /* egal */ } }, lang);
     const page = await ctx.newPage();
-    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'lj-shot-'));
+    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'cd-shot-'));
     await page.goto(`http://localhost:${port}/`);
     await page.waitForSelector('#pk-path');
     await page.evaluate(() => document.activeElement && document.activeElement.blur());

@@ -1,6 +1,6 @@
 """HTTP-Schnittstelle für den Editor im Browser.
 
-Schreibende Aufrufe brauchen die Kopfzeile ``X-Lichtjahr-Session`` mit der Sitzung, die die
+Schreibende Aufrufe brauchen die Kopfzeile ``X-CalenDear-Session`` mit der Sitzung, die die
 Bearbeitungssperre hält. Das Manifest wird mit ``If-Match: <Revision>`` gespeichert; passt die Revision
 nicht, antwortet der Dienst mit 409 und dem aktuellen Stand, statt Änderungen zu überschreiben.
 """
@@ -106,7 +106,7 @@ def create_app(settings: Settings | None = None, static_dir: str | None = None) 
     registry = Registry(settings)
     credentials = Credentials(settings)
     printers = PrinterRegistry(settings.data_dir)
-    app = FastAPI(title="Lichtjahr", version=__version__, docs_url="/api/docs", openapi_url="/api/openapi.json")
+    app = FastAPI(title="CalenDear", version=__version__, docs_url="/api/docs", openapi_url="/api/openapi.json")
     projects: dict[str, Project] = {}
 
     # -- Zugriffsschutz -------------------------------------------------------------------
@@ -230,8 +230,8 @@ def create_app(settings: Settings | None = None, static_dir: str | None = None) 
         os.makedirs(st.root, exist_ok=True)
         return st
 
-    def session_header(x_lichtjahr_session: str | None = Header(default=None)) -> str | None:
-        return x_lichtjahr_session
+    def session_header(x_calendear_session: str | None = Header(default=None)) -> str | None:
+        return x_calendear_session
 
     # -- Allgemein ------------------------------------------------------------------------
     @app.get("/api/health")
@@ -451,7 +451,7 @@ def create_app(settings: Settings | None = None, static_dir: str | None = None) 
 
     # -- Schriften -------------------------------------------------------------------------
     # Verzeichnis und Vorschau der Google Fonts kommen in den Zwischenspeicher des Dienstes; ins Projekt
-    # (.lichtjahr/fonts) kommt eine Schrift erst, wenn sie gewählt wird – dann haben sie alle, die mitarbeiten.
+    # (.calendear/fonts) kommt eine Schrift erst, wenn sie gewählt wird – dann haben sie alle, die mitarbeiten.
     @app.get("/api/fonts/google")
     def google_catalog():
         return {"families": fontlib.catalog(settings.cache_dir)}
@@ -687,7 +687,7 @@ def create_app(settings: Settings | None = None, static_dir: str | None = None) 
         im.save(buf, "JPEG", quality=92, subsampling=0, **({"icc_profile": icc} if icc else {}))
         box = [x0 / src.width, y0 / src.height, bw / src.width, bh / src.height]
         return Response(buf.getvalue(), media_type="image/jpeg",
-                        headers={"Cache-Control": "private, max-age=600", "X-Lichtjahr-Box": ",".join(f"{v:.5f}" for v in box)})
+                        headers={"Cache-Control": "private, max-age=600", "X-CalenDear-Box": ",".join(f"{v:.5f}" for v in box)})
 
     @app.get("/api/projects/{project_id}/assets/{asset_id}/original")
     def original(project_id: str, asset_id: str, fx: str = ""):

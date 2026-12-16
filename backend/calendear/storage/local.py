@@ -3,7 +3,7 @@
 Atomarität:
 * Exklusives Anlegen über ``O_CREAT | O_EXCL``.
 * Ersetzen über temporäre Datei + ``os.replace``; der ETag-Vergleich davor ist durch eine Dateisperre auf
-  ``.lichtjahr/.cas`` gegen andere Prozesse auf demselben Rechner geschützt (``flock``, unter Windows ``msvcrt.locking``).
+  ``.calendear/.cas`` gegen andere Prozesse auf demselben Rechner geschützt (``flock``, unter Windows ``msvcrt.locking``).
 * Verschieben ohne Überschreiben über ``os.link`` + ``os.unlink`` (schlägt fehl, wenn das Ziel existiert).
 """
 
@@ -71,7 +71,7 @@ class LocalStorage:
 
     @contextlib.contextmanager
     def _cas_lock(self):
-        lock_dir = os.path.join(self.root, ".lichtjahr")
+        lock_dir = os.path.join(self.root, ".calendear")
         os.makedirs(lock_dir, exist_ok=True)
         with open(os.path.join(lock_dir, ".cas"), "a+b") as fh:
             if fcntl is not None:

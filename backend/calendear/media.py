@@ -11,7 +11,7 @@ from datetime import date
 from PIL import Image, ImageCms, ImageOps
 
 PHOTO_EXT = {".jpg", ".jpeg", ".png", ".webp", ".tif", ".tiff", ".gif"}
-# HEIC/HEIF (iPhone) mit der optionalen Erweiterung pillow-heif: pip install "lichtjahr[heic]"
+# HEIC/HEIF (iPhone) mit der optionalen Erweiterung pillow-heif: pip install "calendear[heic]"
 try:
     from pillow_heif import register_heif_opener
     register_heif_opener()

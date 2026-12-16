@@ -1,6 +1,6 @@
 /* ---------- Lokaler Dienst: Projektordner statt Browser-Speicher ----------
-   Wird die Oberfläche vom lokalen Dienst ausgeliefert (lichtjahr serve), arbeitet sie in einem Projektordner:
-   Fotos kommen aus den Monatsordnern, der Gestaltungsstand landet in lichtjahr.json, das PDF in Export/.
+   Wird die Oberfläche vom lokalen Dienst ausgeliefert (calendear serve), arbeitet sie in einem Projektordner:
+   Fotos kommen aus den Monatsordnern, der Gestaltungsstand landet in calendear.json, das PDF in Export/.
    Ohne Dienst (Datei, GitHub Pages) bleibt alles wie bisher im Browser.
 
    Grundsätze:
@@ -14,7 +14,7 @@ const SVC = {
   assets: {}, queue: Promise.resolve(), timer: null, pending: false, beat: null, retry: null,
   lastScan: 0, offline: false, warnedRO: false,
   request: null, lastInput: Date.now(), asking: false,   // Übergabe: eigene oder fremde Anfrage, letzte Eingabe
-  stamp: null, watch: null, live: null,                  // Nur ansehen: Stand von lichtjahr.json, Taktgeber, letzte Änderung
+  stamp: null, watch: null, live: null,                  // Nur ansehen: Stand von calendear.json, Taktgeber, letzte Änderung
 };
 const SVC_BEAT = 15000, SVC_RETRY = 20000, SVC_ASK_IDLE = 60000;   // Lebenszeichen alle 15 s: Anfragen kommen zügig an
 const SVC_WATCH = 5000;                                              // wer nur ansieht, schaut alle 5 s nach Änderungen
@@ -22,7 +22,7 @@ const SVC_WATCH = 5000;                                              // wer nur 
 async function api(path, { method = 'GET', body, form, keepalive = false } = {}) {
   const headers = { 'Accept-Language': LANG };   // Fehlermeldungen und Prüfbericht des Dienstes in der Sprache der Oberfläche
   if (SVC.token) headers.Authorization = 'Bearer ' + SVC.token;
-  if (SVC.session) headers['X-Lichtjahr-Session'] = SVC.session;
+  if (SVC.session) headers['X-CalenDear-Session'] = SVC.session;
   let payload;
   if (form) payload = form;
   else if (body !== undefined) { headers['Content-Type'] = 'application/json'; payload = JSON.stringify(body); }
@@ -50,7 +50,7 @@ async function detectService() {
   } catch (e) { return false; }
 }
 // Name, der anderen zeigt, wer bearbeitet (einmal eingegeben, bleibt in diesem Browser); sonst Browser und Gerät
-const myName = () => { try { return localStorage.getItem('lj-name') || ''; } catch (e) { return ''; } };
+const myName = () => { try { return localStorage.getItem('cd-name') || ''; } catch (e) { return ''; } };
 const holderName = () => myName() || deviceName();
 function deviceName() {
   const ua = navigator.userAgent;
@@ -105,7 +105,7 @@ async function serviceStart() {
   let list = [];
   try { list = await api('projects'); } catch (e) { if (e.status === 401) { showServiceError(_t('Zugriffsschlüssel fehlt oder ist falsch. Bitte die vollständige Adresse aus dem Terminal öffnen, in der „?token=…“ steht.')); return 'stop'; } }
   let want = params.get('projekt');
-  if (!want) { try { want = localStorage.getItem('lj-project'); } catch (e) { /* egal */ } }
+  if (!want) { try { want = localStorage.getItem('cd-project'); } catch (e) { /* egal */ } }
   if (!want && list.length === 1) want = list[0].id;     // nur ein Projekt: gleich öffnen (z. B. neues Gerät)
   if (want && list.some(p => p.id === want)) {
     try { await openProject(want); return 'open'; } catch (e) { return projectPicker(list, e.message); }
@@ -115,7 +115,7 @@ async function serviceStart() {
 async function openProject(pid) {
   if (SVC.pid && SVC.pid !== pid) await leaveProject();
   SVC.pid = pid; SVC.readOnly = false; SVC.lock = null; SVC.assets = {}; SVC.warnedRO = false;
-  try { SVC.session = sessionStorage.getItem('lj-session-' + pid); } catch (e) { SVC.session = null; }
+  try { SVC.session = sessionStorage.getItem('cd-session-' + pid); } catch (e) { SVC.session = null; }
   let notes, man;
   try {
     SVC.info = await api(PP());
@@ -131,7 +131,7 @@ async function openProject(pid) {
   applyManifest(man); SVC.stamp = man.stamp || null;
   loadPrinters().then(() => { if (ui.view === 'design' && document.body.dataset.view) renderStage(); });   // erst nach dem ersten Zeichnen
   FACES.map = {}; FACES.on = null; prefetchFaces();
-  try { localStorage.setItem('lj-project', pid); } catch (e) { /* egal */ }
+  try { localStorage.setItem('cd-project', pid); } catch (e) { /* egal */ }
   const u = new URL(location.href); u.searchParams.set('projekt', pid);
   try { history.replaceState(history.state, '', u.pathname + u.search + u.hash); } catch (e) { /* egal */ }
   clearInterval(SVC.beat); SVC.beat = setInterval(heartbeat, SVC_BEAT);
@@ -145,7 +145,7 @@ async function acquireLock() {
   try {
     const r = await api(PP('/lock'), { method: 'POST', body: { holder: holderName() } });
     SVC.session = r.session; SVC.readOnly = false; SVC.lock = r.lock;
-    try { sessionStorage.setItem('lj-session-' + SVC.pid, r.session); } catch (e) { /* egal */ }
+    try { sessionStorage.setItem('cd-session-' + SVC.pid, r.session); } catch (e) { /* egal */ }
     stopViewing();
     return r.recovered || [];
   } catch (e) {
@@ -177,7 +177,7 @@ async function leaveProject() {
   await flushSave();
   clearInterval(SVC.beat); stopViewing();
   if (SVC.session && !SVC.readOnly) { try { await api(PP('/lock'), { method: 'DELETE' }); } catch (e) { /* läuft ab */ } }
-  try { sessionStorage.removeItem('lj-session-' + SVC.pid); } catch (e) { /* egal */ }
+  try { sessionStorage.removeItem('cd-session-' + SVC.pid); } catch (e) { /* egal */ }
   SVC.pid = null; SVC.session = null;
 }
 
@@ -206,7 +206,7 @@ async function retryLock() {
 // Sperre bekommen (frei geworden, übergeben oder übernommen): erst den Stand des anderen Fensters laden, dann bearbeiten
 async function becomeEditor(r, msg) {
   SVC.session = r.session; SVC.lock = r.lock; SVC.request = null;
-  try { sessionStorage.setItem('lj-session-' + SVC.pid, r.session); } catch (e) { /* egal */ }
+  try { sessionStorage.setItem('cd-session-' + SVC.pid, r.session); } catch (e) { /* egal */ }
   stopViewing();
   const man = await api(PP('/manifest'));
   applyManifest(man); SVC.stamp = man.stamp || null;
@@ -253,7 +253,7 @@ async function requestEditing() {
   try {
     const r = await api(PP('/lock/request'), { method: 'POST', body: { holder: holderName() } });
     SVC.session = r.session; SVC.request = r.request;
-    try { sessionStorage.setItem('lj-session-' + SVC.pid, r.session); } catch (e) { /* egal */ }
+    try { sessionStorage.setItem('cd-session-' + SVC.pid, r.session); } catch (e) { /* egal */ }
     renderServiceBanner();
   } catch (e) { toast(e.message, 6000); }
 }
@@ -288,7 +288,7 @@ function askName() {
     const key = (e) => { if (e.key === 'Escape') { e.stopPropagation(); done(null); } };
     const done = (v) => { document.removeEventListener('keydown', key, true); el.remove(); resolve(v); };
     document.addEventListener('keydown', key, true);
-    el.querySelector('form').addEventListener('submit', (e) => { e.preventDefault(); const v = el.querySelector('#myname').value.trim(); if (!v) return; try { localStorage.setItem('lj-name', v); } catch (err) { /* egal */ } done(v); });
+    el.querySelector('form').addEventListener('submit', (e) => { e.preventDefault(); const v = el.querySelector('#myname').value.trim(); if (!v) return; try { localStorage.setItem('cd-name', v); } catch (err) { /* egal */ } done(v); });
     el.querySelector('[data-cancel]').addEventListener('click', () => done(null));
     document.body.appendChild(el); el.querySelector('#myname').focus();
   });
@@ -556,7 +556,7 @@ async function configureImmich() {
   dialog.setAttribute('aria-labelledby', 'immich-config-title');
   dialog.innerHTML = `<form class="picker-form" autocomplete="off">
     <h2 id="immich-config-title">${_t('Immich-Verbindung')}</h2>
-    <p class="hint">${_t('Gilt für alle Kalender dieser Lichtjahr-Installation.')}</p>
+    <p class="hint">${_t('Gilt für alle Kalender dieser CalenDear-Installation.')}</p>
     <div class="field"><label for="immich-origin">${_t('Immich-Adresse')}</label><input id="immich-origin" name="origin" type="url" placeholder="https://immich.example.org" required value="${esc(config.origin || '')}"></div>
     <div class="field"><label for="immich-key">${_t('Immich-API-Schlüssel')}</label><input id="immich-key" name="key" type="password" autocomplete="new-password" ${config.origin ? '' : 'required'}><span class="hint">${_t('Bei unveränderter Adresse leer lassen, um den bisherigen Schlüssel zu behalten.')}</span></div>
     <p class="hint" role="alert"></p>
@@ -686,7 +686,7 @@ function serviceCard() {
   return `<section class="card svc-card"><header><h2>${_t('Projektordner')}</h2><p>${esc(i.title || _t('Kalender'))} ${esc(String(S.doc.year))}</p></header>
     <div class="svc-path" title="${esc(loc)}">${i.storage && i.storage.kind === 'webdav' ? ICON_CLOUD : ICON_FOLDER}<code>${esc(shown)}</code></div>
     <p class="hint">${_t('Fotos liegen in {first} bis {last}. Neue Dateien in diesen Ordnern übernimmt der Abgleich; die Gestaltung steht in {json}, PDFs landen in {export}.',
-      { first: code(`${fo.photos}/${fo.months[0]}`), last: code(`${fo.photos}/${fo.months[11]}`), json: code('lichtjahr.json'), export: code(fo.export + '/') })}</p>
+      { first: code(`${fo.photos}/${fo.months[0]}`), last: code(`${fo.photos}/${fo.months[11]}`), json: code('calendear.json'), export: code(fo.export + '/') })}</p>
     <p class="hint">${state}${missing}</p>
     <div class="row"><button class="btn" data-act="immichconfig">${_t('Immich-Verbindung')}</button></div>
     <div class="field"><label for="svc-name">${_t('Dein Name')}</label><input id="svc-name" value="${esc(myName())}" maxlength="40" placeholder="${esc(deviceName())}" data-act-change="myname" autocomplete="given-name">
@@ -700,7 +700,7 @@ const ICON_CLOUD = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" 
 const ICON_FOLDER = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5H9l2 2.5h8.5A1.5 1.5 0 0 1 21 9v9.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z"/></svg>';
 function showServiceError(msg) {
   const el = document.createElement('div'); el.className = 'picker';
-  el.innerHTML = `<div class="picker-box"><div class="picker-brand"><span class="cmyk" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Lichtjahr</div><h1>${_t('Kein Zugriff')}</h1><p class="hint">${esc(msg)}</p></div>`;
+  el.innerHTML = `<div class="picker-box"><div class="picker-brand"><span class="cmyk" aria-hidden="true"><i></i><i></i><i></i><i></i></span>CalenDear</div><h1>${_t('Kein Zugriff')}</h1><p class="hint">${esc(msg)}</p></div>`;
   document.body.appendChild(el);
 }
 
@@ -715,7 +715,7 @@ function projectPicker(list, error = '') {
     const draw = () => {
       el.setAttribute('aria-label', _t('Projekt wählen'));
       el.innerHTML = `<div class="picker-box">
-        <div class="picker-brand"><span class="cmyk" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Lichtjahr</div>
+        <div class="picker-brand"><span class="cmyk" aria-hidden="true"><i></i><i></i><i></i><i></i></span>CalenDear</div>
         <h1>${list.length ? _t('Welcher Kalender?') : _t('Dein erster Kalender')}</h1>
         <p class="hint">${_t('Ein Projekt ist ein Ordner auf diesem Rechner oder in deiner Nextcloud, mit einem Unterordner je Monat. Fotos kannst du dort hineinlegen, wann immer du willst.')}</p>
         <div class="seg picker-tabs">${[...(list.length ? [['list', _t('Zuletzt')]] : []), ['new', _t('Neu anlegen')], ['open', _t('Vorhandenes öffnen')]].map(([v, l]) => `<button aria-pressed="${tab === v}" data-tab="${v}">${l}</button>`).join('')}</div>
@@ -728,7 +728,7 @@ function projectPicker(list, error = '') {
           <div class="field" style="width:110px"><label for="pk-year">${_t('Kalenderjahr')}</label><input id="pk-year" name="year" type="number" min="2000" max="2100" value="${val('new:year', year)}"></div></div>
           <button class="btn primary" type="submit">${_t('Projekt anlegen')}</button></form>` : ''}
         ${tab === 'open' ? `<form class="picker-form" data-form="open">
-          ${where === 'local' ? `<div class="field"><label for="pk-open">${_t('Ordner mit {file}', { file: '<code>lichtjahr.json</code>' })}</label><input type="text" id="pk-open" name="path" required value="${val('open:path', '')}" placeholder="${esc(_t('~/Bilder/Kalender-{year}', { year }))}" spellcheck="false" autocomplete="off"><span class="hint">${_t('Auch ein Ordner, den ihr über Syncthing oder ein Netzlaufwerk teilt.')}</span></div>` : davFields('open', val, year)}
+          ${where === 'local' ? `<div class="field"><label for="pk-open">${_t('Ordner mit {file}', { file: '<code>calendear.json</code>' })}</label><input type="text" id="pk-open" name="path" required value="${val('open:path', '')}" placeholder="${esc(_t('~/Bilder/Kalender-{year}', { year }))}" spellcheck="false" autocomplete="off"><span class="hint">${_t('Auch ein Ordner, den ihr über Syncthing oder ein Netzlaufwerk teilt.')}</span></div>` : davFields('open', val, year)}
           <button class="btn primary" type="submit">${_t('Öffnen')}</button></form>` : ''}
         <div class="picker-foot">${SVC.pid ? `<button class="btn" data-cancel>${_t('Abbrechen')}</button>` : ''}<button class="linkish" data-browser>${_t('Ohne Projektordner im Browser ausprobieren')}</button>${langButton('linkish')}</div>
       </div>`;
@@ -820,7 +820,7 @@ function serviceEvents() {
 }
 Object.assign(CHANGE_ACTIONS, {
   myname: (el) => {
-    try { if (el.value.trim()) localStorage.setItem('lj-name', el.value.trim()); else localStorage.removeItem('lj-name'); } catch (e) { /* egal */ }
+    try { if (el.value.trim()) localStorage.setItem('cd-name', el.value.trim()); else localStorage.removeItem('cd-name'); } catch (e) { /* egal */ }
     heartbeat();                                     // der neue Name steht gleich in der Sperre
   },
 });
@@ -845,7 +845,7 @@ Object.assign(ACTIONS, {
     try { list = await api('projects'); } catch (e) { /* leer */ }
     const r = await projectPicker(list);
     if (r === 'cancel') return;
-    if (r === 'browser') { await leaveProject(); try { localStorage.removeItem('lj-project'); } catch (e) { /* egal */ } location.href = location.pathname + (SVC.token ? '?token=' + encodeURIComponent(SVC.token) + '&browser=1' : '?browser=1'); return; }
+    if (r === 'browser') { await leaveProject(); try { localStorage.removeItem('cd-project'); } catch (e) { /* egal */ } location.href = location.pathname + (SVC.token ? '?token=' + encodeURIComponent(SVC.token) + '&browser=1' : '?browser=1'); return; }
     renderServiceBanner(); setView('design');
   },
 });

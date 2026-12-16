@@ -4,9 +4,9 @@ import os
 import pytest
 from PIL import Image
 
-from lichtjahr.project import Project
-from lichtjahr.storage import LocalStorage
-from lichtjahr.storage.webdav import WebDavStorage
+from calendear.project import Project
+from calendear.storage import LocalStorage
+from calendear.storage.webdav import WebDavStorage
 
 
 def photo_bytes(w=600, h=400, color=(80, 140, 200), date=None, orientation=None) -> bytes:

@@ -33,7 +33,7 @@ function setView(v, fromHistory = false) {
 /* Kompakte Ansicht (nur am Bildschirm ab 981 px wirksam, auf dem Handy ist alles schon knapp): kleinere Kopfleiste,
    Schrift, Abstände und Seitenleisten, damit die Seite mehr Platz bekommt. Gilt für diesen Browser, nicht fürs Projekt. */
 let COMPACT = false;
-try { COMPACT = localStorage.getItem('lj-compact') === '1'; } catch (e) { /* egal */ }
+try { COMPACT = localStorage.getItem('cd-compact') === '1'; } catch (e) { /* egal */ }
 function applyCompact() {
   document.documentElement.classList.toggle('compact', COMPACT);
   const b = $('#compactBtn'); if (!b) return;
@@ -65,7 +65,7 @@ const cmykText = (v) => ['C', 'M', 'Y', 'K'].map((n, i) => n + Math.round(v[i] *
 function richBlackHint() {
   const pr = typeof PRN !== 'undefined' && PRN.loaded ? printerOf() : null, rb = pr && pr.richBlack;
   return rb ? _t('Tiefschwarz für „{profile}“: {cmyk} ({total} % Farbauftrag), das dunkelste neutrale Schwarz, das das Druckprofil erlaubt. Schrift bleibt reines Schwarz.', { profile: pr.name, cmyk: cmykText(rb.cmyk), total: rb.total })
-    : _t('Tiefschwarz {cmyk}. Mit dem lokalen Dienst und einem Druckprofil nimmt Lichtjahr das dunkelste neutrale Schwarz, das das Profil der Druckerei erlaubt.', { cmyk: cmykText(COLORS.rich.cmyk) });
+    : _t('Tiefschwarz {cmyk}. Mit dem lokalen Dienst und einem Druckprofil nimmt CalenDear das dunkelste neutrale Schwarz, das das Profil der Druckerei erlaubt.', { cmyk: cmykText(COLORS.rich.cmyk) });
 }
 const swatches = (ids, cur, act) => `<div class="swatches">${ids.map(c => `<button class="swatch" style="background:${COLORS[c].rgb}" title="${COLORS[c].name}" aria-label="${COLORS[c].name}" aria-pressed="${c === cur}" data-act="${act}" data-v="${c}"></button>`).join('')}</div>`;
 const seg = (opts, cur, act) => `<div class="seg">${opts.map(([v, l]) => `<button aria-pressed="${v === cur}" data-act="${act}" data-v="${v}">${l}</button>`).join('')}</div>`;
@@ -189,7 +189,7 @@ function renderPhotos() {
     </div>
     ${(ui.importErrors || []).length ? `<section class="card notice"><header><h2>${_t('{files} nicht geöffnet', { files: _t(ui.importErrors.length === 1 ? '{n} Datei' : '{n} Dateien', { n: ui.importErrors.length }) })}</h2>
       <p>${ui.importErrors.slice(0, 6).map(esc).join(', ')}${ui.importErrors.length > 6 ? ' …' : ''}</p></header>
-      <p class="hint">${ui.importErrors.some(n => /\.hei[cf]$/i.test(n)) ? (SVC.pid ? _t('Für HEIC-Fotos braucht der lokale Dienst seine Erweiterung: pip install "lichtjahr[heic]".') : _t('HEIC-Fotos vom iPhone kann dieser Browser nicht lesen. Mit dem lokalen Dienst gehen sie direkt, in Safari meist auch; sonst am iPhone unter Einstellungen → Kamera → Formate „Maximale Kompatibilität“ wählen oder die Fotos als JPEG teilen.')) + ' ' : ''}${_t('Andere Dateien sind vermutlich beschädigt oder keine Fotos.')}</p>
+      <p class="hint">${ui.importErrors.some(n => /\.hei[cf]$/i.test(n)) ? (SVC.pid ? _t('Für HEIC-Fotos braucht der lokale Dienst seine Erweiterung: pip install "calendear[heic]".') : _t('HEIC-Fotos vom iPhone kann dieser Browser nicht lesen. Mit dem lokalen Dienst gehen sie direkt, in Safari meist auch; sonst am iPhone unter Einstellungen → Kamera → Formate „Maximale Kompatibilität“ wählen oder die Fotos als JPEG teilen.')) + ' ' : ''}${_t('Andere Dateien sind vermutlich beschädigt oder keine Fotos.')}</p>
       <div class="row"><button class="btn small" data-act="clearerr">${_t('Verstanden')}</button></div></section>` : ''}
     ${all.length && pageKeys().some(k => pageMonth(k) != null && visibleSlots(S.pages[k]).some(s => !s.photo || !S.photos[s.photo])) ? `<section class="card cta"><div><h2>${_t('Fotos auf die Seiten bringen')}</h2><p class="hint">${_t('Die App wählt für leere Seiten ein Layout, setzt Fotos ihres Monats ein und platziert die Kalendarien an ruhigen Stellen. Alles bleibt danach frei änderbar.')}</p></div><button class="btn primary" data-act="autodesign">${_t('Kalender automatisch gestalten')}</button></section>` : ''}
     ${pf ? `<div class="person-filter">${_t('Nur Fotos mit {name}', { name: esc(ui.personName || '') })} <button class="btn small" data-act="personclear">${_t('Alle Fotos zeigen')}</button></div>` : seriesCard() + peopleCard()}
@@ -331,7 +331,7 @@ function seriesCard() {
   if (!seriesReady() || !SERIES.groups.length) return '';
   const g = SERIES.groups, extra = g.reduce((n, x) => n + x.ids.length - 1, 0);
   return `<section class="card cta"><div><h2>${g.length === 1 ? _t('1 Serie fast gleicher Fotos') : _t('{n} Serien fast gleicher Fotos', { n: g.length })}</h2>
-    <p class="hint">${_t('Lichtjahr schlägt je Serie das beste Foto vor; die übrigen {n} lassen sich mit einem Klick aussortieren.', { n: extra })}</p></div>
+    <p class="hint">${_t('CalenDear schlägt je Serie das beste Foto vor; die übrigen {n} lassen sich mit einem Klick aussortieren.', { n: extra })}</p></div>
     <button class="btn primary" data-act="series">${_t('Vergleichen')}</button></section>`;
 }
 // Lage und Größe eines Rahmens als Zahlen, bezogen aufs Endformat (der Teil im Beschnitt zählt nicht mit)
@@ -455,7 +455,7 @@ function panelLayout(p) {
     <div class="row"><button class="btn" data-act="addframe">${_t('Rahmen hinzufügen')}</button>${changed || (p.extra || []).length ? `<button class="btn" data-act="resetframes">${_t('Rahmen wie Vorlage')}</button>` : ''}</div>
     <div class="field"><div class="row"><button class="btn" data-act="savelayout">${_t('Als eigenes Layout speichern')}</button></div>
       <p class="hint">${_t('Eigenes Layout: Rahmen hier auf der Seite anordnen – teilen, verschieben, Größe ändern, löschen – und speichern. Es steht dann auf allen Seiten zur Auswahl.')}</p></div>
-    ${changed ? `<p class="hint">${_t(changed > 1 ? '{n} Rahmen sind von Hand verändert. Ändert ihr den Abstand, fragt Lichtjahr, ob sie mitgehen sollen; den Außenrand übernehmen sie nicht.' : '{n} Rahmen ist von Hand verändert. Ändert ihr den Abstand, fragt Lichtjahr, ob er mitgehen soll; den Außenrand übernimmt er nicht.', { n: changed })}</p>` : ''}
+    ${changed ? `<p class="hint">${_t(changed > 1 ? '{n} Rahmen sind von Hand verändert. Ändert ihr den Abstand, fragt CalenDear, ob sie mitgehen sollen; den Außenrand übernehmen sie nicht.' : '{n} Rahmen ist von Hand verändert. Ändert ihr den Abstand, fragt CalenDear, ob er mitgehen soll; den Außenrand übernimmt er nicht.', { n: changed })}</p>` : ''}
     ${range('gp2', 'doc.gap', S.doc.gap, 0, 10, .1, ' mm', _t('Abstand zwischen Bildern (alle Seiten)'))}
     <label class="check"><input type="checkbox" id="pgo" data-act="pagegapon" ${p.gap != null ? 'checked' : ''}><span>${_t('Eigener Abstand nur für diese Seite')}</span></label>
     ${p.gap != null ? `<div class="field"><label for="pg">${_t('Abstand auf dieser Seite')}</label><div class="range"><input type="range" id="pg" min="0" max="10" step="0.1" value="${p.gap}" data-act-input="pagegap">${numIn(p.gap, 'mm', _t('Abstand auf dieser Seite'))}</div></div>` : ''}
@@ -604,7 +604,7 @@ function panelIndex() {
       <p class="hint">${_t('Der Text verteilt sich auf Spalten und, wenn nötig, auf weitere Registerseiten.')}</p>${margin}`;
   const o = indexOpts(), L = entryLayout(), g = L.geom, n = L.length;
   const check = (id, bind, on, label) => `<label class="check"><input type="checkbox" id="${id}" data-bind="${bind}" ${on ? 'checked' : ''}><span>${label}</span></label>`;
-  const fitInfo = !o.fit ? _t(n === 1 ? 'Das Register hat jetzt 1 Seite. Mit einer festen Seitenzahl passt Lichtjahr Miniaturen, Schrift und Abstände so an, dass das Register sie genau füllt.' : 'Das Register hat jetzt {n} Seiten. Mit einer festen Seitenzahl passt Lichtjahr Miniaturen, Schrift und Abstände so an, dass das Register sie genau füllt.', { n })
+  const fitInfo = !o.fit ? _t(n === 1 ? 'Das Register hat jetzt 1 Seite. Mit einer festen Seitenzahl passt CalenDear Miniaturen, Schrift und Abstände so an, dass das Register sie genau füllt.' : 'Das Register hat jetzt {n} Seiten. Mit einer festen Seitenzahl passt CalenDear Miniaturen, Schrift und Abstände so an, dass das Register sie genau füllt.', { n })
     : g.fitted ? _t('Eingepasst: Darstellung {pct} % der Grundgröße, Schrift {pt} pt.', { pct: Math.round(g.scale * 100), pt: fmt1(g.ls * 72 / 25.4) })
     : _t('Passt nicht auf {fit} Seiten, auch mit 6 pt Schrift nicht. Nötig sind mindestens {n}; weniger Text, mehr Spalten oder Miniaturen oben helfen.', { fit: o.fit, n });
   // Zwei Motive je Monat: was im Register hinter dem Monat steht
@@ -733,7 +733,7 @@ function renderPrint() {
         </details>
         <button class="btn ${SVC.pid ? '' : 'primary'}" data-act="export">${_t('PDF-Entwurf erstellen')}</button>
         <div id="exportOut"></div>
-        <p class="hint">${_t('Die Farben werden ohne ICC-Profil nach CMYK umgerechnet, Schwarz wird reines K.')} ${SVC.pid ? _t('Farbverbindlich ist das Druck-PDF.') : _t('Farbverbindlich wird es erst mit dem Profil der Druckerei: Dafür Lichtjahr mit dem lokalen Dienst starten (siehe README), dann gibt es hier das Druck-PDF als PDF/X-1a.')}</p>
+        <p class="hint">${_t('Die Farben werden ohne ICC-Profil nach CMYK umgerechnet, Schwarz wird reines K.')} ${SVC.pid ? _t('Farbverbindlich ist das Druck-PDF.') : _t('Farbverbindlich wird es erst mit dem Profil der Druckerei: Dafür CalenDear mit dem lokalen Dienst starten (siehe README), dann gibt es hier das Druck-PDF als PDF/X-1a.')}</p>
       </section>
     </div>
     <section class="card"><header class="lt-head"><div><h2>${_t('Leuchttisch')}</h2><p>${ui.ltMode === 'sheets' ? _t('Die Druckbogen in Druckreihenfolge, Vorder- und Rückseite nebeneinander.') : _t('So sieht der Kalender aufgehängt aus, mit Lochung und Aufhänger.')}</p></div><button class="btn small" data-act="wall">${_t('An der Wand ansehen')}</button></header>

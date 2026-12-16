@@ -12,7 +12,7 @@ import pytest
 from PIL import Image, ImageChops, ImageStat
 
 from iccgen import rgb_profile
-from lichtjahr.printing import PrinterRegistry, apply_adjust, compose_lut, make_print_pdf, print_tune
+from calendear.printing import PrinterRegistry, apply_adjust, compose_lut, make_print_pdf, print_tune
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 RECIPES = [{"exposure": .4, "contrast": .3, "warmth": .5, "saturation": .4},
@@ -120,12 +120,12 @@ def test_wide_photo_gets_recipe_and_tune_in_service(printers):
 def test_proof_applies_recipe_and_tune(tmp_path):
     from fastapi.testclient import TestClient
     from conftest import photo_bytes, put
-    from lichtjahr.api import create_app
-    from lichtjahr.config import Settings
+    from calendear.api import create_app
+    from calendear.config import Settings
     c = TestClient(create_app(Settings(data_dir=str(tmp_path / "d"), cache_dir=str(tmp_path / "c"))), base_url="http://localhost")
     root = tmp_path / "K"
     pid = c.post("/api/projects", json={"path": str(root), "calendarYear": 2027}).json()["id"]
-    H = {"X-Lichtjahr-Session": c.post(f"/api/projects/{pid}/lock", json={}).json()["session"]}
+    H = {"X-CalenDear-Session": c.post(f"/api/projects/{pid}/lock", json={}).json()["session"]}
     put(str(root), "Photos/01 January/a.jpg", photo_bytes(color=(100, 110, 120)))
     c.post(f"/api/projects/{pid}/scan", headers=H)
     aid = c.get(f"/api/projects/{pid}/manifest").json()["assets"][0]["id"]

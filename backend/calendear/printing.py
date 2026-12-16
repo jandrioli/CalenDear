@@ -11,7 +11,7 @@ direkt aus dessen Farbraum nach CMYK um. Zum Schluss prüft der Preflight die fe
 Datei selbst – nicht die Annahmen, mit denen sie gebaut wurde.
 
 Druckprofile beschreiben die Vorgaben einer Druckerei: ICC-Profil, Druckbedingung, Rendering Intent,
-maximaler Gesamtfarbauftrag, Beschnitt, Mindestauflösung. Mitgelieferte Profile liegen in ``lichtjahr/icc``,
+maximaler Gesamtfarbauftrag, Beschnitt, Mindestauflösung. Mitgelieferte Profile liegen in ``calendear/icc``,
 eigene im Datenordner unter ``printers/`` (ICC-Datei plus JSON mit den Vorgaben).
 """
 
@@ -39,7 +39,7 @@ PT_PER_MM = 72 / 25.4
 PDFX_VERSION = "PDF/X-1:2001"
 PDFX_CONFORMANCE = "PDF/X-1a:2001"
 # Zwei Standards: PDF/X-1a (am weitesten verbreitet, nur CMYK, keine Transparenz, ICC v2) und PDF/X-4
-# (neuer: PDF 1.6, XMP-Metadaten, Transparenz und ICC v4 erlaubt). Die Fotos rechnet Lichtjahr in beiden Fällen
+# (neuer: PDF 1.6, XMP-Metadaten, Transparenz und ICC v4 erlaubt). Die Fotos rechnet CalenDear in beiden Fällen
 # selbst nach CMYK um, damit das Ergebnis vorhersehbar bleibt.
 STANDARDS = {
     "x1a": {"label": "PDF/X-1a:2001", "version": "1.3", "info": {"/GTS_PDFXVersion": PDFX_VERSION, "/GTS_PDFXConformance": PDFX_CONFORMANCE},
@@ -81,7 +81,7 @@ class PrinterProfile:
         return d
 
 
-# Mitgelieferte Druckprofile (ICC-Dateien von basICColor unter zlib-Lizenz, siehe lichtjahr/icc/README.md)
+# Mitgelieferte Druckprofile (ICC-Dateien von basICColor unter zlib-Lizenz, siehe calendear/icc/README.md)
 BUILTIN = [
     dict(id="fogra39", name="Gestrichenes Papier · FOGRA39", icc="ISOcoated_v2_300_bas.icc", condition="FOGRA39",
          info="ISO Coated v2 300% (basICColor)",
@@ -511,8 +511,8 @@ def make_print_pdf(data: bytes, profile: PrinterProfile, title: str = "Kalender"
     pdf_date = stamp.strftime("D:%Y%m%d%H%M%SZ")
     info = pdf.docinfo
     info.Title = title
-    info.Creator = "Lichtjahr"
-    info.Producer = "Lichtjahr (LittleCMS, qpdf)"
+    info.Creator = "CalenDear"
+    info.Producer = "CalenDear (LittleCMS, qpdf)"
     info.CreationDate = pdf_date
     info.ModDate = pdf_date
     info.Trapped = pikepdf.Name("/False")
@@ -529,7 +529,7 @@ def make_print_pdf(data: bytes, profile: PrinterProfile, title: str = "Kalender"
             meta["xmp:CreateDate"] = iso
             meta["xmp:ModifyDate"] = iso
             meta["xmp:MetadataDate"] = iso
-            meta["xmp:CreatorTool"] = "Lichtjahr"
+            meta["xmp:CreatorTool"] = "CalenDear"
             meta["pdf:Producer"] = str(info.Producer)
             meta["pdf:Trapped"] = "False"
             meta[XMP_PDFX] = "PDF/X-4"

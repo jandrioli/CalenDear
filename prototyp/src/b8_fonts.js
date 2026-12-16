@@ -80,7 +80,7 @@ function parseTTF(bytes) {
     fsType = u16(o + 8);
     if (v >= 2) cap = s16(o + 88);
   }
-  const ps = (names[6] || names[4] || names[1] || 'Schrift').replace(/[^A-Za-z0-9-]/g, '') || 'Schrift';
+  const ps = (names[6] || names[4] || names[1] || 'Font').replace(/[^A-Za-z0-9-]/g, '') || 'Font';
   return { ps, family: (names[16] || names[1] || '').trim(), widths, fsType,
     bbox: [s16(T.head + 36), s16(T.head + 38), s16(T.head + 40), s16(T.head + 42)].map(sc),
     ascent: sc(ascent), descent: sc(descent), cap: sc(cap ?? ascent * .7),
@@ -97,10 +97,10 @@ function fontMetrics(bytes) {
   return { ...m, b64: b64of(m.bytes) };
 }
 function fontErrorText(e) {
-  return e.message === 'cff' ? _t('Diese Datei hat PostScript-Umrisse (OpenType/CFF). Ohne den lokalen Dienst gehen nur TrueType-Dateien (.ttf); mit dem Dienst wird sie umgewandelt.')
-    : e.message === 'woff' ? _t('Webschriften (WOFF) gehen ohne den lokalen Dienst nicht. Bitte die TTF-Datei nehmen.')
-    : e.message === 'license' ? _t('Die Lizenz dieser Schrift erlaubt nicht, sie in ein PDF einzubetten.')
-    : e.message && !/^(format)$/.test(e.message) ? e.message : _t('Keine lesbare Schriftdatei (TrueType, OpenType oder WOFF erwartet).');
+  return e.message === 'cff' ? _t('This file has PostScript outlines (OpenType/CFF). Without the local service only TrueType files (.ttf) work; with the service it is converted.')
+    : e.message === 'woff' ? _t('Web fonts (WOFF) don’t work without the local service. Please use the TTF file.')
+    : e.message === 'license' ? _t('The license of this font does not allow embedding it in a PDF.')
+    : e.message && !/^(format)$/.test(e.message) ? e.message : _t('Not a readable font file (TrueType, OpenType or WOFF expected).');
 }
 
 /* ----- Laden und anwenden ----- */
@@ -109,11 +109,11 @@ async function fontBytes(name) {
   let buf;
   if (SVC.pid) {
     const r = await fetch(`api/${PP(`/fonts/${encodeURIComponent(name)}`)}`, { headers: SVC.token ? { Authorization: 'Bearer ' + SVC.token } : {} });
-    if (!r.ok) throw new Error(_t('Die Schriftdatei fehlt im Projektordner.'));
+    if (!r.ok) throw new Error(_t('The font file is missing from the project folder.'));
     buf = await r.arrayBuffer();
   } else {
     const blob = await DB.get('blobs', 'font:' + name);
-    if (!blob) throw new Error(_t('Die Schriftdatei fehlt in diesem Browser.'));
+    if (!blob) throw new Error(_t('The font file is missing in this browser.'));
     buf = await blob.arrayBuffer();
   }
   return (FONTSTATE.bytes[name] = new Uint8Array(buf));
@@ -135,7 +135,7 @@ function ensureFonts() {
       catch (e) {
         got[slot] = null;
         const key = slot + ':' + (fonts[slot] && fonts[slot].family);
-        if (!FONTSTATE.warned[key]) { FONTSTATE.warned[key] = true; toast(_t('Schrift „{family}“ konnte nicht geladen werden, ersatzweise Jost: {error}', { family: fonts[slot].family, error: fontErrorText(e) }), 8000); }
+        if (!FONTSTATE.warned[key]) { FONTSTATE.warned[key] = true; toast(_t('Font “{family}” could not be loaded, using Jost instead: {error}', { family: fonts[slot].family, error: fontErrorText(e) }), 8000); }
       }
     }
     FONTSTATE.loaded = got; FONTSTATE.sig = sig;
@@ -188,7 +188,7 @@ function googleCatalog() {
     if (SVC.pid) return (await api('fonts/google')).families;
     let list;
     try { const r = await fetch(FONTSOURCE.list); if (!r.ok) throw new Error(r.status); list = await r.json(); }
-    catch (e) { throw new Error(_t('Das Verzeichnis der Google Fonts ist gerade nicht erreichbar. Bitte die Internetverbindung prüfen.')); }
+    catch (e) { throw new Error(_t('The Google Fonts directory cannot be reached right now. Please check your internet connection.')); }
     const rank = (f) => { const i = FONT_POPULAR.indexOf(f.family); return i < 0 ? 1e4 : i; };
     return list.filter(f => f.type === 'google' && FONTSOURCE_CAT[f.category] && (f.weights || []).includes(400) && (f.styles || []).includes('normal'))
       .map(f => ({ family: f.family, category: FONTSOURCE_CAT[f.category], id: f.id, weights: f.weights }))
@@ -199,7 +199,7 @@ function googleCatalog() {
 async function googleFontBytes(family) {
   const get = async (u) => {
     let r; try { r = await fetch(u); } catch (e) { r = null; }
-    if (!r || !r.ok) throw new Error(_t('Die Schrift „{family}“ konnte nicht geladen werden. Bitte die Internetverbindung prüfen.', { family }));
+    if (!r || !r.ok) throw new Error(_t('The font “{family}” could not be loaded. Please check your internet connection.', { family }));
     return new Uint8Array(await r.arrayBuffer());
   };
   if (SVC.pid) {
@@ -207,7 +207,7 @@ async function googleFontBytes(family) {
     return { family: info.family, regular: await get(info.urls.regular + q), bold: info.urls.bold ? await get(info.urls.bold + q) : null };
   }
   const f = (await googleCatalog()).find(x => x.family === family);
-  if (!f) throw new Error(_t('„{family}“ gibt es bei Google Fonts nicht (mehr).', { family }));
+  if (!f) throw new Error(_t('“{family}” is not (or no longer) available on Google Fonts.', { family }));
   const url = (w) => `${FONTSOURCE.files}${f.id}@latest/latin-${w}-normal.ttf`, bw = boldWeight(f.weights);
   return { family: f.family, regular: await get(url(400)), bold: bw ? await get(url(bw)) : null };
 }
@@ -261,45 +261,45 @@ function closeFontPicker(apply) {
   FONTPICK.el.remove(); FONTPICK.el = null;
   if (!apply) { applyFonts(); renderAll(); }
 }
-const FONT_CATS = () => [['', _t('Alle')], ['Serif', _t('Serifen')], ['Sans Serif', _t('Serifenlos')], ['Display', _t('Auffällig')], ['Handwriting', _t('Handschrift')], ['Monospace', _t('Schreibmaschine')]];
+const FONT_CATS = () => [['', _t('All')], ['Serif', _t('Serif')], ['Sans Serif', _t('Sans serif')], ['Display', _t('Display')], ['Handwriting', _t('Handwriting')], ['Monospace', _t('Monospace')]];
 function drawFontPicker() {
   const P = FONTPICK, card = P.el.querySelector('.font-card');
-  const tabs = [['project', _t('Im Projekt')], ['google', 'Google Fonts'], ['upload', _t('Eigene Datei')]];
-  card.innerHTML = `<header><h2>${P.slot === 'head' ? _t('Schrift für Überschriften') : _t('Schrift für Kalendarium und Texte')}</h2>
-      <p>${P.slot === 'head' ? _t('Titel, Monatsnamen und Überschriften im Register.') : _t('Tageszahlen, Wochentage, Feiertage, Bildtexte.')}</p></header>
+  const tabs = [['project', _t('In the project')], ['google', 'Google Fonts'], ['upload', _t('Own file')]];
+  card.innerHTML = `<header><h2>${P.slot === 'head' ? _t('Font for headings') : _t('Font for calendar grid and texts')}</h2>
+      <p>${P.slot === 'head' ? _t('Titles, month names and headings in the index.') : _t('Day numbers, weekdays, holidays, captions.')}</p></header>
     <div class="seg font-tabs" role="tablist">${tabs.map(([v, l]) => `<button role="tab" aria-pressed="${P.tab === v}" data-fp="tab" data-v="${v}">${l}</button>`).join('')}</div>
     <div class="font-body"><div class="font-left">${fontTab()}</div>
       <div class="font-right"><div class="font-prev" aria-hidden="true">${svgPage(curPage(), { mode: 'thumb' })}</div>
-        <p class="font-sample" style="font-family:${P.slot === 'head' ? 'CalHead' : 'CalText'},sans-serif"><b>${esc(MONTH_NAMES[calLang()][pageMonth(ui.page) ?? 0])} ${S.doc.year}</b><br>1 2 3 4 5 6 7 · ÄÖÜ äöü ß</p>
+        <p class="font-sample" style="font-family:${P.slot === 'head' ? 'CalHead' : 'CalText'},sans-serif"><b>${esc(monthNames(calLang())[pageMonth(ui.page) ?? 0])} ${S.doc.year}</b><br>1 2 3 4 5 6 7 · ÄÖÜ äöü ß</p>
         <p class="hint" id="fontinfo">${fontPickInfo()}</p></div></div>
-    <div class="row"><button class="btn primary" data-fp="apply" ${P.pick && !P.busy ? '' : 'disabled'}>${_t('Übernehmen')}</button><button class="btn" data-fp="cancel">${_t('Abbrechen')}</button></div>`;
+    <div class="row"><button class="btn primary" data-fp="apply" ${P.pick && !P.busy ? '' : 'disabled'}>${_t('Apply')}</button><button class="btn" data-fp="cancel">${_t('Cancel')}</button></div>`;
   if (P.tab === 'google') drawFontList();
 }
 function fontPickInfo() {
   const P = FONTPICK, p = P.pick;
-  if (P.busy) return _t('Schrift wird geladen …');
+  if (P.busy) return _t('Loading font …');
   if (P.error) return `<span class="bad-text">${esc(P.error)}</span>`;
-  if (!p) return _t('Eine Schrift wählen: Die Vorschau zeigt sie gleich auf dieser Seite.');
+  if (!p) return _t('Choose a font: the preview shows it on this page right away.');
   const miss = p.font && [...new Set([...(p.font.regular.missing || []), ...(p.font.bold.missing || [])])];
-  return esc(p.family) + (p.font && p.font.bold === p.font.regular ? ' · ' + _t('ohne fetten Schnitt') : '')
-    + (miss && miss.length ? ` · <span class="bad-text">${esc(_t('Es fehlen Zeichen: {chars}', { chars: miss.join(' ') }))}</span>` : '');
+  return esc(p.family) + (p.font && p.font.bold === p.font.regular ? ' · ' + _t('no bold weight') : '')
+    + (miss && miss.length ? ` · <span class="bad-text">${esc(_t('Missing characters: {chars}', { chars: miss.join(' ') }))}</span>` : '');
 }
 function fontTab() {
   const P = FONTPICK, cur = (S.doc.fonts || {})[P.slot];
   if (P.tab === 'project') {
-    const items = [{ id: '', family: 'Jost', note: _t('mitgeliefert') }, ...(P.project || []).map(f => ({ ...f, note: f.source === 'google' ? 'Google Fonts' : _t('eigene Datei') }))];
+    const items = [{ id: '', family: 'Jost', note: _t('included') }, ...(P.project || []).map(f => ({ ...f, note: f.source === 'google' ? 'Google Fonts' : _t('own file') }))];
     return `<div class="font-list">${items.map(f => `<button class="font-item" data-fp="proj" data-v="${esc(f.id)}" aria-pressed="${P.pick ? P.pick.id === f.id : (cur ? cur.id : '') === f.id}"><b>${esc(f.family)}</b><span class="muted">${esc(f.note)}</span></button>`).join('')}</div>
-      <p class="hint">${_t('Schriften im Projekt liegen im Projektordner und sind bei allen da, die mitarbeiten.')}</p>`;
+      <p class="hint">${_t('Fonts in the project live in the project folder, so everyone working on the calendar has them.')}</p>`;
   }
   if (P.tab === 'google') {
-    return `<input type="search" id="fontq" placeholder="${esc(_t('Schrift suchen'))}" value="${esc(P.q)}" aria-label="${esc(_t('Schrift suchen'))}">
+    return `<input type="search" id="fontq" placeholder="${esc(_t('Search fonts'))}" value="${esc(P.q)}" aria-label="${esc(_t('Search fonts'))}">
       <div class="seg font-cats">${FONT_CATS().map(([v, l]) => `<button data-fp="cat" data-v="${v}" aria-pressed="${P.cat === v}">${l}</button>`).join('')}</div>
-      <div class="font-list" id="fontlist"><p class="hint">${_t('Verzeichnis wird geladen …')}</p></div>
-      <p class="hint">${SVC.pid ? _t('Freie Schriften von Google Fonts (meist SIL Open Font License). Der Dienst lädt nur die gewählte Schrift; ins Projekt kommt sie erst beim Übernehmen.')
-        : _t('Freie Schriften von Google Fonts (meist SIL Open Font License), geladen über Fontsource. Nur die gewählte Schrift wird geladen und bleibt in diesem Browser. Enthalten sind die westeuropäischen Zeichen; für Zeichen wie Š oder Ž den lokalen Dienst nutzen.')}</p>`;
+      <div class="font-list" id="fontlist"><p class="hint">${_t('Loading the directory …')}</p></div>
+      <p class="hint">${SVC.pid ? _t('Free fonts from Google Fonts (mostly SIL Open Font License). The service only downloads the font you pick; it goes into the project when you apply it.')
+        : _t('Free fonts from Google Fonts (mostly SIL Open Font License), loaded via Fontsource. Only the font you pick is downloaded, and it stays in this browser. Western European characters are included; for characters such as Š or Ž, use the local service.')}</p>`;
   }
-  return `<div class="field"><label for="fontfile">${_t('Schriftdatei')}</label><input type="file" id="fontfile" accept=".ttf,.otf,.woff,font/ttf,font/otf" multiple>
-      <p class="hint">${SVC.pid ? _t('TTF, OTF oder WOFF. Eine Datei für den normalen Schnitt, optional eine zweite für den fetten; variable Schriften liefern beide. Nur Schriften, deren Lizenz das Einbetten erlaubt.') : _t('TrueType-Datei (.ttf). Eine Datei für den normalen Schnitt, optional eine zweite für den fetten. Nur Schriften, deren Lizenz das Einbetten erlaubt.')}</p></div>`;
+  return `<div class="field"><label for="fontfile">${_t('Font file')}</label><input type="file" id="fontfile" accept=".ttf,.otf,.woff,font/ttf,font/otf" multiple>
+      <p class="hint">${SVC.pid ? _t('TTF, OTF or WOFF. One file for the regular weight, optionally a second for bold; variable fonts provide both. Only fonts whose license allows embedding.') : _t('TrueType file (.ttf). One file for the regular weight, optionally a second for bold. Only fonts whose license allows embedding.')}</p></div>`;
 }
 async function drawFontList() {
   const P = FONTPICK, box = P.el && P.el.querySelector('#fontlist'); if (!box) return;
@@ -309,7 +309,7 @@ async function drawFontList() {
   }
   const q = P.q.trim().toLowerCase(), hits = P.list.filter(f => (!P.cat || f.category === P.cat) && (!q || f.family.toLowerCase().includes(q)));
   box.innerHTML = hits.slice(0, 80).map(f => `<button class="font-item" data-fp="google" data-v="${esc(f.family)}" aria-pressed="${!!(P.pick && P.pick.google === f.family)}"><b>${esc(f.family)}</b><span class="muted">${esc((FONT_CATS().find(c => c[0] === f.category) || [0, f.category])[1])}</span></button>`).join('')
-    + (hits.length > 80 ? `<p class="hint">${_t('{n} weitere – Suche eingrenzen.', { n: hits.length - 80 })}</p>` : !hits.length ? `<p class="hint">${_t('Keine Schrift gefunden.')}</p>` : '');
+    + (hits.length > 80 ? `<p class="hint">${_t('{n} more – narrow the search.', { n: hits.length - 80 })}</p>` : !hits.length ? `<p class="hint">${_t('No font found.')}</p>` : '');
 }
 function showFontPreview() {
   const P = FONTPICK; if (!P.el) return;
@@ -376,25 +376,25 @@ async function applyFontPick() {
   if (ref) for (const [cut, name] of Object.entries(ref.files)) if (p.font) FONTSTATE.bytes[name] = p.font[cut === 'bold' ? 'bold' : 'regular'].bytes;
   closeFontPicker(true);
   commit(); await ensureFonts(); renderAll();
-  toast(_t('Schrift für {slot}: {family}', { slot: P.slot === 'head' ? _t('Überschriften') : _t('Kalendarium und Texte'), family: ref ? ref.family : 'Jost' }));
+  toast(_t('Font for {slot}: {family}', { slot: P.slot === 'head' ? _t('Headings') : _t('Calendar grid and texts'), family: ref ? ref.family : 'Jost' }));
 }
 // Zeile im Bedienfeld: aktuelle Schrift, in ihr selbst gesetzt, mit „Ändern“
-const fontRow = (slot) => `<div class="field font-row"><span class="lbl">${slot === 'head' ? _t('Überschriften') : _t('Kalendarium und Texte')}</span>
-  <button class="btn font-btn" data-act="fontpick" data-v="${slot}"><span style="font-family:${slot === 'head' ? 'CalHead' : 'CalText'},sans-serif;font-weight:${slot === 'head' ? 600 : 400}">${esc(fontFamilyOf(slot))}</span><span class="muted">${_t('Ändern …')}</span></button></div>`;
+const fontRow = (slot) => `<div class="field font-row"><span class="lbl">${slot === 'head' ? _t('Headings') : _t('Calendar grid and texts')}</span>
+  <button class="btn font-btn" data-act="fontpick" data-v="${slot}"><span style="font-family:${slot === 'head' ? 'CalHead' : 'CalText'},sans-serif;font-weight:${slot === 'head' ? 600 : 400}">${esc(fontFamilyOf(slot))}</span><span class="muted">${_t('Change …')}</span></button></div>`;
 ACTIONS.fontpick = (el) => openFontPicker(el.dataset.v);
 
 // Vorschläge: Überschrift und Text, die gut zusammenpassen (alle von Google Fonts, frei lizenziert)
 const FONT_PAIRS = [['Playfair Display', 'Lato'], ['Montserrat', 'Inter'], ['Lora', 'Source Sans 3'], ['Caveat', 'Nunito'], ['DM Serif Display', 'DM Sans']];
-const fontPairs = () => `<div class="field"><span class="lbl">${_t('Passende Paare')}</span><div class="font-pairs">
+const fontPairs = () => `<div class="field"><span class="lbl">${_t('Matching pairs')}</span><div class="font-pairs">
   ${FONT_PAIRS.map(([h, t]) => `<button class="btn small" data-act="fontpair" data-v="${esc(h)}|${esc(t)}" aria-pressed="${fontFamilyOf('head') === h && fontFamilyOf('text') === t}">${esc(h)} · ${esc(t)}</button>`).join('')}
   <button class="btn small" data-act="fontpair" data-v="" aria-pressed="${!(S.doc.fonts || {}).head && !(S.doc.fonts || {}).text}">Jost</button></div>
-  <p class="hint">${_t('Überschrift · Text. Ein Klick lädt beide Schriften und setzt sie im ganzen Kalender.')}</p></div>`;
+  <p class="hint">${_t('Heading · text. One click loads both fonts and uses them throughout the calendar.')}</p></div>`;
 ACTIONS.fontpair = async (el) => {
-  const [h, t] = el.dataset.v ? el.dataset.v.split('|') : [null, null], bar = h ? busy(_t('Schriften werden geladen'), `${h} · ${t}`) : null;
+  const [h, t] = el.dataset.v ? el.dataset.v.split('|') : [null, null], bar = h ? busy(_t('Loading fonts'), `${h} · ${t}`) : null;
   try {
     S.doc.fonts = h ? { head: await addGoogleFont(h), text: await addGoogleFont(t) } : { head: null, text: null };
   } catch (e) { if (bar) bar.close(); toast(fontErrorText(e), 7000); return; }
   if (bar) bar.close();
   commit(); await ensureFonts(); renderAll();
-  toast(h ? _t('Schriften: {head} für Überschriften, {text} für Kalendarium und Texte.', { head: h, text: t }) : _t('Wieder Jost für alles.'));
+  toast(h ? _t('Fonts: {head} for headings, {text} for the calendar grid and texts.', { head: h, text: t }) : _t('Back to Jost for everything.'));
 };

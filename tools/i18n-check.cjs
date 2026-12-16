@@ -1,17 +1,20 @@
-// Findet fehlende englische Übersetzungen: öffnet die gebaute App auf Englisch, geht durch alle Ansichten,
-// Reiter und typische Dialoge und gibt aus, welche Texte _t()/_tc() nicht im Wörterbuch EN gefunden haben.
-// Zusätzlich: sichtbarer Text, der nach Deutsch aussieht (Umlaute, typische Wörter), als Hinweis auf
-// Stellen ohne _t(). Aufruf:  node tools/i18n-check.cjs   (nach prototyp/build.sh)
+// Checks the translations in the running app: opens the built app once per language, goes through all views,
+// tabs and typical dialogs, and reports texts that _t()/_tc() did not find in that language's catalog.
+// In English it also reports visible text that looks German, a hint at places where a text is not marked with _t().
+// Usage:  node tools/i18n-check.cjs [lang …]   (after prototyp/build.sh; default: English and every catalog)
 const path = require('path');
+const fs = require('fs');
 let pw;
 try { pw = require('playwright'); } catch (e) { pw = require('/opt/node22/lib/node_modules/playwright'); }
 
 const URL = 'file://' + path.resolve(__dirname, '../prototyp/dist/index.html');
 const GERMAN = /[äöüßÄÖÜ]|\b(und|oder|nicht|der|die|das|mit|für|ein|eine|Seite|Fotos?|Monat|Kalendarium|Rahmen|hinzufügen|Druck)\b/;
+const CATALOGS = fs.readdirSync(path.resolve(__dirname, '../prototyp/locales')).filter(f => f.endsWith('.po')).map(f => f.slice(0, -3).replace('_', '-'));
+const LANGS = process.argv.slice(2).length ? process.argv.slice(2) : ['en', ...CATALOGS];
 
-(async () => {
-  const browser = await pw.chromium.launch();
-  const ctx = await browser.newContext({ locale: 'en-US', viewport: { width: 1400, height: 900 } });
+async function checkLang(browser, lang) {
+  const ctx = await browser.newContext({ locale: lang, viewport: { width: 1400, height: 900 } });
+  await ctx.addInitScript((l) => { try { localStorage.setItem('cd-lang', l); } catch (e) { /* ignore */ } }, lang);
   const page = await ctx.newPage();
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
@@ -48,11 +51,21 @@ const GERMAN = /[äöüßÄÖÜ]|\b(und|oder|nicht|der|die|das|mit|für|ein|eine
     try { await fn(); await page.waitForTimeout(400); await collect(name); } catch (e) { errors.push(`${name}: ${e.message}`); }
   }
   const missing = await page.evaluate(() => [...I18N_MISSING]);
-  console.log(`Fehlende Übersetzungen (${missing.length}):`);
-  for (const m of missing) console.log('  ' + JSON.stringify(m));
-  console.log(`\nSichtbarer Text, der deutsch aussieht (${suspicious.size}):`);
-  for (const s of suspicious) console.log('  ' + s);
-  if (errors.length) console.log('\nFehler:', errors);
+  await ctx.close();
+  console.log(`[${lang}] missing translations (${missing.length})`);
+  for (const m of missing) console.log('  ' + JSON.stringify(m.replace('\u0004', ' | ')));
+  if (lang === 'en') {
+    console.log(`[${lang}] visible text that looks German (${suspicious.size})`);
+    for (const t of suspicious) console.log('  ' + t);
+  }
+  if (errors.length) console.log(`[${lang}] errors:`, errors);
+  return missing.length + errors.length + (lang === 'en' ? suspicious.size : 0);
+}
+
+(async () => {
+  const browser = await pw.chromium.launch();
+  let problems = 0;
+  for (const lang of LANGS) problems += await checkLang(browser, lang);
   await browser.close();
-  process.exitCode = missing.length || errors.length ? 1 : 0;
+  process.exitCode = problems ? 1 : 0;
 })();

@@ -86,17 +86,17 @@ const seriesReady = () => SERIES.key === seriesKey() && SERIES.groups;
 
 // Dialog: je Serie die Fotos, das vorgeschlagene markiert; antippen wählt, welches bleibt
 async function openSeriesDialog() {
-  if (!seriesReady()) { const bar = busy(_t('Ähnliche Fotos werden gesucht'), ''); if (facesReady()) await loadFaces(Object.keys(S.photos), bar); SERIES.key = ''; await new Promise(r => refreshSeries(r)); bar.close(); }
+  if (!seriesReady()) { const bar = busy(_t('Looking for similar photos'), ''); if (facesReady()) await loadFaces(Object.keys(S.photos), bar); SERIES.key = ''; await new Promise(r => refreshSeries(r)); bar.close(); }
   const groups = SERIES.groups || [];
-  if (!groups.length) { toast(_t('Keine Serien mit fast gleichen Fotos gefunden.')); return; }
+  if (!groups.length) { toast(_t('No series of near-identical photos found.')); return; }
   const keep = groups.map(g => new Set([g.best]));
   const el = document.createElement('div'); el.className = 'busy'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true');
   const removedN = () => groups.reduce((n, g, i) => n + g.ids.length - keep[i].size, 0);
   const render = () => {
-    el.innerHTML = `<div class="card series-card"><h2>${_t('Ähnliche Fotos')}</h2>
-      <p class="hint">${groups.length === 1 ? _t('1 Serie mit fast gleichen Fotos.') : _t('{n} Serien mit fast gleichen Fotos.', { n: groups.length })} ${_t('CalenDear schlägt jeweils das schärfste, gut belichtete Foto vor. Antippen wählt, welche bleiben.')}</p>
-      <div class="series-list">${groups.map((g, i) => `<div class="series-row"><span class="small muted">${esc(MONTHS[S.photos[g.best].month] || _t('Ohne Monat'))}</span><div class="series-thumbs">${g.ids.map(id => `<button class="series-ph${keep[i].has(id) ? ' keep' : ''}" data-g="${i}" data-id="${id}" aria-pressed="${keep[i].has(id)}"><img src="${RT.thumb[id]}" alt="">${id === g.best ? `<span class="badge">★ ${_t('Vorschlag')}</span>` : ''}</button>`).join('')}</div></div>`).join('')}</div>
-      <div class="row"><button class="btn primary" data-ok ${removedN() ? '' : 'disabled'}>${_t('Übrige aussortieren ({n})', { n: removedN() })}</button><button class="btn" data-cancel>${_t('Abbrechen')}</button></div></div>`;
+    el.innerHTML = `<div class="card series-card"><h2>${_t('Similar photos')}</h2>
+      <p class="hint">${_tn('{n} series of near-identical photos.', '{n} series of near-identical photos.', groups.length)} ${_t('CalenDear suggests the sharpest, well-exposed photo of each. Tap to choose which ones stay.')}</p>
+      <div class="series-list">${groups.map((g, i) => `<div class="series-row"><span class="small muted">${esc(MONTHS[S.photos[g.best].month] || _t('No month'))}</span><div class="series-thumbs">${g.ids.map(id => `<button class="series-ph${keep[i].has(id) ? ' keep' : ''}" data-g="${i}" data-id="${id}" aria-pressed="${keep[i].has(id)}"><img src="${RT.thumb[id]}" alt="">${id === g.best ? `<span class="badge">★ ${_t('Suggested')}</span>` : ''}</button>`).join('')}</div></div>`).join('')}</div>
+      <div class="row"><button class="btn primary" data-ok ${removedN() ? '' : 'disabled'}>${_t('Set the rest aside ({n})', { n: removedN() })}</button><button class="btn" data-cancel>${_t('Cancel')}</button></div></div>`;
   };
   const done = (ok) => {
     document.removeEventListener('keydown', key, true); el.remove();
@@ -113,7 +113,7 @@ async function openSeriesDialog() {
       }
     });
     commit(); renderAll();
-    toast(n === 1 ? _t('1 Foto aussortiert. Rückgängig ist möglich.') : _t('{n} Fotos aussortiert. Rückgängig ist möglich.', { n }), 6000, { label: _t('Rückgängig'), fn: undo });
+    toast(_tn('{n} photo set aside. You can undo this.', '{n} photos set aside. You can undo this.', n), 6000, { label: _t('Undo'), fn: undo });
   };
   const key = (e) => { if (e.key === 'Escape') { e.stopPropagation(); done(false); } };
   el.addEventListener('click', (e) => {

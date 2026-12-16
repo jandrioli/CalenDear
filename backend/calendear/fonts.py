@@ -68,7 +68,7 @@ def catalog(cache_dir: str, fetch=None) -> list[dict]:
             with open(path, encoding="utf-8") as fh:
                 return json.load(fh)
         except (OSError, ValueError):
-            raise FontError(_t("Das Verzeichnis der Google Fonts ist gerade nicht erreichbar: {error}", error=e)) from e
+            raise FontError(_t("The Google Fonts directory can’t be reached right now: {error}", error=e)) from e
     if raw.startswith(")]}'"):
         raw = raw.split("\n", 1)[1]
     out = []
@@ -119,7 +119,7 @@ def google_files(family: str, cache_dir: str, weights: list[int] | None = None, 
     try:
         css = get(CSS_URL, params={"family": f"{family}:wght@{';'.join(map(str, want))}"}, headers={"User-Agent": LEGACY_UA}).decode("utf-8")
     except Exception as e:
-        raise FontError(_t("Google Fonts ist gerade nicht erreichbar: {error}", error=e)) from e
+        raise FontError(_t("Google Fonts can’t be reached right now: {error}", error=e)) from e
     urls = {}
     for block in re.findall(r"@font-face\s*{([^}]*)}", css):
         w = re.search(r"font-weight:\s*(\d+)", block)
@@ -127,7 +127,7 @@ def google_files(family: str, cache_dir: str, weights: list[int] | None = None, 
         if w and u and "font-style: italic" not in block:
             urls.setdefault(int(w.group(1)), u.group(1))
     if REGULAR not in urls:
-        raise FontError(_t("„{family}“ gibt es bei Google Fonts nicht im normalen Schnitt.", family=family))
+        raise FontError(_t("“{family}” has no regular weight on Google Fonts.", family=family))
     os.makedirs(folder, exist_ok=True)
     info = {"family": family, "source": "google", "license": "Google Fonts (open source)", "files": {}, "missing": []}
     for cut, w in (("regular", REGULAR), ("bold", bw)):
@@ -136,7 +136,7 @@ def google_files(family: str, cache_dir: str, weights: list[int] | None = None, 
         try:
             raw = get(urls[w])
         except Exception as e:
-            raise FontError(_t("Google Fonts ist gerade nicht erreichbar: {error}", error=e)) from e
+            raise FontError(_t("Google Fonts can’t be reached right now: {error}", error=e)) from e
         data, meta = normalize(raw, w)
         with open(os.path.join(folder, f"{cut}.ttf"), "wb") as fh:
             fh.write(data)
@@ -187,13 +187,13 @@ def normalize(data: bytes, weight: int = REGULAR) -> tuple[bytes, dict]:
     from fontTools.ttLib import TTFont
 
     if len(data) > MAX_FONT_BYTES:
-        raise FontError(_t("Die Schriftdatei ist zu groß."))
+        raise FontError(_t("The font file is too large."))
     try:
         font = TTFont(io.BytesIO(data), lazy=False)
     except Exception as e:                      # TTLibError, aber auch kaputte Tabellen
-        raise FontError(_t("Keine lesbare Schriftdatei (TrueType, OpenType oder WOFF erwartet).")) from e
+        raise FontError(_t("Not a readable font file (TrueType, OpenType or WOFF expected).")) from e
     if "OS/2" in font and font["OS/2"].fsType & 0x000F == 0x0002:
-        raise FontError(_t("Die Lizenz dieser Schrift erlaubt nicht, sie in ein PDF einzubetten."))
+        raise FontError(_t("The license of this font does not allow embedding it in a PDF."))
     if "fvar" in font:
         from fontTools.varLib import instancer
         loc = {}
@@ -202,12 +202,12 @@ def normalize(data: bytes, weight: int = REGULAR) -> tuple[bytes, dict]:
         font = instancer.instantiateVariableFont(font, loc)
     if "glyf" not in font:
         if "CFF " not in font and "CFF2" not in font:
-            raise FontError(_t("Keine lesbare Schriftdatei (TrueType, OpenType oder WOFF erwartet)."))
+            raise FontError(_t("Not a readable font file (TrueType, OpenType or WOFF expected)."))
         _to_truetype(font)
     cmap = font.getBestCmap() or {}
     missing = [c for c in NEEDED if ord(c) not in cmap]
     if sum(c.isalpha() for c in missing) > 10:
-        raise FontError(_t("Diese Schrift hat keine lateinischen Buchstaben."))
+        raise FontError(_t("This font has no Latin letters."))
     opts = subset.Options()
     opts.layout_features = []                  # Kerning und Ligaturen setzt der Kalender nicht
     opts.name_IDs = ["*"]
@@ -272,6 +272,6 @@ def add_to_project(storage, family: str, files: dict[str, bytes], source: str, l
 
 def font_file(storage, name: str) -> bytes:
     if not re.fullmatch(r"[a-z0-9-]+-(regular|bold)\.ttf", name):
-        raise FontError(_t("Unbekannte Schriftdatei."))
+        raise FontError(_t("Unknown font file."))
     data, _ = storage.read(f"{FONT_DIR}/{name}")
     return data

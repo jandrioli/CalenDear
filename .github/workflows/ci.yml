@@ -77,7 +77,7 @@ jobs:
           mkdir -p /tmp/lint && cp tools/eslint.config.cjs /tmp/app.js /tmp/lint/
           cd /tmp/lint && npm install --silent --no-save --no-package-lock eslint@9.39.1 globals@16.5.0 && npx eslint app.js
       - name: Übersetzungen vollständig
-        run: node tools/i18n-keys.cjs
+        run: node tools/i18n.cjs check
       - name: Gebaute Dateien sind aktuell
         run: |
           git diff --exit-code -- prototyp/dist || {

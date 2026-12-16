@@ -10,6 +10,14 @@ All notable changes to CalenDear (a fork of Lichtjahr; entries up to 1.6.3 use t
   scripts are `calendear.sh`, `CalenDear.bat` and `CalenDear.command`, and the HTTP headers are
   `X-CalenDear-Session` and `X-CalenDear-Box`. There is no migration: project folders and settings from Lichtjahr
   are not picked up.
+- Translations: the texts in the code are English now, and translations are gettext PO files
+  (`prototyp/locales/`, `backend/calendear/locales/`). German is an ordinary translation. A new language needs no
+  code changes: `node tools/i18n.cjs init <lang>`, translate, build. Plurals follow each language's rules.
+- A language list replaces the English/German button; each language is named in its own language.
+
+### Fixed
+- The service would have created German month folders for projects started in any language other than English;
+  such projects now get English folder names.
 
 ## [1.6.3] – 2026-12-10
 

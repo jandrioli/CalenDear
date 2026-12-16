@@ -82,7 +82,7 @@ class Asset(BaseModel):
 class Manifest(BaseModel):
     schemaVersion: int = SCHEMA_VERSION
     id: str = Field(default_factory=lambda: "p_" + uuid.uuid4().hex[:12], pattern=r"^p_[0-9a-f]{12}$")   # Name des Cache-Ordners
-    title: str = "Familienkalender"
+    title: str = "Family Calendar"
     language: str = "de"                                   # Sprache der Ordnernamen („de“ oder „en“)
     calendarYear: int
     sourceYear: int

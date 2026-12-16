@@ -191,6 +191,6 @@ def test_default_dirs_per_platform(monkeypatch, tmp_path):
     assert n(config.default_dirs("darwin")[0]) == str(tmp_path / ".local" / "share" / "calendear")
 
 
-def test_windows_locale_counts_as_german():
+def test_windows_locale_names():
     assert pick("German_Germany") == "de"
     assert pick("English_United States") == "en"

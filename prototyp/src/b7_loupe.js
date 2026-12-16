@@ -14,10 +14,10 @@ const loupeAvailable = (ph) => !!(SVC.pid && loupeAsset(ph));
 function loupeToggle(on = !ui.loupe) {
   ui.loupe = !!on;
   if (!ui.loupe) loupeHide();
-  else toast(coarse() ? _t('Drucklupe: Foto antippen oder mit dem Finger darüberfahren.') : _t('Drucklupe: mit der Maus über ein Foto fahren. Esc beendet.'), 4000);
+  else toast(coarse() ? _t('Print loupe: tap a photo or slide your finger over it.') : _t('Print loupe: move the mouse over a photo. Esc closes it.'), 4000);
   renderFrameBar();
 }
-const loupeButton = () => `<button class="btn small" data-act="loupe" aria-pressed="${!!ui.loupe}" title="${esc(_t('Zeigt eine Stelle so, wie sie gedruckt wird: Druckauflösung, Schärfe, Rauschen'))}">🔍 ${_t('Drucklupe')}</button>`;
+const loupeButton = () => `<button class="btn small" data-act="loupe" aria-pressed="${!!ui.loupe}" title="${esc(_t('Shows a spot as it will be printed: print resolution, sharpness, noise'))}">🔍 ${_t('Print loupe')}</button>`;
 
 function loupeSize() {
   const vw = window.innerWidth;
@@ -26,7 +26,7 @@ function loupeSize() {
 function loupeEl() {
   if (LOUPE.el) return LOUPE.el;
   const el = document.createElement('div');
-  el.className = 'loupe'; el.hidden = true; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', _t('Drucklupe'));
+  el.className = 'loupe'; el.hidden = true; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', _t('Print loupe'));
   document.body.appendChild(el);
   LOUPE.el = el;
   return el;
@@ -35,8 +35,8 @@ function loupeRender() {
   const el = loupeEl(), z = LOUPE.zoom;
   el.innerHTML = `<div class="loupe-view"><div class="loupe-ph"></div><img alt=""></div>
     <div class="loupe-bar"><span class="loupe-info num"></span>
-      ${seg([['paper', _t('Papiergröße')], ['px', '100 %']], z, 'loupezoom')}
-      <button class="loupe-x" data-act="loupe" aria-label="${esc(_t('Drucklupe schließen'))}">×</button></div>`;
+      ${seg([['paper', _t('Paper size')], ['px', '100 %']], z, 'loupezoom')}
+      <button class="loupe-x" data-act="loupe" aria-label="${esc(_t('Close print loupe'))}">×</button></div>`;
   const img = el.querySelector('img');
   img.addEventListener('load', () => { if (img.dataset.src === LOUPE.want) img.classList.add('on'); el.classList.remove('loading'); });
   img.addEventListener('error', () => el.classList.remove('loading'));
@@ -84,7 +84,7 @@ function loupeShow(hit) {
     phEl.style.filter = hit.filter || '';
   }
   const dpi = Math.round(ppmm * 25.4), mmW = w / ppmm, mmH = h / ppmm;
-  el.querySelector('.loupe-info').textContent = _t('{dpi} dpi · zeigt {w} × {h} mm', { dpi, w: fmt1(mmW), h: fmt1(mmH) });
+  el.querySelector('.loupe-info').textContent = _t('{dpi} dpi · shows {w} × {h} mm', { dpi, w: fmt1(mmW), h: fmt1(mmH) });
   // Lage: neben dem Zeiger, im Fenster
   const gap = 24, vw = window.innerWidth, vh = window.innerHeight, H = el.offsetHeight || box.h + 40;
   let left = hit.x + gap, top = hit.y - H - gap;

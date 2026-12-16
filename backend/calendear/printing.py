@@ -32,7 +32,7 @@ import pikepdf
 from PIL import Image, ImageChops, ImageCms, ImageFilter, ImageOps
 
 from . import detail
-from .i18n import _t
+from .i18n import _N, _t
 from .media import rgb_profile
 
 PT_PER_MM = 72 / 25.4
@@ -83,14 +83,14 @@ class PrinterProfile:
 
 # Mitgelieferte Druckprofile (ICC-Dateien von basICColor unter zlib-Lizenz, siehe calendear/icc/README.md)
 BUILTIN = [
-    dict(id="fogra39", name="Gestrichenes Papier · FOGRA39", icc="ISOcoated_v2_300_bas.icc", condition="FOGRA39",
+    dict(id="fogra39", name=_N("Coated paper · FOGRA39"), icc="ISOcoated_v2_300_bas.icc", condition="FOGRA39",
          info="ISO Coated v2 300% (basICColor)",
          conditionText="Offset commercial and specialty printing according to ISO 12647-2:2004 / Amd 1, paper type 1 or 2 (gloss or matte coated offset, 115 g/m2), screen frequency 60/cm.",
-         tac=300, note="Verbreiteter Standard für Fotokalender auf glänzendem oder mattem Papier. Verlangt die Druckerei PSO Coated v3 (FOGRA51), deren Profil als eigenes Druckprofil hinzufügen; frei mitliefern dürfen wir es nicht."),
-    dict(id="fogra47", name="Ungestrichenes Papier · FOGRA47", icc="PSO_Uncoated_ISO12647_bas.icc", condition="FOGRA47",
+         tac=300, note=_N("Common standard for photo calendars on glossy or matte paper. If your print shop asks for PSO Coated v3 (FOGRA51), add that profile as a custom print profile; we’re not allowed to bundle it.")),
+    dict(id="fogra47", name=_N("Uncoated paper · FOGRA47"), icc="PSO_Uncoated_ISO12647_bas.icc", condition="FOGRA47",
          info="PSO Uncoated ISO12647 (basICColor)",
          conditionText="Offset commercial and specialty printing according to ISO 12647-2:2004 / Amd 1, paper type 4 (uncoated white offset, 120 g/m2), screen frequency 60/cm.",
-         tac=300, note="Für Naturpapier, das Farben etwas weicher und matter wiedergibt."),
+         tac=300, note=_N("For natural paper, which renders colors a little softer and more matte.")),
 ]
 
 
@@ -121,9 +121,9 @@ class PrinterRegistry:
     def get(self, pid: str) -> PrinterProfile:
         p = next((p for p in self.all() if p.id == pid), None)
         if not p:
-            raise PrintError(_t("Unbekanntes Druckprofil."))
+            raise PrintError(_t("Unknown print profile."))
         if not p.available:
-            raise PrintError(_t("Für „{name}“ fehlt die ICC-Datei {icc}.", name=p.name, icc=p.icc))
+            raise PrintError(_t("The ICC file {icc} for “{name}” is missing.", name=p.name, icc=p.icc))
         return p
 
     def add(self, icc_bytes: bytes, name: str | None = None, **settings) -> PrinterProfile:
@@ -135,7 +135,7 @@ class PrinterRegistry:
         with open(os.path.join(self.dir, icc_name), "wb") as fh:
             fh.write(icc_bytes)
         allowed = {k: v for k, v in settings.items() if k in ("intent", "tac", "bleed", "minDpi", "goodDpi", "note") and v not in (None, "")}
-        p = PrinterProfile(id=pid, name=(name or info["description"] or _t("Eigenes Profil")).strip()[:80], icc=icc_name,
+        p = PrinterProfile(id=pid, name=(name or info["description"] or _t("Custom profile")).strip()[:80], icc=icc_name,
                            condition=info["condition"] or "Custom", info=info["description"], conditionText=info["conditionText"],
                            iccVersion=round(float(info["version"]), 2), **allowed)
         if p.intent not in ("perceptual", "relative"):
@@ -149,7 +149,7 @@ class PrinterRegistry:
 
     def remove(self, pid: str) -> None:
         if not pid.startswith("eigen-") or "/" in pid or "\\" in pid:
-            raise PrintError(_t("Mitgelieferte Profile lassen sich nicht löschen."))
+            raise PrintError(_t("Bundled profiles can’t be deleted."))
         for ext in (".json", ".icc"):
             try:
                 os.unlink(os.path.join(self.dir, pid + ext))
@@ -161,12 +161,12 @@ def inspect_icc(data: bytes) -> dict:
     try:
         prof = ImageCms.ImageCmsProfile(io.BytesIO(data))
     except (OSError, ImageCms.PyCMSError) as e:
-        raise PrintError(_t("Keine gültige ICC-Datei: {error}", error=e)) from e
+        raise PrintError(_t("Not a valid ICC file: {error}", error=e)) from e
     p = prof.profile
     if p.xcolor_space.strip() != "CMYK":
-        raise PrintError(_t("Das Profil beschreibt {space}, gebraucht wird ein CMYK-Druckprofil.", space=p.xcolor_space.strip()))
+        raise PrintError(_t("The profile describes {space}; a CMYK print profile is needed.", space=p.xcolor_space.strip()))
     if p.device_class != "prtr":
-        raise PrintError(_t("Das ist kein Ausgabeprofil für den Druck."))
+        raise PrintError(_t("This is not an output profile for printing."))
     desc = (p.profile_description or "").strip()
     try:
         target = (p.target or "")[:2000]        # Charakterisierungsdaten, nennen oft „FOGRA51“
@@ -212,7 +212,7 @@ def _strip_adobe(jpeg: bytes) -> bytes:
     out, i = bytearray(jpeg[:2]), 2
     while i < len(jpeg):
         if jpeg[i] != 0xFF:
-            raise PrintError(_t("Unerwarteter JPEG-Aufbau."))
+            raise PrintError(_t("Unexpected JPEG structure."))
         marker = jpeg[i + 1]
         if marker == 0xDA:                      # Bilddaten: Rest unverändert übernehmen
             out += jpeg[i:]
@@ -442,13 +442,13 @@ def make_print_pdf(data: bytes, profile: PrinterProfile, title: str = "Kalender"
     ``original(asset_id)`` liefert die Originaldatei (oder ``None``) für Fotos mit eigenem Farbraum."""
     std = STANDARDS.get(standard)
     if not std:
-        raise PrintError(_t("Unbekannter PDF/X-Standard."))
+        raise PrintError(_t("Unknown PDF/X standard."))
     if profile.iccVersion >= std["icc_max"]:
-        raise PrintError(_t("Das Profil hat ICC-Version 4. Dafür PDF/X-4 wählen; PDF/X-1a braucht ein Profil der Version 2."))
+        raise PrintError(_t("The profile is ICC version 4. Choose PDF/X-4 for it; PDF/X-1a needs a version 2 profile."))
     try:
         pdf = pikepdf.open(io.BytesIO(data))
     except pikepdf.PdfError as e:
-        raise PrintError(_t("Das PDF der Oberfläche ist unlesbar: {error}", error=e)) from e
+        raise PrintError(_t("The PDF from the app can’t be read: {error}", error=e)) from e
     transform = _transform(profile)
     images = [(n, xo) for page in pdf.pages for n, xo in (page.Resources.get("/XObject") or {}).items()
               if xo.get("/Subtype") == pikepdf.Name.Image]
@@ -545,13 +545,13 @@ def make_print_pdf(data: bytes, profile: PrinterProfile, title: str = "Kalender"
     if wide:
         n = len(set().union(*wide.values()))
         names = ", ".join(sorted(wide))
-        text = (_t("1 Foto mit großem Farbraum ({names}) direkt aus dem Original umgerechnet", names=names) if n == 1
-                else _t("{n} Fotos mit großem Farbraum ({names}) direkt aus dem Original umgerechnet", n=n, names=names))
+        text = (_t("1 photo with a wide color space ({names}) converted straight from the original", names=names) if n == 1
+                else _t("{n} photos with a wide color space ({names}) converted straight from the original", n=n, names=names))
         report["summary"].insert(2, {"level": "ok", "code": "wide", "text": text})
         report["wide"] = {k: len(v) for k, v in wide.items()}
     if tuned:
         report["summary"].insert(2, {"level": "ok", "code": "tune", "text": _t(
-            "Für den Druck angepasst: Mitteltöne {mid} % heller, Tiefen geöffnet, geschärft", mid=tuned["midtones"])})
+            "Adapted for print: midtones {mid}% lighter, shadows opened up, sharpened", mid=tuned["midtones"])})
         report["tune"] = {"strength": tuned["strength"], "midtones": tuned["midtones"]}
     if progress:
         progress(1.0)
@@ -583,7 +583,7 @@ def preflight(data: bytes, profile: PrinterProfile, image_tac: list | None = Non
     pdf = pikepdf.open(io.BytesIO(data))
     info = pdf.docinfo
     if any(str(info.get(k, "")) != v for k, v in std["info"].items()):
-        add("error", "pdfx-id", _t("PDF/X-Kennung fehlt."))
+        add("error", "pdfx-id", _t("PDF/X identification is missing."))
     if standard == "x4":
         try:
             meta = pdf.open_metadata()
@@ -595,32 +595,32 @@ def preflight(data: bytes, profile: PrinterProfile, image_tac: list | None = Non
         except Exception:  # noqa: BLE001 – unlesbare Metadaten
             missing = ["XMP"]
         if missing:
-            add("error", "xmp", _t("XMP-Metadaten fehlen oder sind unvollständig ({missing}).", missing=", ".join(missing)))
+            add("error", "xmp", _t("XMP metadata missing or incomplete ({missing}).", missing=", ".join(missing)))
     if info.get("/Trapped") not in (pikepdf.Name("/False"), pikepdf.Name("/True")):
-        add("error", "trapped", _t("Angabe zur Überfüllung (Trapped) fehlt."))
+        add("error", "trapped", _t("Trapping information (Trapped) is missing."))
     if not str(info.get("/Title", "")):
-        add("error", "title", _t("Titel fehlt."))
+        add("error", "title", _t("Title is missing."))
     if pdf.pdf_version > std["version"]:
-        add("error", "version", _t("PDF-Version {version}, für {std} höchstens {max}.", version=pdf.pdf_version, std=std["label"], max=std["version"]))
+        add("error", "version", _t("PDF version {version}; {std} allows at most {max}.", version=pdf.pdf_version, std=std["label"], max=std["version"]))
     if pdf.is_encrypted:
-        add("error", "encrypted", _t("Das PDF ist verschlüsselt."))
+        add("error", "encrypted", _t("The PDF is encrypted."))
     if "/ID" not in pdf.trailer:
-        add("error", "id", _t("Dokument-ID fehlt."))
+        add("error", "id", _t("Document ID is missing."))
     oi = pdf.Root.get("/OutputIntents")
     if not oi or not any(o.get("/S") == pikepdf.Name.GTS_PDFX and "/DestOutputProfile" in o for o in oi):
-        add("error", "outputintent", _t("Ausgabebedingung (OutputIntent mit ICC-Profil) fehlt."))
+        add("error", "outputintent", _t("Output condition (OutputIntent with ICC profile) is missing."))
     else:
         head = next(o for o in oi if "/DestOutputProfile" in o).DestOutputProfile.read_bytes()[:12]
         icc_major = head[8] if len(head) > 8 else 2
         if icc_major >= std["icc_max"]:
-            add("error", "icc-version", _t("Das eingebettete Profil hat ICC-Version {version}; PDF/X-1a erlaubt nur Version 2.", version=icc_major))
+            add("error", "icc-version", _t("The embedded profile is ICC version {version}; PDF/X-1a only allows version 2.", version=icc_major))
 
     min_dpi, vector_tac, fonts_ok = math.inf, 0.0, True
     bleed_short = []
     for pno, page in enumerate(pdf.pages, start=1):
         b = _boxes(page)
         if not b["trim"] and not b["art"]:
-            add("error", "trimbox", _t("Endformat (TrimBox) fehlt."), pno)
+            add("error", "trimbox", _t("Trim size (TrimBox) is missing."), pno)
         else:
             t, bl = b["trim"] or b["art"], b["bleed"]
             short = min(t[0] - bl[0], t[1] - bl[1], bl[2] - t[2], bl[3] - t[3]) / PT_PER_MM
@@ -628,33 +628,33 @@ def preflight(data: bytes, profile: PrinterProfile, image_tac: list | None = Non
                 bleed_short.append((pno, short))
             m = b["media"]
             if bl[0] < m[0] - .01 or bl[1] < m[1] - .01 or bl[2] > m[2] + .01 or bl[3] > m[3] + .01:
-                add("error", "bleedbox", _t("Beschnittrahmen ragt über das Papierformat hinaus."), pno)
+                add("error", "bleedbox", _t("The bleed box extends beyond the media box."), pno)
         # Transparenz: in PDF/X-1a verboten, in PDF/X-4 erlaubt (dann nur als Hinweis gezählt)
         tlevel = "info" if std["transparency"] else "error"
         if "/Group" in page.obj and page.obj.Group.get("/S") == pikepdf.Name.Transparency:
-            add(tlevel, "transparency", _t("Seite verwendet Transparenz."), pno)
+            add(tlevel, "transparency", _t("The page uses transparency."), pno)
         res = page.Resources
         for _, gs in (res.get("/ExtGState") or {}).items():
             smask = gs.get("/SMask")
             if float(gs.get("/CA", 1)) < 1 or float(gs.get("/ca", 1)) < 1 or (smask is not None and smask != pikepdf.Name("/None")) \
                     or gs.get("/BM", pikepdf.Name.Normal) not in (pikepdf.Name.Normal, pikepdf.Name.Compatible):
-                add(tlevel, "transparency", _t("Transparenz-Einstellung gefunden."), pno)
+                add(tlevel, "transparency", _t("Transparency setting found."), pno)
         for _, font in (res.get("/Font") or {}).items():
             fd = font.get("/FontDescriptor")
             if font.get("/Subtype") == pikepdf.Name.Type0:
                 fd = font.DescendantFonts[0].get("/FontDescriptor")
             if fd is None or not any(k in fd for k in ("/FontFile", "/FontFile2", "/FontFile3")):
                 fonts_ok = False
-                add("error", "font", _t("Schrift {font} ist nicht eingebettet.", font=font.get('/BaseFont', '?')), pno)
+                add("error", "font", _t("Font {font} is not embedded.", font=font.get('/BaseFont', '?')), pno)
         xobjects = res.get("/XObject") or {}
         for name, xo in xobjects.items():
             if xo.get("/Subtype") != pikepdf.Name.Image:
                 continue
             cs = xo.get("/ColorSpace")
             if cs not in (pikepdf.Name.DeviceCMYK, pikepdf.Name.DeviceGray):
-                add("error", "rgb-image", _t("Bild {name} ist nicht in CMYK ({cs}).", name=name[1:], cs=cs), pno)
+                add("error", "rgb-image", _t("Image {name} is not CMYK ({cs}).", name=name[1:], cs=cs), pno)
             if "/SMask" in xo or "/Mask" in xo:
-                add(tlevel, "transparency", _t("Bild {name} hat eine Transparenzmaske.", name=name[1:]), pno)
+                add(tlevel, "transparency", _t("Image {name} has a transparency mask.", name=name[1:]), pno)
         # Inhalt: Farboperatoren und Bildgrößen
         ctm, stack = (1, 0, 0, 1, 0, 0), []
         for operands, op in pikepdf.parse_content_stream(page):
@@ -670,7 +670,7 @@ def preflight(data: bytes, profile: PrinterProfile, image_tac: list | None = Non
             elif o in ("rg", "RG", "sc", "SC", "scn", "SCN", "cs", "CS"):
                 if o in ("cs", "CS") and str(operands[0]) in ("/DeviceCMYK", "/DeviceGray"):
                     continue
-                add("error", "rgb-vector", _t("Farbe außerhalb von CMYK im Seiteninhalt ({op}).", op=o), pno)
+                add("error", "rgb-vector", _t("Color outside CMYK in the page content ({op}).", op=o), pno)
             elif o == "Do":
                 xo = xobjects.get(str(operands[0]))
                 if xo is not None and xo.get("/Subtype") == pikepdf.Name.Image:
@@ -681,32 +681,32 @@ def preflight(data: bytes, profile: PrinterProfile, image_tac: list | None = Non
                         min_dpi = min(min_dpi, dpi)
                         # Geringe Auflösung macht ein Foto unscharf, die Datei aber nicht ungültig: Hinweis, kein Fehler
                         if dpi < profile.minDpi:
-                            add("warn", "dpi", _t("Foto mit nur {dpi} dpi wird sichtbar unscharf (ab {min} dpi gut).", dpi=f"{dpi:.0f}", min=profile.minDpi), pno)
+                            add("warn", "dpi", _t("Photo with only {dpi} dpi will look blurry (good from {min} dpi).", dpi=f"{dpi:.0f}", min=profile.minDpi), pno)
                         elif dpi < profile.goodDpi:
-                            add("info", "dpi", _t("Foto mit {dpi} dpi (bestens ab {good} dpi).", dpi=f"{dpi:.0f}", good=profile.goodDpi), pno)
+                            add("info", "dpi", _t("Photo with {dpi} dpi (best from {good} dpi).", dpi=f"{dpi:.0f}", good=profile.goodDpi), pno)
             elif o == "BI":
-                add("error", "inline-image", _t("Eingebettetes Inline-Bild gefunden."), pno)
+                add("error", "inline-image", _t("Embedded inline image found."), pno)
     for pno, short in bleed_short:
-        add("error", "bleed", _t("Beschnitt nur {short} mm, verlangt {bleed} mm.", short=f"{short:.1f}", bleed=f"{profile.bleed:g}"), pno)
+        add("error", "bleed", _t("Bleed only {short} mm, {bleed} mm required.", short=f"{short:.1f}", bleed=f"{profile.bleed:g}"), pno)
     tacs = [t for t in (image_tac or []) if t is not None]
     tac = max([vector_tac, *tacs], default=0)
     if tac > profile.tac + 0.5:
-        add("error", "tac", _t("Gesamtfarbauftrag bis {tac} %, erlaubt sind {limit} %.", tac=f"{tac:.0f}", limit=profile.tac))
+        add("error", "tac", _t("Total ink coverage up to {tac}%, {limit}% allowed.", tac=f"{tac:.0f}", limit=profile.tac))
     errors = [i for i in items if i["level"] == "error"]
     summary = [
         {"level": "ok" if not any(i["code"] in ("pdfx-id", "outputintent", "version", "trapped", "title", "id", "xmp", "icc-version") for i in errors) else "error",
-         "code": "pdfx", "text": _t("{pdfx} mit Ausgabebedingung {condition}", pdfx=std["label"], condition=profile.condition)},
+         "code": "pdfx", "text": _t("{pdfx} with output condition {condition}", pdfx=std["label"], condition=profile.condition)},
         {"level": "ok" if not any(i["code"] in ("rgb-image", "rgb-vector") for i in errors) else "error", "code": "cmyk",
-         "text": _t("Alle Farben in CMYK, Fotos mit Farbprofil umgerechnet ({intent})", intent=_t("wahrnehmungsorientiert") if profile.intent == "perceptual" else _t("relativ farbmetrisch"))},
-        {"level": "ok" if tac <= profile.tac + 0.5 else "error", "code": "tac", "text": _t("Gesamtfarbauftrag höchstens {tac} % (Grenze {limit} %)", tac=f"{tac:.0f}", limit=profile.tac)},
-        {"level": "ok" if not bleed_short else "error", "code": "bleed", "text": _t("Beschnitt mindestens {bleed} mm an allen Seiten", bleed=f"{profile.bleed:g}")},
-        {"level": "ok" if fonts_ok else "error", "code": "fonts", "text": _t("Schriften vollständig eingebettet")},
+         "text": _t("All colors in CMYK, photos converted with the color profile ({intent})", intent=_t("perceptual") if profile.intent == "perceptual" else _t("relative colorimetric"))},
+        {"level": "ok" if tac <= profile.tac + 0.5 else "error", "code": "tac", "text": _t("Total ink coverage at most {tac}% (limit {limit}%)", tac=f"{tac:.0f}", limit=profile.tac)},
+        {"level": "ok" if not bleed_short else "error", "code": "bleed", "text": _t("Bleed of at least {bleed} mm on all sides", bleed=f"{profile.bleed:g}")},
+        {"level": "ok" if fonts_ok else "error", "code": "fonts", "text": _t("Fonts fully embedded")},
         {"level": "error" if any(i["code"] == "transparency" for i in errors) else "ok", "code": "transparency",
-         "text": _t("Transparenz (in PDF/X-4 erlaubt)") if any(i["code"] == "transparency" for i in items) else _t("Keine Transparenz")},
+         "text": _t("Transparency (allowed in PDF/X-4)") if any(i["code"] == "transparency" for i in items) else _t("No transparency")},
     ]
     if min_dpi < math.inf:
         lvl = "warn" if min_dpi < profile.minDpi else "ok"
-        summary.append({"level": lvl, "code": "dpi", "text": _t("Kleinste Bildauflösung {dpi} dpi", dpi=f"{min_dpi:.0f}")})
+        summary.append({"level": lvl, "code": "dpi", "text": _t("Lowest image resolution {dpi} dpi", dpi=f"{min_dpi:.0f}")})
     return {
         "ok": not errors,
         "pdfx": std["label"],

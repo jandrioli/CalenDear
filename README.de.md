@@ -360,7 +360,7 @@ arbeitet sie wie bisher nur im Browser.
 | [`prototyp/`](prototyp) | Die Oberfläche: Vanilla JavaScript ohne Framework und ohne Build-Abhängigkeiten. Seiten werden in Millimetern beschrieben und daraus als SVG (Editor) und als PDF (Export) gezeichnet. Eigener CMYK-JPEG-Encoder und PDF-Writer. |
 | [`backend/`](backend) | Der lokale Dienst: Python, FastAPI, Pillow. Speicher-Adapter mit atomaren Operationen, Projektsperre mit Lease, Manifest mit Revision und ETag, Journal für Dateiverschiebungen. |
 | [`docs/`](docs) | UX-Prüfung und die Bilder für dieses README. |
-| [`tools/`](tools) | `screenshots.cjs` und `screenshots-dienst.cjs` erzeugen die Bilder in `docs/images/` (Englisch) und `docs/images/de/` (Deutsch), `e2e-dienst.cjs` testet Oberfläche und Dienst zusammen im Browser, `i18n-check.cjs` findet fehlende englische Übersetzungen im Browser, `i18n-keys.cjs` prüft sie in der CI, `package.sh` baut das Download-ZIP und das Wheel (`--check` startet es einmal). |
+| [`tools/`](tools) | `screenshots.cjs` und `screenshots-dienst.cjs` erzeugen die Bilder in `docs/images/` (Englisch) und `docs/images/de/` (Deutsch), `e2e-dienst.cjs` testet Oberfläche und Dienst zusammen im Browser, `i18n.cjs` sammelt die Texte zum Übersetzen und prüft die PO-Dateien (auch in der CI), `i18n-check.cjs` findet fehlende Übersetzungen im Browser, `package.sh` baut das Download-ZIP und das Wheel (`--check` startet es einmal). |
 
 <details>
 <summary>Dateien des Prototyps</summary>
@@ -368,7 +368,7 @@ arbeitet sie wie bisher nur im Browser.
 | Datei | Inhalt |
 |---|---|
 | `src/style.css`, `src/body.html` | Oberfläche |
-| `src/i18n.js`, `src/i18n/en_*.js` | Sprachwahl und englische Wörterbücher |
+| `src/i18n.js`, `locales/*.po` | Sprachwahl und Übersetzungen (gettext-PO-Dateien) |
 | `src/a1_core.js` | Formate, Farben, Feiertage, Vorlagen, Zustand, Rückgängig, Speichern |
 | `src/a2_photos.js` | Import, EXIF, Monatserkennung, Beispielbilder |
 | `src/a3_render.js` | Geometrie in mm, Kalendarium, Register, SVG-Darstellung, Bindung |

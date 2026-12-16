@@ -13,7 +13,7 @@ async function loadFaces(ids, bar = null) {
   if (!facesReady()) return;
   const want = [...new Set(ids.map(id => S.photos[id] && faceAsset(S.photos[id])).filter(a => a && SVC.assets[a] && !(a in FACES.map)))];
   for (let i = 0; i < want.length; i += 24) {
-    if (bar) bar.update(i / want.length, _t('Gesichter werden gesucht …'));
+    if (bar) bar.update(i / want.length, _t('Looking for faces …'));
     try {
       const r = await api(PP('/faces'), { method: 'POST', body: { ids: want.slice(i, i + 24) } });
       FACES.on = !!r.available; if (!r.available) return;

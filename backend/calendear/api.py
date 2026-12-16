@@ -118,18 +118,18 @@ def create_app(settings: Settings | None = None, static_dir: str | None = None) 
         if not settings.token:
             host = request.headers.get("host", "").rsplit(":", 1)[0].strip("[]").lower()
             if host not in LOCAL_HOSTS:
-                return JSONResponse({"detail": _t("Unbekannter Hostname. Bitte über http://localhost aufrufen.")}, status_code=403)
+                return JSONResponse({"detail": _t("Unknown host name. Please open it via http://localhost.")}, status_code=403)
         # Schreibende Anfragen nur von der eigenen Seite: Eine fremde Webseite im selben Browser soll nichts ändern
         # können (der Browser schickt Sec-Fetch-Site bzw. Origin mit; Werkzeuge wie curl schicken beides nicht)
         if request.method not in ("GET", "HEAD", "OPTIONS"):
             site, origin = request.headers.get("sec-fetch-site"), request.headers.get("origin")
             if site == "cross-site" or (origin and origin.split("://", 1)[-1] != request.headers.get("host", "")):
-                return JSONResponse({"detail": _t("Anfrage von einer fremden Seite abgelehnt.")}, status_code=403)
+                return JSONResponse({"detail": _t("Request from another website refused.")}, status_code=403)
         open_paths = ("/api/health", "/api/docs", "/api/openapi.json")   # Beschreibung der Schnittstelle enthält keine Daten
         if settings.token and request.url.path.startswith("/api/") and request.url.path not in open_paths:
             given = request.headers.get("authorization", "").removeprefix("Bearer ").strip() or request.query_params.get("token", "")
             if not secrets.compare_digest(given.encode("utf-8"), settings.token.encode("utf-8")):
-                return JSONResponse({"detail": _t("Zugriffsschlüssel fehlt oder ist falsch.")}, status_code=401)
+                return JSONResponse({"detail": _t("Access key missing or wrong.")}, status_code=401)
         return await call_next(request)
 
     @app.exception_handler(Locked)
@@ -166,15 +166,15 @@ def create_app(settings: Settings | None = None, static_dir: str | None = None) 
 
     @app.exception_handler(NotFound)
     async def _notfound(_, exc: NotFound):
-        return JSONResponse({"detail": _t("Datei nicht gefunden: {path}", path=exc)}, status_code=404)
+        return JSONResponse({"detail": _t("File not found: {path}", path=exc)}, status_code=404)
 
     @app.exception_handler(StorageError)
     async def _serr(_, exc: StorageError):
-        return JSONResponse({"detail": _t("Speicherfehler: {error}", error=exc)}, status_code=500)
+        return JSONResponse({"detail": _t("Storage error: {error}", error=exc)}, status_code=500)
 
     @app.exception_handler(ValidationError)
     async def _invalid(_, exc: ValidationError):              # z. B. ein Manifest mit unsinnigen Werten
-        return JSONResponse({"detail": _t("Ungültige Angaben: {error}", error=exc.errors()[0].get("msg", "") if exc.errors() else exc)}, status_code=400)
+        return JSONResponse({"detail": _t("Invalid data: {error}", error=exc.errors()[0].get("msg", "") if exc.errors() else exc)}, status_code=400)
 
     # -- Hilfen ---------------------------------------------------------------------------
     def revision_of(if_match: str | None) -> int | None:
@@ -184,7 +184,7 @@ def create_app(settings: Settings | None = None, static_dir: str | None = None) 
         try:
             return int(if_match.strip().removeprefix("W/").strip('"'))
         except ValueError:
-            raise HTTPException(400, _t("If-Match muss eine Revision sein."))
+            raise HTTPException(400, _t("If-Match must be a revision."))
 
     def cache_for(project_id: str) -> str:
         return os.path.join(settings.cache_dir, project_id)
@@ -199,7 +199,7 @@ def create_app(settings: Settings | None = None, static_dir: str | None = None) 
             return projects[project_id]
         entry = registry.get(project_id)
         if not entry:
-            raise HTTPException(404, _t("Projekt unbekannt. Bitte über „Projekt öffnen“ hinzufügen."))
+            raise HTTPException(404, _t("Unknown project. Please add it via “Open project”."))
         p = Project.open(storage_of(entry["storage"]), cache_for(project_id))
         projects[project_id] = p
         return p
@@ -211,7 +211,7 @@ def create_app(settings: Settings | None = None, static_dir: str | None = None) 
         if kind == "webdav":
             cred = credentials.get(entry["location"])
             return WebDavStorage(entry["location"], cred.get("username", ""), cred.get("password", ""))
-        raise HTTPException(400, _t("Speicherart {kind} wird noch nicht unterstützt.", kind=kind))
+        raise HTTPException(400, _t("Storage type {kind} is not supported yet.", kind=kind))
 
     def storage_for(req: StorageRequest):
         """Speicher aus der Anfrage; bei WebDAV Verbindung prüfen und Zugangsdaten lokal ablegen."""
@@ -225,7 +225,7 @@ def create_app(settings: Settings | None = None, static_dir: str | None = None) 
                 credentials.set(st.describe(), req.username, req.password or "")
             return st
         if not req.path:
-            raise HTTPException(400, _t("Bitte einen Ordner oder eine WebDAV-Adresse angeben."))
+            raise HTTPException(400, _t("Please enter a folder or a WebDAV address."))
         st = LocalStorage(req.path)
         os.makedirs(st.root, exist_ok=True)
         return st
@@ -246,7 +246,7 @@ def create_app(settings: Settings | None = None, static_dir: str | None = None) 
     def create_project(req: CreateProject, request: Request):
         storage = storage_for(req)
         lang = req.language if req.language in ("de", "en") else pick(request.headers.get("accept-language"))
-        p = Project.create(storage, "", title=req.title or (_t("Familienkalender")), calendar_year=req.calendarYear,
+        p = Project.create(storage, "", title=req.title or (_t("Family Calendar")), calendar_year=req.calendarYear,
                            source_year=req.sourceYear or req.calendarYear - 1, format=req.format, language=lang)
         man, _ = p.load()
         p.cache_dir = cache_for(man.id)
@@ -298,7 +298,7 @@ def create_app(settings: Settings | None = None, static_dir: str | None = None) 
     @app.post("/api/projects/{project_id}/lock/heartbeat")
     def heartbeat(project_id: str, req: LockRequest | None = None, session: str | None = Depends(session_header)):
         if not session:
-            raise HTTPException(400, _t("Sitzung fehlt."))
+            raise HTTPException(400, _t("Session missing."))
         lock = get_project(project_id).lock
         info = lock.heartbeat(session, req.holder if req else None)
         return {"lock": info.public(), "request": Handover(lock).public(session)}
@@ -386,7 +386,7 @@ def create_app(settings: Settings | None = None, static_dir: str | None = None) 
         p.lock.check(session)
         profile = printers.get(printer)
         if standard not in STANDARDS:
-            raise PrintError(_t("Unbekannter PDF/X-Standard."))
+            raise PrintError(_t("Unknown PDF/X standard."))
         data = await file.read()
 
         man, _ = p.load()
@@ -403,16 +403,16 @@ def create_app(settings: Settings | None = None, static_dir: str | None = None) 
         p = get_project(project_id)
         safe = os.path.basename(name)
         if not safe.lower().endswith(".pdf"):
-            raise HTTPException(404, _t("Datei nicht gefunden."))
+            raise HTTPException(404, _t("File not found."))
         local = p.storage.local_path(f"{EXPORT_DIR}/{safe}")
         if local:
             if not os.path.exists(local):
-                raise HTTPException(404, _t("Datei nicht gefunden."))
+                raise HTTPException(404, _t("File not found."))
             return FileResponse(local, media_type="application/pdf", filename=safe)
         try:                                            # WebDAV: über den Speicher holen
             data, _ = p.storage.read(f"{EXPORT_DIR}/{safe}")
         except NotFound:
-            raise HTTPException(404, _t("Datei nicht gefunden."))
+            raise HTTPException(404, _t("File not found."))
         return Response(data, media_type="application/pdf", headers={"Content-Disposition": f'attachment; filename="{safe}"'})
 
     # -- Druckprofile ---------------------------------------------------------------------
@@ -434,7 +434,7 @@ def create_app(settings: Settings | None = None, static_dir: str | None = None) 
                           bleed: float | None = Form(default=None), intent: str | None = Form(default=None)):
         data = await file.read()
         if len(data) > 20_000_000:
-            raise HTTPException(400, _t("Die Datei ist zu groß für ein ICC-Profil."))
+            raise HTTPException(400, _t("The file is too large for an ICC profile."))
         return printers.add(data, name, tac=tac, bleed=bleed, intent=intent).public()
 
     @app.get("/api/printers/{printer_id}/tune")
@@ -446,7 +446,7 @@ def create_app(settings: Settings | None = None, static_dir: str | None = None) 
     def printer_proof_colors(printer_id: str, req: ProofColors):
         """Vektorfarben (CMYK) so, wie sie gedruckt erscheinen, für die Druckansicht der Oberfläche."""
         if any(len(c) != 4 or not all(0 <= v <= 1 for v in c) for c in req.colors.values()):   # auch NaN fällt hier heraus
-            raise HTTPException(400, _t("CMYK-Werte müssen vier Zahlen zwischen 0 und 1 sein."))
+            raise HTTPException(400, _t("CMYK values must be four numbers between 0 and 1."))
         return proof_colors(printers.get(printer_id), req.colors, req.paper)
 
     # -- Schriften -------------------------------------------------------------------------
@@ -459,7 +459,7 @@ def create_app(settings: Settings | None = None, static_dir: str | None = None) 
     def google_info(family: str) -> dict:
         entry = next((f for f in fontlib.catalog(settings.cache_dir) if f["family"] == family), None)
         if entry is None:
-            raise HTTPException(404, _t("„{family}“ gibt es bei Google Fonts nicht.", family=family))
+            raise HTTPException(404, _t("“{family}” is not on Google Fonts.", family=family))
         return fontlib.google_files(family, settings.cache_dir, entry["weights"])
 
     @app.get("/api/fonts/google/{family}")
@@ -471,7 +471,7 @@ def create_app(settings: Settings | None = None, static_dir: str | None = None) 
     def google_font_file(family: str, cut: str):
         info = google_info(family)
         if cut not in info["files"]:
-            raise HTTPException(404, _t("Unbekannte Schriftdatei."))
+            raise HTTPException(404, _t("Unknown font file."))
         path = os.path.join(settings.cache_dir, "fonts", "google", fontlib.slug(family), info["files"][cut])
         return FileResponse(path, media_type="font/ttf", headers={"Cache-Control": "max-age=86400"})
 
@@ -497,10 +497,10 @@ def create_app(settings: Settings | None = None, static_dir: str | None = None) 
             reg = await regular.read()
             bd = await bold.read() if bold is not None else None
             files, meta = await run_in_threadpool(fontlib.from_uploads, reg, bd)
-            family = meta["family"] or os.path.splitext(regular.filename or "")[0] or _t("Eigene Schrift")
-            entry = fontlib.add_to_project(p.storage, family, files, "upload", _t("eigene Datei"), meta["missing"])
+            family = meta["family"] or os.path.splitext(regular.filename or "")[0] or _t("Own font")
+            entry = fontlib.add_to_project(p.storage, family, files, "upload", _t("own file"), meta["missing"])
         else:
-            raise HTTPException(400, _t("Bitte eine Google-Schrift wählen oder eine Schriftdatei hochladen."))
+            raise HTTPException(400, _t("Please choose a Google font or upload a font file."))
         return entry
 
     @app.get("/api/projects/{project_id}/fonts/{name}")
@@ -508,7 +508,7 @@ def create_app(settings: Settings | None = None, static_dir: str | None = None) 
         try:
             data = fontlib.font_file(get_project(project_id).storage, name)
         except NotFound:
-            raise HTTPException(404, _t("Die Schriftdatei fehlt im Projektordner."))
+            raise HTTPException(404, _t("The font file is missing from the project folder."))
         return Response(data, media_type="font/ttf", headers={"Cache-Control": "max-age=3600"})
 
     @app.delete("/api/printers/{printer_id}")
@@ -530,7 +530,7 @@ def create_app(settings: Settings | None = None, static_dir: str | None = None) 
         man, _ = p.load()
         a = man.asset(asset_id)
         if not a:
-            raise HTTPException(404, _t("Foto nicht gefunden."))
+            raise HTTPException(404, _t("Photo not found."))
         return a
 
     @app.get("/api/projects/{project_id}/assets/{asset_id}/thumb")
@@ -542,9 +542,9 @@ def create_app(settings: Settings | None = None, static_dir: str | None = None) 
         try:
             path = p.detail_thumbnail(a, size, eff) if eff else p.thumbnail(a, size)
         except NotFound:
-            raise HTTPException(404, _t("Die Datei fehlt im Projektordner."))
+            raise HTTPException(404, _t("The file is missing from the project folder."))
         except (OSError, ValueError, Image.DecompressionBombError) as e:   # beschädigte oder unlesbare Bilddatei
-            raise HTTPException(422, _t("Das Foto „{name}“ lässt sich nicht lesen.", name=os.path.basename(a.path))) from e
+            raise HTTPException(422, _t("The photo “{name}” can’t be read.", name=os.path.basename(a.path))) from e
         return FileResponse(path, media_type="image/jpeg", headers={"Cache-Control": "private, max-age=31536000, immutable",
                                                                      "ETag": f'"{a.contentHash}_{size}_{detail.fx_key(eff)}"'})
 
@@ -591,12 +591,12 @@ def create_app(settings: Settings | None = None, static_dir: str | None = None) 
     def people_model_download():
         """Erkennungsmodell einmalig laden (OpenCV Zoo, 10 MB, Prüfsumme wird kontrolliert)."""
         if not facedet.available():
-            raise HTTPException(400, _t("Für die Gesichtserkennung fehlt OpenCV im Dienst."))
+            raise HTTPException(400, _t("OpenCV is missing in the service, so faces can’t be recognized."))
         if not facedet.recognizer_ready(settings.data_dir):
             try:
                 facedet.download_recognizer(settings.data_dir)
             except Exception as e:
-                raise HTTPException(502, _t("Das Erkennungsmodell ließ sich nicht laden: {error}", error=e))
+                raise HTTPException(502, _t("The recognition model couldn’t be loaded: {error}", error=e))
         return {"available": True, "ready": True, "size": facedet.REC_SIZE}
 
     @app.post("/api/projects/{project_id}/people")
@@ -635,7 +635,7 @@ def create_app(settings: Settings | None = None, static_dir: str | None = None) 
             try:
                 src = p.detail_thumbnail(a, size, eff) if eff else p.thumbnail(a, size)
             except NotFound:
-                raise HTTPException(404, _t("Die Datei fehlt im Projektordner."))
+                raise HTTPException(404, _t("The file is missing from the project folder."))
             with Image.open(src) as im:
                 im.load()
                 if m or lut:                                   # Rezept des Fotos und Druckausgleich wie im Druck-PDF
@@ -663,7 +663,7 @@ def create_app(settings: Settings | None = None, static_dir: str | None = None) 
         try:
             src = p.master(a, eff)
         except NotFound:
-            raise HTTPException(404, _t("Die Datei fehlt im Projektordner."))
+            raise HTTPException(404, _t("The file is missing from the project folder."))
         if pw > 0:                                             # Oberfläche kennt das Foto evtl. in anderer Größe
             scale = scale * pw / src.width
         bw, bh = min(src.width, w / scale), min(src.height, h / scale)        # Ausschnitt im Foto, am Rand eingerückt
@@ -700,14 +700,14 @@ def create_app(settings: Settings | None = None, static_dir: str | None = None) 
             try:
                 return FileResponse(p.detail_original(a, eff), media_type="image/jpeg")
             except NotFound:
-                raise HTTPException(404, _t("Die Datei fehlt im Projektordner."))
+                raise HTTPException(404, _t("The file is missing from the project folder."))
         if os.path.splitext(a.path)[1].lower() not in BROWSER_EXT:
             path = os.path.join(p.cache_dir, "browser", a.contentHash[:2], a.contentHash + ".jpg")
             if not os.path.exists(path):
                 try:
                     data, _ = p.storage.read(a.path)
                 except NotFound:
-                    raise HTTPException(404, _t("Die Datei fehlt im Projektordner."))
+                    raise HTTPException(404, _t("The file is missing from the project folder."))
                 os.makedirs(os.path.dirname(path), exist_ok=True)
                 tmp = f"{path}.{os.getpid()}.{threading.get_ident()}.tmp"
                 with open(tmp, "wb") as fh:
@@ -720,7 +720,7 @@ def create_app(settings: Settings | None = None, static_dir: str | None = None) 
         try:
             data, _ = p.storage.read(a.path)
         except NotFound:
-            raise HTTPException(404, _t("Die Datei fehlt im Projektordner."))
+            raise HTTPException(404, _t("The file is missing from the project folder."))
         return Response(data, media_type=mimetypes.guess_type(a.path)[0] or "application/octet-stream")
 
     @app.post("/api/projects/{project_id}/assets")
@@ -732,7 +732,7 @@ def create_app(settings: Settings | None = None, static_dir: str | None = None) 
         except ValueError:
             m = -1
         if m is not None and not 0 <= m <= 11:
-            raise HTTPException(400, _t("Monat muss zwischen 0 (Januar) und 11 (Dezember) liegen."))
+            raise HTTPException(400, _t("Month must be between 0 (January) and 11 (December)."))
         a, duplicate = p.add_file(session, file.filename or "foto.jpg", await file.read(), m)
         return {**a.model_dump(), "duplicate": duplicate}
 
@@ -744,7 +744,7 @@ def create_app(settings: Settings | None = None, static_dir: str | None = None) 
     @app.put("/api/immich/connection")
     def save_immich_connection(req: ImmichConnection):
         if settings.token:
-            raise HTTPException(403, _t("Die Immich-Verbindung kann nur am Rechner mit dem Dienst geändert werden."))
+            raise HTTPException(403, _t("The Immich connection can only be changed on the computer running the service."))
         return {"origin": immich.save_connection(credentials, req.origin, req.key)}
 
     @app.post("/api/projects/{project_id}/immich/albums/{album_id}")
@@ -761,7 +761,7 @@ def create_app(settings: Settings | None = None, static_dir: str | None = None) 
         with immich.client(credentials) as http:
             asset = immich.metadata(http, "assets", asset_id)
             if asset.get("type") != "IMAGE" or not asset.get("originalFileName"):
-                raise HTTPException(400, _t("Das Immich-Element ist kein importierbares Foto."))
+                raise HTTPException(400, _t("This Immich item is not a photo that can be imported."))
             data = immich.original(http, asset_id)
         month = req.month if req.month is not None else immich.capture_month(asset)
         a, duplicate = p.add_file(session, asset["originalFileName"], data, month)
@@ -778,7 +778,7 @@ def create_app(settings: Settings | None = None, static_dir: str | None = None) 
     # -- Entwurfsrettung ------------------------------------------------------------------
     def draft_path(project_id: str) -> str:
         if not re.fullmatch(r"p_[0-9a-f]{12}", project_id):   # die ID landet im Dateinamen
-            raise HTTPException(404, _t("Projekt unbekannt. Bitte über „Projekt öffnen“ hinzufügen."))
+            raise HTTPException(404, _t("Unknown project. Please add it via “Open project”."))
         return os.path.join(settings.data_dir, "drafts", f"{project_id}.json")
 
     @app.put("/api/projects/{project_id}/draft")

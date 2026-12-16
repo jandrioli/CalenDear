@@ -101,13 +101,13 @@ async function askSpreadScope(kind, oldV, newV, pages) {
   const same = count('same'), all = count('all');
   if (!all) return 'none';
   const v = { old: fmt1(oldV), new: fmt1(newV) };
-  const buttons = [{ label: kind === 'gap' ? _t('Auch Rahmen mit bisherigem Abstand ({old} mm)', v) : _t('Auch Einleger mit bisherigem Rand ({old} mm)', v), value: 'same', primary: true }];
-  if (all > same) buttons.push({ label: kind === 'gap' ? _t('Alle Abstände zwischen Rahmen') : _t('Alle Einleger'), value: 'all' });
-  buttons.push({ label: kind === 'gap' ? _t('Nur Vorlagenrahmen') : _t('Nur Einleger ohne eigenen Rand'), value: 'none' });
+  const buttons = [{ label: kind === 'gap' ? _t('Also frames with the previous gap ({old} mm)', v) : _t('Also insets with the previous border ({old} mm)', v), value: 'same', primary: true }];
+  if (all > same) buttons.push({ label: kind === 'gap' ? _t('All gaps between frames') : _t('All insets'), value: 'all' });
+  buttons.push({ label: kind === 'gap' ? _t('Template frames only') : _t('Only insets without their own border'), value: 'none' });
   if (!same) buttons.shift();
-  return ask({ title: kind === 'gap' ? _t('Abstand {old} → {new} mm', v) : _t('Rand {old} → {new} mm', v),
-    text: kind === 'gap' ? _t('Frei gesetzte Rahmen (verschoben, geteilt, per Zahl gesetzt) folgen dem Abstand nicht von selbst: {same} von {all} Rahmen haben den bisherigen Abstand. Wie weit soll die Änderung gehen?', { same, all })
-      : _t('{same} von {all} Einlegern haben einen eigenen Rand mit dem bisherigen Wert. Wie weit soll die Änderung gehen?', { same, all }),
+  return ask({ title: kind === 'gap' ? _t('Gap {old} → {new} mm', v) : _t('Border {old} → {new} mm', v),
+    text: kind === 'gap' ? _t('Freely placed frames (moved, split, set by numbers) do not follow the gap by themselves: {same} of {all} frames have the previous gap. How far should the change go?', { same, all })
+      : _t('{same} of {all} insets have their own border with the previous value. How far should the change go?', { same, all }),
     buttons });
 }
 async function spreadChange(kind, oldV, newV, pages) {
@@ -233,7 +233,7 @@ document.addEventListener('input', (e) => {
 function geoChange(el) {
   const v = parseFloat(String(el.value).replace(',', '.')), p = curPage();
   if (isNaN(v) || ui.sel == null || !rectOf(p, ui.sel)) { renderFrameBar(); return; }
-  if (!setFrameGeometry(p, ui.sel, el.dataset.geo, v)) toast(_t('Der Nachbarrahmen würde dafür zu klein.'));
+  if (!setFrameGeometry(p, ui.sel, el.dataset.geo, v)) toast(_t('The neighboring frame would become too small.'));
   else commit();
   renderEditor(); renderFrameBar(); updateThumb(); renderPanelKeepScroll();
   const next = $(`#frameBar [data-geo="${el.dataset.geo}"]`); if (next && document.activeElement === document.body) next.focus();
@@ -252,6 +252,7 @@ document.addEventListener('change', (e) => {
 });
 
 const CHANGE_ACTIONS = {   // weitere Auswahlfelder (z. B. Druckprofil), von anderen Teilen ergänzt
+  lang: (el) => setLang(el.value),
   dicefrom: (el) => { const p = curPage(); if (el.value === 'own') delete p.diceFrom; else p.diceFrom = el.value; commit(); renderPanelKeepScroll(); },
   // Gegenlicht/Rauschen: erst beim Loslassen, der Dienst rechnet das Vorschaubild neu
   adjtone: () => { ui.toneDrag = null; commit(); renderEditor(); updateThumb(); },
@@ -263,15 +264,14 @@ const CHANGE_ACTIONS = {   // weitere Auswahlfelder (z. B. Druckprofil), von and
 };
 const ACTIONS = {
   go: (el) => setView(el.dataset.v),
-  lang: (el) => setLang(el.dataset.v),
   format: async (el) => {
     const f = FORMATS.find(f => f.id === el.dataset.v);
     if (f.id === S.doc.format) return;
     const used = Object.keys(usage()).length;
     if (used && f.w && (f.w !== S.doc.w || f.h !== S.doc.h)) {
-      const ok = await ask({ title: _t('Auf {format} wechseln?', { format: `${f.name} ${f.sub}` }),
-        text: (used === 1 ? _t('Auf den Seiten steht 1 Foto.') : _t('Auf den Seiten stehen {n} Fotos.', { n: used })) + ' ' + _t('Rahmen und Kalendarium passen sich dem neuen Format an, Bildausschnitte bleiben so weit wie möglich erhalten. Danach die Seiten bitte einmal durchsehen. Rückgängig ist jederzeit möglich.'),
-        buttons: [{ label: _t('Format wechseln'), value: true, primary: true }, { label: _t('Abbrechen'), value: false }] });
+      const ok = await ask({ title: _t('Switch to {format}?', { format: `${f.name} ${f.sub}` }),
+        text: _tn('There is {n} photo on the pages.', 'There are {n} photos on the pages.', used) + ' ' + _t('Frames and the calendar grid adapt to the new format, and crops are kept as far as possible. Please look through the pages afterwards. You can undo this at any time.'),
+        buttons: [{ label: _t('Switch format'), value: true, primary: true }, { label: _t('Cancel'), value: false }] });
       if (!ok) return;
     }
     S.doc.format = f.id;
@@ -294,8 +294,8 @@ const ACTIONS = {
   layout: (el) => {
     const p = curPage(), { filled, lost } = applyLayout(p, el.dataset.v);
     ui.sel = null; ui.crop = null; commit(); renderStage(); renderPanel(); updateThumb();
-    if (filled) toast(filled > 1 ? _t('{n} freie Fotos des Monats eingesetzt.', { n: filled }) : _t('1 freies Foto des Monats eingesetzt.'));
-    if (lost > 0) toast(lost > 1 ? _t('{n} Fotos haben im neuen Layout keinen Rahmen. Ein Wechsel zurück holt sie wieder.', { n: lost }) : _t('1 Foto hat im neuen Layout keinen Rahmen. Ein Wechsel zurück holt es wieder.'), 5000);
+    if (filled) toast(_tn('Added {n} unused photo from this month.', 'Added {n} unused photos from this month.', filled));
+    if (lost > 0) toast(_tn('{n} photo has no frame in the new layout. Switch back to get it back.', '{n} photos have no frame in the new layout. Switch back to get them back.', lost), 5000);
   },
   // Hintergrund des Registers: Layout und Schleier für alle Registerseiten, Fotos je Seite
   ixbg: (el) => {
@@ -333,7 +333,7 @@ const ACTIONS = {
   resetframes: () => {
     const p = curPage(); delete p.ov; p.extra = [];
     for (const s of p.slots) { delete s.box; delete s.hidden; delete s.z; delete s.border; }
-    ui.sel = null; commit(); renderStage(); renderPanel(); updateThumb(); toast(_t('Rahmen stehen wieder wie in der Vorlage.'));
+    ui.sel = null; commit(); renderStage(); renderPanel(); updateThumb(); toast(_t('Frames are back to the layout’s defaults.'));
   },
   addframe: () => {
     const p = curPage(), W = S.doc.w, H = S.doc.h, w = Math.round(W * .32), h = Math.round(H * .32);
@@ -346,24 +346,24 @@ const ACTIONS = {
     const sl = { ...newSlot(), id: 'f' + uid(), box: { x: r.x + 8, y: r.y + 8, w: r.w, h: r.h }, border: r.ownBorder };
     if (src.fit === 'contain') sl.fit = 'contain';
     (p.extra ||= []).push(sl);
-    ui.sel = sl.id; commit(); renderStage(); updateThumb(); toast(_t('Leere Kopie des Rahmens angelegt.'));
+    ui.sel = sl.id; commit(); renderStage(); updateThumb(); toast(_t('Added an empty copy of the frame.'));
   },
   // Rahmen in zwei gleich große teilen (v: nebeneinander, h: übereinander); das Foto bleibt im ersten
   split: (el) => {
     const p = curPage(), k = ui.sel, r = rectOf(p, k), g = p.gap ?? S.doc.gap, side = el.dataset.v === 'v';
     const a = { x: r.x, y: r.y, w: r.w, h: r.h }, b = { ...a };
     if (side) { a.w = b.w = (r.w - g) / 2; b.x = r.x + a.w + g; } else { a.h = b.h = (r.h - g) / 2; b.y = r.y + a.h + g; }
-    if (Math.min(a.w, a.h) < MIN_FRAME) { toast(_t('Der Rahmen ist zu klein zum Teilen.')); return; }
+    if (Math.min(a.w, a.h) < MIN_FRAME) { toast(_t('The frame is too small to split.')); return; }
     setBox(p, k, a);
     (p.extra ||= []).push({ ...newSlot(), id: 'f' + uid(), box: b, border: r.ownBorder });
     commit(); renderStage(); updateThumb(); renderPanelKeepScroll();
   },
   savelayout: async () => {
     const p = curPage(), L = layoutFromPage(p);
-    if (!L.order.length) { toast(_t('Auf dieser Seite sind keine Rahmen.')); return; }
-    const name = await askText({ title: _t('Als eigenes Layout speichern'), label: _t('Name des Layouts'), ok: _t('Speichern'),
-      text: _t('Die Rahmen dieser Seite werden zur Vorlage. Sie steht dann auf allen Seiten in der Layout-Auswahl, auch für andere Formate und Abstände.'),
-      value: _t('Eigenes Layout {n}', { n: (S.doc.layouts || []).length + 1 }) });
+    if (!L.order.length) { toast(_t('There are no frames on this page.')); return; }
+    const name = await askText({ title: _t('Save as your own layout'), label: _t('Layout name'), ok: _t('Save'),
+      text: _t('The frames on this page become a template. It then appears in the layout choice on every page, and also works with other formats and gaps.'),
+      value: _t('My layout {n}', { n: (S.doc.layouts || []).length + 1 }) });
     if (!name) return;
     const id = 'u' + uid();
     (S.doc.layouts ||= []).push({ id, name, slots: L.slots, ...(L.ov.length ? { ov: L.ov } : {}) });
@@ -372,33 +372,33 @@ const ACTIONS = {
     const rest = p.slots.filter((s, i) => s.photo && !L.order.some(r => r.i === i));
     p.layout = id; p.slots = [...moved, ...rest]; p.extra = []; delete p.ov;
     ui.sel = null; ui.crop = null; commit(); renderStage(); renderPanel(); updateThumb();
-    toast(_t('Layout „{name}“ gespeichert. Es steht jetzt auf allen Seiten zur Auswahl.', { name }), 5000);
+    toast(_t('Layout “{name}” saved. It is now available on every page.', { name }), 5000);
   },
   layoutall: async () => {
     const id = curPage().layout, L = layoutById(id);
     const keys = pageKeys().filter(k => k !== ui.page && pageMonth(k) != null && S.pages[k] && !isIndex(k));
     if (!keys.length) return;
-    const ok = await ask({ title: _t('„{name}“ für alle Monate?', { name: L.name }),
-      text: _t('{n} weitere Monatsseiten bekommen dieses Layout. Fotos bleiben in ihrer Reihenfolge, leere Rahmen werden mit freien Fotos des Monats gefüllt. Rückgängig ist möglich.', { n: keys.length }),
-      buttons: [{ label: _t('Anwenden'), value: true, primary: true }, { label: _t('Abbrechen'), value: false }] });
+    const ok = await ask({ title: _t('Use “{name}” for all months?', { name: L.name }),
+      text: _t('{n} more month pages get this layout. Photos keep their order, empty frames are filled with unused photos of the month. You can undo this.', { n: keys.length }),
+      buttons: [{ label: _t('Apply'), value: true, primary: true }, { label: _t('Cancel'), value: false }] });
     if (!ok) return;
     let lost = 0;
     for (const k of keys) lost += Math.max(0, applyLayout(S.pages[k], id).lost);
     commit(); renderDesign();
-    toast(_t('„{name}“ gilt jetzt für {n} weitere Seiten.', { name: L.name, n: keys.length }) + (lost > 1 ? ' ' + _t('{n} Fotos haben im neuen Layout keinen Rahmen. Ein Wechsel zurück holt sie wieder.', { n: lost }) : lost ? ' ' + _t('1 Foto hat im neuen Layout keinen Rahmen. Ein Wechsel zurück holt es wieder.') : ''), 6000);
+    toast(_t('“{name}” now applies to {n} more pages.', { name: L.name, n: keys.length }) + (lost > 1 ? ' ' + _t('{n} photos have no frame in the new layout. Switch back to get them back.', { n: lost }) : lost ? ' ' + _t('1 photo has no frame in the new layout. Switch back to get it back.') : ''), 6000);
   },
   renamelayout: async () => {
     const L = layoutById(curPage().layout); if (!isUserLayout(L.id)) return;
-    const name = await askText({ title: _t('Layout umbenennen'), label: _t('Name des Layouts'), ok: _t('Umbenennen'), value: L.name });
+    const name = await askText({ title: _t('Rename layout'), label: _t('Layout name'), ok: _t('Rename'), value: L.name });
     if (!name) return;
     L.name = name; commit(); renderPanel();
   },
   dellayout: async () => {
     const L = layoutById(curPage().layout); if (!isUserLayout(L.id)) return;
     const n = pageKeys().filter(k => S.pages[k] && slotLayout(S.pages[k]) === L.id).length;
-    const ok = await ask({ title: _t('Layout „{name}“ löschen?', { name: L.name }),
-      text: n > 1 ? _t('Es verschwindet aus der Auswahl. Die {n} Seiten, die es benutzen, behalten ihre Rahmen.', { n }) : _t('Es verschwindet aus der Auswahl. Diese Seite behält ihre Rahmen.'),
-      buttons: [{ label: _t('Löschen'), value: true, primary: true }, { label: _t('Abbrechen'), value: false }] });
+    const ok = await ask({ title: _t('Delete layout “{name}”?', { name: L.name }),
+      text: n > 1 ? _t('It disappears from the choice. The {n} pages that use it keep their frames.', { n }) : _t('It disappears from the choice. This page keeps its frames.'),
+      buttons: [{ label: _t('Delete'), value: true, primary: true }, { label: _t('Cancel'), value: false }] });
     if (!ok) return;
     L.gone = true; commit(); renderPanel();
   },
@@ -421,7 +421,7 @@ const ACTIONS = {
     commit(); refresh();
   },
   pagegapon: () => { const p = curPage(); if (p.gap == null) p.gap = S.doc.gap; else delete p.gap; commit(); refresh(); renderPanelKeepScroll(); },
-  autofill: () => { const n = autoFill(ui.page); commit(); renderDesign(); toast(n > 1 ? _t('{n} Fotos eingesetzt.', { n }) : n ? _t('1 Foto eingesetzt.') : _t('Keine passenden freien Fotos für diesen Monat.')); },
+  autofill: () => { const n = autoFill(ui.page); commit(); renderDesign(); toast(n ? _tn('Added {n} photo.', 'Added {n} photos.', n) : _t('No suitable unused photos for this month.')); },
   clearpage: () => { const p = curPage(); for (const r of slotRects(p)) vacate(p, r.i); ui.sel = null; ui.crop = null; commit(); renderDesign(); },
   calstyle: (el) => { (curPage().cal ||= {}).style = el.dataset.v; commit(); refresh(); renderPanel(); },
   calcolor: (el) => { curPage().cal.color = el.dataset.v; commit(); refresh(); renderPanel(); },
@@ -437,14 +437,14 @@ const ACTIONS = {
   caldefault: () => {
     const p = curPage(), st = calSettings(p).style, pos = p.cal.pos && p.cal.pos[st];
     if (pos) { S.doc.cal.def[st] = { ...pos }; delete p.cal.pos[st]; }
-    commit(); renderDesign(); toast(_t('Standardposition übernommen. Seiten mit eigener Position bleiben, wie sie sind.'));
+    commit(); renderDesign(); toast(_t('Set as default position. Pages with their own position stay as they are.'));
   },
   calall: () => {
     const p = curPage(), c = calSettings(p);
     const keep = { style: c.style, size: c.size, color: c.color, panel: c.panel, hi: c.hi };
     Object.assign(S.doc.cal, keep);
     for (const k of pageKeys()) if (viewOf(k).cal) { const pc = S.pages[k].cal || {}; S.pages[k].cal = pc.pos ? { pos: pc.pos } : {}; }
-    commit(); renderDesign(); toast(_t('Für alle Monate übernommen.'));
+    commit(); renderDesign(); toast(_t('Applied to all months.'));
   },
   titlecolor: (el) => { curPage().title.color = el.dataset.v; commit(); refresh(); renderPanel(); },
   titlepanel: (el) => { curPage().title.panel = el.dataset.v; commit(); refresh(); renderPanel(); },
@@ -460,20 +460,20 @@ const ACTIONS = {
     for (const id of Object.keys(S.photos)) if (S.photos[id].demo) delete S.photos[id];
     S.pages = {}; S.doc.extraSheets = []; ensurePages();
     S.demo = false; ui.photoSel.clear(); ui.banner = false; commit(); renderAll();
-    toast(Object.keys(S.photos).length ? _t('Beispiel entfernt. Mit „Kalender automatisch gestalten“ kommen deine Fotos auf die Seiten.') : _t('Beispiel entfernt. Jetzt eigene Fotos hinzufügen.'), 6000);
+    toast(Object.keys(S.photos).length ? _t('Sample removed. Use “Design calendar automatically” to put your photos on the pages.') : _t('Sample removed. Now add your own photos.'), 6000);
   },
   fav: () => { const ids = [...ui.photoSel], on = !ids.every(id => S.photos[id].fav); ids.forEach(id => S.photos[id].fav = on); commit(); renderPhotos(); },
   delphotos: async () => {
     const ids = [...ui.photoSel], u = usage(), used = ids.filter(id => u[id]);
     const pages = [...new Set(used.flatMap(id => u[id]))].map(pageLabel).join(', ');
     const onPages = !used.length ? ''
-      : ids.length === 1 ? _t('Es steht auf Kalenderseiten ({pages}) und wird dort herausgenommen.', { pages })
-      : used.length > 1 ? _t('{n} davon stehen auf Kalenderseiten ({pages}) und werden dort herausgenommen.', { n: used.length, pages })
-      : _t('1 davon steht auf Kalenderseiten ({pages}) und wird dort herausgenommen.', { pages });
-    const files = SVC.pid ? _t('Die Dateien auf deinem Rechner bleiben unberührt und lassen sich unter „Fotos“ wieder zurückholen.') : _t('Die Dateien auf deinem Rechner bleiben unberührt. Rückgängig ist möglich.');
-    const ok = await ask({ title: ids.length > 1 ? _t('{n} Fotos aus dem Projekt entfernen?', { n: ids.length }) : _t('1 Foto aus dem Projekt entfernen?'),
+      : ids.length === 1 ? _t('It is on calendar pages ({pages}) and will be taken out there.', { pages })
+      : used.length > 1 ? _t('{n} of them are on calendar pages ({pages}) and will be taken out there.', { n: used.length, pages })
+      : _t('1 of them is on calendar pages ({pages}) and will be taken out there.', { pages });
+    const files = SVC.pid ? _t('The files on your computer stay untouched and can be brought back under “Photos”.') : _t('The files on your computer stay untouched. You can undo this.');
+    const ok = await ask({ title: _tn('Remove {n} photo from the project?', 'Remove {n} photos from the project?', ids.length),
       text: (onPages ? onPages + ' ' : '') + files,
-      buttons: [{ label: _t('Entfernen'), value: true, primary: true }, { label: _t('Abbrechen'), value: false }] });
+      buttons: [{ label: _t('Remove'), value: true, primary: true }, { label: _t('Cancel'), value: false }] });
     if (!ok) return;
     for (const id of ids) { delete S.photos[id]; if (S.doc.crops) delete S.doc.crops[id]; }
     for (const p of Object.values(S.pages)) for (const s of [...(p.slots || []), ...(p.extra || [])]) if (s.photo && !S.photos[s.photo]) Object.assign(s, newSlot());
@@ -482,17 +482,17 @@ const ACTIONS = {
   clearsel: () => { ui.photoSel.clear(); renderPhotos(); },
   newdemo: async () => { await resetProject(true); },
   reset: async () => {
-    const ok = await ask({ title: _t('Leeres Projekt beginnen?'), text: _t('Alle Seiten, Fotos und Einstellungen dieses Projekts werden aus dem Browser gelöscht. Das lässt sich nicht rückgängig machen. Deine Fotodateien auf dem Rechner bleiben unberührt.'),
-      buttons: [{ label: _t('Alles löschen und neu beginnen'), value: true }, { label: _t('Abbrechen'), value: false, primary: true }] });
+    const ok = await ask({ title: _t('Start an empty project?'), text: _t('All pages, photos and settings of this project will be deleted from the browser. This can’t be undone. Your photo files on your computer stay untouched.'),
+      buttons: [{ label: _t('Delete everything and start over'), value: true }, { label: _t('Cancel'), value: false, primary: true }] });
     if (ok) await resetProject(false);
   },
   export: async () => {
     const bad = checks().filter(c => c[0] === 'bad');
     if (bad.length) {
       const pages = [...new Set(bad.map(c => c[2]).filter(Boolean))];
-      const r = await ask({ title: bad.length > 1 ? _t('{n} Probleme vor dem Export', { n: bad.length }) : _t('1 Problem vor dem Export'),
-        text: _t('Betroffen: {pages}. Leere Rahmen bleiben im PDF weiß, zu kleine Fotos werden unscharf.', { pages: pages.map(pageLabel).join(', ') }),
-        buttons: [...(pages.length ? [{ label: _t('Zu {page}', { page: pageLabel(pages[0]) }), value: 'go', primary: true }] : []), { label: _t('Trotzdem als Entwurf exportieren'), value: 'export' }, { label: _t('Abbrechen'), value: null }] });
+      const r = await ask({ title: _tn('{n} problem before export', '{n} problems before export', bad.length),
+        text: _t('Affected: {pages}. Empty frames stay white in the PDF, and photos that are too small will look blurry.', { pages: pages.map(pageLabel).join(', ') }),
+        buttons: [...(pages.length ? [{ label: _t('Go to {page}', { page: pageLabel(pages[0]) }), value: 'go', primary: true }] : []), { label: _t('Export as draft anyway'), value: 'export' }, { label: _t('Cancel'), value: null }] });
       if (r === 'go') { ui.page = pages[0]; setView('design'); return; }
       if (r !== 'export') return;
     }
@@ -503,7 +503,7 @@ const ACTIONS = {
   adjauto: async (el) => {
     const id = el.dataset.v, on = !(S.doc.adjust && S.doc.adjust[id] && S.doc.adjust[id].auto);
     if (on && facesReady()) await loadFaces([id]);
-    if (!(await setAuto(id, on))) { toast(_t('Das Foto lässt sich gerade nicht analysieren.')); return; }
+    if (!(await setAuto(id, on))) { toast(_t('The photo can’t be analyzed right now.')); return; }
     commit(); renderEditor(); renderFrameBar(); updateThumb();
   },
   adjlook: (el) => { const r = (S.doc.adjust || {})[el.dataset.photo] || {}; setAdjust(el.dataset.photo, { look: el.dataset.v || undefined, lookAmt: r.lookAmt ?? 1 }); commit(); renderEditor(); renderFrameBar(); updateThumb(); },
@@ -514,26 +514,26 @@ const ACTIONS = {
   peopleoff: () => { S.doc.peopleOff = true; commit(); renderPhotos(); },
   personclear: () => { ui.personFilter = null; ui.personName = null; renderPhotos(); },
   peopleload: async () => {
-    const bar = busy(_t('Erkennungsmodell wird geladen'), _t('Einmalig 10 MB aus dem OpenCV-Modellkatalog'));
+    const bar = busy(_t('Loading the recognition model'), _t('One-time 10 MB from the OpenCV model zoo'));
     try { await api('people/model', { method: 'POST' }); PEOPLE.ready = true; }
     catch (e) { bar.close(); toast(e.message, 8000); return; }
-    bar.update(0, _t('Gesichter werden verglichen …'));
+    bar.update(0, _t('Comparing faces …'));
     try { await loadPeopleFaces(Object.keys(S.photos), bar); PEOPLE.groups = groupPeople(); PEOPLE.key = peopleKey(); } finally { bar.close(); }
-    renderPhotos(); if (PEOPLE.groups && PEOPLE.groups.length) openPeopleDialog(); else toast(_t('Niemand ist auf mehreren Fotos zu sehen.'));
+    renderPhotos(); if (PEOPLE.groups && PEOPLE.groups.length) openPeopleDialog(); else toast(_t('Nobody appears in more than one photo.'));
   },
   adjall: async () => {
     const ids = Object.keys(usage()).filter(id => S.photos[id]);
     if (!ids.length) return;
-    const bar = busy(_t('Fotos werden verbessert'), _t('Gesichter werden gesucht …'));
+    const bar = busy(_t('Enhancing photos'), _t('Looking for faces …'));
     if (facesReady()) await loadFaces(ids, bar);
     let n = 0;
-    for (const id of ids) { bar.update(n / ids.length, _t('{n} von {total}', { n: n + 1, total: ids.length })); if (await setAuto(id, true)) n++; await sleep0(); }
+    for (const id of ids) { bar.update(n / ids.length, _t('{n} of {total}', { n: n + 1, total: ids.length })); if (await setAuto(id, true)) n++; await sleep0(); }
     bar.close(); commit(); renderDesign();
-    toast(n === 1 ? _t('1 Foto automatisch verbessert. Jedes lässt sich einzeln nachregeln.') : _t('{n} Fotos automatisch verbessert. Jedes lässt sich einzeln nachregeln.', { n }), 6000, { label: _t('Rückgängig'), fn: undo });
+    toast(_tn('{n} photo enhanced automatically. Each one can be fine-tuned individually.', '{n} photos enhanced automatically. Each one can be fine-tuned individually.', n), 6000, { label: _t('Undo'), fn: undo });
   },
   adjreset: (el) => { setAdjust(el.dataset.v, { ...Object.fromEntries(ADJ_KEYS.map(k => [k, 0])), ...Object.fromEntries(DETAIL_KEYS.map(k => [k, null])), auto: false }); commit(); renderEditor(); renderFrameBar(); updateThumb(); },
-  fixbacklight: () => { const n = applyDetail('back'); commit(); renderAll(); toast(n === 1 ? _t('1 Foto aufgehellt. Feinabstimmung unter „Bild verbessern“.') : _t('{n} Fotos aufgehellt. Feinabstimmung unter „Bild verbessern“.', { n }), 6000, { label: _t('Rückgängig'), fn: undo }); },
-  fixnoise: () => { const n = applyDetail('noisy'); commit(); renderAll(); toast(n === 1 ? _t('Bei 1 Foto wird das Rauschen gemindert.') : _t('Bei {n} Fotos wird das Rauschen gemindert.', { n }), 6000, { label: _t('Rückgängig'), fn: undo }); },
+  fixbacklight: () => { const n = applyDetail('back'); commit(); renderAll(); toast(_tn('{n} photo brightened. Fine-tune it under “Enhance photo”.', '{n} photos brightened. Fine-tune them under “Enhance photo”.', n), 6000, { label: _t('Undo'), fn: undo }); },
+  fixnoise: () => { const n = applyDetail('noisy'); commit(); renderAll(); toast(_tn('Noise is reduced in {n} photo.', 'Noise is reduced in {n} photos.', n), 6000, { label: _t('Undo'), fn: undo }); },
   vzoom: (el) => { ui.viewZoom = el.dataset.v === 'fit' ? 1 : clamp(ui.viewZoom * (el.dataset.v === 'in' ? 1.5 : 1 / 1.5), 1, 6); renderStage(); },
   savepdf: () => savePdf(),
   ixmode: (el) => { S.doc.indexMode = el.dataset.v; commit(); renderDesign(); },
@@ -552,16 +552,16 @@ const ACTIONS = {
     const m = el.dataset.v === 'month' ? pageMonth(ui.page) : null, id = 'x' + uid();
     (S.doc.extraSheets ||= []).push({ id, after: sh.id, month: m });
     ensurePages(); ui.page = id; ui.sel = null; commit(); renderAll();
-    toast(m != null ? _t('Weiteres Motiv für {month} eingefügt.', { month: MONTHS[m] }) : _t('Freies Blatt eingefügt.'));
+    toast(m != null ? _t('Added an extra photo sheet for {month}.', { month: MONTHS[m] }) : _t('Added a free sheet.'));
   },
   delsheet: async (el) => {
     const id = el.dataset.v || (sheetOf(ui.page) || {}).id, sh = sheetList().find(s => s.id === id);
     if (!sh || !sh.extra) return;
     const used = [sh.front, sh.back].filter(Boolean).flatMap(k => visibleSlots(S.pages[k] || { layout: 'index' })).filter(s => s.photo).length;
     if (used) {
-      const ok = await ask({ title: _t('Blatt entfernen?'),
-        text: used === 1 ? _t('Auf dem Blatt steht 1 Foto. Es bleibt im Fotopool erhalten. Rückgängig ist möglich.') : _t('Auf dem Blatt stehen {n} Fotos. Sie bleiben im Fotopool erhalten. Rückgängig ist möglich.', { n: used }),
-        buttons: [{ label: _t('Entfernen'), value: true, primary: true }, { label: _t('Abbrechen'), value: false }] });
+      const ok = await ask({ title: _t('Remove sheet?'),
+        text: _tn('There is {n} photo on this sheet. It stays in your photo pool. You can undo this.', 'There are {n} photos on this sheet. They stay in your photo pool. You can undo this.', used),
+        buttons: [{ label: _t('Remove'), value: true, primary: true }, { label: _t('Cancel'), value: false }] });
       if (!ok) return;
     }
     // Blätter, die nach diesem eingefügt waren, rücken an seine Stelle
@@ -592,18 +592,18 @@ const ACTIONS = {
   clearerr: () => { ui.importErrors = []; renderPhotos(); },
   bdquick: (el) => {
     const n = $('#bdqn').value.trim(), d = +$('#bdqd').value;
-    if (!n || !(d >= 1 && d <= 31)) { toast(_t('Bitte Name und Tag eintragen.')); return; }
+    if (!n || !(d >= 1 && d <= 31)) { toast(_t('Please enter a name and a day.')); return; }
     (S.doc.birthdays ||= []).push({ id: uid(), name: n, d, m: +el.dataset.v, y: '' });
-    commit(); refresh(); renderPanelKeepScroll(); toast(_t('Geburtstag von {name} eingetragen.', { name: n }));
+    commit(); refresh(); renderPanelKeepScroll(); toast(_t('Added birthday for {name}.', { name: n }));
   },
   fixpage: (el) => {
     const n = autoFill(el.dataset.v), page = pageLabel(el.dataset.v); commit(); renderAll();
-    toast(n > 1 ? _t('{n} Fotos auf {page} eingesetzt.', { n, page }) : n ? _t('1 Foto auf {page} eingesetzt.', { page }) : _t('Für {page} gibt es keine freien Fotos mehr.', { page }));
+    toast(n ? _tn('Added {n} photo to {page}.', 'Added {n} photos to {page}.', n, { page }) : _t('There are no unused photos left for {page}.', { page }));
   },
   vcf: () => $('#vcfIn').click(),
   evengaps: (el) => {
     const p = S.pages[el.dataset.v], n = evenGaps(p), page = pageLabel(el.dataset.v); commit(); renderAll();
-    toast(n ? _t('Abstände auf {page} angeglichen.', { page }) : _t('Auf {page} ließ sich nichts angleichen, ohne einen Rahmen zu klein zu machen.', { page }));
+    toast(n ? _t('Evened out the gaps on {page}.', { page }) : _t('Nothing on {page} could be evened out without making a frame too small.', { page }));
   },
 };
 // Gestaltung gilt für alle Monate: Seitenleiste mit allen Vorschauen neu, Bedienfeld an derselben Stelle
@@ -687,7 +687,7 @@ function askText({ title, text, label, value = '', ok, max = 60 }) {
     const el = document.createElement('div'); el.className = 'busy'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true');
     el.innerHTML = `<form class="card"><h2>${esc(title)}</h2>${text ? `<p class="hint">${esc(text)}</p>` : ''}
       <div class="field"><label for="asktext">${esc(label)}</label><input id="asktext" required maxlength="${max}" value="${esc(value)}"></div>
-      <div class="row"><button class="btn primary" type="submit">${esc(ok)}</button><button class="btn" type="button" data-cancel>${esc(_t('Abbrechen'))}</button></div></form>`;
+      <div class="row"><button class="btn primary" type="submit">${esc(ok)}</button><button class="btn" type="button" data-cancel>${esc(_t('Cancel'))}</button></div></form>`;
     const key = (e) => { if (e.key === 'Escape') { e.stopPropagation(); done(null); } };
     const done = (v) => { document.removeEventListener('keydown', key, true); el.remove(); resolve(v); };
     document.addEventListener('keydown', key, true);
@@ -720,7 +720,7 @@ function clearPhotoFrom(id, keys) {
 }
 function copyPhoto(id, m) {
   const ph = S.photos[id], nid = uid();
-  S.photos[nid] = { ...ph, id: nid, copyOf: blobId(ph), month: m, src: 'Kopie', fav: false };
+  S.photos[nid] = { ...ph, id: nid, copyOf: blobId(ph), month: m, src: _N('copy'), fav: false };
   RT.prev[nid] = RT.prev[id]; RT.thumb[nid] = RT.thumb[id]; if (RT.file[id]) RT.file[nid] = RT.file[id];
   return S.photos[nid];
 }
@@ -729,17 +729,17 @@ async function placePhoto(slot, id) {
   if (m == null || ph.month === m) { assignPhoto(slot, id); return; }
   const other = usedInOtherMonths(id, m), noMonth = ph.month < 0, from = noMonth ? '' : MONTHS[ph.month], to = MONTHS[m];
   if (!other.length) {
-    ph.month = m; ph.src = 'von Hand';
+    ph.month = m; ph.src = _N('set by hand');
     assignPhoto(slot, id);
-    toast(noMonth ? _t('Foto nach {to} verschoben.', { to }) : _t('Foto von {from} nach {to} verschoben.', { from, to }));
+    toast(noMonth ? _t('Moved photo to {to}.', { to }) : _t('Moved photo from {from} to {to}.', { from, to }));
     return;
   }
   const pages = other.map(pageLabel).join(', ');
-  const r = await ask({ title: _t('Foto wird schon verwendet'),
-    text: noMonth ? _t('Das Foto gehört zu keinem Monat und steht auf: {pages}. Jedes Foto gehört zu genau einem Monat.', { pages })
-      : _t('Das Foto gehört zu {from} und steht auf: {pages}. Jedes Foto gehört zu genau einem Monat.', { from, pages }),
-    buttons: [{ label: _t('Nach {month} verschieben, dort entfernen', { month: to }), value: 'move', primary: true }, { label: _t('Kopie für {month} anlegen', { month: to }), value: 'copy' }, { label: _t('Abbrechen'), value: null }] });
-  if (r === 'move') { clearPhotoFrom(id, other); ph.month = m; ph.src = 'von Hand'; assignPhoto(slot, id); renderStrip(); }
+  const r = await ask({ title: _t('Photo already in use'),
+    text: noMonth ? _t('This photo has no month and is on: {pages}. Each photo belongs to exactly one month.', { pages })
+      : _t('This photo belongs to {from} and is on: {pages}. Each photo belongs to exactly one month.', { from, pages }),
+    buttons: [{ label: _t('Move to {month}, remove it there', { month: to }), value: 'move', primary: true }, { label: _t('Make a copy for {month}', { month: to }), value: 'copy' }, { label: _t('Cancel'), value: null }] });
+  if (r === 'move') { clearPhotoFrom(id, other); ph.month = m; ph.src = _N('set by hand'); assignPhoto(slot, id); renderStrip(); }
   else if (r === 'copy') { const c = copyPhoto(id, m); assignPhoto(slot, c.id); }
 }
 async function moveToMonth(ids, m) {
@@ -749,16 +749,16 @@ async function moveToMonth(ids, m) {
   if (conflicts.length) {
     const pages = [...new Set(conflicts.flatMap(id => usedInOtherMonths(id, m)))];
     const many = conflicts.length > 1, list = pages.map(pageLabel).join(', ');
-    const ok = await ask({ title: many ? _t('{n} Fotos stehen schon auf Seiten', { n: conflicts.length }) : _t('1 Foto steht schon auf Seiten'),
-      text: many ? _t('Betroffen: {pages}. Beim Verschieben werden sie dort aus den Rahmen genommen.', { pages: list }) : _t('Betroffen: {pages}. Beim Verschieben wird es dort aus dem Rahmen genommen.', { pages: list }),
-      buttons: [{ label: _t('Verschieben und dort entfernen'), value: true, primary: true }, { label: _t('Abbrechen'), value: false }] });
+    const ok = await ask({ title: many ? _t('{n} photos are already on pages', { n: conflicts.length }) : _t('1 photo is already on pages'),
+      text: many ? _t('Affected: {pages}. Moving them takes them out of their frames there.', { pages: list }) : _t('Affected: {pages}. Moving it takes it out of its frame there.', { pages: list }),
+      buttons: [{ label: _t('Move and remove there'), value: true, primary: true }, { label: _t('Cancel'), value: false }] });
     if (!ok) return false;
     for (const id of conflicts) clearPhotoFrom(id, usedInOtherMonths(id, m));
   }
-  for (const id of ids) { S.photos[id].month = m; S.photos[id].src = 'von Hand'; }
+  for (const id of ids) { S.photos[id].month = m; S.photos[id].src = _N('set by hand'); }
   commit(); if (ui.view === 'photos') renderPhotos();
-  const to = m < 0 ? _t('„Ohne Monat“') : MONTHS[m];
-  toast(ids.length > 1 ? _t('{n} Fotos nach {to} verschoben.', { n: ids.length, to }) : _t('1 Foto nach {to} verschoben.', { to }));
+  const to = m < 0 ? _t('“No month”') : MONTHS[m];
+  toast(_tn('Moved {n} photo to {to}.', 'Moved {n} photos to {to}.', ids.length, { to }));
   return true;
 }
 
@@ -787,7 +787,7 @@ function pickWeighted(list, k, weight) {
 async function dicePage() {
   const p = curPage(), m = pageMonth(p.key); if (!p || isIndex(p.key)) return;
   const cand = diceCandidates(p);
-  if (!cand.length) { toast(_t('Keine freien Fotos in der gewählten Quelle. Unter „Fotos aus“ eine andere wählen.'), 6000); return; }
+  if (!cand.length) { toast(_t('No free photos in the chosen source. Pick another one next to the dice.'), 6000); return; }
   const before = JSON.stringify([p.layout, visibleSlots(p).map(s => s.photo)]);
   const layouts = [...userLayouts(), ...LAYOUTS].filter(l => { const n = slotCount(l.id); return n >= 1 && n <= Math.min(cand.length, 9); });
   let plan = null;
@@ -814,7 +814,7 @@ async function dicePage() {
   // Monatszugehörigkeit: Fotos aus anderen Monaten gehören jetzt hierher, herausgefallene kehren zurück
   if (m != null) {
     const now = new Set(plan.photos.map(x => x.id)), u = usage();
-    for (const ph of plan.photos) if (ph.month !== m) { ph.diceFrom ??= ph.month; ph.month = m; ph.src = 'von Hand'; }
+    for (const ph of plan.photos) if (ph.month !== m) { ph.diceFrom ??= ph.month; ph.month = m; ph.src = _N('set by hand'); }
     for (const id of was) { const ph = S.photos[id]; if (ph && !now.has(id) && ph.diceFrom != null && !u[id]) { ph.month = ph.diceFrom; delete ph.diceFrom; } }
   }
   ui.sel = null; ui.crop = null; ui.selBlock = null;
@@ -855,7 +855,7 @@ function moveMonth(from, to, swap = false) {
     if (x.after === 'm' + x.month) x.after = 'm' + map[x.month];
     x.month = map[x.month];
   }
-  for (const ph of Object.values(S.photos)) if (ph.month >= 0 && map[ph.month] != null) { ph.month = map[ph.month]; ph.src = 'von Hand'; }
+  for (const ph of Object.values(S.photos)) if (ph.month >= 0 && map[ph.month] != null) { ph.month = map[ph.month]; ph.src = _N('set by hand'); }
   ensurePages();
   const at = Object.fromEntries(Object.entries(monthViews()).map(([k, sig]) => [sig, k]));
   for (const [k, sig] of Object.entries(before)) {
@@ -866,32 +866,32 @@ function moveMonth(from, to, swap = false) {
   ui.sel = null; ui.crop = null; ui.selBlock = null;
   commit(); renderAll();
   const a = MONTHS[from], b = MONTHS[to];
-  if (swap) toast(_t('{a} und {b} getauscht.', { a, b }), 5000);
-  else toast(Math.abs(to - from) === 1 ? _t('{a} und {b} getauscht.', { a, b }) : _t('{a} steht jetzt im {b}; {range} rücken einen Monat {dir}.', { a, b, range: monthRange(from, to), dir: to < from ? _t('nach hinten') : _t('nach vorn') }), 6000);
+  if (swap) toast(_t('{a} and {b} swapped.', { a, b }), 5000);
+  else toast(Math.abs(to - from) === 1 ? _t('{a} and {b} swapped.', { a, b }) : _t('{a} is now in {b}; {range} move one month {dir}.', { a, b, range: monthRange(from, to), dir: to < from ? _t('later') : _t('earlier') }), 6000);
 }
 // Die Monate, die beim Verschieben nachrücken, als „Juli bis Oktober“
 function monthRange(from, to) {
   const [lo, hi] = to < from ? [to, from - 1] : [from + 1, to];
-  return lo === hi ? MONTHS[lo] : _t('{a} bis {b}', { a: MONTHS[lo], b: MONTHS[hi] });
+  return lo === hi ? MONTHS[lo] : _t('{a} to {b}', { a: MONTHS[lo], b: MONTHS[hi] });
 }
 function monthMoveDialog(from) {
   return new Promise((resolve) => {
     const el = document.createElement('div'); el.className = 'busy'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true');
     const opts = MONTHS.map((n, i) => i === from ? '' : `<option value="${i}" ${i === (from + 11) % 12 ? 'selected' : ''}>${esc(n)}</option>`).join('');
-    el.innerHTML = `<form class="card"><h2>${esc(_t('{month} verschieben', { month: MONTHS[from] }))}</h2>
-      <div class="field"><label for="mmto">${esc(_t('Neuer Platz'))}</label><select id="mmto">${opts}</select></div>
-      <div class="mm-modes"><label class="check"><input type="radio" name="mmmode" value="move" checked><span>${esc(_t('Verschieben: die Monate dazwischen rücken nach'))}</span></label>
-        <label class="check"><input type="radio" name="mmmode" value="swap"><span>${esc(_t('Tauschen: nur diese beiden Monate wechseln'))}</span></label></div>
+    el.innerHTML = `<form class="card"><h2>${esc(_t('Move {month}', { month: MONTHS[from] }))}</h2>
+      <div class="field"><label for="mmto">${esc(_t('New place'))}</label><select id="mmto">${opts}</select></div>
+      <div class="mm-modes"><label class="check"><input type="radio" name="mmmode" value="move" checked><span>${esc(_t('Move: the months in between shift along'))}</span></label>
+        <label class="check"><input type="radio" name="mmmode" value="swap"><span>${esc(_t('Swap: only these two months change places'))}</span></label></div>
       <p class="hint" id="mminfo"></p>
-      <p class="hint">${esc(_t('Gestaltung, weitere Motive und die Fotos des Monats wandern mit, mit dem lokalen Dienst auch in den passenden Monatsordner. Rückgängig ist möglich.'))}</p>
-      <div class="row"><button class="btn primary" type="submit">${esc(_t('Verschieben'))}</button><button class="btn" type="button" data-cancel>${esc(_t('Abbrechen'))}</button></div></form>`;
+      <p class="hint">${esc(_t('The design, extra motifs and the photos of the month move along, with the local service also into the matching month folder. You can undo this.'))}</p>
+      <div class="row"><button class="btn primary" type="submit">${esc(_t('Move'))}</button><button class="btn" type="button" data-cancel>${esc(_t('Cancel'))}</button></div></form>`;
     const sel = el.querySelector('#mmto'), info = el.querySelector('#mminfo'), ok = el.querySelector('[type="submit"]');
     const mode = () => el.querySelector('[name="mmmode"]:checked').value;
     const upd = () => {
       const to = +sel.value, swap = mode() === 'swap' || Math.abs(to - from) === 1;
-      info.textContent = swap ? _t('{a} und {b} wechseln die Plätze.', { a: MONTHS[from], b: MONTHS[to] })
-        : _t('{a} kommt in den {b}; {range} rücken einen Monat {dir}.', { a: MONTHS[from], b: MONTHS[to], range: monthRange(from, to), dir: to < from ? _t('nach hinten') : _t('nach vorn') });
-      ok.textContent = mode() === 'swap' ? _t('Tauschen') : _t('Verschieben');
+      info.textContent = swap ? _t('{a} and {b} change places.', { a: MONTHS[from], b: MONTHS[to] })
+        : _t('{a} moves to {b}; {range} move one month {dir}.', { a: MONTHS[from], b: MONTHS[to], range: monthRange(from, to), dir: to < from ? _t('later') : _t('earlier') });
+      ok.textContent = mode() === 'swap' ? _t('Swap') : _t('Move');
     };
     const key = (e) => { if (e.key === 'Escape') { e.stopPropagation(); done(null); } };
     const done = (v) => { document.removeEventListener('keydown', key, true); el.remove(); resolve(v); };
@@ -929,9 +929,9 @@ function layoutFor(photos, m) {
 }
 async function autoDesign() {
   const keys = pageKeys().filter(k => S.pages[k] && S.pages[k].layout !== 'index' && S.pages[k].layout !== 'blank');
-  if (!Object.keys(S.photos).length) { toast(_t('Zuerst Fotos hinzufügen, dann gestaltet die App den Kalender.')); setView('photos'); return; }
+  if (!Object.keys(S.photos).length) { toast(_t('Add photos first, then the app designs your calendar.')); setView('photos'); return; }
   if (facesReady()) {                                               // Gesichter vorher kennen, dann sitzen die Ausschnitte gleich
-    const fb = busy(_t('Kalender wird gestaltet'), _t('Gesichter werden gesucht …'));
+    const fb = busy(_t('Designing your calendar'), _t('Looking for faces …'));
     if (FACES.loading) await FACES.loading;
     await loadFaces(Object.keys(S.photos), fb); fb.close();
   }
@@ -947,19 +947,19 @@ async function autoDesign() {
     }
     photos += autoFill(k, used);
   }
-  if (!photos && !pages) { toast(_t('Alle Rahmen sind schon gefüllt oder es gibt keine freien Fotos mehr.')); return; }
-  const bar = busy(_t('Kalender wird gestaltet'), _t('Kalendarien suchen ruhige Stellen …'));
+  if (!photos && !pages) { toast(_t('All frames are already filled, or there are no unused photos left.')); return; }
+  const bar = busy(_t('Designing your calendar'), _t('Calendar grids are looking for calm spots …'));
   const calKeys = keys.filter(k => pageMonth(k) != null && calSettings(S.pages[k]).style !== 'off');
   let i = 0;
   for (const k of calKeys) { const s = await suggestPlacement(k, { tryStyles: false }); if (s) applyPlacement(S.pages[k], s); bar.update(++i / calKeys.length); }
   bar.close();
   commit(); setView('design');
   const msg = pages
-    ? (photos === 1 ? _t('1 Foto auf {pages} neu gestaltete und weitere Seiten verteilt, Kalendarien an ruhige Stellen gesetzt.', { pages })
-      : _t('{n} Fotos auf {pages} neu gestaltete und weitere Seiten verteilt, Kalendarien an ruhige Stellen gesetzt.', { n: photos, pages }))
-    : (photos === 1 ? _t('1 Foto auf Seiten verteilt, Kalendarien an ruhige Stellen gesetzt.')
-      : _t('{n} Fotos auf Seiten verteilt, Kalendarien an ruhige Stellen gesetzt.', { n: photos }));
-  toast(msg, 6000, { label: _t('Rückgängig'), fn: undo });
+    ? _tn('Placed {n} photo on the pages ({pages} newly designed) and moved the calendar grids to calm spots.',
+      'Placed {n} photos on the pages ({pages} newly designed) and moved the calendar grids to calm spots.', photos, { pages })
+    : _tn('Placed {n} photo on the pages and moved the calendar grids to calm spots.',
+      'Placed {n} photos on the pages and moved the calendar grids to calm spots.', photos);
+  toast(msg, 6000, { label: _t('Undo'), fn: undo });
 }
 
 // Vergleichen: solange gedrückt, das Bild ohne Anpassung zeigen

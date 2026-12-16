@@ -109,7 +109,7 @@ async function exportPDF(mode = 'draft') {
   if (print && tuneOn()) await loadTune(printerOf());
   await fontsReady();                             // eingebettet wird, was gerade gewählt ist
   const nImg = keys.reduce((n, k) => n + pageItems(S.pages[k]).filter(i => i.t === 'img').length, 0) + (d.index ? 20 : 0);
-  const bar = busy(print ? _t('Druck-PDF wird erstellt') : _t('PDF-Entwurf wird erstellt'), _t('Vorbereitung …'));
+  const bar = busy(print ? _t('Creating Print PDF') : _t('Creating Draft PDF'), _t('Preparing …'));
   let done = 0;
   try {
     const pdf = new PDFWriter(); pdf.begin(); await pdf.addFonts();
@@ -139,7 +139,7 @@ async function exportPDF(mode = 'draft') {
           const bt = `BT /${PDF_FONT[it.font] || 'F1'} ${pdfNum(it.size * MM)} Tf ${kop(it.fill)} k ${X(x)} ${Y(it.y)} Td (${pdfStr(it.text)}) Tj ET`;
           ops.push(it.ls ? `q ${pdfNum(it.ls * MM)} Tc ${bt} Q` : bt);   // Laufweite gehört zum Grafikzustand: mit q/Q begrenzen
         } else if (it.t === 'img') {
-          bar.update(done / nImg, _t('Seite {n} von {total} · {page} · Bild wird umgerechnet', { n: pi + 1, total: keys.length, page: pageLabel(k) }));
+          bar.update(done / nImg, _t('Page {n} of {total} · {page} · Converting image', { n: pi + 1, total: keys.length, page: pageLabel(k) }));
           await sleep0();
           const dpi = print ? (it.mini ? 200 : 300) : it.mini ? Math.min(d.dpi, 200) : d.dpi;
           const r = await renderCrop(it, dpi, it.mini ? panels.filter(pn => !pn.veil) : panels, print);   // Miniaturen liegen über dem Schleier
@@ -166,24 +166,24 @@ async function exportPDF(mode = 'draft') {
     }
     if (srcCache.bmp && srcCache.bmp.close) srcCache.bmp.close(); srcCache.id = null; srcCache.bmp = null;
     // Titel und Dateiname in der Sprache des Kalenders
-    const name = print ? _tc('Familienkalender-{year}-Druck.pdf', { year: d.year }) : _tc('Familienkalender-{year}-Entwurf.pdf', { year: d.year });
-    const blob = pdf.finish(_tc('Familienkalender {year}', { year: d.year }));
+    const name = print ? _tc('Family-Calendar-{year}-Print.pdf', { year: d.year }) : _tc('Family-Calendar-{year}-Draft.pdf', { year: d.year });
+    const blob = pdf.finish(_tc('Family Calendar {year}', { year: d.year }));
     if (print) { await printExport(blob, name, bar); return; }
     lastPdf = { blob, name, path: null };
-    if (SVC.pid) { bar.update(1, _t('Wird im Projektordner abgelegt …')); lastPdf.path = await serviceExport(blob, name); }
+    if (SVC.pid) { bar.update(1, _t('Saving to the project folder …')); lastPdf.path = await serviceExport(blob, name); }
     bar.close();
     showPdfResult();
     if (!lastPdf.path) await savePdf();
   } catch (err) {
     bar.close(); console.error(err);
-    toast(_t('Das PDF konnte nicht erstellt werden: {error}', { error: err && err.message || err }), 8000);
+    toast(_t('The PDF could not be created: {error}', { error: err && err.message || err }), 8000);
   }
 }
 function showPdfResult() {
   const o = $('#exportOut'); if (!o || !lastPdf) return;
-  const where = lastPdf.path ? _t('Im Projektordner: {path}', { path: lastPdf.path }) : lastPdf.name;
-  o.innerHTML = `<div class="done-box"><b>${esc(_t('Geschafft: dein Kalender {year} ist fertig.', { year: S.doc.year }))}</b><span class="muted small">${esc(where)} · ${fmt1(lastPdf.blob.size / 1048576)} MB</span>
-    <div class="row"><button class="btn small" data-act="savepdf">${lastPdf.path ? _t('Zusätzlich herunterladen') : _t('Erneut speichern')}</button><button class="btn small primary" data-act="wall">${_t('An der Wand ansehen')}</button></div></div>`;
+  const where = lastPdf.path ? _t('In the project folder: {path}', { path: lastPdf.path }) : lastPdf.name;
+  o.innerHTML = `<div class="done-box"><b>${esc(_t('Done! Your {year} calendar is ready.', { year: S.doc.year }))}</b><span class="muted small">${esc(where)} · ${fmt1(lastPdf.blob.size / 1048576)} MB</span>
+    <div class="row"><button class="btn small" data-act="savepdf">${lastPdf.path ? _t('Also download') : _t('Save again')}</button><button class="btn small primary" data-act="wall">${_t('View on the wall')}</button></div></div>`;
   celebrate();
 }
 // Kleiner Moment der Freude nach dem Export: Papierschnipsel in den Druckfarben
@@ -206,11 +206,11 @@ async function savePdf() {
   if (!lastPdf) return;
   const dl = await downloadsCap;
   if (dl) {
-    try { await dl.save({ filename: lastPdf.name, data: lastPdf.blob }); toast(_t('PDF gespeichert.')); }
+    try { await dl.save({ filename: lastPdf.name, data: lastPdf.blob }); toast(_t('PDF saved.')); }
     catch (e) {
       const c = e && e.code;
-      if (c === 'declined') toast(_t('Speichern abgebrochen. „Erneut speichern“ öffnet den Dialog wieder.'));
-      else if (c === 'rate_limited') toast(_t('Bitte einen Moment warten und erneut speichern.'));
+      if (c === 'declined') toast(_t('Save canceled. “Save again” opens the dialog again.'));
+      else if (c === 'rate_limited') toast(_t('Please wait a moment and save again.'));
       else fallbackSave();
     }
     return;
@@ -290,7 +290,7 @@ async function init() {
   else { try { const v = localStorage.getItem('kw-view'); if (v) ui.view = v; } catch (e) { /* egal */ } }
   if (!SVC.on) { hist.last = snap(); scheduleSave(); }
   updateUndo();
-  if (had) { try { const pg = localStorage.getItem('kw-page'); if (pg && pageKeys().includes(pg)) { ui.page = pg; if (ui.view === 'design') setTimeout(() => toast(_t('Willkommen zurück. Weiter bei {page}.', { page: pageLabel(pg) })), 600); } } catch (e) { /* egal */ } }
+  if (had) { try { const pg = localStorage.getItem('kw-page'); if (pg && pageKeys().includes(pg)) { ui.page = pg; if (ui.view === 'design') setTimeout(() => toast(_t('Welcome back. Picking up at {page}.', { page: pageLabel(pg) })), 600); } } catch (e) { /* egal */ } }
   await ensureFonts();
   if (document.fonts && document.fonts.load) { try { await Promise.all([document.fonts.load('16px CalText'), document.fonts.load('600 16px CalHead')]); } catch (e) { /* egal */ } }
   const hv = Object.keys(VIEW_HASH).find(k => '#' + VIEW_HASH[k] === location.hash); if (hv) ui.view = hv;   // Direktlink auf einen Schritt
@@ -315,7 +315,7 @@ function importContacts(text) {
   const add = found.filter(b => !have.has(b.name + '|' + b.d + '|' + b.m));
   for (const b of add) (S.doc.birthdays ||= []).push({ id: uid(), ...b });
   commit(); renderAll();
-  toast(add.length ? (add.length === 1 ? _t('1 Geburtstag übernommen.') : _t('{n} Geburtstage übernommen.', { n: add.length })) : _t('In der Datei wurden keine neuen Geburtstage gefunden.'), 5000, add.length ? { label: _t('Rückgängig'), fn: undo } : null);
+  toast(add.length ? _tn('{n} birthday added.', '{n} birthdays added.', add.length) : _t('No new birthdays found in the file.'), 5000, add.length ? { label: _t('Undo'), fn: undo } : null);
 }
 // „Geburtstag von Anna“, „Geburtstag: Anna“, „Birthday of Anna“, „Anna's birthday“ → „Anna“
 const birthdayName = (s) => {

@@ -91,39 +91,39 @@ const spotWords = (s) => {
   const W = S.doc.w, H = S.doc.h, cx = (s.x + s.w / 2) / W, cy = (s.y + s.h / 2) / H;
   const v = cy < .34 ? 0 : cy > .66 ? 2 : 1, h = cx < .34 ? 0 : cx > .66 ? 2 : 1;
   return [
-    [_t('oben links'), _t('oben'), _t('oben rechts')],
-    [_t('in der Mitte links'), _t('in der Mitte'), _t('in der Mitte rechts')],
-    [_t('unten links'), _t('unten'), _t('unten rechts')],
+    [_t('at the top left'), _t('at the top'), _t('at the top right')],
+    [_t('on the left'), _t('in the middle'), _t('on the right')],
+    [_t('at the bottom left'), _t('at the bottom'), _t('at the bottom right')],
   ][v][h];
 };
 async function placeHere() {
   const p = curPage(), before = pageItems(p).find(i => i.t === 'block' && i.kind === 'cal');
   const s = await suggestPlacement(p.key, { tryStyles: false });   // die gewählte Form bleibt
-  if (!s) { toast(_t('Für diese Seite gibt es keinen passenden Platz (Kalendarium aus oder zu groß).')); return; }
+  if (!s) { toast(_t('There’s no suitable spot on this page (calendar grid is off or too large).')); return; }
   applyPlacement(p, s); commit();
   ui.tab = 'cal'; renderEditor(); renderPanelKeepScroll(); updateThumb();
   showAnalysis(s, before);
   const where = spotWords(s), dark = s.color === 'black', panel = s.panel !== 'none';
   toast(panel
-    ? (dark ? _t('Ruhige Stelle {where} gefunden, dunkle Schrift mit Fläche dahinter. Rückgängig ist möglich.', { where }) : _t('Ruhige Stelle {where} gefunden, helle Schrift mit Fläche dahinter. Rückgängig ist möglich.', { where }))
-    : (dark ? _t('Ruhige Stelle {where} gefunden, dunkle Schrift. Rückgängig ist möglich.', { where }) : _t('Ruhige Stelle {where} gefunden, helle Schrift. Rückgängig ist möglich.', { where })), 5000);
+    ? (dark ? _t('Found a calm spot {where}, with dark text on a backdrop. You can undo this.', { where }) : _t('Found a calm spot {where}, with light text on a backdrop. You can undo this.', { where }))
+    : (dark ? _t('Found a calm spot {where}, with dark text. You can undo this.', { where }) : _t('Found a calm spot {where}, with light text. You can undo this.', { where })), 5000);
 }
 async function placePage(key) {
   const p = S.pages[key], s = p && await suggestPlacement(key, { tryStyles: false }); if (!s) return;
   applyPlacement(p, s); commit(); renderAll();
-  toast(_t('{page}: Kalendarium neu platziert.', { page: pageLabel(key) }), 4000, { label: _t('Rückgängig'), fn: undo });
+  toast(_t('{page}: Calendar grid placed again.', { page: pageLabel(key) }), 4000, { label: _t('Undo'), fn: undo });
 }
 async function placeAll() {
   const keys = pageKeys().filter(k => S.pages[k] && pageMonth(k) != null && calSettings(S.pages[k]).style !== 'off');
-  const bar = busy(_t('Kalendarien werden platziert'), '');
+  const bar = busy(_t('Placing calendar grids'), '');
   let n = 0;
   for (const k of keys) {
     const s = await suggestPlacement(k, { tryStyles: false }); if (s) { applyPlacement(S.pages[k], s); n++; }
     bar.update(n / keys.length, pageLabel(k)); await sleep0();
   }
   bar.close(); commit(); renderDesign();
-  toast(n === 1 ? _t('1 Kalendarium auf eine ruhige Bildstelle gesetzt. Jede Seite lässt sich danach von Hand korrigieren.')
-    : _t('{n} Kalendarien auf ruhige Bildstellen gesetzt. Jede Seite lässt sich danach von Hand korrigieren.', { n }), 5000);
+  toast(_tn('Moved {n} calendar grid to a calm spot in the photo. You can still adjust each page by hand.',
+    'Moved {n} calendar grids to calm spots in the photos. You can still adjust each page by hand.', n), 5000);
 }
 // Kurz zeigen, wie die App „sieht“: unruhige Stellen dunkel, die gewählte Fläche hervorgehoben; das Kalendarium gleitet hin
 function showAnalysis(s, before) {

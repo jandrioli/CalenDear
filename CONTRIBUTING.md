@@ -42,18 +42,29 @@ A few principles:
 
 ### Languages and translations
 
-The app is available in English (the default) and German.
+The app is available in English (the default) and German. More languages are added as translation files,
+without changes to the code.
 
-- UI texts are written **in German in the source code** and wrapped in `_t()` (or `_tc()`); the German
-  text is also the lookup key, e.g. `_t('Fotos hinzufügen')`. Placeholders go in curly braces:
-  `_t('{n} Fotos eingelesen.', { n })`.
-- The English translations live in dictionaries in `prototyp/src/i18n/en_*.js`. If a translation is
-  missing, the German text is shown.
-- After `prototyp/build.sh`, `node tools/i18n-check.cjs` opens the app in English, walks through the views
-  and lists missing translations as well as visible text that still looks German.
+- Texts are written **in English in the source code** and marked for translation; the English text is also the
+  message id. In the app: `_t('Add photos')`, placeholders in curly braces `_t('{n} photos imported.', { n })`,
+  plurals `_tn('{n} photo', '{n} photos', n)` (`{n}` is filled in), and a context for words with more than one
+  meaning, `_tp('font weight', 'Light')`. Text on the printed page uses `_tc`, `_tcn` and `_tcp`. Entries of tables
+  and lists are marked with `_N('…')` and translated where they are shown. The service uses `_t`, `_tn` and `_N`
+  from `backend/calendear/i18n.py`. Arguments must be plain string literals, so the texts can be collected.
+- Translations are gettext PO files: `prototyp/locales/<lang>.po` for the app and
+  `backend/calendear/locales/<lang>.po` for the service, with the templates `app.pot` and `service.pot`. Any PO
+  editor (e.g. Poedit) or translation platform can open them.
+- After changing texts in the code, run `node tools/i18n.cjs extract`. It updates the templates and adds new texts
+  to every PO file, untranslated. `node tools/i18n.cjs check` (part of CI) fails when a template is out of date or
+  a translation loses a placeholder, and reports untranslated texts per language.
+- **Adding a language:** `node tools/i18n.cjs init fr` (or `pt_BR`, …) creates both PO files with the right plural
+  rule. Translate them and run `prototyp/build.sh`; the language then shows up in the language list, and the
+  service picks it from the browser's `Accept-Language`. Month folders in project folders exist in English and
+  German only; projects created in other languages get English folder names.
+- After `prototyp/build.sh`, `node tools/i18n-check.cjs` opens the app in every language, walks through the views
+  and lists texts without a translation (in English: visible text that still looks German).
 - The printed calendar has its own language setting (month names, weekdays, holidays, photo index),
   separate from the UI language. Keep both in mind when you add text that ends up on the page.
-- The local service follows the same pattern for its messages (`backend/calendear/i18n.py`).
 - Documentation: `README.md` and `backend/README.md` are in English, with German versions in
   `README.de.md` and `backend/README.de.md`. Please update both when features change.
 

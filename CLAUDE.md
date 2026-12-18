@@ -1,45 +1,47 @@
-# Hinweise für Claude
+# Notes for Claude
 
-## Arbeitsweise
-- Größere Änderungen auf einem eigenen Branch mit Pull Request; nicht direkt auf `main`.
-- Das Repository ist öffentlich. Keine privaten Angaben über die Familie oder ihren Kalenderprozess
-  (Namen, Wohnort, Bundesland, Druckerei, Server, Zugangsdaten) in Code, Commits, PRs oder Doku.
-- Die Spezifikation liegt bewusst nicht im Repository. Der Nutzer fügt sie bei Bedarf in die Sitzung ein.
-  Sie ist eine Richtschnur, keine starre Vorgabe: Eigene bessere Lösungen sind erwünscht, Abweichungen
-  und Einwände kurz begründen.
-- Antworten an den Nutzer auf Deutsch.
-- Sprachen: Englisch ist Standard für App und Doku, Deutsch gleichwertig. In der Oberfläche stehen die Texte
-  deutsch im Quelltext und sind der Schlüssel für `_t()` (Oberfläche) bzw. `_tc()` (gedruckter Kalender);
-  englische Wörterbücher in `prototyp/src/i18n/en_*.js`, im Dienst `backend/calendear/i18n.py`. Neue Texte immer
-  mit Übersetzung anlegen; `node tools/i18n-check.cjs` findet Lücken. README.md (Englisch) und README.de.md
-  gemeinsam pflegen, ebenso backend/README.md und backend/README.de.md.
-- Andere Programme im README nicht abwertend vergleichen; nur die Erfahrung beim Kalendermachen beschreiben.
+## How to work
+- Larger changes go on their own branch with a pull request, not directly on `main`.
+- The repository is public. No private details about the family or their calendar process (names, place of
+  residence, state, print shop, servers, credentials) in code, commits, pull requests or docs.
+- The specification is deliberately not in the repository; the user pastes it into the session when needed. It is
+  a guideline, not a fixed requirement: better ideas are welcome, and deviations and objections need a short reason.
+- Reply to the user in English.
+- Code, comments and docs are in English. App texts are English in the source and serve as the message id:
+  `_t()` (app) or `_tc()` (printed calendar), plus `_tn` (plurals), `_tp` (context), `_N` (mark only). Translations
+  are gettext PO files in `prototype/locales/` and `backend/calendear/locales/`. After changing texts, run
+  `node tools/i18n.cjs extract` and fill in `de.po` (and any other language); `node tools/i18n.cjs check` and
+  `node tools/i18n-check.cjs` find gaps.
+- Do not compare other programs disparagingly in the README; only describe the experience of making a calendar.
 
-## Produkt
-- Ziel ist ein Werkzeug für den jährlichen Familien-Fotokalender: Fotos den Monaten zuordnen, layouten,
-  CMYK-PDF für die Druckerei.
-- Immer ein „Wow-Feature“ mitdenken: etwas, bei dem man beim ersten Benutzen staunt, dass die App das kann.
-  Ideen bisher: Durchblättern des fertigen Kalenders an der Wand, Kalendarium findet selbst eine ruhige
-  Bildstelle und passende Schriftfarbe, Übersicht „wer ist wie oft auf den Fotos“, Vorauswahl aus Serienbildern.
+## Product
+- The goal is a tool for the yearly family photo calendar: assign photos to months, lay out the pages, and make a
+  CMYK PDF for the print shop.
+- Always think of a "wow feature": something that makes people marvel on first use that the app can do this.
+  Ideas so far: flipping through the finished calendar on a wall, the calendar grid finding a calm spot in the
+  photo with a matching text color by itself, an overview of who appears how often in the photos, picking the best
+  shot from a burst.
 
-## Lokaler Dienst (`backend/`)
-- Python/FastAPI, Projektordner als Datenquelle, Sperre mit Lease, Journal für Verschiebungen. Doku: `backend/README.md`.
-- Vor einem Push: `cd backend && pytest` (die Sperrtests laufen mit mehreren Prozessen).
+## Local service (`backend/`)
+- Python/FastAPI, the project folder is the data source, a lock with a lease, a journal for moves. Docs:
+  `backend/README.md`.
+- Before a push: `cd backend && pytest` (the lock tests run with several processes).
 
-## Prototyp (`prototyp/`)
-- Eine einzelne HTML-Datei, gebaut mit `prototyp/build.sh` aus `prototyp/src/`. Nach Änderungen neu bauen
-  und `prototyp/dist/kalenderwerkstatt.html` mit committen.
-- Zwei Exporte: der PDF-Entwurf im Browser (CMYK ohne ICC-Profil, nicht druckfertig) und das Druck-PDF über den
-  Dienst (`backend/calendear/printing.py`: LittleCMS, PDF/X-1a, Preflight). Auch das Druck-PDF nicht als
-  „zertifiziert“ bezeichnen: geprüft wird mit dem eigenen Preflight. Keine ECI- oder Adobe-Profile ins Repo.
-- Vor einem Push im Browser testen (Playwright mit Chromium ist in der Cloud-Umgebung vorhanden),
-  Desktop und Handy-Größe, und das exportierte PDF rendern.
-- Wenn sich das Aussehen deutlich ändert: `node tools/screenshots.cjs` und `node tools/screenshots-dienst.cjs`
-  erneuern die Bilder im README (Englisch und Deutsch).
-- Anbindung an den Dienst in `src/b1_service.js` (nur aktiv, wenn die Seite vom Dienst kommt). Nach Änderungen
-  an Dienst oder Anbindung `node tools/e2e-dienst.cjs` laufen lassen (startet den Dienst mit Testfotos).
+## App (`prototype/`)
+- A single HTML file, built with `prototype/build.sh` from `prototype/src/` and the PO files (needs Node). After
+  changes, rebuild and commit `prototype/dist/` as well.
+- Two exports: the PDF draft in the browser (CMYK without an ICC profile, not print-ready) and the print PDF via
+  the service (`backend/calendear/printing.py`: LittleCMS, PDF/X-1a, preflight). Do not call the print PDF
+  "certified" either: it is checked with our own preflight. No ECI or Adobe profiles in the repository.
+- Before a push, test in the browser (Playwright with Chromium), at desktop and phone size, and render the
+  exported PDF.
+- When the look changes noticeably: `node tools/screenshots.cjs` and `node tools/screenshots-service.cjs` renew the
+  images in the README.
+- The connection to the service is in `src/b1_service.js` (only active when the page comes from the service).
+  After changes to the service or the connection, run `node tools/e2e-service.cjs` (starts the service with test
+  photos).
 
-## Open Source
-- Code unter MIT; Jost unter OFL; Schulferien-Daten (OpenHolidays API) unter ODbL – Quellenangabe in App,
-  Register und README erhalten.
-- README, CONTRIBUTING und Roadmap aktuell halten, wenn Funktionen dazukommen.
+## Open source
+- Code under MIT; Jost under OFL; school holiday data (OpenHolidays API) under ODbL. Keep the attribution in the
+  app, the photo index and the README.
+- Keep README, CONTRIBUTING and the roadmap up to date when features are added.

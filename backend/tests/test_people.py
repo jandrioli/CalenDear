@@ -1,4 +1,4 @@
-"""Wer ist wie oft auf den Fotos: Merkmale je Gesicht, gleiche Person ähnlich, verschiedene unähnlich."""
+"""Who appears how often in the photos: features per face, same person similar, different people dissimilar."""
 
 import io
 import os
@@ -19,19 +19,19 @@ pytestmark = pytest.mark.skipif(not faces.available(), reason="OpenCV fehlt")
 
 @pytest.fixture(scope="session")
 def model_dir(request):
-    """Modell aus CALENDEAR_SFACE (Pfad) oder einmal laden und im pytest-Cache behalten; ohne Modell wird übersprungen."""
+    """Model from CALENDEAR_SFACE (path), or download once and keep in the pytest cache; skipped without a model."""
     d = str(request.config.cache.mkdir("sface"))
     given = os.environ.get("CALENDEAR_SFACE")
     if given:
         if not os.path.isfile(given) or os.path.getsize(given) != faces.REC_SIZE:
-            pytest.skip(f"CALENDEAR_SFACE zeigt nicht auf das Modell {faces.REC_FILE}: {given}")
+            pytest.skip(f"CALENDEAR_SFACE does not point to the model {faces.REC_FILE}: {given}")
         os.makedirs(os.path.dirname(faces.recognizer_path(d)), exist_ok=True)
         shutil.copy(given, faces.recognizer_path(d))
     elif not faces.recognizer_ready(d):
         try:
             faces.download_recognizer(d)
-        except Exception as e:                       # kein Netz in dieser Umgebung
-            pytest.skip(f"Erkennungsmodell nicht verfügbar: {e}")
+        except Exception as e:                       # no network in this environment
+            pytest.skip(f"recognition model not available: {e}")
     return d
 
 
@@ -70,9 +70,9 @@ def test_api_people(tmp_path, model_dir):
     assert c.post(f"/api/projects/{pid}/people", json={"ids": [aid]}).json() == {"ready": False, "faces": {}}
     os.makedirs(os.path.dirname(faces.recognizer_path(settings.data_dir)), exist_ok=True)
     shutil.copy(faces.recognizer_path(model_dir), faces.recognizer_path(settings.data_dir))
-    assert c.post("/api/people/model").json()["ready"] is True              # schon da: nichts zu laden
+    assert c.post("/api/people/model").json()["ready"] is True              # already there: nothing to download
     r = c.post(f"/api/projects/{pid}/people", json={"ids": [aid]}).json()
     assert r["ready"] and len(r["faces"][aid]) == 4 and len(r["faces"][aid][0]["emb"]) == 128
-    # Merkmale nur im Zwischenspeicher, nie im Projektordner
+    # features only in the cache, never in the project folder
     assert list((tmp_path / "c").rglob(f"*_{faces.REC_VERSION}.json"))
     assert not any(faces.REC_VERSION in p.name for p in root.rglob("*"))

@@ -1,7 +1,5 @@
 # CalenDear – local service
 
-**English** · [Deutsch](README.de.md)
-
 The service works directly in a **project folder** on your computer. It reads the photos from month
 folders, creates thumbnails, saves the design state and protects the project with an editing lock. The
 app in the browser talks to it through an HTTP API.

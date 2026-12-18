@@ -1,5 +1,5 @@
-"""Robustheit gegen unsinnige oder bösartige Eingaben (aus der Durchsicht vor 1.4): klare 4xx statt 500,
-keine Pfade außerhalb von Projekt und Zwischenspeicher, keine Änderungen von fremden Webseiten."""
+"""Robustness against nonsensical or malicious input (from the review before 1.4): clear 4xx instead of 500,
+no paths outside the project and the cache, no changes from other websites."""
 
 import json
 import os
@@ -39,7 +39,7 @@ def test_month_is_range_checked(tmp_path):
 
 
 def test_manifest_fields_cannot_point_outside(tmp_path):
-    """contentHash und Projekt-ID landen in Pfaden des Zwischenspeichers: nur gültige Werte werden angenommen."""
+    """contentHash and project ID end up in cache paths: only valid values are accepted."""
     c, pid, root = setup(tmp_path)
     H = locked(c, pid)
     c.post(f"/api/projects/{pid}/assets", headers=H, files={"file": ("a.jpg", photo_bytes(), "image/jpeg")})
@@ -51,8 +51,8 @@ def test_manifest_fields_cannot_point_outside(tmp_path):
     man["assets"][0]["contentHash"] = "a" * 64
     man["assets"][0]["month"] = 15
     assert c.put(f"/api/projects/{pid}/manifest", headers=H, json=man).status_code == 400
-    assert c.get(f"/api/projects/{pid}").status_code == 200                       # Projekt bleibt benutzbar
-    assert c.get("/api/projects/..%5Ccredentials/draft").status_code == 404        # ID im Dateinamen der Entwürfe
+    assert c.get(f"/api/projects/{pid}").status_code == 200                       # project stays usable
+    assert c.get("/api/projects/..%5Ccredentials/draft").status_code == 404        # ID in the draft file name
     assert c.put("/api/projects/x_123/draft", json={}).status_code == 404
 
 
@@ -62,10 +62,10 @@ def test_if_match_forms_and_corrupt_photo(tmp_path):
     rev = c.get(f"/api/projects/{pid}/manifest").json()["revision"]
     assert c.patch(f"/api/projects/{pid}/editor", headers={**H, "If-Match": f'W/"{rev}"'}, json={"doc": {}}).status_code == 200
     assert c.patch(f"/api/projects/{pid}/editor", headers={**H, "If-Match": "abc"}, json={"doc": {}}).status_code == 400
-    put(str(root), "Photos/01 January/kaputt.jpg", b"\xff\xd8\xff\xe0 kein Bild")
+    put(str(root), "Photos/01 January/broken.jpg", b"\xff\xd8\xff\xe0 not an image")
     c.post(f"/api/projects/{pid}/scan", headers=H)
-    bad = next((a for a in c.get(f"/api/projects/{pid}/assets").json() if a["path"].endswith("kaputt.jpg")), None)
-    if bad:                                                                         # je nach Abgleich gar nicht erst aufgenommen
+    bad = next((a for a in c.get(f"/api/projects/{pid}/assets").json() if a["path"].endswith("broken.jpg")), None)
+    if bad:                                                                         # depending on the scan, not added at all
         assert c.get(f"/api/projects/{pid}/assets/{bad['id']}/thumb?size=120").status_code in (404, 422)
 
 
@@ -77,7 +77,7 @@ def test_move_of_a_file_deleted_outside_the_app(tmp_path):
     assert c.post(f"/api/projects/{pid}/assets/{a['id']}/move", headers=H, json={"month": 2}).status_code == 404
     c.delete(f"/api/projects/{pid}/lock", headers=H)
     again = c.post(f"/api/projects/{pid}/lock", json={}).json()
-    assert again["recovered"] == []                                                 # nichts Unklares im Journal
+    assert again["recovered"] == []                                                 # nothing unresolved in the journal
 
 
 def test_writes_from_other_websites_are_refused(tmp_path):
@@ -85,13 +85,13 @@ def test_writes_from_other_websites_are_refused(tmp_path):
     assert c.post("/api/printers", headers={"Sec-Fetch-Site": "cross-site"}, files={"file": ("x.icc", b"x")}).status_code == 403
     assert c.post(f"/api/projects/{pid}/lock", json={}, headers={"Origin": "https://evil.example"}).status_code == 403
     assert c.post(f"/api/projects/{pid}/lock", json={}, headers={"Origin": "http://localhost", "Sec-Fetch-Site": "same-origin"}).status_code == 200
-    assert c.get("/api/projects", headers={"Sec-Fetch-Site": "cross-site"}).status_code == 200   # Lesen liefert ohne CORS nichts aus
+    assert c.get("/api/projects", headers={"Sec-Fetch-Site": "cross-site"}).status_code == 200   # reads deliver nothing without CORS
 
 
 def test_token_mode_docs_and_odd_tokens(tmp_path):
-    c, pid, _ = setup(tmp_path, token="geheim")
-    assert c.get("/api/projects?token=%C3%A4%C3%B6").status_code == 401             # Umlaute: 401 statt Absturz
-    assert c.get("/api/openapi.json").status_code == 200                           # Beschreibung ohne Daten, auch ohne Schlüssel
+    c, pid, _ = setup(tmp_path, token="secret")
+    assert c.get("/api/projects?token=%C3%A4%C3%B6").status_code == 401             # non-ASCII token: 401 instead of a crash
+    assert c.get("/api/openapi.json").status_code == 200                           # description without data, even without the token
     assert c.get("/api/projects").status_code == 401
 
 
@@ -100,7 +100,7 @@ def test_export_download_works_without_local_path(tmp_path, monkeypatch):
     H = locked(c, pid)
     c.post(f"/api/projects/{pid}/export", headers=H, files={"file": ("K.pdf", b"%PDF-1.4 x", "application/pdf")})
     from calendear.storage.local import LocalStorage
-    monkeypatch.setattr(LocalStorage, "local_path", lambda self, path: None)       # wie bei WebDAV
+    monkeypatch.setattr(LocalStorage, "local_path", lambda self, path: None)       # as with WebDAV
     r = c.get(f"/api/projects/{pid}/export/K.pdf")
     assert r.status_code == 200 and r.content == b"%PDF-1.4 x"
     assert c.get(f"/api/projects/{pid}/export/gibtsnicht.pdf").status_code == 404
@@ -114,15 +114,15 @@ def test_proof_colors_reject_nan(tmp_path):
 
 
 def test_webdav_credentials_never_stay_in_the_address():
-    s = WebDavStorage("https://anna:geheim@cloud.example.org/remote.php/dav/files/anna/K")
-    assert "geheim" not in s.describe() and s.describe() == "https://cloud.example.org/remote.php/dav/files/anna/K/"
+    s = WebDavStorage("https://anna:secret@cloud.example.org/remote.php/dav/files/anna/K")
+    assert "secret" not in s.describe() and s.describe() == "https://cloud.example.org/remote.php/dav/files/anna/K/"
     assert s.client.auth is not None
 
 
 def test_webdav_unreachable_is_a_clear_error():
     def boom(request):
         raise httpx.ConnectError("Name or service not known")
-    s = WebDavStorage("https://nicht-da.example.org/dav/K", "a", "b", transport=httpx.MockTransport(boom))
+    s = WebDavStorage("https://not-there.example.org/dav/K", "a", "b", transport=httpx.MockTransport(boom))
     with pytest.raises(StorageError, match="(?i)erreichbar|reach"):
         s.check()
 
@@ -136,7 +136,7 @@ def test_default_command_is_serve():
 
 
 def test_windows_retries_while_another_process_holds_the_file(monkeypatch):
-    """Unter Windows scheitert Ersetzen/Öffnen kurz, solange ein anderer Prozess die Datei offen hat: erneut versuchen."""
+    """On Windows, replace/open briefly fails while another process has the file open: retry."""
     import calendear.storage.local as local
     calls = []
 

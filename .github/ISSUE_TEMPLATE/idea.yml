@@ -1,0 +1,19 @@
+name: Idea or wish
+description: A suggestion how CalenDear could get better.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: What do you want to achieve when making your calendar?
+      description: Describe the situation, not only the solution.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What could it look like?
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: How do you do it today?

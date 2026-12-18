@@ -1,0 +1,34 @@
+<header class="bar">
+  <div class="brand"><span class="cmyk" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>CalenDear</span></div>
+  <nav class="steps" role="tablist" aria-label="Steps" data-i18n-label="Steps">
+    <button role="tab" data-act="go" data-view="project" data-v="project"><b>1</b><span class="t" data-i18n="Project">Project</span></button>
+    <button role="tab" data-act="go" data-view="photos" data-v="photos"><b>2</b><span class="t" data-i18n="Photos">Photos</span></button>
+    <button role="tab" data-act="go" data-view="design" data-v="design"><b>3</b><span class="t" data-i18n="Design">Design</span></button>
+    <button role="tab" data-act="go" data-view="print" data-v="print"><b>4</b><span class="t">PDF</span></button>
+  </nav>
+  <div class="bar-right">
+    <button class="btn small wallbtn" data-act="wall" title="Flip through the finished calendar hanging on a wall" data-i18n-title="Flip through the finished calendar hanging on a wall"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v3"/><rect x="4" y="5" width="16" height="16" rx="1.5"/><path d="M4 10h16"/></svg><span class="t" data-i18n="On the wall">On the wall</span></button>
+    <span id="saveState"></span>
+    <button class="icon-btn compactbtn" id="compactBtn" data-act="compact" aria-pressed="false" aria-label="Compact view" title="Compact view: smaller bars and spacing, more room for the page" data-i18n-label="Compact view" data-i18n-title="Compact view: smaller bars and spacing, more room for the page"></button>
+    <span id="langSlot"></span>
+    <button class="icon-btn" id="undo" data-act="undo" aria-label="Undo" title="Undo (Ctrl+Z)" data-i18n-label="Undo" data-i18n-title="Undo (Ctrl+Z)" disabled></button>
+    <button class="icon-btn" id="redo" data-act="redo" aria-label="Redo" title="Redo" data-i18n-label="Redo" data-i18n-title="Redo" disabled></button>
+  </div>
+</header>
+<div class="banner" id="banner" hidden>
+  <p><b data-i18n="Sample project.">Sample project.</b> <span data-i18n="The pictures are drawn placeholders. Try layouts, move photos and the calendar grid around, or load your own photos right away.">The pictures are drawn placeholders. Try layouts, move photos and the calendar grid around, or load your own photos right away.</span></p>
+  <button class="btn small primary" data-act="bannerphotos" data-i18n="Load your own photos">Load your own photos</button>
+  <button class="btn small" data-act="hidebanner" data-i18n="Hide">Hide</button>
+</div>
+<div class="banner svc" id="svcBanner" hidden></div>
+<main>
+  <section class="view" id="v-project"></section>
+  <section class="view" id="v-photos"></section>
+  <section class="view" id="v-design"></section>
+  <section class="view" id="v-print"></section>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<input type="file" id="fileIn" accept="image/*,.heic,.heif" multiple hidden>
+<input type="file" id="dirIn" webkitdirectory multiple hidden>
+<input type="file" id="iccIn" accept=".icc,.icm,application/vnd.iccprofile" hidden>
+<input type="file" id="vcfIn" accept=".vcf,.ics,text/vcard,text/calendar" hidden>

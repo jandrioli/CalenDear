@@ -1,4 +1,4 @@
-"""Gesichter finden: Detektor auf freien NASA-Porträts, Zwischenspeicher und Schnittstelle."""
+"""Finding faces: detector on free NASA portraits, cache and API."""
 
 import io
 import os
@@ -25,16 +25,16 @@ def test_finds_all_faces_in_group_and_portrait():
     crew = faces.detect(read("crew.jpg"))
     assert len(crew) == 4
     assert all(0 <= f["x"] and f["x"] + f["w"] <= 1 and 0 <= f["y"] and f["y"] + f["h"] <= 1 and f["score"] >= faces.SCORE for f in crew)
-    assert all(f["y"] < .6 for f in crew)                               # Köpfe in der oberen Bildhälfte
+    assert all(f["y"] < .6 for f in crew)                               # heads in the upper half of the image
     one = faces.detect(read("portrait.jpg"))
-    assert len(one) == 1 and one[0]["w"] > .2                          # großes Gesicht im Porträt
+    assert len(one) == 1 and one[0]["w"] > .2                          # large face in the portrait
 
 
 def test_no_faces_in_landscape_and_exif_rotation_is_respected():
     buf = io.BytesIO()
     Image.new("RGB", (800, 500), (90, 140, 220)).save(buf, "JPEG")
     assert faces.detect(buf.getvalue()) == []
-    # Porträt um 90° gedreht gespeichert, EXIF dreht zurück: Gesicht liegt im angezeigten Bild oben
+    # portrait stored rotated by 90°, EXIF rotates it back: the face is at the top of the displayed image
     im = Image.open(io.BytesIO(read("portrait.jpg"))).transpose(Image.Transpose.ROTATE_90)
     ex = Image.Exif(); ex[0x0112] = 6
     buf = io.BytesIO(); im.save(buf, "JPEG", exif=ex.tobytes())
@@ -45,7 +45,7 @@ def test_no_faces_in_landscape_and_exif_rotation_is_respected():
 def test_api_faces_cached_per_photo(tmp_path):
     settings = Settings(data_dir=str(tmp_path / "d"), cache_dir=str(tmp_path / "c"))
     c = TestClient(create_app(settings), base_url="http://localhost")
-    root = tmp_path / "Kalender"
+    root = tmp_path / "Calendar"
     pid = c.post("/api/projects", json={"path": str(root), "calendarYear": 2027}).json()["id"]
     H = {"X-CalenDear-Session": c.post(f"/api/projects/{pid}/lock", json={}).json()["session"]}
     put(str(root), "Photos/07 July/crew.jpg", read("crew.jpg"))

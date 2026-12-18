@@ -1,8 +1,8 @@
-"""Nur lesende Verbindung zu einer Immich-Instanz: Alben auflisten, Originale laden.
+"""Read-only connection to an Immich instance: list albums, load originals.
 
-Adresse und API-Schlüssel liegen wie die WebDAV-Zugangsdaten in ``credentials.json`` im Datenordner (0600),
-unter dem Eintrag ``immich`` (username = Adresse, password = Schlüssel). Sie gelten für alle Kalender dieser
-Installation; ins Projekt und in den Browser gelangt der Schlüssel nie."""
+Like the WebDAV credentials, address and API key are stored in ``credentials.json`` in the data folder (0600),
+under the entry ``immich`` (username = address, password = key). They apply to all calendars of this
+installation; the key never reaches the project or the browser."""
 
 import re
 from uuid import UUID
@@ -25,7 +25,7 @@ def clean_origin(value: str) -> str:
             return str(url.copy_with(port=None) if url.port == 443 else url).rstrip("/")
     except (httpx.InvalidURL, ValueError):
         pass
-    raise HTTPException(400, _t("Bitte die HTTPS-Adresse der Immich-Instanz ohne Pfad eingeben."))
+    raise HTTPException(400, _t("Please enter the HTTPS address of the Immich instance without a path."))
 
 
 def connection(creds: Credentials) -> tuple[str, str] | None:
@@ -41,21 +41,21 @@ def save_connection(creds: Credentials, address: str, key: str) -> str:
     if not key:
         current = connection(creds)
         if not current or current[0] != origin:
-            raise HTTPException(400, _t("Für diese Immich-Adresse bitte den passenden API-Schlüssel eingeben."))
+            raise HTTPException(400, _t("Please enter the matching API key for this Immich address."))
         return origin
     if not key.isascii() or not key.isprintable() or any(c.isspace() for c in key):
-        raise HTTPException(400, _t("Der Immich-API-Schlüssel enthält ungültige Zeichen."))
+        raise HTTPException(400, _t("The Immich API key contains invalid characters."))
     try:
         creds.set(KEY, origin, key)
     except OSError as exc:
-        raise HTTPException(503, _t("Die Immich-Verbindung konnte nicht gespeichert werden.")) from exc
+        raise HTTPException(503, _t("The Immich connection could not be saved.")) from exc
     return origin
 
 
 def client(creds: Credentials) -> httpx.Client:
     config = connection(creds)
     if not config:
-        raise HTTPException(503, _t("Bitte unter Projekt → Immich-Verbindung die Verbindung einrichten."))
+        raise HTTPException(503, _t("Please set up the connection under Project → Immich connection."))
     origin, key = config
     return httpx.Client(base_url=origin, headers={"x-api-key": key}, timeout=30, follow_redirects=False)
 
@@ -64,16 +64,16 @@ def get_json(http: httpx.Client, path: str, **params):
     try:
         data = http.get(path, params=params or None).raise_for_status().json()
     except httpx.HTTPStatusError as exc:
-        raise HTTPException(502, _t("Immich meldet HTTP {status}.", status=exc.response.status_code)) from exc
+        raise HTTPException(502, _t("Immich reports HTTP {status}.", status=exc.response.status_code)) from exc
     except (httpx.RequestError, ValueError) as exc:
-        raise HTTPException(502, _t("Immich ist nicht erreichbar oder antwortet ungültig.")) from exc
+        raise HTTPException(502, _t("Immich cannot be reached or gives an invalid answer.")) from exc
     return data
 
 
 def metadata(http: httpx.Client, kind: str, id: UUID) -> dict:
     data = get_json(http, f"/api/{kind}/{id}")
     if not isinstance(data, dict):
-        raise HTTPException(502, _t("Ungültige Immich-Antwort."))
+        raise HTTPException(502, _t("Invalid answer from Immich."))
     return data
 
 
@@ -89,7 +89,7 @@ def album_images(http: httpx.Client, id: UUID) -> list[str]:
         data = get_json(http, "/api/timeline/bucket", albumId=str(id), timeBucket=bucket["timeBucket"])
         asset_ids, images = data.get("id", []), data.get("isImage", [])
         if len(asset_ids) != len(images):
-            raise HTTPException(502, _t("Immich hat eine unvollständige Albumliste geliefert."))
+            raise HTTPException(502, _t("Immich returned an incomplete album list."))
         ids.update((asset_id, None) for asset_id, is_image in zip(asset_ids, images) if is_image)
     return list(ids)
 
@@ -106,10 +106,10 @@ def original(http: httpx.Client, id: UUID) -> bytes:
             data = bytearray()
             for chunk in response.iter_bytes(chunk_size=65536):
                 if len(data) + len(chunk) > MAX_BYTES:
-                    raise HTTPException(413, _t("Das Immich-Original ist größer als 100 MiB."))
+                    raise HTTPException(413, _t("The Immich original is larger than 100 MiB."))
                 data.extend(chunk)
             return bytes(data)
     except httpx.HTTPStatusError as exc:
-        raise HTTPException(502, _t("Immich meldet HTTP {status}.", status=exc.response.status_code)) from exc
+        raise HTTPException(502, _t("Immich reports HTTP {status}.", status=exc.response.status_code)) from exc
     except httpx.RequestError as exc:
-        raise HTTPException(502, _t("Das Immich-Original konnte nicht geladen werden.")) from exc
+        raise HTTPException(502, _t("The Immich original could not be downloaded.")) from exc

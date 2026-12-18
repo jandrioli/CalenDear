@@ -1,4 +1,4 @@
-"""Start ohne Terminal-Kenntnisse: Browser öffnen, zweiter Start, belegter Port, Datenordner je Betriebssystem."""
+"""Starting without terminal skills: open the browser, second start, busy port, data folder per operating system."""
 
 import os
 
@@ -17,7 +17,7 @@ def free_port() -> int:
 
 @pytest.fixture
 def started(monkeypatch, tmp_path):
-    """Dienst und Browser abfangen; zurück kommt, was gestartet bzw. geöffnet worden wäre."""
+    """Intercept service and browser; returns what would have been started or opened."""
     import webbrowser
     seen = {"opened": [], "port": None, "browser": None, "running": None}
 
@@ -43,9 +43,9 @@ def test_opens_browser_unless_told_not_to(started):
     assert run([*base, "serve", "--port", str(port)]) == 0
     assert seen["port"] == port and seen["browser"] == f"http://localhost:{port}/"
     assert seen["running"]["port"] == port
-    if os.name == "posix":                                                # Dateirechte gibt es so nur unter Unix
-        assert seen["mode"] == 0o600                                      # mit Schlüssel, nur für den Besitzer
-    assert not (tmp / "d" / "running.json").exists()                     # nach dem Beenden aufgeräumt
+    if os.name == "posix":                                                # such file permissions exist only on Unix
+        assert seen["mode"] == 0o600                                      # contains the token: owner only
+    assert not (tmp / "d" / "running.json").exists()                     # cleaned up after exit
     assert run([*base, "serve", "--port", str(port), "--no-browser"]) == 0
     assert seen["browser"] is None
 
@@ -66,11 +66,11 @@ def own_instance(tmp, port, monkeypatch, version=None, token=None):
 def test_second_start_opens_the_running_one_with_its_key(started, monkeypatch, capsys):
     seen, base, tmp = started
     port = free_port()
-    own_instance(tmp, port, monkeypatch, token="geheim")
+    own_instance(tmp, port, monkeypatch, token="secret")
     assert run([*base, "serve", "--port", str(port)]) == 0
-    assert seen["port"] is None                       # kein zweiter Dienst
-    assert seen["opened"] == [f"http://localhost:{port}/?token=geheim"]
-    assert "geheim" not in capsys.readouterr().out    # Schlüssel nicht ins Fenster
+    assert seen["port"] is None                       # no second service
+    assert seen["opened"] == [f"http://localhost:{port}/?token=secret"]
+    assert "secret" not in capsys.readouterr().out    # token not shown in the window
 
 
 def test_second_start_with_project_opens_it_there(started, monkeypatch):
@@ -79,13 +79,13 @@ def test_second_start_with_project_opens_it_there(started, monkeypatch):
     assert run([*base, "init", str(tmp / "k"), "--year", "2027"]) == 0
     own_instance(tmp, port, monkeypatch)
     assert run([*base, "serve", str(tmp / "k"), "--port", str(port)]) == 0
-    assert seen["port"] is None and len(seen["opened"]) == 1 and "projekt=" in seen["opened"][0]
+    assert seen["port"] is None and len(seen["opened"]) == 1 and "project=" in seen["opened"][0]
 
 
 def test_second_start_finds_it_on_the_port_it_moved_to(started, monkeypatch):
     seen, base, tmp = started
     port = free_port()
-    own_instance(tmp, port, monkeypatch)              # lief auf einem anderen Port als dem angefragten
+    own_instance(tmp, port, monkeypatch)              # ran on a port other than the requested one
     assert run([*base, "serve", "--port", "8470"]) == 0
     assert seen["port"] is None and seen["opened"] == [f"http://localhost:{port}/"]
 
@@ -94,7 +94,7 @@ def test_stale_running_file_is_ignored(started, monkeypatch):
     seen, base, tmp = started
     port = free_port()
     cli._Running(str(tmp / "d")).write({"instance": "alt", "host": "127.0.0.1", "port": port})
-    assert run([*base, "serve", "--no-browser", "--port", str(port)]) == 0   # niemand antwortet: normal starten
+    assert run([*base, "serve", "--no-browser", "--port", str(port)]) == 0   # nobody answers: start normally
     assert seen["port"] == port
 
 
@@ -110,7 +110,7 @@ def test_other_version_still_running(started, monkeypatch, capsys):
 def test_busy_port_moves_on(started, capsys):
     import socket
     seen, base, _ = started
-    with socket.socket() as other:                    # ein anderes Programm
+    with socket.socket() as other:                    # another program
         other.bind(("127.0.0.1", 0))
         other.listen()
         port = other.getsockname()[1]
@@ -121,7 +121,7 @@ def test_busy_port_moves_on(started, capsys):
 
 def test_no_port_left_at_the_top(started, monkeypatch, capsys):
     seen, base, _ = started
-    monkeypatch.setattr(cli, "_bind", lambda host, port: None if port < 65536 else pytest.fail("Port über 65535"))
+    monkeypatch.setattr(cli, "_bind", lambda host, port: None if port < 65536 else pytest.fail("port above 65535"))
     assert run([*base, "serve", "--port", "65530"]) == 1
     assert "65530" in capsys.readouterr().err
 
@@ -178,7 +178,7 @@ def test_default_dirs_per_platform(monkeypatch, tmp_path):
     monkeypatch.setenv("LOCALAPPDATA", str(tmp_path / "AppData" / "Local"))
     for var in ("XDG_DATA_HOME", "XDG_CACHE_HOME"):
         monkeypatch.delenv(var, raising=False)
-    n = os.path.normpath                                                  # Trenner wie auf dem jeweiligen System
+    n = os.path.normpath                                                  # separator as on the respective system
     data, cache = config.default_dirs("darwin")
     assert n(data) == str(tmp_path / "Library" / "Application Support" / "CalenDear")
     assert n(cache) == str(tmp_path / "Library" / "Caches" / "CalenDear")
@@ -186,11 +186,11 @@ def test_default_dirs_per_platform(monkeypatch, tmp_path):
     assert data == os.path.join(str(tmp_path / "AppData" / "Local"), "CalenDear")
     assert cache == os.path.join(data, "Cache")
     assert n(config.default_dirs("linux")[0]) == str(tmp_path / ".local" / "share" / "calendear")
-    # Wer den alten Ordner schon hat, behält ihn
+    # whoever already has the old folder keeps it
     (tmp_path / ".local" / "share" / "calendear").mkdir(parents=True)
     assert n(config.default_dirs("darwin")[0]) == str(tmp_path / ".local" / "share" / "calendear")
 
 
-def test_windows_locale_counts_as_german():
+def test_windows_locale_names():
     assert pick("German_Germany") == "de"
     assert pick("English_United States") == "en"

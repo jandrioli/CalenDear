@@ -1,4 +1,4 @@
-"""Detailbearbeitung: Gegenlicht ausgleichen (Belichtungsfusion), Rauschen mindern, Analyse mit Vorschlag."""
+"""Detail editing: compensate backlight (exposure fusion), reduce noise, analysis with a suggestion."""
 
 import io
 import os
@@ -25,7 +25,7 @@ def portrait() -> np.ndarray:
 
 
 def backlit():
-    """Person im Gegenlicht: Motiv stark abgedunkelt vor hellem Himmel; dazu die Maske des Motivs."""
+    """Backlit person: subject strongly darkened against a bright sky; plus the subject's mask."""
     a = portrait()
     h, w = a.shape[:2]
     yy, xx = np.mgrid[0:h, 0:w]
@@ -37,7 +37,7 @@ def backlit():
 
 
 def noisy(level=1.0, seed=7) -> Image.Image:
-    """Unterbelichtetes Handyfoto: Rauschen im Linearlicht, grobes Farbrauschen, aufgehellt, JPEG."""
+    """Underexposed phone photo: noise in linear light, coarse color noise, lightened, JPEG."""
     rng = np.random.default_rng(seed)
     lin = portrait() ** 2.2 * .18
     h, w = lin.shape[:2]
@@ -56,7 +56,7 @@ def luma(im):
 def test_fx_text():
     zero = {"fusion": 0.0, "denoise": 0.0, "highlights": 0.0, "shadows": 0.0, "clarity": 0.0, "texture": 0.0}
     assert detail.parse_fx("f0.6n0.4") == {**zero, "fusion": .6, "denoise": .4}
-    assert detail.parse_fx("n2f-1") == {**zero, "denoise": 1.0}                  # begrenzt, Fusion nie negativ
+    assert detail.parse_fx("n2f-1") == {**zero, "denoise": 1.0}                  # clamped, fusion never negative
     assert detail.parse_fx("h-0.3s0.5c2") == {**zero, "highlights": -.3, "shadows": .5, "clarity": 1.0}
     assert detail.parse_fx("") is None and detail.parse_fx("f0n0") is None and detail.parse_fx("x") is None
     assert detail.fx_key(detail.parse_fx("n.5f.25s-.1")) == "f0.25n0.50s-0.10"
@@ -68,15 +68,15 @@ def test_fusion_lifts_the_subject_and_keeps_white_sky():
     out = detail.apply(im, {"fusion": 1.0})
     y0, y1 = luma(im), luma(out)
     subject, sky = mask > .9, mask < .05
-    assert y1[subject].mean() - y0[subject].mean() > .08                         # Motiv deutlich heller
-    assert y1[sky].mean() > y0[sky].mean() - .02                               # Himmel wird nicht grau
+    assert y1[subject].mean() - y0[subject].mean() > .08                         # subject clearly lighter
+    assert y1[sky].mean() > y0[sky].mean() - .02                               # sky does not turn gray
 
 
 def test_fusion_looks_the_same_in_preview_and_print():
-    """Die Helligkeitskarte entsteht immer auf 1600 Pixeln: groß gerechnet und verkleinert ≈ klein gerechnet."""
+    """The brightness map is always computed at 1600 pixels: computed large and downscaled ≈ computed small."""
     im, _ = backlit()
-    big = im.resize((im.width * 4, im.height * 4), Image.BICUBIC)      # 2240 × 2800, wie ein Original
-    small = big.resize((1280, 1600), Image.LANCZOS)                    # wie die Vorschau mit 1600 Pixeln
+    big = im.resize((im.width * 4, im.height * 4), Image.BICUBIC)      # 2240 × 2800, like an original
+    small = big.resize((1280, 1600), Image.LANCZOS)                    # like the 1600-pixel preview
     a = np.asarray(detail.apply(big, {"fusion": .7}).resize(small.size, Image.LANCZOS), np.float32)
     b = np.asarray(detail.apply(small, {"fusion": .7}), np.float32)
     assert np.abs(a - b).mean() < 4.0
@@ -87,7 +87,7 @@ def test_denoise_lowers_noise_and_keeps_detail():
     out = detail.apply(im, {"denoise": .8})
     gray = lambda x: np.asarray(x.convert("L"), np.float32)          # noqa: E731
     assert detail.noise_sigma(gray(out)) < .6 * detail.noise_sigma(gray(im))
-    assert abs(luma(out).mean() - luma(im).mean()) < .01                       # Helligkeit bleibt
+    assert abs(luma(out).mean() - luma(im).mean()) < .01                       # brightness stays
 
 
 def test_profile_survives():
@@ -114,7 +114,7 @@ def jpeg(im, **kw) -> bytes:
 
 def test_api_preview_proof_original_and_quality(tmp_path):
     c = TestClient(create_app(Settings(data_dir=str(tmp_path / "d"), cache_dir=str(tmp_path / "c"))), base_url="http://localhost")
-    root = tmp_path / "Kalender"
+    root = tmp_path / "Calendar"
     pid = c.post("/api/projects", json={"path": str(root), "calendarYear": 2027}).json()["id"]
     H = {"X-CalenDear-Session": c.post(f"/api/projects/{pid}/lock", json={}).json()["session"]}
     im, _ = backlit()
@@ -127,7 +127,7 @@ def test_api_preview_proof_original_and_quality(tmp_path):
     lifted = c.get(f"{base}/thumb?size=360&fx=f0.7")
     assert lifted.status_code == 200 and lifted.content != plain.content
     assert luma(Image.open(io.BytesIO(lifted.content))).mean() > luma(Image.open(io.BytesIO(plain.content))).mean()
-    assert c.get(f"{base}/thumb?size=360&fx=f0").content == plain.content            # nichts Wirksames: normale Vorschau
+    assert c.get(f"{base}/thumb?size=360&fx=f0").content == plain.content            # nothing effective: normal preview
 
     orig = c.get(f"{base}/original?fx=f0.7n0.3")
     assert orig.status_code == 200 and orig.headers["content-type"] == "image/jpeg"
@@ -137,13 +137,13 @@ def test_api_preview_proof_original_and_quality(tmp_path):
     p1 = c.get(f"{base}/proof?printer=fogra39&size=360&fx=f0.7")
     assert p1.status_code == 200 and p1.content != p0.content
 
-    q = c.post(f"/api/projects/{pid}/quality", json={"ids": [aid, "gibtsnicht"]}).json()
+    q = c.post(f"/api/projects/{pid}/quality", json={"ids": [aid, "doesnotexist"]}).json()
     assert q["available"] and set(q["quality"]) == {aid}
     assert q["quality"][aid]["backlit"] and q["quality"][aid]["fusion"] > 0
 
 
 def test_print_applies_fx_to_wide_photo(tmp_path):
-    """Fotos mit großem Farbraum rendert der Dienst selbst aus dem Original – auch dort mit der Detailbearbeitung."""
+    """The service renders wide-gamut photos itself from the original – there too with detail editing."""
     p3 = rgb_profile("Display P3")
     im, _ = backlit()
     original = jpeg(im, icc_profile=p3)
@@ -167,13 +167,13 @@ def test_print_applies_fx_to_wide_photo(tmp_path):
             return Image.open(io.BytesIO(doc.pages[0].Resources.XObject.Im0.read_raw_bytes())).convert("CMYK")
 
     plain, lifted = pdf_with(""), pdf_with("f0.8")
-    k = lambda c: np.asarray(c, np.float32)[50:90, 40:70, 3].mean()   # noqa: E731  (Schwarzanteil im Motiv)
-    assert k(lifted) > k(plain) + 5         # im PDF ist das CMYK-JPEG invertiert: höher = weniger Schwarz = heller
+    k = lambda c: np.asarray(c, np.float32)[50:90, 40:70, 3].mean()   # noqa: E731  (black share in the subject)
+    assert k(lifted) > k(plain) + 5         # in the PDF the CMYK JPEG is inverted: higher = less black = lighter
 
 
 def fairness_scene(skin: float, flat: bool):
-    """Dieselbe Szene mit heller (1.0) oder dunkler Haut (0.3: Reflexion der Haut × 0,3), vor hellem Himmel;
-    flat: flaches, schwaches Licht wie im Gegenlicht."""
+    """The same scene with light (1.0) or dark skin (0.3: skin reflectance × 0.3), against a bright sky;
+    flat: flat, weak light as in backlight."""
     src = portrait() ** 2.2
     h, w = src.shape[:2]
     yy, xx = np.mgrid[0:h, 0:w]
@@ -191,12 +191,12 @@ def fairness_scene(skin: float, flat: bool):
     return (np.clip(subj[..., None] * lin + (1 - subj[..., None]) * sky, 0, 1) ** (1 / 2.2)).astype(np.float32)
 
 
-FACE = {"x": .386, "y": .236, "w": .247, "h": .232, "score": .95}       # Gesicht in portrait.jpg (YuNet)
+FACE = {"x": .386, "y": .236, "w": .247, "h": .232, "score": .95}       # face in portrait.jpg (YuNet)
 
 
 @pytest.mark.parametrize("flat", [False, True])
 def test_same_decision_and_lift_for_light_and_dark_skin(flat):
-    """Fairness: Gegenlicht-Entscheidung und Aufhellung im Gesicht hängen nicht von der Hautfarbe ab."""
+    """Fairness: the backlight decision and the lift in the face do not depend on skin color."""
     h, w = portrait().shape[:2]
     a0, a1, b0, b1 = detail._boxes((h, w), FACE, 0)
     res = {}
@@ -206,8 +206,8 @@ def test_same_decision_and_lift_for_light_and_dark_skin(flat):
         q = detail.analyze(im, im, [FACE])
         g = detail.tone_log_gain(p, {"fusion": .6, "shadows": .5}, [FACE])
         res[skin] = (q["backlit"], q["fusion"], 2.2 * float(g[a0:a1, b0:b1].mean()))
-    assert res[1.0][:2] == res[.3][:2]                                    # gleiche Entscheidung
-    assert abs(res[1.0][2] - res[.3][2]) < .2                             # gleiche Aufhellung (Blenden)
+    assert res[1.0][:2] == res[.3][:2]                                    # same decision
+    assert abs(res[1.0][2] - res[.3][2]) < .2                             # same lift (stops)
 
 
 def test_face_never_lifted_more_than_its_surroundings():
@@ -225,20 +225,20 @@ def test_face_never_lifted_more_than_its_surroundings():
 
 
 def test_lit_faces_are_not_backlit():
-    """Ein deutlich von der Seite beleuchtetes Gesicht vor hellem Himmel ist kein Gegenlicht – egal wie hell die Haut."""
+    """A face clearly lit from the side against a bright sky is not backlit – however light the skin."""
     im, _ = backlit()
     a = np.asarray(im, np.float32) / 255
     h, w = a.shape[:2]
     a0, a1, b0, b1 = detail._boxes((h, w), FACE, 0)
     lin = a ** 2.2
-    lin[a0:a1, b0:b1] *= np.linspace(.4, 3.0, b1 - b0)[None, :, None]   # Licht von rechts: starkes Gefälle im Gesicht
+    lin[a0:a1, b0:b1] *= np.linspace(.4, 3.0, b1 - b0)[None, :, None]   # light from the right: steep gradient across the face
     lit = Image.fromarray((np.clip(lin, 0, 1) ** (1 / 2.2) * 255).astype(np.uint8))
     assert detail.analyze(im, im, [])["backlit"]
     assert not detail.analyze(lit, lit, [FACE])["backlit"]
 
 
 def test_local_tone_controls():
-    """Lichter/Tiefen wirken nach Beleuchtung und lassen Weiß weiß; Klarheit verstärkt mittlere Details."""
+    """Highlights/shadows act by lighting and keep white white; clarity boosts mid-size detail."""
     im, mask = backlit()
     y0 = luma(im)
     shadows = luma(detail.apply(im, {"shadows": .8}))
@@ -246,9 +246,9 @@ def test_local_tone_controls():
     white = Image.new("RGB", (400, 300), (250, 250, 250))
     white.paste(Image.new("RGB", (200, 150), (120, 110, 100)), (100, 75))
     hl = np.asarray(detail.apply(white, {"highlights": -1.0}), np.float32)
-    assert hl[10, 10].min() >= 245                                       # Weiß bleibt weiß
-    # Klarheit am Muster mit bekannter Größe: mittelgroße Details (64 px auf 1600) kräftiger, feine (8 px, dort
-    # sitzt das Rauschen) unverändert, große Kanten (der Helligkeitsverlauf) bleiben
+    assert hl[10, 10].min() >= 245                                       # white stays white
+    # clarity on a pattern of known size: mid-size detail (64 px at 1600) stronger, fine detail (8 px, where the
+    # noise sits) unchanged, large edges (the brightness gradient) stay
     import cv2
     yy, xx = np.mgrid[0:1200, 0:1600].astype(np.float32)
     def amp(period, amount):
@@ -259,17 +259,17 @@ def test_local_tone_controls():
     assert amp(64, .8) > 1.4 and amp(8, .8) < 1.05 and amp(64, -.8) < .8
 
 
-# -- Rauschen nach Aufhellung, Struktur, Ausgabeschärfung, Drucklupe --------------------------
+# -- Noise after lifting, texture, output sharpening, print loupe ------------------------------
 def grain(seed=3, sigma=6.0, size=(240, 320)):
     rng = np.random.default_rng(seed)
     return np.clip(np.full((*size, 3), .35, np.float32) + rng.normal(0, sigma / 255, (*size, 1)).astype(np.float32), 0, 1)
 
 
 def test_denoise_is_stronger_where_lifted():
-    """Was danach aufgehellt wird, rauscht sichtbar stärker – dort wird kräftiger entrauscht, der Rest wie zuvor."""
+    """What gets lightened afterwards shows more noise – it is denoised more strongly there, the rest as before."""
     a = grain()
     lift = np.zeros(a.shape[:2], np.float32)
-    lift[:, :160] = 1.5                                                # linke Hälfte wird 1,5 Blenden heller
+    lift[:, :160] = 1.5                                                # left half gets 1.5 stops lighter
     plain, aware = detail.denoise(a, .5), detail.denoise(a, .5, lift)
     noise = lambda x: detail.noise_sigma(detail._luma(x) * 255)       # noqa: E731
     assert noise(aware[:, 20:140]) < noise(plain[:, 20:140]) * .8
@@ -279,33 +279,33 @@ def test_denoise_is_stronger_where_lifted():
 def test_texture_lifts_fine_detail_but_not_noise_or_edges():
     h, w = 240, 320
     yy, xx = np.mgrid[0:h, 0:w]
-    fine = (.45 + .03 * np.sin(xx / .8) * (xx > w // 3))[..., None].repeat(3, 2).astype(np.float32)   # glatt | feine Struktur
+    fine = (.45 + .03 * np.sin(xx / .8) * (xx > w // 3))[..., None].repeat(3, 2).astype(np.float32)   # smooth | fine texture
     amp = lambda x: float(detail._luma(x)[:, 140:300].std())           # noqa: E731
     assert amp(detail.texture(fine, .8)) > amp(fine) * 1.3
-    assert amp(detail.texture(fine, -.8)) < amp(fine) * .7              # negativ: glätten
+    assert amp(detail.texture(fine, -.8)) < amp(fine) * .7              # negative: smooth
     noise = grain(sigma=4.0)
     assert detail.noise_sigma(detail._luma(detail.texture(noise, .8)) * 255) < detail.noise_sigma(detail._luma(noise) * 255) * 1.2
     step = np.where(xx < w // 2, .2, .8)[..., None].repeat(3, 2).astype(np.float32)
     out = detail.texture(step, 1.0)
-    assert out.min() > .2 - .01 and out.max() < .8 + .01                 # keine Säume an der großen Kante
+    assert out.min() > .2 - .01 and out.max() < .8 + .01                 # no halos at the large edge
 
 
 def test_print_sharpening_cores_noise_and_limits_halos():
     h, w = 120, 160
     yy, xx = np.mgrid[0:h, 0:w]
     step = np.where(xx < w // 2, .25, .75)[..., None].repeat(3, 2).astype(np.float32)
-    step = detail._resize(detail._resize(step, w // 2, h // 2), w, h)    # weiche Kante wie nach dem Verkleinern
+    step = detail._resize(detail._resize(step, w // 2, h // 2), w, h)    # soft edge as after downscaling
     out = detail.sharpen(step, 1.0, 1.4)
     grad = lambda x: float(np.abs(np.diff(detail._luma(x), axis=1)).max())   # noqa: E731
-    assert grad(out) > grad(step) * 1.2                                  # Kante steiler
-    assert out.min() > .25 - .035 and out.max() < .75 + .035            # Säume begrenzt (klassisch: ±0,15)
+    assert grad(out) > grad(step) * 1.2                                  # edge steeper
+    assert out.min() > .25 - .035 and out.max() < .75 + .035            # halos limited (classic: ±0.15)
     noise = grain(sigma=3.0)
     assert detail.noise_sigma(detail._luma(detail.sharpen(noise, 1.0, 1.4)) * 255) < detail.noise_sigma(detail._luma(noise) * 255) * 1.25
 
 
 def test_loupe_shows_print_pixels(tmp_path):
     c = TestClient(create_app(Settings(data_dir=str(tmp_path / "d"), cache_dir=str(tmp_path / "c"))), base_url="http://localhost")
-    root = tmp_path / "Kalender"
+    root = tmp_path / "Calendar"
     pid = c.post("/api/projects", json={"path": str(root), "calendarYear": 2027}).json()["id"]
     H = {"X-CalenDear-Session": c.post(f"/api/projects/{pid}/lock", json={}).json()["session"]}
     im = noisy(1.0)
@@ -317,9 +317,9 @@ def test_loupe_shows_print_pixels(tmp_path):
     assert r.status_code == 200 and Image.open(io.BytesIO(r.content)).size == (200, 100)
     x, y, bw, bh = (float(v) for v in r.headers["x-calendear-box"].split(","))
     assert abs(x + bw / 2 - .5) < .01 and abs(bw - 200 / im.width) < .01
-    corner = c.get(f"{base}?cx=0&cy=0&w=200&h=100&scale=1")             # am Rand eingerückt, nicht schwarz aufgefüllt
+    corner = c.get(f"{base}?cx=0&cy=0&w=200&h=100&scale=1")             # shifted inward at the border, not padded with black
     assert corner.headers["x-calendear-box"].startswith("0.00000,0.00000")
-    half = c.get(f"{base}?cx=.5&cy=.5&w=100&h=50&scale=.5")              # halbe Druckauflösung: gleicher Ausschnitt
+    half = c.get(f"{base}?cx=.5&cy=.5&w=100&h=50&scale=.5")              # half print resolution: same crop
     assert Image.open(io.BytesIO(half.content)).size == (100, 50) and half.headers["x-calendear-box"] == r.headers["x-calendear-box"]
     clean = c.get(f"{base}?cx=.5&cy=.5&w=200&h=100&scale=1&fx=n0.6")
     assert luma(Image.open(io.BytesIO(clean.content))).std() < luma(Image.open(io.BytesIO(r.content))).std()

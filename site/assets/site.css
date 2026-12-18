@@ -1,5 +1,5 @@
-/* CalenDear – Landingpage. Keine externen Quellen: Jost liegt daneben (SIL OFL, siehe OFL.txt),
-   der Fließtext nutzt die Systemschrift. */
+/* CalenDear – landing page. No external sources: Jost sits alongside (SIL OFL, see OFL.txt),
+   body text uses the system font. */
 @font-face { font-family: Jost; src: url(Jost-Regular.woff2) format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: Jost; src: url(Jost-SemiBold.woff2) format("woff2"); font-weight: 600; font-display: swap; }
 
@@ -30,7 +30,7 @@ p { margin: 0; }
 .skip { position: absolute; left: -9999px; }
 .skip:focus { left: 16px; top: 12px; z-index: 10; background: var(--surface); padding: 8px 12px; border-radius: 8px; }
 
-/* Kopf */
+/* Header */
 header { background: var(--surface); border-bottom: 1px solid var(--line); }
 nav { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; padding-top: 16px; padding-bottom: 16px; }
 nav a { color: var(--ink); text-decoration: none; font-size: 15px; }
@@ -51,7 +51,7 @@ nav .lang { color: var(--faint); }
 .btn.small { min-height: 44px; padding: 0 16px; border-radius: 10px; font-size: 15px; }
 .btn svg { flex: none; }
 
-/* Abschnitte */
+/* Sections */
 .split { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 48px; align-items: center; }
 .stack { display: flex; flex-direction: column; gap: 18px; }
 .lead { font-size: 18px; color: var(--muted); max-width: 40em; }
@@ -84,7 +84,7 @@ nav .lang { color: var(--faint); }
 .quiet h3 { font-size: 19px; margin-bottom: 6px; }
 .quiet p { color: var(--muted); font-size: 16px; }
 
-/* Loslegen */
+/* Get started */
 .paths { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 24px; margin-top: 36px; }
 .path { display: flex; flex-direction: column; gap: 16px; padding: 28px; border-radius: 16px; background: #222a34; border: 1px solid #333d49; }
 .path h3 { color: var(--night-ink); font-size: 23px; }

@@ -1,19 +1,19 @@
-# Mitgelieferte ICC-Druckprofile
+# Bundled ICC print profiles
 
-Diese Profile stehen **nicht** unter der MIT-Lizenz von CalenDear, sondern unter der zlib/libpng-Lizenz
-von basICColor GmbH (Text in `LICENSE-basICColor.txt`; er darf nicht entfernt oder verändert werden).
-Die Dateien sind unverändert.
+These profiles are **not** under CalenDear's MIT license, but under the zlib/libpng license
+of basICColor GmbH (text in `LICENSE-basICColor.txt`; it must not be removed or changed).
+The files are unmodified.
 
-| Datei | Druckbedingung | Gesamtfarbauftrag | Quelle |
+| File | Printing condition | Total ink coverage | Source |
 |---|---|---|---|
-| `ISOcoated_v2_300_bas.icc` | FOGRA39L, gestrichenes Papier | 300 % | Scribus `resources/profiles/`, Debian `icc-profiles-free` (byte-gleich, SHA-256 `b424c77f…7e886`) |
-| `PSO_Uncoated_ISO12647_bas.icc` | FOGRA47L, ungestrichenes Papier | 300 % | Debian `icc-profiles-free`, `icc-profiles-basiccolor-printing2009` |
+| `ISOcoated_v2_300_bas.icc` | FOGRA39L, coated paper | 300 % | Scribus `resources/profiles/`, Debian `icc-profiles-free` (byte-identical, SHA-256 `b424c77f…7e886`) |
+| `PSO_Uncoated_ISO12647_bas.icc` | FOGRA47L, uncoated paper | 300 % | Debian `icc-profiles-free`, `icc-profiles-basiccolor-printing2009` |
 
-Andere verbreitete Profile dürfen nicht mitgeliefert, aber von jedem selbst geladen und in CalenDear als
-eigenes Druckprofil hinzugefügt werden (die Lizenzen erlauben das Einbetten ins PDF):
+Other common profiles must not be bundled, but anyone can download them and add them in CalenDear as a
+custom print profile (the licenses allow embedding them in the PDF):
 
 - **PSO Coated v3** (FOGRA51), **PSO Uncoated v3** (FOGRA52), **ISO Coated v2 (ECI)** (FOGRA39):
   European Color Initiative, <https://eci.org/doku.php_id=en_downloads.html>
-- **Coated FOGRA39** von Adobe: <https://www.adobe.com/support/downloads/iccprofiles/>
+- **Coated FOGRA39** by Adobe: <https://www.adobe.com/support/downloads/iccprofiles/>
 
-Am besten nimmt man das Profil, das die Druckerei in ihren Druckdaten-Hinweisen nennt.
+It's best to use the profile the print shop names in its print data guidelines.

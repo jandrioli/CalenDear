@@ -1,12 +1,12 @@
-"""Gesichter finden (nicht erkennen): Wo im Foto sind Gesichter?
+"""Detecting faces (not recognizing them): where in the photo are faces?
 
-Die Oberfläche nutzt das beim automatischen Zuschneiden (Gesichter bleiben im Ausschnitt), beim Platzieren des
-Kalendariums (es verdeckt keine Gesichter) und für den Hinweis „Gesicht angeschnitten“. Gerechnet wird mit dem
-YuNet-Detektor (OpenCV Zoo, MIT-Lizenz) auf dem Vorschaubild, ganz lokal. Ohne OpenCV ist die Funktion aus und
-alles andere geht wie bisher.
+The user interface uses this for automatic cropping (faces stay in the crop), for placing the
+calendar grid (it does not cover faces) and for the hint "face cut off". It runs the
+YuNet detector (OpenCV Zoo, MIT license) on the preview image, entirely locally. Without OpenCV the feature is off and
+everything else works as before.
 
-Ergebnis je Foto: Liste von Rechtecken in Bruchteilen des Fotos wie angezeigt (nach EXIF-Drehung),
-``{"x", "y", "w", "h", "score"}``, größte zuerst.
+Result per photo: list of rectangles in fractions of the photo as displayed (after EXIF rotation),
+``{"x", "y", "w", "h", "score"}``, largest first.
 """
 
 from __future__ import annotations
@@ -21,22 +21,22 @@ from PIL import Image, ImageOps
 from .i18n import _t
 
 MODEL = os.path.join(os.path.dirname(os.path.abspath(__file__)), "models", "face_detection_yunet_2023mar.onnx")
-VERSION = "yunet2023mar-1"              # Teil des Cache-Schlüssels: neue Version → neu rechnen
-SIZE = 1600                             # Vorschaugröße, auf der gesucht wird (auch kleine Gesichter in Gruppenfotos)
+VERSION = "yunet2023mar-1"              # part of the cache key: new version → recompute
+SIZE = 1600                             # preview size searched on (also small faces in group photos)
 SCORE = 0.8
-MIN_FACE = 0.012                        # kleiner als 1,2 % der kürzeren Seite: Hintergrund, nicht gemeint
+MIN_FACE = 0.012                        # smaller than 1.2 % of the shorter side: background, not meant
 
 _local = threading.local()
 
 
 def available() -> bool:
-    """Ohne OpenCV zu laden (das startet Threads): nur nachsehen, ob es installiert ist."""
+    """Without loading OpenCV (that starts threads): only check whether it is installed."""
     return importlib.util.find_spec("cv2") is not None and os.path.exists(MODEL)
 
 
 def _detector(size: tuple[int, int]):
     import cv2
-    det = getattr(_local, "det", None)            # je Thread ein Detektor (nicht threadsicher)
+    det = getattr(_local, "det", None)            # one detector per thread (not thread-safe)
     if det is None:
         det = _local.det = cv2.FaceDetectorYN.create(MODEL, "", size, SCORE, 0.3, 5000)
     det.setInputSize(size)
@@ -44,7 +44,7 @@ def _detector(size: tuple[int, int]):
 
 
 def _find(data: bytes):
-    """Bild laden (wie angezeigt, höchstens SIZE) und Gesichter suchen: (BGR-Bild, [(Rechteck, Rohzeile)]), größte zuerst."""
+    """Load the image (as displayed, at most SIZE) and search for faces: (BGR image, [(rectangle, raw row)]), largest first."""
     import numpy as np
     with Image.open(io.BytesIO(data)) as im:
         im = ImageOps.exif_transpose(im).convert("RGB")
@@ -67,7 +67,7 @@ def _find(data: bytes):
 
 
 def detect_rgb(rgb) -> list[dict]:
-    """Gesichter in einem RGB-Feld (uint8, H×W×3), höchstens SIZE groß; für die Detailbearbeitung."""
+    """Faces in an RGB array (uint8, H×W×3), at most SIZE large; for detail editing."""
     import numpy as np
     if not available():
         return []
@@ -85,22 +85,22 @@ def detect_rgb(rgb) -> list[dict]:
 
 
 def detect(data: bytes) -> list[dict]:
-    """Gesichter in einem Bild (JPEG/PNG …); leer, wenn keine gefunden werden oder OpenCV fehlt."""
+    """Faces in an image (JPEG/PNG …); empty if none are found or OpenCV is missing."""
     if not available():
         return []
     return [box for box, _, _ in _find(data)[1]]
 
 
-# -- Wiedererkennen: wer ist wie oft auf den Fotos ---------------------------------------------
-# SFace (OpenCV Zoo, Apache-2.0) berechnet je Gesicht 128 Merkmale; ähnliche Merkmale heißen „dieselbe Person“.
-# Das Modell (10 MB) liegt nicht im Repository, sondern wird beim ersten Gebrauch geladen und geprüft. Die Merkmale
-# bleiben im lokalen Zwischenspeicher des Dienstes und kommen nie in den Projektordner.
+# -- Recognizing: who appears how often in the photos -----------------------------------------
+# SFace (OpenCV Zoo, Apache-2.0) computes 128 features per face; similar features mean "the same person".
+# The model (10 MB) is not in the repository but is downloaded and verified on first use. The features
+# stay in the service's local cache and never go into the project folder.
 REC_FILE = "face_recognition_sface_2021dec_int8.onnx"
 REC_URL = "https://media.githubusercontent.com/media/opencv/opencv_zoo/main/models/face_recognition_sface/" + REC_FILE
 REC_SHA256 = "2b0e941e6f16cc048c20aee0c8e31f569118f65d702914540f7bfdc14048d78a"
 REC_SIZE = 9_896_933
 REC_VERSION = "sface2021dec8-1"
-MIN_REC_PX = 36                          # kleinere Gesichter geben unzuverlässige Merkmale
+MIN_REC_PX = 36                          # smaller faces give unreliable features
 
 
 def recognizer_path(data_dir: str) -> str:
@@ -113,7 +113,7 @@ def recognizer_ready(data_dir: str) -> bool:
 
 
 def download_recognizer(data_dir: str, url: str = REC_URL) -> None:
-    """Modell laden und gegen die Prüfsumme prüfen; nur eine vollständige, passende Datei bleibt liegen."""
+    """Load the model and verify it against the checksum; only a complete, matching file is kept."""
     import hashlib
 
     import httpx
@@ -129,7 +129,7 @@ def download_recognizer(data_dir: str, url: str = REC_URL) -> None:
                     digest.update(chunk)
                     fh.write(chunk)
         if digest.hexdigest() != REC_SHA256:
-            raise ValueError(_t("Das heruntergeladene Modell ist beschädigt (Prüfsumme stimmt nicht). Bitte noch einmal versuchen."))
+            raise ValueError(_t("The downloaded model is damaged (checksum mismatch). Please try again."))
         os.replace(tmp, path)
     finally:
         if os.path.exists(tmp):
@@ -145,7 +145,7 @@ def _recognizer(path: str):
 
 
 def embed(data: bytes, data_dir: str) -> list[dict]:
-    """Wie ``detect``, dazu je Gesicht „emb“: 128 Merkmale (Länge 1) oder ``None`` für zu kleine Gesichter."""
+    """Like ``detect``, plus "emb" per face: 128 features (length 1) or ``None`` for faces that are too small."""
     if not recognizer_ready(data_dir):
         return []
     import numpy as np

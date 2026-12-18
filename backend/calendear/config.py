@@ -1,12 +1,12 @@
-"""Orte auf dem eigenen Rechner: Liste der bekannten Projekte, Vorschau-Cache, Entwürfe.
+"""Places on the local machine: list of known projects, preview cache, drafts.
 
-Nichts davon liegt im Projektordner. Standard je Betriebssystem:
+None of this is in the project folder. Default per operating system:
 
-- Linux (XDG): ``~/.local/share/calendear`` (Daten) und ``~/.cache/calendear`` (Vorschaubilder)
-- macOS: ``~/Library/Application Support/CalenDear`` und ``~/Library/Caches/CalenDear``
-- Windows: ``%LOCALAPPDATA%\\CalenDear`` und ``%LOCALAPPDATA%\\CalenDear\\Cache``
+- Linux (XDG): ``~/.local/share/calendear`` (data) and ``~/.cache/calendear`` (previews)
+- macOS: ``~/Library/Application Support/CalenDear`` and ``~/Library/Caches/CalenDear``
+- Windows: ``%LOCALAPPDATA%\\CalenDear`` and ``%LOCALAPPDATA%\\CalenDear\\Cache``
 
-Wer schon einen Datenordner am Linux-Ort hat (frühere Versionen nutzten ihn überall), behält ihn.
+Anyone who already has a data folder in the Linux location (earlier versions used it everywhere) keeps it.
 """
 
 from __future__ import annotations
@@ -24,7 +24,7 @@ def _xdg(var: str, fallback: str) -> str:
 
 
 def default_dirs(platform: str | None = None) -> tuple[str, str]:
-    """(Datenordner, Cache-Ordner) für dieses Betriebssystem."""
+    """(data folder, cache folder) for this operating system."""
     platform = platform or sys.platform
     xdg = (os.path.join(_xdg("XDG_DATA_HOME", "~/.local/share"), "calendear"),
            os.path.join(_xdg("XDG_CACHE_HOME", "~/.cache"), "calendear"))
@@ -44,7 +44,7 @@ class Settings:
     data_dir: str
     cache_dir: str
     token: str | None = None
-    instance: str = field(default_factory=lambda: secrets.token_hex(8))   # erkennt die eigene laufende Instanz
+    instance: str = field(default_factory=lambda: secrets.token_hex(8))   # recognizes our own running instance
 
     @classmethod
     def default(cls, data_dir: str | None = None, cache_dir: str | None = None, token: str | None = None) -> "Settings":
@@ -53,7 +53,7 @@ class Settings:
 
 
 class Registry:
-    """Bekannte Projekte dieses Rechners (Titel und Speicherort), ohne Zugangsdaten."""
+    """Known projects of this machine (title and storage location), without credentials."""
 
     def __init__(self, settings: Settings) -> None:
         self.path = os.path.join(settings.data_dir, "projects.json")
@@ -79,16 +79,16 @@ class Registry:
 
     def _write(self, items: list) -> None:
         os.makedirs(os.path.dirname(self.path), exist_ok=True)
-        tmp = f"{self.path}.{os.getpid()}.{threading.get_ident()}.tmp"   # atomar, auch bei gleichzeitigen Anfragen
+        tmp = f"{self.path}.{os.getpid()}.{threading.get_ident()}.tmp"   # atomic, even with concurrent requests
         with open(tmp, "w", encoding="utf-8") as fh:
             json.dump(items, fh, ensure_ascii=False, indent=2)
         os.replace(tmp, self.path)
 
 
 class Credentials:
-    """Zugangsdaten für WebDAV-Projekte, nur auf diesem Rechner: ``credentials.json`` im Datenordner mit
-    Rechten 0600. Nie im Manifest, nie in der Projektliste, nie im Browser. Empfohlen ist ein
-    App-Passwort (in Nextcloud unter Einstellungen → Sicherheit), das sich jederzeit widerrufen lässt."""
+    """Credentials for WebDAV projects, only on this machine: ``credentials.json`` in the data folder with
+    permissions 0600. Never in the manifest, never in the project list, never in the browser. Recommended is an
+    app password (in Nextcloud under Settings → Security), which can be revoked at any time."""
 
     def __init__(self, settings: Settings) -> None:
         self.path = os.path.join(settings.data_dir, "credentials.json")
@@ -115,8 +115,8 @@ class Credentials:
 
     def _write(self, items: dict) -> None:
         os.makedirs(os.path.dirname(self.path), exist_ok=True)
-        tmp = f"{self.path}.{os.getpid()}.{threading.get_ident()}.tmp"   # gleichzeitige Anfragen kommen sich nicht in die Quere
-        fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)   # von Anfang an nur für den Besitzer lesbar
+        tmp = f"{self.path}.{os.getpid()}.{threading.get_ident()}.tmp"   # concurrent requests don't get in each other's way
+        fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)   # readable only by the owner from the start
         with os.fdopen(fd, "w", encoding="utf-8") as fh:
             json.dump(items, fh, indent=2)
         os.chmod(tmp, 0o600)

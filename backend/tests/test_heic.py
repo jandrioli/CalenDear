@@ -9,9 +9,9 @@ from PIL import Image
 
 from conftest import put
 from iccgen import rgb_profile
-from lichtjahr import media
-from lichtjahr.api import create_app
-from lichtjahr.config import Settings
+from calendear import media
+from calendear.api import create_app
+from calendear.config import Settings
 
 pytestmark = pytest.mark.skipif(not media.HEIF, reason="pillow-heif fehlt")
 
@@ -32,7 +32,7 @@ def test_heic_in_project(tmp_path):
     c = TestClient(create_app(Settings(data_dir=str(tmp_path / "d"), cache_dir=str(tmp_path / "c"))), base_url="http://localhost")
     root = tmp_path / "K"
     pid = c.post("/api/projects", json={"path": str(root), "calendarYear": 2027}).json()["id"]
-    H = {"X-Lichtjahr-Session": c.post(f"/api/projects/{pid}/lock", json={}).json()["session"]}
+    H = {"X-CalenDear-Session": c.post(f"/api/projects/{pid}/lock", json={}).json()["session"]}
     put(str(root), "Photos/04 April/IMG_0001.HEIC", heic(rotate=True, icc=rgb_profile("Display P3")))
     c.post(f"/api/projects/{pid}/scan", headers=H)
     a = c.get(f"/api/projects/{pid}/manifest").json()["assets"][0]

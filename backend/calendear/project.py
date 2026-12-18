@@ -2,12 +2,12 @@
 
 Aufbau des Projektordners::
 
-    lichtjahr.json            Manifest (Schema-Version, Fotos, Gestaltungsstand, Revision)
+    calendear.json            Manifest (Schema-Version, Fotos, Gestaltungsstand, Revision)
     Fotos/01 Januar/ …        ein Kandidatenordner je Monat, auch leer gültig
     Fotos/Ohne Monat/         Fotos ohne Zuordnung
     Export/                   fertige PDFs
-    .lichtjahr/lock.json      Bearbeitungssperre
-    .lichtjahr/journal.jsonl  Journal für Dateiverschiebungen
+    .calendear/lock.json      Bearbeitungssperre
+    .calendear/journal.jsonl  Journal für Dateiverschiebungen
 
 Die Originalfotos bleiben bytegetreu erhalten. Verschieben ändert nur den Pfad, Kopien entstehen nur
 ausdrücklich. Vorschaubilder liegen im lokalen Cache, nicht im Projektordner.
@@ -102,7 +102,7 @@ class Project:
     def create(cls, storage: Storage, cache_dir: str, *, title: str, calendar_year: int, source_year: int,
                format: dict | None = None, language: str = "de") -> "Project":
         if storage.exists(MANIFEST):
-            raise ProjectExists(_t("In diesem Ordner gibt es schon ein Lichtjahr-Projekt."))
+            raise ProjectExists(_t("In diesem Ordner gibt es schon ein CalenDear-Projekt."))
         language = lang_of(language)
         for m in [*range(12), None]:
             storage.makedirs(month_dir(m, language))
@@ -115,7 +115,7 @@ class Project:
     @classmethod
     def open(cls, storage: Storage, cache_dir: str) -> "Project":
         if not storage.exists(MANIFEST):
-            raise ProjectError(_t("Hier liegt kein Lichtjahr-Projekt (lichtjahr.json fehlt)."))
+            raise ProjectError(_t("Hier liegt kein CalenDear-Projekt (calendear.json fehlt)."))
         p = cls(storage, cache_dir)
         p.load()
         return p
@@ -125,16 +125,16 @@ class Project:
         try:
             raw = json.loads(data)
         except ValueError as e:
-            raise ProjectError(_t("lichtjahr.json ist beschädigt: {error}", error=e)) from e
+            raise ProjectError(_t("calendear.json ist beschädigt: {error}", error=e)) from e
         if raw.get("schemaVersion", 0) > SCHEMA_VERSION:
-            raise ProjectError(_t("Das Projekt stammt aus einer neueren Lichtjahr-Version."))
+            raise ProjectError(_t("Das Projekt stammt aus einer neueren CalenDear-Version."))
         try:
             return Manifest.model_validate(raw), etag
         except ValidationError as e:
-            raise ProjectError(_t("lichtjahr.json ist ungültig: {error}", error=e)) from e
+            raise ProjectError(_t("calendear.json ist ungültig: {error}", error=e)) from e
 
     def stamp(self) -> str | None:
-        """Kurzer Stand von lichtjahr.json, ohne die Datei zu lesen: Wer nur ansieht, lädt neu, wenn er sich ändert."""
+        """Kurzer Stand von calendear.json, ohne die Datei zu lesen: Wer nur ansieht, lädt neu, wenn er sich ändert."""
         try:
             return self.storage.version(MANIFEST)
         except Exception:                      # unbekannt: dann eben ohne Live-Ansicht
@@ -245,7 +245,7 @@ class Project:
         self.lock.check(session)
         if not is_photo(name):
             raise ProjectError(_t("{name}: kein unterstütztes Bildformat (JPEG, PNG, WebP, TIFF, GIF).", name=name) +
-                               ("" if HEIF or not name.lower().endswith((".heic", ".heif")) else " " + _t("Für HEIC die Erweiterung installieren: pip install 'lichtjahr[heic]'")))
+                               ("" if HEIF or not name.lower().endswith((".heic", ".heif")) else " " + _t("Für HEIC die Erweiterung installieren: pip install 'calendear[heic]'")))
         digest = hashlib.sha256(data).hexdigest()
         man, _ = self.load()
         twin = next((a for a in man.assets if a.contentHash == digest and a.status != "missing"), None)

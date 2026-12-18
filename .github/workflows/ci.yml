@@ -56,7 +56,7 @@ jobs:
       - name: Bauen und in frischer Umgebung starten
         run: tools/package.sh --check
       - name: Startskripte prüfen
-        run: sh -n start/lichtjahr.sh
+        run: sh -n start/calendear.sh
 
   prototype:
     name: Oberfläche bauen

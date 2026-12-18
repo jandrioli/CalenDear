@@ -62,7 +62,7 @@ function printCard() {
   const exportDir = `<code>${esc((typeof svcFolders === 'function' ? svcFolders().export : 'Export') + '/')}</code>`;
   const head = `<header><h2>${_t('Druck-PDF')}</h2><p>${_t('Für die Druckerei: Fotos mit deren Farbprofil nach CMYK umgerechnet, als PDF/X geprüft und in {folder} abgelegt.', { folder: exportDir })}</p></header>`;
   if (!pr) return `<section class="card print-card">${head}
-    <p class="hint">${_t('Dafür braucht Lichtjahr das ICC-Farbprofil deiner Druckerei. Du findest es meist auf deren Website unter „Druckdaten“ oder „Farbprofile“, oft heißt es {pso} (FOGRA51) oder {iso} (FOGRA39).', { pso: '<i>PSO Coated v3</i>', iso: '<i>ISO Coated v2</i>' })}</p>
+    <p class="hint">${_t('Dafür braucht CalenDear das ICC-Farbprofil deiner Druckerei. Du findest es meist auf deren Website unter „Druckdaten“ oder „Farbprofile“, oft heißt es {pso} (FOGRA51) oder {iso} (FOGRA39).', { pso: '<i>PSO Coated v3</i>', iso: '<i>ISO Coated v2</i>' })}</p>
     <div class="row"><button class="btn primary" data-act="printeradd">${_t('ICC-Profil hinzufügen')}</button></div></section>`;
   const res = PRN.result;
   return `<section class="card print-card">${head}
@@ -185,7 +185,7 @@ Object.assign(ACTIONS, {
   printeradd: () => $('#iccIn').click(),
   printerdel: async (el) => {
     const p = PRN.list.find(x => x.id === el.dataset.v); if (!p) return;
-    const ok = await ask({ title: _t('Druckprofil „{name}“ entfernen?', { name: p.name }), text: _t('Die ICC-Datei wird aus Lichtjahr entfernt. Das Projekt und erzeugte PDFs bleiben unberührt.'), buttons: [{ label: _t('Entfernen'), value: true, primary: true }, { label: _t('Abbrechen'), value: false }] });
+    const ok = await ask({ title: _t('Druckprofil „{name}“ entfernen?', { name: p.name }), text: _t('Die ICC-Datei wird aus CalenDear entfernt. Das Projekt und erzeugte PDFs bleiben unberührt.'), buttons: [{ label: _t('Entfernen'), value: true, primary: true }, { label: _t('Abbrechen'), value: false }] });
     if (!ok) return;
     try { await api(`printers/${encodeURIComponent(p.id)}`, { method: 'DELETE' }); } catch (e) { toast(e.message); return; }
     await loadPrinters(); if (S.doc.printer === p.id) { S.doc.printer = (printerOf() || {}).id || null; commit(); }

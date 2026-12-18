@@ -25,7 +25,7 @@ body:
   - type: input
     id: version
     attributes:
-      label: Lichtjahr version and setup / Version und Variante
+      label: CalenDear version and setup / Version und Variante
       placeholder: e.g. 1.4.0 with the local service on macOS, or the online version / z. B. 1.4.0 mit lokalem Dienst unter macOS, oder Online-Version
     validations:
       required: true

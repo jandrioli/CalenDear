@@ -12,7 +12,7 @@ import contextvars
 import locale
 import os
 
-_lang: contextvars.ContextVar[str] = contextvars.ContextVar("lichtjahr_lang", default="en")
+_lang: contextvars.ContextVar[str] = contextvars.ContextVar("calendear_lang", default="en")
 
 
 def pick(header_or_locale: str | None) -> str:
@@ -85,15 +85,15 @@ EN = {
     "Die Sperre wurde zwischenzeitlich verändert.": "The lock was changed in the meantime.",
     "Zum Ändern zuerst die Bearbeitungssperre erwerben.": "Acquire the editing lock before making changes.",
     # Projekt
-    "In diesem Ordner gibt es schon ein Lichtjahr-Projekt.": "This folder already contains a Lichtjahr project.",
-    "Hier liegt kein Lichtjahr-Projekt (lichtjahr.json fehlt).": "There is no Lichtjahr project here (lichtjahr.json is missing).",
-    "lichtjahr.json ist beschädigt: {error}": "lichtjahr.json is damaged: {error}",
-    "Das Projekt stammt aus einer neueren Lichtjahr-Version.": "The project was created with a newer version of Lichtjahr.",
-    "lichtjahr.json ist ungültig: {error}": "lichtjahr.json is invalid: {error}",
+    "In diesem Ordner gibt es schon ein CalenDear-Projekt.": "This folder already contains a CalenDear project.",
+    "Hier liegt kein CalenDear-Projekt (calendear.json fehlt).": "There is no CalenDear project here (calendear.json is missing).",
+    "calendear.json ist beschädigt: {error}": "calendear.json is damaged: {error}",
+    "Das Projekt stammt aus einer neueren CalenDear-Version.": "The project was created with a newer version of CalenDear.",
+    "calendear.json ist ungültig: {error}": "calendear.json is invalid: {error}",
     "Das Projekt wurde inzwischen geändert (Revision {revision}).": "The project was changed in the meantime (revision {revision}).",
     "{name}: kein unterstütztes Bildformat (JPEG, PNG, WebP, TIFF, GIF).": "{name}: not a supported image format (JPEG, PNG, WebP, TIFF, GIF).",
     "Ungültiges Format: {error}": "Invalid format: {error}",
-    "Für HEIC die Erweiterung installieren: pip install 'lichtjahr[heic]'": "For HEIC, install the extension: pip install 'lichtjahr[heic]'",
+    "Für HEIC die Erweiterung installieren: pip install 'calendear[heic]'": "For HEIC, install the extension: pip install 'calendear[heic]'",
     "Export: nur PDF-Dateien.": "Export: PDF files only.",
     "Verschiebung abgeschlossen: {src} → {dst}": "Move completed: {src} → {dst}",
     "Verschiebung nicht ausgeführt, Datei liegt weiter in {src}": "Move not carried out, the file is still in {src}",
@@ -168,13 +168,13 @@ EN = {
     "Das Erkennungsmodell ließ sich nicht laden: {error}": "The recognition model couldn’t be loaded: {error}",
     # Befehlszeile
     "Hinweis: Der Dienst ist im Netz erreichbar ({host}). Zugriff nur mit Schlüssel.": "Note: the service is reachable on the network ({host}). Access only with the key.",
-    "{path}: {error}  Neues Projekt mit „lichtjahr init {path}“ anlegen.": "{path}: {error}  Create a new project with “lichtjahr init {path}”.",
+    "{path}: {error}  Neues Projekt mit „calendear init {path}“ anlegen.": "{path}: {error}  Create a new project with “calendear init {path}”.",
     "Projekt: {title} {year} ({location})": "Project: {title} {year} ({location})",
-    "Lichtjahr {version} läuft: {url}": "Lichtjahr {version} is running: {url}",
-    "Lichtjahr {version} läuft bereits: {url}": "Lichtjahr {version} is already running: {url}",
-    "Lichtjahr {version} läuft noch in einem anderen Fenster. Bitte dort beenden und dann neu starten.": "Lichtjahr {version} is still running in another window. Please quit it there and start again.",
+    "CalenDear {version} läuft: {url}": "CalenDear {version} is running: {url}",
+    "CalenDear {version} läuft bereits: {url}": "CalenDear {version} is already running: {url}",
+    "CalenDear {version} läuft noch in einem anderen Fenster. Bitte dort beenden und dann neu starten.": "CalenDear {version} is still running in another window. Please quit it there and start again.",
     "Port {port} ist belegt, und kein freier in der Nähe gefunden. Mit --port einen anderen wählen.": "Port {port} is in use and no free port was found nearby. Choose another one with --port.",
-    "Port {old} ist belegt, Lichtjahr nimmt {new}.": "Port {old} is in use, Lichtjahr uses {new}.",
+    "Port {old} ist belegt, CalenDear nimmt {new}.": "Port {old} is in use, CalenDear uses {new}.",
     "Die Adresse {host} lässt sich auf diesem Rechner nicht nutzen: {error}": "The address {host} can't be used on this computer: {error}",
     "Dieses Fenster offen lassen, solange du am Kalender arbeitest. Beenden mit Strg+C oder Fenster schließen.": "Keep this window open while you work on the calendar. To quit, press Ctrl+C or close the window.",
     "Diese Adresse (mit Schlüssel) auf dem Handy öffnen; sie gilt nur in eurem Netz.": "Open this address (including the key) on your phone; it only works on your home network.",

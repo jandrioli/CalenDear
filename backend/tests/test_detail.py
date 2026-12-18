@@ -11,10 +11,10 @@ from PIL import Image, ImageFilter
 
 from conftest import put
 from iccgen import rgb_profile
-from lichtjahr import detail
-from lichtjahr.api import create_app
-from lichtjahr.config import Settings
-from lichtjahr.printing import PrinterRegistry, make_print_pdf
+from calendear import detail
+from calendear.api import create_app
+from calendear.config import Settings
+from calendear.printing import PrinterRegistry, make_print_pdf
 
 pytestmark = pytest.mark.skipif(not detail.available(), reason="OpenCV fehlt")
 DATA = os.path.join(os.path.dirname(__file__), "data")
@@ -116,7 +116,7 @@ def test_api_preview_proof_original_and_quality(tmp_path):
     c = TestClient(create_app(Settings(data_dir=str(tmp_path / "d"), cache_dir=str(tmp_path / "c"))), base_url="http://localhost")
     root = tmp_path / "Kalender"
     pid = c.post("/api/projects", json={"path": str(root), "calendarYear": 2027}).json()["id"]
-    H = {"X-Lichtjahr-Session": c.post(f"/api/projects/{pid}/lock", json={}).json()["session"]}
+    H = {"X-CalenDear-Session": c.post(f"/api/projects/{pid}/lock", json={}).json()["session"]}
     im, _ = backlit()
     put(str(root), "Photos/07 July/beach.jpg", jpeg(im))
     added = c.post(f"/api/projects/{pid}/scan", headers=H).json()["added"][0]
@@ -307,7 +307,7 @@ def test_loupe_shows_print_pixels(tmp_path):
     c = TestClient(create_app(Settings(data_dir=str(tmp_path / "d"), cache_dir=str(tmp_path / "c"))), base_url="http://localhost")
     root = tmp_path / "Kalender"
     pid = c.post("/api/projects", json={"path": str(root), "calendarYear": 2027}).json()["id"]
-    H = {"X-Lichtjahr-Session": c.post(f"/api/projects/{pid}/lock", json={}).json()["session"]}
+    H = {"X-CalenDear-Session": c.post(f"/api/projects/{pid}/lock", json={}).json()["session"]}
     im = noisy(1.0)
     put(str(root), "Photos/03 March/night.jpg", jpeg(im))
     added = c.post(f"/api/projects/{pid}/scan", headers=H).json()["added"][0]
@@ -315,12 +315,12 @@ def test_loupe_shows_print_pixels(tmp_path):
 
     r = c.get(f"{base}?cx=.5&cy=.5&w=200&h=100&scale=1")
     assert r.status_code == 200 and Image.open(io.BytesIO(r.content)).size == (200, 100)
-    x, y, bw, bh = (float(v) for v in r.headers["x-lichtjahr-box"].split(","))
+    x, y, bw, bh = (float(v) for v in r.headers["x-calendear-box"].split(","))
     assert abs(x + bw / 2 - .5) < .01 and abs(bw - 200 / im.width) < .01
     corner = c.get(f"{base}?cx=0&cy=0&w=200&h=100&scale=1")             # am Rand eingerückt, nicht schwarz aufgefüllt
-    assert corner.headers["x-lichtjahr-box"].startswith("0.00000,0.00000")
+    assert corner.headers["x-calendear-box"].startswith("0.00000,0.00000")
     half = c.get(f"{base}?cx=.5&cy=.5&w=100&h=50&scale=.5")              # halbe Druckauflösung: gleicher Ausschnitt
-    assert Image.open(io.BytesIO(half.content)).size == (100, 50) and half.headers["x-lichtjahr-box"] == r.headers["x-lichtjahr-box"]
+    assert Image.open(io.BytesIO(half.content)).size == (100, 50) and half.headers["x-calendear-box"] == r.headers["x-calendear-box"]
     clean = c.get(f"{base}?cx=.5&cy=.5&w=200&h=100&scale=1&fx=n0.6")
     assert luma(Image.open(io.BytesIO(clean.content))).std() < luma(Image.open(io.BytesIO(r.content))).std()
     tuned = c.get(f"{base}?cx=.5&cy=.5&w=200&h=100&scale=1&printer=fogra39&tune=1")

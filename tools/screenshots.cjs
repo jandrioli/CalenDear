@@ -12,7 +12,7 @@ const URL = 'file://' + path.join(ROOT, 'prototyp/dist/index.html');
 // Englisch nach docs/images, Deutsch nach docs/images/de (für README.de.md)
 const LANG_OUT = { en: path.join(ROOT, 'docs/images'), de: path.join(ROOT, 'docs/images/de') };
 let OUT = LANG_OUT.en;
-let TMP = fs.mkdtempSync(path.join(require('os').tmpdir(), 'lj-shots-'));
+let TMP = fs.mkdtempSync(path.join(require('os').tmpdir(), 'cd-shots-'));
 
 async function ready(page) {
   await page.goto(URL);
@@ -34,8 +34,8 @@ im.save(${JSON.stringify(path.join(OUT, name + '.webp'))}, 'WEBP', quality=84, m
 
 async function shoot(browser, lang) {
   OUT = LANG_OUT[lang]; fs.mkdirSync(OUT, { recursive: true });
-  TMP = fs.mkdtempSync(path.join(require('os').tmpdir(), `lj-shots-${lang}-`));
-  const setLang = (l) => { try { localStorage.setItem('lj-lang', l); } catch (e) { /* egal */ } };
+  TMP = fs.mkdtempSync(path.join(require('os').tmpdir(), `cd-shots-${lang}-`));
+  const setLang = (l) => { try { localStorage.setItem('cd-lang', l); } catch (e) { /* egal */ } };
   const desk = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2, locale: lang === 'de' ? 'de-DE' : 'en-US' });
   await desk.addInitScript(setLang, lang);
   const page = await desk.newPage();

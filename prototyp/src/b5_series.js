@@ -1,5 +1,5 @@
 /* ---------- Serienbilder: das beste Foto vorschlagen ----------
-   Wer im Urlaub fünfmal hintereinander abdrückt, hat fünf fast gleiche Fotos. Lichtjahr findet solche Serien
+   Wer im Urlaub fünfmal hintereinander abdrückt, hat fünf fast gleiche Fotos. CalenDear findet solche Serien
    (gleicher Monat, gleicher Tag, sehr ähnliches Bild) und schlägt je Serie das beste vor: am schärfsten, gut
    belichtet, Gesichter gut sichtbar, Favorit zählt mit. Die übrigen lassen sich mit einem Klick aussortieren;
    steht eines davon im Kalender, rückt das gewählte an seine Stelle. Alles rechnet die Oberfläche selbst. */
@@ -94,7 +94,7 @@ async function openSeriesDialog() {
   const removedN = () => groups.reduce((n, g, i) => n + g.ids.length - keep[i].size, 0);
   const render = () => {
     el.innerHTML = `<div class="card series-card"><h2>${_t('Ähnliche Fotos')}</h2>
-      <p class="hint">${groups.length === 1 ? _t('1 Serie mit fast gleichen Fotos.') : _t('{n} Serien mit fast gleichen Fotos.', { n: groups.length })} ${_t('Lichtjahr schlägt jeweils das schärfste, gut belichtete Foto vor. Antippen wählt, welche bleiben.')}</p>
+      <p class="hint">${groups.length === 1 ? _t('1 Serie mit fast gleichen Fotos.') : _t('{n} Serien mit fast gleichen Fotos.', { n: groups.length })} ${_t('CalenDear schlägt jeweils das schärfste, gut belichtete Foto vor. Antippen wählt, welche bleiben.')}</p>
       <div class="series-list">${groups.map((g, i) => `<div class="series-row"><span class="small muted">${esc(MONTHS[S.photos[g.best].month] || _t('Ohne Monat'))}</span><div class="series-thumbs">${g.ids.map(id => `<button class="series-ph${keep[i].has(id) ? ' keep' : ''}" data-g="${i}" data-id="${id}" aria-pressed="${keep[i].has(id)}"><img src="${RT.thumb[id]}" alt="">${id === g.best ? `<span class="badge">★ ${_t('Vorschlag')}</span>` : ''}</button>`).join('')}</div></div>`).join('')}</div>
       <div class="row"><button class="btn primary" data-ok ${removedN() ? '' : 'disabled'}>${_t('Übrige aussortieren ({n})', { n: removedN() })}</button><button class="btn" data-cancel>${_t('Abbrechen')}</button></div></div>`;
   };

@@ -80,7 +80,7 @@ function peopleCard() {
   if (!SVC.pid || S.doc.peopleOff || Object.keys(S.photos).length < 8) return '';
   refreshPeople(() => { if (ui.view === 'photos') renderPhotos(); });
   if (PEOPLE.ready === false) return `<section class="card cta"><div><h2>${_t('Wer ist wie oft auf den Fotos?')}</h2>
-    <p class="hint">${_t('Lichtjahr kann Gesichter wiedererkennen und zählen, wer wie oft vorkommt – ganz auf diesem Rechner, nichts verlässt ihn. Dafür einmalig das Erkennungsmodell laden (10 MB).')}</p></div>
+    <p class="hint">${_t('CalenDear kann Gesichter wiedererkennen und zählen, wer wie oft vorkommt – ganz auf diesem Rechner, nichts verlässt ihn. Dafür einmalig das Erkennungsmodell laden (10 MB).')}</p></div>
     <div class="row"><button class="btn primary" data-act="peopleload">${_t('Laden und zählen')}</button><button class="btn" data-act="peopleoff">${_t('Nicht jetzt')}</button></div></section>`;
   const g = PEOPLE.groups; if (!g || !g.length) return '';
   const missing = g.filter(x => personInCalendar(x) === 0).length;

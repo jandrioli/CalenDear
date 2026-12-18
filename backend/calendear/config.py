@@ -2,9 +2,9 @@
 
 Nichts davon liegt im Projektordner. Standard je Betriebssystem:
 
-- Linux (XDG): ``~/.local/share/lichtjahr`` (Daten) und ``~/.cache/lichtjahr`` (Vorschaubilder)
-- macOS: ``~/Library/Application Support/Lichtjahr`` und ``~/Library/Caches/Lichtjahr``
-- Windows: ``%LOCALAPPDATA%\\Lichtjahr`` und ``%LOCALAPPDATA%\\Lichtjahr\\Cache``
+- Linux (XDG): ``~/.local/share/calendear`` (Daten) und ``~/.cache/calendear`` (Vorschaubilder)
+- macOS: ``~/Library/Application Support/CalenDear`` und ``~/Library/Caches/CalenDear``
+- Windows: ``%LOCALAPPDATA%\\CalenDear`` und ``%LOCALAPPDATA%\\CalenDear\\Cache``
 
 Wer schon einen Datenordner am Linux-Ort hat (frühere Versionen nutzten ihn überall), behält ihn.
 """
@@ -26,15 +26,15 @@ def _xdg(var: str, fallback: str) -> str:
 def default_dirs(platform: str | None = None) -> tuple[str, str]:
     """(Datenordner, Cache-Ordner) für dieses Betriebssystem."""
     platform = platform or sys.platform
-    xdg = (os.path.join(_xdg("XDG_DATA_HOME", "~/.local/share"), "lichtjahr"),
-           os.path.join(_xdg("XDG_CACHE_HOME", "~/.cache"), "lichtjahr"))
+    xdg = (os.path.join(_xdg("XDG_DATA_HOME", "~/.local/share"), "calendear"),
+           os.path.join(_xdg("XDG_CACHE_HOME", "~/.cache"), "calendear"))
     if platform.startswith("linux") or "XDG_DATA_HOME" in os.environ or os.path.isdir(xdg[0]):
         return xdg
     if platform == "darwin":
         lib = os.path.expanduser("~/Library")
-        return os.path.join(lib, "Application Support", "Lichtjahr"), os.path.join(lib, "Caches", "Lichtjahr")
+        return os.path.join(lib, "Application Support", "CalenDear"), os.path.join(lib, "Caches", "CalenDear")
     if platform == "win32":
-        base = os.path.join(os.environ.get("LOCALAPPDATA") or os.path.expanduser("~/AppData/Local"), "Lichtjahr")
+        base = os.path.join(os.environ.get("LOCALAPPDATA") or os.path.expanduser("~/AppData/Local"), "CalenDear")
         return base, os.path.join(base, "Cache")
     return xdg
 

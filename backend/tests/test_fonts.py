@@ -1,4 +1,4 @@
-"""Schriften: aufbereiten (statisch, TrueType, Teilmenge, Einbett-Recht), Google Fonts, Ablage im Projekt."""
+"""Fonts: preparation (static, TrueType, subset, embedding rights), Google Fonts, storage in the project."""
 
 import base64
 import io
@@ -19,17 +19,17 @@ from calendear.api import create_app
 from calendear.config import Settings
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-CHARS = fonts.NEEDED + " !?ÉéèàçñÅå€„“"
+CHARS = fonts.NEEDED + " !?ÉéèàçñÅå€“"
 
 
 def jost() -> bytes:
-    """Die mitgelieferte Jost aus der Oberfläche: eine echte, statische TrueType-Schrift."""
-    js = open(os.path.join(ROOT, "prototyp", "fonts", "fonts.js"), encoding="utf-8").read()
+    """The Jost bundled with the app: a real, static TrueType font."""
+    js = open(os.path.join(ROOT, "prototype", "fonts", "fonts.js"), encoding="utf-8").read()
     return base64.b64decode(re.search(r'"regular":\{"ps":"[^"]+","b64":"([^"]+)"', js).group(1))
 
 
 def built(kind="ttf", fs_type=0, variable=False, chars=CHARS, family="Testschrift") -> bytes:
-    """Kleine Schrift mit einem Rechteck je Zeichen: TrueType, CFF-OpenType oder variabel (wght)."""
+    """Small font with one rectangle per character: TrueType, CFF OpenType or variable (wght)."""
     names = [".notdef"] + [f"u{ord(c):04X}" for c in chars]
     cmap = {ord(c): f"u{ord(c):04X}" for c in chars}
     fb = FontBuilder(1000, isTTF=kind == "ttf")
@@ -72,7 +72,7 @@ def test_static_truetype_is_subset_to_the_calendar_characters():
     f = TTFont(io.BytesIO(data))
     cmap = f.getBestCmap()
     assert "glyf" in f and "fvar" not in f
-    assert all(ord(c) in cmap for c in "Aäß€„") and 0x0410 not in cmap        # kein Kyrillisch mehr
+    assert all(ord(c) in cmap for c in "Aé€“") and 0x0410 not in cmap        # no Cyrillic left
     assert meta["family"] == "Jost" and meta["missing"] == []
     assert len(data) < len(jost())
 
@@ -82,7 +82,7 @@ def test_cff_opentype_becomes_truetype():
     f = TTFont(io.BytesIO(data))
     assert "glyf" in f and "CFF " not in f and meta["missing"] == []
     g = f["glyf"][f.getBestCmap()[ord("A")]]
-    assert g.numberOfContours == 1                                               # Umriss ist erhalten
+    assert g.numberOfContours == 1                                               # outline is kept
 
 
 def test_variable_font_is_pinned_to_the_weight():
@@ -93,21 +93,21 @@ def test_variable_font_is_pinned_to_the_weight():
     assert "fvar" not in fr and "fvar" not in fb
     gr, gb = fr["glyf"][fr.getBestCmap()[65]], fb["glyf"][fb.getBestCmap()[65]]
     gr.recalcBounds(fr["glyf"]); gb.recalcBounds(fb["glyf"])
-    assert gb.xMax - gr.xMax == pytest.approx(80, abs=1)                        # kräftiger Schnitt ist breiter
+    assert gb.xMax - gr.xMax == pytest.approx(80, abs=1)                        # bold weight is wider
     files, meta = fonts.from_uploads(var, None)
-    assert set(files) == {"regular", "bold"}                                      # eine variable Datei liefert beide
+    assert set(files) == {"regular", "bold"}                                      # one variable file provides both
 
 
 def test_restricted_license_and_garbage_are_refused():
     with pytest.raises(fonts.FontError, match="(?i)lizenz|licen"):
         fonts.normalize(built(fs_type=0x0002))
-    fonts.normalize(built(fs_type=0x0004))                                       # „Preview & Print“ ist erlaubt
+    fonts.normalize(built(fs_type=0x0004))                                       # "Preview & Print" is allowed
     with pytest.raises(fonts.FontError):
-        fonts.normalize(b"kein font")
-    with pytest.raises(fonts.FontError, match="(?i)lateinisch|latin"):
+        fonts.normalize(b"not a font")
+    with pytest.raises(fonts.FontError, match="(?i)latin"):
         fonts.normalize(built(chars="0123456789"))
-    _, meta = fonts.normalize(built(chars=CHARS.replace("ß", "")))
-    assert meta["missing"] == ["ß"]
+    _, meta = fonts.normalize(built(chars=CHARS.replace("–", "")))
+    assert meta["missing"] == ["–"]
 
 
 def test_google_catalog_and_files_with_cache(tmp_path):
@@ -119,7 +119,7 @@ def test_google_catalog_and_files_with_cache(tmp_path):
     out = fonts.catalog(str(tmp_path), fetch=lambda: ")]}'\n" + json.dumps(cat))
     assert [f["family"] for f in out] == ["Variabel", "Gute Schrift"]
     assert 600 in out[0]["weights"] and out[1]["weights"] == [400, 700]
-    assert fonts.catalog(str(tmp_path), fetch=lambda: 1 / 0) == out                 # aus dem Zwischenspeicher
+    assert fonts.catalog(str(tmp_path), fetch=lambda: 1 / 0) == out                 # from the cache
     calls = []
 
     def get(url, **kw):
@@ -132,7 +132,7 @@ def test_google_catalog_and_files_with_cache(tmp_path):
     info = fonts.google_files("Gute Schrift", str(tmp_path), [400, 700], get=get)
     assert set(info["files"]) == {"regular", "bold"} and len(calls) == 3
     again = fonts.google_files("Gute Schrift", str(tmp_path), [400, 700], get=lambda *a, **k: 1 / 0)
-    assert again == info                                                          # zweites Mal ohne Netz
+    assert again == info                                                          # second time without network
 
 
 def test_api_upload_lists_and_serves_project_fonts(tmp_path):
@@ -140,7 +140,7 @@ def test_api_upload_lists_and_serves_project_fonts(tmp_path):
     c = TestClient(create_app(settings), base_url="http://localhost")
     pid = c.post("/api/projects", json={"path": str(tmp_path / "K"), "calendarYear": 2027}).json()["id"]
     up = {"regular": ("Testschrift.otf", built("otf"), "font/otf")}
-    assert c.post(f"/api/projects/{pid}/fonts", files=up).status_code == 423        # nur mit Sperre
+    assert c.post(f"/api/projects/{pid}/fonts", files=up).status_code == 423        # only with the lock
     H = {"X-CalenDear-Session": c.post(f"/api/projects/{pid}/lock", json={}).json()["session"]}
     r = c.post(f"/api/projects/{pid}/fonts", headers=H, files={**up, "bold": ("B.ttf", built("ttf", variable=True), "font/ttf")})
     assert r.status_code == 200, r.text
@@ -153,6 +153,6 @@ def test_api_upload_lists_and_serves_project_fonts(tmp_path):
     assert c.get(f"/api/projects/{pid}/fonts/..%2Flock.json").status_code in (400, 404)
     bad = c.post(f"/api/projects/{pid}/fonts", headers=H, files={"regular": ("x.ttf", built(fs_type=2), "font/ttf")})
     assert bad.status_code == 400 and "PDF" in bad.json()["detail"]
-    # gleiche Familie noch einmal: ersetzt den Eintrag statt ihn zu verdoppeln
+    # same family again: replaces the entry instead of duplicating it
     c.post(f"/api/projects/{pid}/fonts", headers=H, files={"regular": ("Testschrift.ttf", built("ttf"), "font/ttf")})
     assert len(c.get(f"/api/projects/{pid}/fonts").json()["fonts"]) == 1

@@ -1,17 +1,17 @@
-"""Projektordner auf einem WebDAV-Server, z. B. Nextcloud.
+"""Project folder on a WebDAV server, e.g. Nextcloud.
 
-Dieselben atomaren Grundoperationen wie der lokale Ordner, aber auf dem Server ausgewertet, damit die
-Bearbeitungssperre auch zwischen verschiedenen Rechnern hält:
+The same atomic primitives as the local folder, but evaluated on the server, so that the
+editing lock also holds between different machines:
 
-* ``create_exclusive``: ``PUT`` mit ``If-None-Match: *`` (412, wenn es die Datei schon gibt)
-* ``replace``: ``PUT`` mit ``If-Match: <ETag>`` (412, wenn sie sich inzwischen geändert hat)
-* ``delete`` mit ``If-Match``, ``move``/``copy`` mit ``Overwrite: F`` (nie überschreiben)
+* ``create_exclusive``: ``PUT`` with ``If-None-Match: *`` (412 if the file already exists)
+* ``replace``: ``PUT`` with ``If-Match: <ETag>`` (412 if it has changed in the meantime)
+* ``delete`` with ``If-Match``, ``move``/``copy`` with ``Overwrite: F`` (never overwrite)
 
-Voraussetzung ist ein Server, der bei jeder Änderung ein neues ETag vergibt und bedingte Anfragen
-auswertet. Nextcloud und ownCloud tun das; Nextcloud schreibt hochgeladene Dateien zudem erst als
-Teildatei und benennt sie danach um, sodass niemand halbe Dateien liest.
+This requires a server that assigns a new ETag on every change and evaluates conditional
+requests. Nextcloud and ownCloud do; Nextcloud also writes uploaded files as a partial file
+first and renames them afterwards, so nobody reads half files.
 
-Zugangsdaten bekommt der Adapter von außen (siehe ``config.Credentials``); sie landen nie im Manifest.
+The adapter gets its credentials from outside (see ``config.Credentials``); they never end up in the manifest.
 """
 
 from __future__ import annotations
@@ -47,14 +47,14 @@ PROPFIND_BODY = (b'<?xml version="1.0" encoding="utf-8"?><d:propfind xmlns:d="DA
 
 
 class ServerLocked(StorageError):
-    """Der Server (etwa Nextcloud) hält die Datei selbst gesperrt (HTTP 423), nicht CalenDear."""
+    """The server (e.g. Nextcloud) holds a lock on the file itself (HTTP 423), not CalenDear."""
 
 
 class WebDavStorage:
     kind = "webdav"
-    # Nextcloud antwortet mit 423, solange ein anderer Vorgang die Datei gerade schreibt (Sync-Client,
-    # zweite Anfrage) oder nach einem abgebrochenen Upload noch eine Sperre hängt. Die Anfrage wurde dann
-    # nicht ausgeführt; nach kurzer Pause noch einmal versuchen ist sicher.
+    # Nextcloud answers with 423 while another operation is writing the file (sync client,
+    # second request) or a lock is left over from an interrupted upload. The request was then
+    # not executed; trying again after a short pause is safe.
     RETRY_LOCKED = (0.3, 0.8, 1.5, 3.0)
     SAFE = frozenset({"PROPFIND", "GET", "HEAD", "OPTIONS"})
 
@@ -62,12 +62,12 @@ class WebDavStorage:
                  transport: httpx.BaseTransport | None = None) -> None:
         url = url.strip()
         if not url.lower().startswith(("https://", "http://")):
-            raise StorageError(_t("Die WebDAV-Adresse muss mit https:// beginnen."))
+            raise StorageError(_t("The WebDAV address must start with https://."))
         if url.lower().startswith("http://") and not _is_private(urlsplit(url).hostname or ""):
-            # Ohne Verschlüsselung gingen Benutzername und Passwort lesbar durchs Internet
-            raise StorageError(_t("Bitte eine https://-Adresse verwenden; http:// geht nur im eigenen Netz."))
+            # Without encryption, user name and password would travel through the internet in plain text
+            raise StorageError(_t("Please use an https:// address; http:// only works on your own network."))
         parts = urlsplit(url)
-        if parts.username or parts.password:           # https://name:passwort@… – Zugangsdaten nie in der Adresse behalten
+        if parts.username or parts.password:           # https://name:password@… – never keep credentials in the address
             username = username or unquote(parts.username or "")
             password = password or unquote(parts.password or "")
             host = parts.hostname + (f":{parts.port}" if parts.port else "")
@@ -78,12 +78,12 @@ class WebDavStorage:
                                    follow_redirects=False, transport=transport,
                                    headers={"User-Agent": "CalenDear", "OCS-APIRequest": "true"})
 
-    # -- Hilfen -----------------------------------------------------------------------------
+    # -- Helpers ---------------------------------------------------------------------------
     def describe(self) -> str:
         return self.url
 
     def display(self) -> str:
-        """Kurz für die Anzeige, z. B. „cloud.example.org · Kalender-2027“ (Nextcloud-Pfad ohne Technik)."""
+        """Short form for display, e.g. "cloud.example.org · Calendar-2027" (Nextcloud path without the technical part)."""
         parts = urlsplit(self.url)
         path = unquote(parts.path).strip("/")
         m = re.search(r"remote\.php/(?:dav/files/[^/]+|webdav)/?(.*)$", path)
@@ -95,11 +95,11 @@ class WebDavStorage:
     def _href(self, path: str) -> str:
         parts = [p for p in path.split("/") if p]
         if any(p in (".", "..") for p in parts):
-            raise StorageError(_t("Pfad außerhalb des Projektordners: {path}", path=path))
+            raise StorageError(_t("Path outside the project folder: {path}", path=path))
         return self.url + "/".join(quote(p) for p in parts)
 
     def _rel(self, href: str) -> str:
-        """Server-Antwort (absoluter Pfad oder URL) → Pfad relativ zum Projektordner."""
+        """Server response (absolute path or URL) → path relative to the project folder."""
         p = unquote(urlsplit(href).path)
         base = unquote(self._base_path)
         if not p.startswith(base):
@@ -107,8 +107,8 @@ class WebDavStorage:
         return p[len(base):].strip("/")
 
     def _send(self, method: str, url: str, **kw) -> httpx.Response:
-        """Eine Anfrage; lesende einmal wiederholen, wenn die Gegenseite die Verbindung gekappt hat
-        (ruhende Keep-alive-Verbindung, Proxy davor). Schreibende nie: Ob sie angekommen sind, weiß man nicht."""
+        """One request; retry reading requests once if the other side dropped the connection
+        (idle keep-alive connection, proxy in front). Never writing ones: you can't know whether they arrived."""
         try:
             return self.client.request(method, url, **kw)
         except (httpx.ReadError, httpx.WriteError, httpx.RemoteProtocolError):
@@ -122,14 +122,14 @@ class WebDavStorage:
             try:
                 r = self._send(method, self._href(path), **kw)
             except httpx.HTTPError as e:
-                raise StorageError(_t("Der WebDAV-Server ist nicht erreichbar: {error}", error=e)) from e
+                raise StorageError(_t("The WebDAV server can’t be reached: {error}", error=e)) from e
             if r.status_code != 423:
                 break
             if wait is None:
-                raise ServerLocked(_t("Nextcloud hält {path} gerade gesperrt (WebDAV 423). Meist schreibt gleichzeitig ein anderes Programm an der Datei, etwa der Nextcloud-Sync, oder ein abgebrochener Upload hat eine Sperre hinterlassen. Nextcloud gibt sie nach einiger Zeit selbst frei; bitte gleich noch einmal versuchen.", path=path))
+                raise ServerLocked(_t("Nextcloud is holding a lock on {path} right now (WebDAV 423). Usually another program is writing the file at the same time, such as the Nextcloud sync client, or an interrupted upload left a lock behind. Nextcloud releases it by itself after a while; please try again shortly.", path=path))
             time.sleep(wait)
         if r.status_code in (401, 403):
-            raise StorageError(_t("Anmeldung am WebDAV-Server abgelehnt. Benutzername und App-Passwort prüfen."))
+            raise StorageError(_t("The WebDAV server rejected the login. Check user name and app password."))
         return r
 
     @staticmethod
@@ -141,7 +141,7 @@ class WebDavStorage:
         if r.status_code == 404:
             raise NotFound(path)
         if r.status_code != 207:
-            raise StorageError(_t("WebDAV-Fehler {status} bei {path}", status=r.status_code, path=path))
+            raise StorageError(_t("WebDAV error {status} at {path}", status=r.status_code, path=path))
         out = []
         for resp in ET.fromstring(r.content).iter(f"{DAV}response"):
             href = resp.findtext(f"{DAV}href") or ""
@@ -164,7 +164,7 @@ class WebDavStorage:
             out.append((rel, Entry(path=rel, size=size, mtime_ns=mtime, is_dir=is_dir), etag_el.text if etag_el is not None else None))
         return out
 
-    # -- Lesen ------------------------------------------------------------------------------
+    # -- Reading ---------------------------------------------------------------------------
     def exists(self, path: str) -> bool:
         try:
             self._propfind(path, "0")
@@ -180,7 +180,7 @@ class WebDavStorage:
         return Entry(path=path, size=e.size, mtime_ns=e.mtime_ns, is_dir=e.is_dir)
 
     def version(self, path: str) -> str:
-        """ETag des Servers (ändert sich bei jedem Schreiben); ohne ETag Änderungszeit und Größe."""
+        """The server's ETag (changes on every write); without an ETag, modification time and size."""
         items = self._propfind(path, "0")
         if not items:
             raise NotFound(path)
@@ -188,17 +188,17 @@ class WebDavStorage:
         return etag or f"{e.mtime_ns}-{e.size}"
 
     def age(self, path: str) -> float:
-        """Sekunden seit dem letzten Schreiben, beides mit der Uhr des Servers (Last-Modified gegen den
-        Date-Header der Antwort). So hängt das Ablaufen einer Sperre nicht davon ab, ob die Uhren der
-        beteiligten Rechner übereinstimmen."""
+        """Seconds since the last write, both from the server's clock (Last-Modified against the
+        response's Date header). That way a lock's expiry does not depend on whether the clocks of the
+        machines involved agree."""
         r = self._request("PROPFIND", path, headers={"Depth": "0", "Content-Type": "application/xml"}, content=PROPFIND_BODY)
         if r.status_code == 404:
             raise NotFound(path)
         if r.status_code != 207:
-            raise StorageError(_t("WebDAV-Fehler {status} bei {path}", status=r.status_code, path=path))
+            raise StorageError(_t("WebDAV error {status} at {path}", status=r.status_code, path=path))
         lm = next((el.text for el in ET.fromstring(r.content).iter(f"{DAV}getlastmodified") if el.text), None)
         if not lm:
-            raise StorageError(_t("WebDAV-Fehler {status} bei {path}", status=r.status_code, path=path))
+            raise StorageError(_t("WebDAV error {status} at {path}", status=r.status_code, path=path))
         modified = email.utils.parsedate_to_datetime(lm).timestamp()
         try:
             now = email.utils.parsedate_to_datetime(r.headers["date"]).timestamp()
@@ -207,7 +207,7 @@ class WebDavStorage:
         return max(0.0, now - modified)
 
     def walk(self, prefix: str) -> Iterator[Entry]:
-        """Alle Einträge unterhalb von ``prefix``; Ebene für Ebene (Nextcloud erlaubt kein ``Depth: infinity``)."""
+        """All entries below ``prefix``; level by level (Nextcloud does not allow ``Depth: infinity``)."""
         todo = [prefix.strip("/")]
         while todo:
             folder = todo.pop()
@@ -227,39 +227,39 @@ class WebDavStorage:
         if r.status_code == 404:
             raise NotFound(path)
         if r.status_code != 200:
-            raise StorageError(_t("WebDAV-Fehler {status} bei {path}", status=r.status_code, path=path))
+            raise StorageError(_t("WebDAV error {status} at {path}", status=r.status_code, path=path))
         etag = self._etag(r)
-        if not etag:                      # manche Server liefern das ETag nur per PROPFIND
+        if not etag:                      # some servers only deliver the ETag via PROPFIND
             etag = self._propfind(path, "0")[0][2] or ""
         return r.content, etag
 
     def open_read(self, path: str):
-        """Datei als lesbares Objekt; große Fotos landen in einer temporären Datei statt im Speicher."""
+        """File as a readable object; large photos go to a temporary file instead of memory."""
         tmp = tempfile.SpooledTemporaryFile(max_size=8 << 20)
         try:
             with self.client.stream("GET", self._href(path)) as r:
                 if r.status_code == 404:
                     raise NotFound(path)
                 if r.status_code in (401, 403):
-                    raise StorageError(_t("Anmeldung am WebDAV-Server abgelehnt. Benutzername und App-Passwort prüfen."))
+                    raise StorageError(_t("The WebDAV server rejected the login. Check user name and app password."))
                 if r.status_code != 200:
-                    raise StorageError(_t("WebDAV-Fehler {status} bei {path}", status=r.status_code, path=path))
+                    raise StorageError(_t("WebDAV error {status} at {path}", status=r.status_code, path=path))
                 for chunk in r.iter_bytes(1 << 20):
                     tmp.write(chunk)
         except httpx.HTTPError as e:
             tmp.close()
-            raise StorageError(_t("Der WebDAV-Server ist nicht erreichbar: {error}", error=e)) from e
+            raise StorageError(_t("The WebDAV server can’t be reached: {error}", error=e)) from e
         except StorageError:
             tmp.close()
             raise
         tmp.seek(0)
         return tmp
 
-    # -- Schreiben --------------------------------------------------------------------------
+    # -- Writing ---------------------------------------------------------------------------
     def _put(self, path: str, data: bytes, headers: dict) -> httpx.Response:
         h = {"Content-Type": "application/octet-stream", **headers}
         r = self._request("PUT", path, content=data, headers=h)
-        if r.status_code == 409:                      # Elternordner fehlt: anlegen und noch einmal
+        if r.status_code == 409:                      # parent folder missing: create it and try again
             self.makedirs(posixpath.dirname(path))
             r = self._request("PUT", path, content=data, headers=h)
         return r
@@ -270,7 +270,7 @@ class WebDavStorage:
     def write(self, path: str, data: bytes) -> str:
         r = self._put(path, data, {})
         if r.status_code not in (200, 201, 204):
-            raise StorageError(_t("WebDAV-Fehler {status} bei {path}", status=r.status_code, path=path))
+            raise StorageError(_t("WebDAV error {status} at {path}", status=r.status_code, path=path))
         return self._etag_after(r, path)
 
     def create_exclusive(self, path: str, data: bytes) -> str:
@@ -278,7 +278,7 @@ class WebDavStorage:
         if r.status_code == 412:
             raise AlreadyExists(path)
         if r.status_code not in (200, 201, 204):
-            raise StorageError(_t("WebDAV-Fehler {status} bei {path}", status=r.status_code, path=path))
+            raise StorageError(_t("WebDAV error {status} at {path}", status=r.status_code, path=path))
         return self._etag_after(r, path)
 
     def replace(self, path: str, data: bytes, if_match: str | None) -> str:
@@ -288,7 +288,7 @@ class WebDavStorage:
         if r.status_code == 404 and if_match is not None:
             raise Conflict(path)
         if r.status_code not in (200, 201, 204):
-            raise StorageError(_t("WebDAV-Fehler {status} bei {path}", status=r.status_code, path=path))
+            raise StorageError(_t("WebDAV error {status} at {path}", status=r.status_code, path=path))
         return self._etag_after(r, path)
 
     def delete(self, path: str, if_match: str | None = None) -> None:
@@ -298,12 +298,12 @@ class WebDavStorage:
         if r.status_code == 412:
             raise Conflict(path)
         if r.status_code not in (200, 204):
-            raise StorageError(_t("WebDAV-Fehler {status} bei {path}", status=r.status_code, path=path))
+            raise StorageError(_t("WebDAV error {status} at {path}", status=r.status_code, path=path))
 
     def _transfer(self, method: str, src: str, dst: str) -> None:
         headers = {"Destination": self._href(dst), "Overwrite": "F"}
         r = self._request(method, src, headers=headers)
-        if r.status_code == 409:                      # Zielordner fehlt
+        if r.status_code == 409:                      # target folder missing
             self.makedirs(posixpath.dirname(dst))
             r = self._request(method, src, headers=headers)
         if r.status_code == 404:
@@ -311,7 +311,7 @@ class WebDavStorage:
         if r.status_code == 412:
             raise AlreadyExists(dst)
         if r.status_code not in (201, 204):
-            raise StorageError(_t("WebDAV-Fehler {status} bei {path}", status=r.status_code, path=src))
+            raise StorageError(_t("WebDAV error {status} at {path}", status=r.status_code, path=src))
 
     def move(self, src: str, dst: str) -> None:
         self._transfer("MOVE", src, dst)
@@ -324,31 +324,31 @@ class WebDavStorage:
         for i in range(1, len(parts) + 1):
             sub = "/".join(parts[:i])
             r = self._request("MKCOL", sub)
-            if r.status_code in (201, 405):           # 405: gibt es schon
+            if r.status_code in (201, 405):           # 405: already exists
                 continue
-            if r.status_code == 409:                  # Elternordner fehlt (sollte durch die Schleife nicht vorkommen)
-                raise StorageError(_t("WebDAV-Fehler {status} bei {path}", status=r.status_code, path=sub))
+            if r.status_code == 409:                  # parent folder missing (should not happen thanks to the loop)
+                raise StorageError(_t("WebDAV error {status} at {path}", status=r.status_code, path=sub))
             if r.status_code not in (200, 204):
-                raise StorageError(_t("WebDAV-Fehler {status} bei {path}", status=r.status_code, path=sub))
+                raise StorageError(_t("WebDAV error {status} at {path}", status=r.status_code, path=sub))
 
     def check(self) -> None:
-        """Verbindung und Anmeldung prüfen; legt den Projektordner an, falls er fehlt."""
+        """Check connection and login; creates the project folder if it is missing."""
         try:
             self._check()
-        except httpx.HTTPError as e:                     # Tippfehler in der Adresse, kein Netz, Zertifikat …
-            raise StorageError(_t("Der WebDAV-Server ist nicht erreichbar: {error}", error=e)) from e
+        except httpx.HTTPError as e:                     # typo in the address, no network, certificate …
+            raise StorageError(_t("The WebDAV server can’t be reached: {error}", error=e)) from e
 
     def _check(self) -> None:
         r = self._send("PROPFIND", self.url, headers={"Depth": "0", "Content-Type": "application/xml"}, content=PROPFIND_BODY)
         if r.status_code in (401, 403):
-            raise StorageError(_t("Anmeldung am WebDAV-Server abgelehnt. Benutzername und App-Passwort prüfen."))
+            raise StorageError(_t("The WebDAV server rejected the login. Check user name and app password."))
         if r.status_code == 404:
             parent = self.url.rstrip("/").rsplit("/", 1)[0] + "/"
             rp = self._send("PROPFIND", parent, headers={"Depth": "0"}, content=PROPFIND_BODY)
             if rp.status_code != 207:
-                raise StorageError(_t("Unter dieser Adresse gibt es keinen WebDAV-Ordner ({status}).", status=rp.status_code))
+                raise StorageError(_t("There is no WebDAV folder at this address ({status}).", status=rp.status_code))
             mk = self.client.request("MKCOL", self.url)
             if mk.status_code not in (201, 405):
-                raise StorageError(_t("WebDAV-Fehler {status} bei {path}", status=mk.status_code, path=self.url))
+                raise StorageError(_t("WebDAV error {status} at {path}", status=mk.status_code, path=self.url))
         elif r.status_code != 207:
-            raise StorageError(_t("Unter dieser Adresse gibt es keinen WebDAV-Ordner ({status}).", status=r.status_code))
+            raise StorageError(_t("There is no WebDAV folder at this address ({status}).", status=r.status_code))

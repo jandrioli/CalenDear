@@ -1,13 +1,13 @@
-"""Projektweite Bearbeitungssperre mit begrenzter Laufzeit (Lease).
+"""Project-wide editing lock with limited lifetime (lease).
 
-Die Sperrdatei ``.calendear/lock.json`` enthält eine zufällige Sitzungs-ID, Bearbeiter, Gerät,
-Erstellzeit, letzten Herzschlag und Ablaufzeit. Erwerb, Erneuern und Freigeben laufen ausschließlich
-über die atomaren Grundoperationen des Speichers (exklusives Anlegen, Ersetzen mit ETag-Prüfung):
+The lock file ``.calendear/lock.json`` contains a random session ID, editor, device,
+creation time, last heartbeat and expiry time. Acquiring, renewing and releasing work exclusively
+through the storage's atomic primitives (exclusive creation, replacing with ETag check):
 
-* Ist die Datei frei, gewinnt genau ein Client das exklusive Anlegen.
-* Ist eine Sperre abgelaufen, wird sie per bedingtem Ersetzen übernommen; von zwei gleichzeitigen
-  Übernahmen gewinnt genau eine.
-* Erneuern und Freigeben gelingen nur mit passender Sitzung und unverändertem Stand.
+* If the file is free, exactly one client wins the exclusive creation.
+* If a lock has expired, it is taken over by conditional replacing; of two simultaneous
+  takeovers exactly one wins.
+* Renewing and releasing only succeed with the matching session and an unchanged state.
 """
 
 from __future__ import annotations
@@ -23,9 +23,9 @@ from .schema import META_DIR
 from .storage import AlreadyExists, Conflict, NotFound, Storage
 
 LOCK_PATH = f"{META_DIR}/lock.json"
-HANDOVER_PATH = f"{META_DIR}/handover.json"   # Anfrage, die Bearbeitung zu übernehmen, und die Antwort darauf
+HANDOVER_PATH = f"{META_DIR}/handover.json"   # request to take over editing, and the answer to it
 DEFAULT_LEASE = 120.0
-FORCE_AFTER = 45.0                            # so lange ohne Antwort, bevor man (nach Warnung) übernehmen darf
+FORCE_AFTER = 45.0                            # how long without an answer before one may take over (after a warning)
 
 
 class LockError(Exception):
@@ -34,13 +34,13 @@ class LockError(Exception):
 
 class Locked(LockError):
     def __init__(self, info: "LockInfo", age: float | None = None) -> None:
-        super().__init__(_t("Gesperrt durch {holder} auf {device}", holder=info.holder, device=info.device))
+        super().__init__(_t("Locked by {holder} on {device}", holder=info.holder, device=info.device))
         self.info = info
         self.age = age
 
 
 class LockLost(LockError):
-    """Die eigene Sperre gehört nicht mehr dieser Sitzung (abgelaufen und übernommen oder entfernt)."""
+    """Our own lock no longer belongs to this session (expired and taken over, or removed)."""
 
 
 @dataclass
@@ -60,7 +60,7 @@ class LockInfo:
         d = asdict(self)
         d.pop("session")
         d["expired"] = self.expired
-        if age is not None:                    # Sekunden seit dem letzten Lebenszeichen, mit der Uhr des Speichers
+        if age is not None:                    # seconds since the last sign of life, with the storage's clock
             d["age"] = round(age, 1)
         return d
 
@@ -75,17 +75,17 @@ class ProjectLock:
         self.lease = lease
 
     def age(self) -> float | None:
-        """Sekunden seit dem letzten Schreiben der Sperrdatei, mit der Uhr des Speichers; None, wenn unbekannt."""
+        """Seconds since the lock file was last written, with the storage's clock; None if unknown."""
         try:
             return self.storage.age(LOCK_PATH)
-        except Exception:                      # z. B. ein Server ohne Last-Modified: dann zählen die Zeitstempel
+        except Exception:                      # e.g. a server without Last-Modified: then the timestamps count
             return None
 
     def stale(self, info: LockInfo, age: float | None) -> bool:
-        """Ist eine fremde Sperre verwaist? Entschieden mit der Uhr des Speichers (seit wann schreibt niemand
-        mehr Lebenszeichen) gegen die Laufzeit, die der Besitzer eingetragen hat (Ablauf minus Lebenszeichen,
-        beides von seiner Uhr, also als Dauer verlässlich) – nicht mit der Ablaufzeit nach fremder Uhr: Geht
-        ein Rechner ein paar Minuten vor, würde er sonst laufend fremde Sperren übernehmen."""
+        """Is someone else's lock orphaned? Decided with the storage's clock (since when has nobody written
+        signs of life) against the lifetime the owner entered (expiry minus last sign of life, both from
+        the owner's clock, hence reliable as a duration) – not with the expiry time by someone else's clock: if
+        a machine's clock runs a few minutes fast, it would otherwise keep taking over other people's locks."""
         if age is None:
             return info.expired
         lease = info.expires - info.heartbeat
@@ -99,7 +99,7 @@ class ProjectLock:
         try:
             return LockInfo(**json.loads(data)), etag
         except (ValueError, TypeError):
-            # unlesbare Sperrdatei gilt als abgelaufen, damit sie kontrolliert übernommen werden kann
+            # an unreadable lock file counts as expired so that it can be taken over in a controlled way
             return LockInfo("", "?", "?", 0, 0, 0), etag
 
     def _payload(self, session: str, holder: str, created: float | None = None) -> bytes:
@@ -114,14 +114,14 @@ class ProjectLock:
         except AlreadyExists:
             pass
         info, etag = self.read()
-        if info is None:                       # zwischenzeitlich freigegeben: noch einmal versuchen
+        if info is None:                       # released in the meantime: try again
             return self.acquire(session, holder)
         if info.session == session:
             return self.heartbeat(session)
         age = self.age()
         if not self.stale(info, age):
             raise Locked(info, age)
-        try:                                   # abgelaufene Sperre kontrolliert übernehmen
+        try:                                   # take over an expired lock in a controlled way
             self.storage.replace(LOCK_PATH, self._payload(session, holder), if_match=etag)
         except Conflict:
             current, _ = self.read()
@@ -131,16 +131,16 @@ class ProjectLock:
     def heartbeat(self, session: str, holder: str | None = None) -> LockInfo:
         info, etag = self.read()
         if info is None or info.session != session:
-            raise LockLost(_t("Die Sperre gehört nicht mehr dieser Sitzung."))
+            raise LockLost(_t("The lock no longer belongs to this session."))
         try:
             self.storage.replace(LOCK_PATH, self._payload(session, holder or info.holder, info.created), if_match=etag)
         except Conflict as e:
-            # Gleichzeitig hat jemand die Datei geschrieben. War es dieselbe Sitzung (zwei Lebenszeichen auf einmal,
-            # etwa wenn ein Tab wieder sichtbar wird), ist die Sperre frisch und gehört weiter uns – kein Verlust.
+            # Someone wrote the file at the same time. If it was the same session (two signs of life at once,
+            # e.g. when a tab becomes visible again), the lock is fresh and still ours – nothing lost.
             current, _ = self.read()
             if current is not None and current.session == session and not current.expired:
                 return current
-            raise LockLost(_t("Die Sperre wurde zwischenzeitlich verändert.")) from e
+            raise LockLost(_t("The lock was changed in the meantime.")) from e
         return self.read()[0]  # type: ignore[return-value]
 
     def release(self, session: str) -> None:
@@ -153,21 +153,21 @@ class ProjectLock:
             pass
 
     def check(self, session: str | None) -> LockInfo:
-        """Für Schreibzugriffe: Sperre muss dieser Sitzung gehören und gültig sein."""
+        """For write access: the lock must belong to this session and be valid."""
         info, _ = self.read()
         if not session or info is None or info.session != session:
-            raise LockLost(_t("Zum Ändern zuerst die Bearbeitungssperre erwerben."))
+            raise LockLost(_t("Acquire the editing lock before making changes."))
         if info.expired:
-            # Abgelaufen, aber niemand hat übernommen (Ruhezustand, eingefrorener Tab): erneuern statt verlieren
+            # Expired, but nobody took over (sleep mode, frozen tab): renew instead of losing it
             return self.heartbeat(session)
         return info
 
 
-# -- Übergabe ------------------------------------------------------------------------------------
-# Wer nur ansehen kann, fragt an; wer bearbeitet, übergibt, bittet um ein paar Minuten oder lehnt ab. Bleibt eine
-# Anfrage unbeantwortet (niemand am anderen Rechner, Fenster eingeschlafen), darf die Anfragende nach einer Weile
-# und einer Warnung übernehmen. Die Anfrage liegt neben der Sperre im Projekt, damit es über zwei Rechner geht;
-# Wartezeiten misst die Uhr des Speichers.
+# -- Handover ------------------------------------------------------------------------------------
+# Whoever can only view sends a request; whoever is editing hands over, asks for a few minutes or declines. If a
+# request stays unanswered (nobody at the other machine, window asleep), the requester may take over after a while
+# and a warning. The request lies next to the lock in the project so that it works across two machines;
+# waiting times are measured by the storage's clock.
 class Handover:
     def __init__(self, lock: ProjectLock) -> None:
         self.lock = lock
@@ -196,7 +196,7 @@ class Handover:
 
     @staticmethod
     def _wait(req: dict) -> float:
-        """Sekunden ohne Antwort, nach denen übernommen werden darf; bei „gleich“ zählt die erbetene Zeit dazu."""
+        """Seconds without an answer after which a takeover is allowed; with "soon" the requested time is added."""
         if req.get("status") == "later":
             return float(req.get("minutes") or 5) * 60 + FORCE_AFTER
         return FORCE_AFTER
@@ -218,7 +218,7 @@ class Handover:
     def answer(self, holder_session: str, status: str, minutes: int | None = None) -> None:
         info, _ = self.lock.read()
         if not holder_session or info is None or info.session != holder_session:
-            raise LockLost(_t("Die Sperre gehört nicht mehr dieser Sitzung."))
+            raise LockLost(_t("The lock no longer belongs to this session."))
         req, _ = self.read()
         if not req:
             return
@@ -226,30 +226,30 @@ class Handover:
         self._write(req)
 
     def give(self, holder_session: str) -> LockInfo:
-        """Bearbeitung an die Anfragende übergeben: die Sperre gehört sofort ihrer Sitzung."""
+        """Hand editing over to the requester: the lock belongs to her session immediately."""
         info, etag = self.lock.read()
         if not holder_session or info is None or info.session != holder_session:
-            raise LockLost(_t("Die Sperre gehört nicht mehr dieser Sitzung."))
+            raise LockLost(_t("The lock no longer belongs to this session."))
         req, _ = self.read()
         if not req:
-            raise LockError(_t("Es liegt keine Anfrage vor."))
+            raise LockError(_t("There is no request."))
         try:
             self.storage.replace(LOCK_PATH, self.lock._payload(req["session"], req.get("name") or "?"), if_match=etag)
         except Conflict as e:
-            raise LockLost(_t("Die Sperre wurde zwischenzeitlich verändert.")) from e
+            raise LockLost(_t("The lock was changed in the meantime.")) from e
         req.update(status="granted")
         self._write(req)
         return self.lock.read()[0]  # type: ignore[return-value]
 
     def force(self, session: str, name: str) -> LockInfo:
-        """Übernehmen ohne Zustimmung – nur nach einer eigenen, lange genug unbeantworteten Anfrage."""
+        """Take over without consent – only after our own request has stayed unanswered long enough."""
         req, age = self.read()
         if not req or req.get("session") != session or req.get("status") not in ("open", "later"):
-            raise LockError(_t("Zuerst die Bearbeitung anfragen."))
-        if age is None:                         # Speicher ohne Änderungszeit: dann eben mit der eigenen Uhr
+            raise LockError(_t("Request editing first."))
+        if age is None:                         # storage without modification time: then use our own clock
             age = time.time() - float(req.get("asked") or time.time())
         if age < self._wait(req):
-            raise LockError(_t("Bitte noch etwas auf eine Antwort warten."))
+            raise LockError(_t("Please wait a little longer for an answer."))
         info, etag = self.lock.read()
         payload = self.lock._payload(session, name or req.get("name") or "?")
         try:
@@ -258,7 +258,7 @@ class Handover:
             else:
                 self.storage.replace(LOCK_PATH, payload, if_match=etag)
         except (Conflict, AlreadyExists) as e:
-            raise LockError(_t("Die Sperre wurde zwischenzeitlich verändert.")) from e
+            raise LockError(_t("The lock was changed in the meantime.")) from e
         req.update(status="forced")
         self._write(req)
         return self.lock.read()[0]  # type: ignore[return-value]

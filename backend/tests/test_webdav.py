@@ -24,12 +24,12 @@ def store(dav, tmp_path):
 
 
 def test_atomic_primitives(store):
-    etag = store.create_exclusive("a/b.json", b"1")                 # legt Ordner a/ selbst an
+    etag = store.create_exclusive("a/b.json", b"1")                 # creates folder a/ itself
     with pytest.raises(AlreadyExists):
         store.create_exclusive("a/b.json", b"2")
     etag2 = store.replace("a/b.json", b"2", if_match=etag)
     with pytest.raises(Conflict):
-        store.replace("a/b.json", b"3", if_match=etag)             # veralteter Stand
+        store.replace("a/b.json", b"3", if_match=etag)             # stale version
     assert store.read("a/b.json") == (b"2", etag2)
     with pytest.raises(Conflict):
         store.delete("a/b.json", if_match=etag)
@@ -38,47 +38,47 @@ def test_atomic_primitives(store):
         store.read("a/b.json")
 
 
-def test_move_copy_walk_and_umlauts(store):
-    store.write("Fotos/03 März/Schnee am Berg.jpg", b"EINS")
-    store.write("Fotos/04 April/Schnee am Berg.jpg", b"ANDERS")
+def test_move_copy_walk_and_non_ascii_names(store):
+    store.write("Photos/03 March/Crème brûlée.jpg", b"DATA")
+    store.write("Photos/04 April/Crème brûlée.jpg", b"OTHER")
     with pytest.raises(AlreadyExists):
-        store.move("Fotos/03 März/Schnee am Berg.jpg", "Fotos/04 April/Schnee am Berg.jpg")   # nie überschreiben
-    store.copy("Fotos/03 März/Schnee am Berg.jpg", "Fotos/05 Mai/Kopie.jpg")
-    store.move("Fotos/03 März/Schnee am Berg.jpg", "Fotos/Ohne Monat/x.jpg")
-    assert not store.exists("Fotos/03 März/Schnee am Berg.jpg")
-    assert store.read("Fotos/Ohne Monat/x.jpg")[0] == b"EINS" and store.read("Fotos/05 Mai/Kopie.jpg")[0] == b"EINS"
-    files = sorted(e.path for e in store.walk("Fotos") if not e.is_dir)
-    assert files == ["Fotos/04 April/Schnee am Berg.jpg", "Fotos/05 Mai/Kopie.jpg", "Fotos/Ohne Monat/x.jpg"]
-    st = store.stat("Fotos/05 Mai/Kopie.jpg")
+        store.move("Photos/03 March/Crème brûlée.jpg", "Photos/04 April/Crème brûlée.jpg")   # never overwrite
+    store.copy("Photos/03 March/Crème brûlée.jpg", "Photos/05 May/Copy.jpg")
+    store.move("Photos/03 March/Crème brûlée.jpg", "Photos/No month/x.jpg")
+    assert not store.exists("Photos/03 March/Crème brûlée.jpg")
+    assert store.read("Photos/No month/x.jpg")[0] == b"DATA" and store.read("Photos/05 May/Copy.jpg")[0] == b"DATA"
+    files = sorted(e.path for e in store.walk("Photos") if not e.is_dir)
+    assert files == ["Photos/04 April/Crème brûlée.jpg", "Photos/05 May/Copy.jpg", "Photos/No month/x.jpg"]
+    st = store.stat("Photos/05 May/Copy.jpg")
     assert st.size == 4 and st.mtime_ns > 0
-    with store.open_read("Fotos/04 April/Schnee am Berg.jpg") as fh:
-        assert fh.read() == b"ANDERS"
+    with store.open_read("Photos/04 April/Crème brûlée.jpg") as fh:
+        assert fh.read() == b"OTHER"
     with pytest.raises(StorageError):
-        store.read("../anderer-ordner/geheim.txt")
+        store.read("../other-folder/secret.txt")
 
 
 def test_login_https_and_display(dav, tmp_path):
     with pytest.raises(StorageError, match="(?i)app"):
         WebDavStorage(dav.url("x"), USER, "falsch").check()
     with pytest.raises(StorageError):
-        WebDavStorage("http://cloud.example.org/remote.php/dav/files/anna/K")          # Passwort im Klartext übers Netz
-    WebDavStorage("http://192.168.1.5/remote.php/dav/files/anna/K")                    # im eigenen Netz in Ordnung
-    s = WebDavStorage("https://cloud.example.org/remote.php/dav/files/anna/Kalender%202027/")
-    assert s.display() == "cloud.example.org · Kalender 2027"
+        WebDavStorage("http://cloud.example.org/remote.php/dav/files/anna/K")          # password in clear text over the network
+    WebDavStorage("http://192.168.1.5/remote.php/dav/files/anna/K")                    # fine on the local network
+    s = WebDavStorage("https://cloud.example.org/remote.php/dav/files/anna/Calendar%202027/")
+    assert s.display() == "cloud.example.org · Calendar 2027"
 
 
 def test_lock_between_two_devices(dav, tmp_path):
     url = dav.url(f"{tmp_path.name}-lock")
     a, b = WebDavStorage(url, USER, PASSWORD), WebDavStorage(url, USER, PASSWORD)
     a.check()
-    la, lb = ProjectLock(a, lease=1.0), ProjectLock(b, lease=1.0)   # WebDAV kennt Änderungszeiten nur auf die Sekunde
+    la, lb = ProjectLock(a, lease=1.0), ProjectLock(b, lease=1.0)   # WebDAV knows modification times only to the second
     la.acquire("laptop", "Anna")
     with pytest.raises(Locked) as e:
         lb.acquire("handy", "Bernd")
     assert e.value.info.holder == "Anna"
     la.heartbeat("laptop")
     time.sleep(2.5)
-    lb.acquire("handy", "Bernd")                                      # abgelaufen: kontrollierte Übernahme
+    lb.acquire("handy", "Bernd")                                      # expired: controlled takeover
     with pytest.raises(LockLost):
         la.heartbeat("laptop")
 
@@ -120,28 +120,28 @@ def test_api_webdav_project_keeps_password_out_of_project(dav, tmp_path):
     assert s["storage"]["kind"] == "webdav" and s["storage"]["folders"]["photos"] == "Photos"
     folder = os.path.join(dav.root, f"{tmp_path.name}-api")
     assert os.path.isdir(os.path.join(folder, "Photos", "03 March"))
-    # Passwort steht nur in credentials.json (0600), nicht in Projektliste, Manifest oder Antworten
+    # the password is only in credentials.json (0600), not in the project list, manifest or responses
     cred = os.path.join(settings.data_dir, "credentials.json")
     assert PASSWORD in open(cred).read()
-    if os.name == "posix":                                              # Dateirechte gibt es so nur unter Unix
+    if os.name == "posix":                                              # such file permissions exist only on Unix
         assert stat.S_IMODE(os.stat(cred).st_mode) == 0o600
     assert PASSWORD not in open(os.path.join(settings.data_dir, "projects.json")).read()
     assert PASSWORD not in open(os.path.join(folder, "calendear.json")).read()
     assert PASSWORD not in c.get("/api/projects").text + c.get(f"/api/projects/{pid}").text
-    # Neustart des Dienstes: Projekt öffnet sich mit den gespeicherten Zugangsdaten
+    # service restart: the project opens with the stored credentials
     c2 = TestClient(create_app(settings), base_url="http://localhost")
     H = {"X-CalenDear-Session": c2.post(f"/api/projects/{pid}/lock", json={}).json()["session"]}
-    put(folder, "Photos/02 February/snow.jpg", photo_bytes())
+    put(folder, "Photos/02 Februaryy/snow.jpg", photo_bytes())
     assert len(c2.post(f"/api/projects/{pid}/scan", headers=H).json()["added"]) == 1
     up = c2.post(f"/api/projects/{pid}/assets", headers=H, data={"month": "6"}, files={"file": ("lake.jpg", photo_bytes(color=(0, 90, 200)), "image/jpeg")})
     assert up.json()["path"] == "Photos/07 July/lake.jpg" and os.path.exists(os.path.join(folder, "Photos", "07 July", "lake.jpg"))
     aid = up.json()["id"]
     assert c2.get(f"/api/projects/{pid}/assets/{aid}/thumb?size=120").headers["content-type"] == "image/jpeg"
     assert c2.get(f"/api/projects/{pid}/assets/{aid}/original").content[:2] == b"\xff\xd8"
-    e = c2.post(f"/api/projects/{pid}/export", headers=H, files={"file": ("Kalender.pdf", b"%PDF-1.6", "application/pdf")})
-    assert e.json()["path"] == "Export/Kalender.pdf" and open(os.path.join(folder, "Export", "Kalender.pdf"), "rb").read() == b"%PDF-1.6"
+    e = c2.post(f"/api/projects/{pid}/export", headers=H, files={"file": ("Calendar.pdf", b"%PDF-1.6", "application/pdf")})
+    assert e.json()["path"] == "Export/Calendar.pdf" and open(os.path.join(folder, "Export", "Calendar.pdf"), "rb").read() == b"%PDF-1.6"
     c2.delete(f"/api/projects/{pid}/lock", headers=H)
-    # Vergessen entfernt auch die Zugangsdaten
+    # forgetting also removes the credentials
     c2.delete(f"/api/projects/{pid}")
     assert url.rstrip("/") + "/" not in json.load(open(cred))
 
@@ -153,7 +153,7 @@ def test_server_lock_423_is_retried_then_explained(monkeypatch):
 
     def handler(request):
         calls.append(request.method)
-        if len(calls) <= 2:                                         # Nextcloud hält die Datei kurz gesperrt
+        if len(calls) <= 2:                                         # Nextcloud keeps the file locked briefly
             return httpx.Response(423)
         return httpx.Response(201, headers={"ETag": '"e1"'})
     s = WebDavStorage("https://cloud.example.org/remote.php/dav/files/anna/K", USER, PASSWORD, transport=httpx.MockTransport(handler))
@@ -166,8 +166,8 @@ def test_server_lock_423_is_retried_then_explained(monkeypatch):
 
 
 def test_reads_retry_once_when_the_connection_drops(monkeypatch):
-    """Kappt der Server (oder ein Proxy davor) die Verbindung, wird eine lesende Anfrage einmal wiederholt,
-    eine schreibende nie: Ob sie angekommen ist, weiß man nicht."""
+    """If the server (or a proxy in front of it) drops the connection, a read request is retried once,
+    a write request never: one cannot know whether it arrived."""
     import httpx
     monkeypatch.setattr(time, "sleep", lambda s: None)
     calls = []
@@ -193,10 +193,10 @@ def test_reads_retry_once_when_the_connection_drops(monkeypatch):
 
 
 def test_lock_age_comes_from_the_server_clock(store):
-    """Über WebDAV misst die Sperre das Alter mit der Uhr des Servers (Last-Modified gegen Date)."""
+    """Over WebDAV the lock measures age with the server's clock (Last-Modified against Date)."""
     import json as _json
     store.makedirs(".calendear")
-    t = time.time() - 900                    # Zeitstempel einer Uhr, die 15 Minuten nachgeht
+    t = time.time() - 900                    # timestamp from a clock that is 15 minutes slow
     store.write(".calendear/lock.json", _json.dumps({"session": "a", "holder": "Anna", "device": "pc", "created": t,
                                                      "heartbeat": t, "expires": t + 120}).encode())
     assert store.age(".calendear/lock.json") < 5
@@ -207,7 +207,7 @@ def test_lock_age_comes_from_the_server_clock(store):
 
 
 def test_version_changes_with_every_write(store):
-    """Der Stempel für „wurde gespeichert?“ kommt vom Server (ETag) und ändert sich auch bei gleicher Größe."""
+    """The stamp for "was it saved?" comes from the server (ETag) and changes even at the same size."""
     store.write("x.json", b"aaaa")
     v1 = store.version("x.json")
     assert store.version("x.json") == v1

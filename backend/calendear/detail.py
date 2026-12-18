@@ -1,34 +1,34 @@
-"""Detailbearbeitung vor dem Rezept: Gegenlicht ausgleichen (Belichtungsfusion) und Rauschen mindern.
+"""Detail editing before the recipe: balancing backlight (exposure fusion) and reducing noise.
 
-Anders als das Rezept (Farbmatrix und Tonkurve, für jeden Bildpunkt gleich) wirken beide örtlich und laufen
-deshalb im Dienst. Sie kommen vor dem Rezept, damit Automatik, Looks und Druckausgleich auf dem bearbeiteten
-Bild aufsetzen. Gleiches Ergebnis in Vorschau, Druckansicht und Druck-PDF:
+Unlike the recipe (color matrix and tone curve, the same for every pixel) both act locally and therefore run
+in the service. They come before the recipe so that auto adjustments, looks and print compensation build on the
+edited image. Same result in preview, print view and print PDF:
 
-- **Gegenlicht:** Aus dem einen Foto entstehen künstlich fünf Belichtungen (−1 bis +3 Blenden). Die
-  Mertens-Fusion nimmt aus jeder die gut belichteten, kontrastreichen Stellen. Gerechnet wird immer auf einer
-  Fassung mit 1600 Pixeln Kantenlänge; heraus kommt eine Helligkeitskarte (Verstärkung je Stelle), die kantentreu
-  (Guided Filter, geführt von der Helligkeit des Bildes) auf jede Größe übertragen wird. So hellt sich ein
-  dunkles Gesicht vor hellem Himmel auf, ohne dass der Himmel ausfrisst – und die Vorschau zeigt, was gedruckt wird.
-- **Rauschen:** Stärke nach dem gemessenen Rauschen (Immerkær-Schätzer, je Helligkeitsstufe). Farbrauschen, das auf
-  Fotos aus dem Handy am meisten stört, wird kräftig gemindert, Helligkeitsrauschen behutsam (Non-Local Means), damit
-  Haut und Haare nicht wie gemalt aussehen. Wo das Foto danach aufgehellt wird (Gegenlicht, Tiefen), wird das
-  Rauschen um denselben Faktor sichtbarer – dort wird entsprechend kräftiger entrauscht, der Rest bleibt fein.
-- **Struktur:** feine Details (Haut, Stoff, Laub) betonen oder glätten, in voller Auflösung, mit Coring nach dem
-  gemessenen Rauschen und ohne Säume an großen Kanten.
-- **Ausgabeschärfung (``sharpen``):** für das Druck-PDF und die Drucklupe, nur auf der Helligkeit, rauschabhängig und
-  mit begrenztem Überschwingen.
+- **Backlight:** five exposures (−1 to +3 stops) are synthesized from the one photo. The
+  Mertens fusion takes the well-exposed, high-contrast areas from each. The computation always runs on a
+  version with 1600 pixels edge length; the result is a brightness map (gain per area) that is transferred
+  edge-preserving (guided filter, guided by the image's brightness) to any size. That way a dark face in front
+  of a bright sky gets brighter without the sky blowing out – and the preview shows what will be printed.
+- **Noise:** strength according to the measured noise (Immerkær estimator, per brightness level). Color noise, which
+  is most disturbing in phone photos, is reduced strongly, luminance noise gently (non-local means), so that
+  skin and hair don't look painted. Where the photo is brightened afterwards (backlight, shadows), the noise
+  becomes more visible by the same factor – there it is denoised correspondingly stronger, the rest stays fine.
+- **Texture:** emphasize or smooth fine details (skin, fabric, foliage), at full resolution, with coring based on
+  the measured noise and without halos at large edges.
+- **Output sharpening (``sharpen``):** for the print PDF and the print magnifier, only on luminance, noise-dependent and
+  with limited overshoot.
 
-- **Lichter, Tiefen, Klarheit (örtlich):** wie in Lightroom kantentreu statt als globale Kurve. Lichter und Tiefen
-  wirken auf eine Basisschicht, die die Beleuchtung schätzt (Guided Filter auf der Helligkeit in Blenden): Schatten
-  werden nach ihrer Beleuchtung aufgehellt, Oberflächen behalten ihre Helligkeit – dunkle Haut, Haare und Kleidung
-  werden nicht ausgewaschen. Klarheit verstärkt (oder glättet) mittelgroße Details mit einem schnellen lokalen
-  Laplace-Filter (Paris et al. 2011, Aubry et al. 2014), ohne Lichthöfe an Kanten.
+- **Highlights, shadows, clarity (local):** edge-preserving as in Lightroom instead of a global curve. Highlights and
+  shadows act on a base layer that estimates the illumination (guided filter on the brightness in stops): shadows
+  are brightened according to their illumination, surfaces keep their brightness – dark skin, hair and clothing
+  are not washed out. Clarity boosts (or smooths) medium-sized details with a fast local
+  Laplacian filter (Paris et al. 2011, Aubry et al. 2014), without halos at edges.
 
-Alles Örtliche entsteht als eine Helligkeitskarte auf 1600 Pixeln und wird einmal kantentreu auf die Zielgröße
-übertragen. Gesichter werden dabei nie stärker aufgehellt als die übrigen Schattenbereiche des Fotos.
+Everything local is created as one brightness map at 1600 pixels and transferred once, edge-preserving, to the
+target size. Faces are never brightened more than the other shadow areas of the photo.
 
-Die Einstellung reist als kurzer Text mit, z. B. ``f0.60n0.40h-0.30s0.50c0.20t0.30`` (Fusion, Rauschminderung,
-Lichter, Tiefen, Klarheit, Struktur; nur was nicht 0 ist).
+The setting travels along as a short text, e.g. ``f0.60n0.40h-0.30s0.50c0.20t0.30`` (fusion, noise reduction,
+highlights, shadows, clarity, texture; only what is not 0).
 """
 
 from __future__ import annotations
@@ -38,15 +38,15 @@ import re
 
 from PIL import Image
 
-VERSION = "d4"                      # ändert sich, wenn sich das Ergebnis ändert (Zwischenspeicher)
-PROXY = 1600                        # Kantenlänge, auf der die Helligkeitskarte entsteht
-ANALYZE = 800                       # Kantenlänge für die Analyse (Gegenlicht ja oder nein)
-GUIDE_MAX = 2400                    # bis zu dieser Größe kantentreu übertragen, darüber glatt hochrechnen
-EVS = (-1.0, 0.0, 1.0, 2.0, 3.0)    # künstliche Belichtungsreihe in Blenden
-COARSEST = 32                       # gröbste Stufe der Pyramide in Pixeln: so bleibt die Wirkung örtlich
+VERSION = "d4"                      # changes when the result changes (cache)
+PROXY = 1600                        # edge length on which the brightness map is computed
+ANALYZE = 800                       # edge length for the analysis (backlight yes or no)
+GUIDE_MAX = 2400                    # transfer edge-preserving up to this size, above it upscale smoothly
+EVS = (-1.0, 0.0, 1.0, 2.0, 3.0)    # synthetic exposure bracket in stops
+COARSEST = 32                       # coarsest pyramid level in pixels: keeps the effect local
 _FX = re.compile(r"([fnhsct])(-?\d*\.?\d+)")
 KEYS = {"f": "fusion", "n": "denoise", "h": "highlights", "s": "shadows", "c": "clarity", "t": "texture"}
-SIGNED = {"highlights", "shadows", "clarity", "texture"}       # −1 … +1, die anderen 0 … 1
+SIGNED = {"highlights", "shadows", "clarity", "texture"}       # −1 … +1, the others 0 … 1
 TONE = ("fusion", "highlights", "shadows", "clarity")
 
 
@@ -56,7 +56,7 @@ def available() -> bool:
 
 
 def parse_fx(text: str | None) -> dict | None:
-    """„f0.6n0.4h-0.3“ → {"fusion": 0.6, "denoise": 0.4, "highlights": -0.3, …}; nichts Wirksames → None."""
+    """``f0.6n0.4h-0.3`` → {"fusion": 0.6, "denoise": 0.4, "highlights": -0.3, …}; nothing effective → None."""
     out = {k: 0.0 for k in KEYS.values()}
     for key, val in _FX.findall(text or ""):
         name = KEYS[key]
@@ -69,19 +69,19 @@ def parse_fx(text: str | None) -> dict | None:
 
 
 def fx_key(fx: dict | None) -> str:
-    """Eindeutiger Text für Zwischenspeicher und Abfragen; leer ohne Bearbeitung."""
+    """Unique text for caches and requests; empty without editing."""
     if not fx:
         return ""
     return "".join(f"{k}{fx.get(name, 0):.2f}" for k, name in KEYS.items() if abs(fx.get(name, 0)) >= 0.01) or ""
 
 
-# -- Bausteine -----------------------------------------------------------------------------
+# -- Building blocks -----------------------------------------------------------------------
 def _luma(a):
     return a[..., 0] * 0.2126 + a[..., 1] * 0.7152 + a[..., 2] * 0.0722
 
 
 def _guided(guide, src, r: int, eps: float):
-    """Guided Filter (He et al.): glättet ``src`` und folgt dabei den Kanten von ``guide``."""
+    """Guided filter (He et al.): smooths ``src`` while following the edges of ``guide``."""
     import cv2
     k = (2 * r + 1, 2 * r + 1)
     box = lambda x: cv2.boxFilter(x, -1, k)            # noqa: E731
@@ -98,29 +98,29 @@ def _resize(a, w: int, h: int):
 
 
 def noise_sigma(y) -> float:
-    """Rauschen (Standardabweichung, 0–255) eines Graubilds nach Immerkær, ohne Kanten und Struktur."""
+    """Noise (standard deviation, 0–255) of a grayscale image after Immerkær, excluding edges and texture."""
     import cv2
     import numpy as np
     y = np.asarray(y, dtype=np.float32)
     h, w = y.shape
-    if max(h, w) > 1600:                                 # Mitte genügt und hält es schnell
+    if max(h, w) > 1600:                                 # the center is enough and keeps it fast
         cy, cx, s = h // 2, w // 2, 800
         y = y[max(0, cy - s):cy + s, max(0, cx - s):cx + s]
     if min(y.shape) < 8:
         return 0.0
     lap = cv2.filter2D(y, -1, np.array([[1, -2, 1], [-2, 4, -2], [1, -2, 1]], np.float32))[1:-1, 1:-1]
     grad = np.hypot(cv2.Sobel(y, -1, 1, 0), cv2.Sobel(y, -1, 0, 1))[1:-1, 1:-1]
-    flat = grad <= np.percentile(grad, 60)               # glatte Stellen: dort ist Rauschen, nicht Bildinhalt
+    flat = grad <= np.percentile(grad, 60)               # smooth areas: there it is noise, not image content
     if flat.sum() < 100:
         return 0.0
     return float(math.sqrt(math.pi / 2) * np.abs(lap[flat]).mean() / 6.0)
 
 
 def mertens(exposures):
-    """Belichtungsfusion nach Mertens, Kautz und Van Reeth (2007): je Stelle die gut belichteten,
-    kontrastreichen, farbigen Anteile aller Belichtungen, gemischt über Laplace-Pyramiden.
-    Anders als ``cv2.MergeMertens`` endet die Pyramide bei etwa 32 Pixeln statt bei einem: sonst mischt die
-    gröbste Stufe über das ganze Bild, und ein großer heller Himmel zieht ein dunkles Motiv noch dunkler."""
+    """Exposure fusion after Mertens, Kautz and Van Reeth (2007): per area the well-exposed,
+    high-contrast, colorful parts of all exposures, blended via Laplacian pyramids.
+    Unlike ``cv2.MergeMertens`` the pyramid ends at about 32 pixels instead of one: otherwise the
+    coarsest level blends across the whole image, and a large bright sky makes a dark subject even darker."""
     import cv2
     import numpy as np
     h, w = exposures[0].shape[:2]
@@ -150,7 +150,7 @@ def mertens(exposures):
 
 
 def _log_gain(proxy):
-    """Helligkeitskarte (log2 der Verstärkung) aus der Fusion einer künstlichen Belichtungsreihe."""
+    """Brightness map (log2 of the gain) from the fusion of a synthetic exposure bracket."""
     import cv2
     import numpy as np
     lin = np.power(proxy, 2.2)
@@ -158,8 +158,8 @@ def _log_gain(proxy):
     fused = mertens(exposures)
     y = _luma(proxy)
     gain = np.log2((_luma(fused) + 0.02) / (y + 0.02))
-    # Vor allem aufhellen: abdunkeln höchstens wenig und nicht auf fast weißen Flächen (ein heller Himmel
-    # bliebe sonst nicht weiß, sondern würde grau – der flache „HDR-Look“)
+    # Mainly brighten: darken at most a little and not on almost white areas (a bright sky
+    # would otherwise not stay white but turn gray – the flat "HDR look")
     bright = np.clip((y - 0.6) / 0.3, 0.0, 1.0)
     gain = np.where(gain < 0, np.maximum(gain, -0.2) * (1.0 - bright), gain)
     return cv2.GaussianBlur(np.minimum(gain, 2.5).astype(np.float32), (0, 0), 1.2)
@@ -175,7 +175,7 @@ def _proxy(a):
 
 
 def transfer(a, lg):
-    """Helligkeitskarte ``lg`` (log2, auf der 1600er-Fassung) kantentreu auf die Größe von ``a`` bringen."""
+    """Transfer the brightness map ``lg`` (log2, on the 1600 version) edge-preserving to the size of ``a``."""
     import numpy as np
     h, w = a.shape[:2]
     long = max(w, h)
@@ -187,14 +187,14 @@ def transfer(a, lg):
 
 
 def gain_map(a, size: tuple[int, int] | None = None):
-    """Helligkeitskarte der Fusion in der Größe ``size`` (Breite, Höhe) bzw. von ``a``."""
+    """Brightness map of the fusion at size ``size`` (width, height) or that of ``a``."""
     lg = _log_gain(_proxy(a))
     return transfer(_resize(a, *size) if size and size != (a.shape[1], a.shape[0]) else a, lg)
 
 
-# -- Örtliche Tonwerte: Lichter, Tiefen, Klarheit --------------------------------------------
+# -- Local tones: highlights, shadows, clarity -----------------------------------------------
 def _lin_log(p):
-    """Helligkeit in Blenden (log2 der linearen Leuchtdichte) aus kodierten RGB-Werten."""
+    """Brightness in stops (log2 of the linear luminance) from encoded RGB values."""
     import numpy as np
     return np.log2(_luma(np.power(np.clip(p, 0.0, 1.0), 2.2)) + 2.0 ** -12)
 
@@ -206,22 +206,22 @@ def _smooth(e0: float, e1: float, x):
 
 
 def base_layer(L):
-    """Beleuchtung schätzen: kantentreu geglättete Helligkeit in Blenden. Feine Strukturen und Oberflächen
-    fallen heraus, große Hell-dunkel-Grenzen (Himmel, Schatten) bleiben scharf."""
+    """Estimate the illumination: edge-preserving smoothed brightness in stops. Fine textures and surfaces
+    drop out, large light-dark boundaries (sky, shadows) stay sharp."""
     r = max(3, round(max(L.shape) / 48))
     return _guided(L, L, r, 0.25)
 
 
 def tone_delta(B, highlights: float, shadows: float):
-    """Änderung in Blenden je nach Beleuchtung B: Tiefen heben dunkle Bereiche (nicht das tiefste Schwarz),
-    Lichter senken (oder heben) helle; dazwischen bleibt alles, wie es ist."""
+    """Change in stops depending on illumination B: shadows lift dark areas (not the deepest black),
+    highlights lower (or raise) bright ones; everything in between stays as it is."""
     import numpy as np
     d = np.zeros_like(B)
     if shadows:
         d += shadows * 1.6 * _smooth(-1.2, -4.5, B) * _smooth(-11.0, -8.0, B)
     if highlights:
         w = _smooth(-2.8, -0.4, B)
-        if highlights < 0:                               # Ausgefressenes hat keine Zeichnung: weiß lassen, nicht grau
+        if highlights < 0:                               # blown-out areas have no detail: leave them white, not gray
             w = w * (1.0 - _smooth(-0.6, -0.08, B))
         d += highlights * 1.2 * w
     return d
@@ -241,10 +241,10 @@ def _up(x, like):
 
 
 def clarity(L, amount: float, sigma: float = 0.6, samples: int | None = None):
-    """Klarheit mit dem schnellen lokalen Laplace-Filter (Aubry et al. 2014) auf der Helligkeit in Blenden.
-    Nur die mittleren Bänder (Details zwischen etwa 1/200 und 1/20 der langen Seite) werden verändert: feine
-    Strukturen und Rauschen bleiben, die große Tonverteilung auch. Kleine Unterschiede (unter ``sigma`` Blenden)
-    werden mit α < 1 verstärkt bzw. mit α > 1 geglättet, große Kanten bleiben unverändert – daher keine Lichthöfe."""
+    """Clarity with the fast local Laplacian filter (Aubry et al. 2014) on the brightness in stops.
+    Only the middle bands (details between about 1/200 and 1/20 of the long side) are changed: fine
+    textures and noise stay, so does the overall tonal distribution. Small differences (below ``sigma`` stops)
+    are boosted with α < 1 or smoothed with α > 1, large edges stay unchanged – hence no halos."""
     import numpy as np
     alpha = 1.0 - 0.75 * amount if amount > 0 else 1.0 - amount
     h, w = L.shape
@@ -258,7 +258,7 @@ def clarity(L, amount: float, sigma: float = 0.6, samples: int | None = None):
     g0, g1 = (float(v) for v in np.percentile(L, [0.5, 99.5]))
     if g1 - g0 < 1e-3:
         return L
-    # Stützwerte höchstens σ/2 auseinander (sonst fällt die Verstärkung zwischen sie, Aubry et al. 2014)
+    # Sample values at most σ/2 apart (otherwise the boost falls between them, Aubry et al. 2014)
     samples = samples or int(min(32, max(8, math.ceil((g1 - g0) / (sigma * 0.5)) + 1)))
     gammas = np.linspace(g0, g1, samples)
     step = gammas[1] - gammas[0]
@@ -288,9 +288,9 @@ def _boxes(shape, f, grow: float):
 
 
 def guard_faces(g, faces):
-    """Ein Gesicht nie stärker aufhellen als seine unmittelbare Umgebung (Median der Aufhellung dessen, was in
-    einem Ring ums Gesicht selbst aufgehellt wird: Haare, Hals, Kleidung, schattiger Hintergrund). Die Fusion hebt dunkle Stellen stärker an – ohne diese Grenze würde
-    dunkle Haut behandelt wie ein Schatten und ausgewaschen. Es zählt die Beleuchtung, nicht die Hautfarbe."""
+    """Never brighten a face more than its immediate surroundings (median brightening of what is itself
+    brightened in a ring around the face: hair, neck, clothing, shady background). The fusion lifts dark areas more – without this limit
+    dark skin would be treated like a shadow and washed out. What counts is the illumination, not the skin color."""
     import cv2
     import numpy as np
     if not faces or not (g > 0).any():
@@ -306,7 +306,7 @@ def guard_faces(g, faces):
         i0, i1, j0, j1 = _boxes((h, w), f, 0.35)
         ring[i0:i1, j0:j1] = False
         lifted = g[ring]
-        lifted = lifted[lifted > 0.05]                   # nur was selbst aufgehellt wird (nicht der helle Himmel)
+        lifted = lifted[lifted > 0.05]                   # only what is brightened itself (not the bright sky)
         if lifted.size < 30:
             continue
         cap = float(np.median(lifted))
@@ -319,9 +319,9 @@ def guard_faces(g, faces):
 
 
 def face_light(p, faces) -> list[float]:
-    """Lichtverhältnis je Gesicht: hellste 5 % zum Median der inneren Gesichtsfläche, in linearem Licht.
-    Das Verhältnis hängt von der Beleuchtung ab (Sonne, Lampe: hoch; flaches Gegenlicht: niedrig), nicht von der
-    Hautfarbe – beide Werte werden mit derselben Haut gemessen."""
+    """Light ratio per face: brightest 5 % to the median of the inner face area, in linear light.
+    The ratio depends on the illumination (sun, lamp: high; flat backlight: low), not on the
+    skin color – both values are measured on the same skin."""
     import numpy as np
     out = []
     y = _luma(np.power(np.clip(p, 0.0, 1.0), 2.2))
@@ -335,8 +335,8 @@ def face_light(p, faces) -> list[float]:
 
 
 def tone_log_gain(p, fx: dict, faces=None):
-    """Helligkeitskarte (log2 der Verstärkung kodierter Werte) auf der Vorschau ``p``: Fusion, Lichter, Tiefen,
-    Klarheit zusammen; Gesichter geschützt."""
+    """Brightness map (log2 of the gain of encoded values) on the preview ``p``: fusion, highlights, shadows,
+    clarity together; faces protected."""
     import numpy as np
     g = np.zeros(p.shape[:2], np.float32)
     if fx.get("fusion", 0) >= 0.01:
@@ -347,21 +347,21 @@ def tone_log_gain(p, fx: dict, faces=None):
         L2 = L + tone_delta(base_layer(L), h, s)
         if abs(c) >= 0.01:
             L2 = clarity(L2, c)
-        g += ((L2 - L) / 2.2).astype(np.float32)        # Blenden → Faktor auf kodierte Werte
+        g += ((L2 - L) / 2.2).astype(np.float32)        # stops → factor on encoded values
     if fx.get("fusion", 0) >= 0.01 or s > 0:
         g = guard_faces(g, _faces_of(p) if faces is None else faces)
     return g
 
 
 def _shoulder(orig, out, knee: float = 0.85):
-    """Weiche Schulter für Aufgehelltes: was über ``knee`` (bzw. den ursprünglichen Wert) hinausgeht, wird sanft
-    gestaucht statt abgeschnitten; Farbton bleibt (alle Kanäle gleich), Unverändertes bleibt unverändert."""
+    """Soft shoulder for brightened values: what goes beyond ``knee`` (or the original value) is gently
+    compressed instead of clipped; hue is kept (all channels equal), unchanged values stay unchanged."""
     import numpy as np
     out = out.astype(np.float32, copy=False)
     m0, m1 = orig.max(axis=2), out.max(axis=2)
     k0 = np.maximum(np.float32(knee), m0)
     over = m1 > k0
-    if over.any():                                       # nur die betroffenen Bildpunkte rechnen (schnell bei 12 MP)
+    if over.any():                                       # only compute the affected pixels (fast at 12 MP)
         k0o, m1o = k0[over], m1[over]
         room = np.maximum(1.0 - k0o, 1e-4)
         soft = k0o + room * (1.0 - np.exp(-(m1o - k0o) / room))
@@ -370,16 +370,16 @@ def _shoulder(orig, out, knee: float = 0.85):
 
 
 def tone(a, fx: dict, faces=None):
-    """Örtliche Tonwerte (Fusion, Lichter, Tiefen, Klarheit) auf ein Bild beliebiger Größe anwenden."""
+    """Apply local tones (fusion, highlights, shadows, clarity) to an image of any size."""
     import numpy as np
     lg = tone_log_gain(_proxy(a), fx, faces)
     return _shoulder(a, a * np.power(2.0, transfer(a, lg))[..., None])
 
 
 def noise_profile(y):
-    """Rauschen je Helligkeit (Immerkær je Helligkeitsstufe, nur glatte Stellen): ``(stufen, sigmas)`` für
-    ``np.interp``. Bei Fotos hängt das Rauschen vom Signal ab (Photonenrauschen, Tonkurve der Kamera); wo eine
-    Stufe zu wenig glatte Stellen hat, gilt der Wert fürs ganze Bild."""
+    """Noise per brightness (Immerkær per brightness level, smooth areas only): ``(levels, sigmas)`` for
+    ``np.interp``. In photos the noise depends on the signal (photon noise, the camera's tone curve); where a
+    level has too few smooth areas, the value for the whole image applies."""
     import cv2
     import numpy as np
     y = np.asarray(y, dtype=np.float32)
@@ -403,8 +403,8 @@ def noise_profile(y):
 
 
 def _blend_anchors(src, anchors, want):
-    """Je Bildpunkt zwischen Ergebnissen verschiedener Stärke ``anchors`` [(h, bild), …] (aufsteigend, das erste ist
-    h = 0) linear nach der gewünschten Stärke ``want`` mischen: Rauschminderung mit örtlich verschiedener Stärke."""
+    """Per pixel, blend linearly between results of different strengths ``anchors`` [(h, image), …] (ascending, the
+    first is h = 0) according to the desired strength ``want``: noise reduction with locally varying strength."""
     import numpy as np
     hs = [h for h, _ in anchors]
     want = np.clip(want, 0.0, hs[-1])
@@ -418,10 +418,10 @@ def _blend_anchors(src, anchors, want):
 
 
 def denoise(a, strength: float, lift=None):
-    """Farbrauschen kräftig, Helligkeitsrauschen behutsam (Non-Local Means). Die Stärke folgt dem gemessenen
-    Rauschen – je Helligkeit (dunkle Stellen rauschen anders als helle) und je Stelle nach dem, was danach
-    aufgehellt wird (``lift``: log2 der Verstärkung): aufgehellte Schatten werden kräftiger entrauscht, damit sie
-    nicht krisseln, der Rest bleibt so fein wie zuvor."""
+    """Color noise strongly, luminance noise gently (non-local means). The strength follows the measured
+    noise – per brightness (dark areas are noisy differently than bright ones) and per area according to what is
+    brightened afterwards (``lift``: log2 of the gain): brightened shadows are denoised more strongly so that they
+    don't look grainy, the rest stays as fine as before."""
     import cv2
     import numpy as np
     a8 = (np.clip(a, 0.0, 1.0) * 255.0 + 0.5).astype(np.uint8)
@@ -430,18 +430,18 @@ def denoise(a, strength: float, lift=None):
     sy = noise_sigma(y)
     centers, sigmas = noise_profile(y)
     h0, w0 = y.shape
-    qw, qh = max(1, w0 // 4), max(1, h0 // 4)            # Stärke ändert sich nur langsam: auf einem Viertel rechnen
+    qw, qh = max(1, w0 // 4), max(1, h0 // 4)            # strength changes only slowly: compute at a quarter
     level = cv2.GaussianBlur(_resize(y.astype(np.float32), qw, qh), (0, 0), 1.0)
     gain = np.ones((qh, qw), np.float32) if lift is None else \
         np.power(np.float32(2.0), np.clip(_resize(lift.astype(np.float32), qw, qh), 0.0, 2.5))
-    rel_q = np.interp(level, centers, sigmas / max(sy, 0.3)).astype(np.float32) * gain   # gewünschte Stärke je Stelle
+    rel_q = np.interp(level, centers, sigmas / max(sy, 0.3)).astype(np.float32) * gain   # desired strength per area
     rel = _resize(rel_q, w0, h0)
     h1 = strength * 1.3 * sy
     if h1 >= 0.5:
         anchors = [(0.0, y), (h1, cv2.fastNlMeansDenoising(y, None, h=h1, templateWindowSize=5, searchWindowSize=11))]
         top = float(min(3.0, np.percentile(rel, 99)))
-        if top > 1.25:                                   # deutlich mehr Rauschen in Teilen (aufgehellt): zweite Stufe,
-            strong = anchors[1][1].copy()                # gerechnet nur, wo sie gebraucht wird
+        if top > 1.25:                                   # clearly more noise in parts (brightened): second level,
+            strong = anchors[1][1].copy()                # computed only where it is needed
             rows, cols = np.nonzero(rel > 1.0)
             m = 16
             r0, r1, c0, c1 = max(0, rows.min() - m), rows.max() + m + 1, max(0, cols.min() - m), cols.max() + m + 1
@@ -454,7 +454,7 @@ def denoise(a, strength: float, lift=None):
     top_c = float(min(2.5, np.percentile(g_small, 99)))
     out_c = []
     for c in (cr, cb):
-        small = _resize(c, sw, sh)                       # Farbrauschen ist grobkörnig: auf halber Größe messen und mindern
+        small = _resize(c, sw, sh)                       # color noise is coarse-grained: measure and reduce at half size
         hc = strength * 3.0 * max(noise_sigma(small), 1.0)
         anchors = [(0.0, small), (hc, cv2.fastNlMeansDenoising(small, None, h=hc, templateWindowSize=5, searchWindowSize=15))]
         if top_c > 1.25:
@@ -468,17 +468,17 @@ def denoise(a, strength: float, lift=None):
 
 
 def _soft_core(d, tau):
-    """Kleine Ausschläge (Rauschen, unter etwa ``tau``) weich unterdrücken, große durchlassen."""
+    """Softly suppress small deviations (noise, below about ``tau``), let large ones pass."""
     d2 = d * d
     return d * d2 / (d2 + tau * tau + 1e-12)
 
 
 def texture(a, amount: float, lift=None, faces=None):
-    """Struktur: feine Details (Haut, Stoff, Laub, Haare) betonen oder glätten, große Kanten bleiben unberührt.
-    Feindetail ist, was ein Guided Filter mit kleinem Radius (etwa 1/600 der langen Seite) und kleinem ε von
-    der Helligkeit abzieht – starke Kanten bleiben dabei im Basisbild, also keine Lichthöfe. Was kaum größer ist
-    als das gemessene Rauschen (nach dem Aufhellen), wird nicht verstärkt (weiches Coring). Gesichter bekommen
-    beim Betonen nur die Hälfte: Poren und Fältchen will niemand verstärkt sehen."""
+    """Texture: emphasize or smooth fine details (skin, fabric, foliage, hair), large edges stay untouched.
+    Fine detail is what a guided filter with a small radius (about 1/600 of the long side) and small ε
+    subtracts from the brightness – strong edges stay in the base image, so no halos. What is barely larger
+    than the measured noise (after brightening) is not boosted (soft coring). Faces get only half when
+    emphasizing: nobody wants to see pores and wrinkles boosted."""
     import cv2
     import numpy as np
     y = _luma(a).astype(np.float32)
@@ -498,14 +498,14 @@ def texture(a, amount: float, lift=None, faces=None):
             k = max(3, int(0.05 * max(h, w)) | 1)
             d = d * (1.0 - 0.5 * cv2.GaussianBlur(m, (k, k), 0))
     else:
-        d = d * amount                                   # −1: Feindetail ganz heraus (weich), ohne Coring
+        d = d * amount                                   # −1: fine detail removed completely (softly), without coring
     return np.clip(a + d[..., None], 0.0, 1.0)
 
 
 def sharpen(a, radius: float, amount: float, noise: float | None = None):
-    """Ausgabeschärfung für den Druck: Unscharfmaskierung nur auf der Helligkeit (keine Farbsäume), mit
-    weichem Coring nach dem gemessenen Rauschen (Rauschen wird nicht mitgeschärft) und Begrenzung des
-    Überschwingens auf die Nachbarschaft (keine hellen und dunklen Säume an Kanten)."""
+    """Output sharpening for print: unsharp masking only on luminance (no color fringes), with
+    soft coring based on the measured noise (noise is not sharpened along) and limiting the
+    overshoot to the neighborhood (no bright and dark halos at edges)."""
     import cv2
     import numpy as np
     y = _luma(a).astype(np.float32)
@@ -515,7 +515,7 @@ def sharpen(a, radius: float, amount: float, noise: float | None = None):
     s = y + amount * d
     k = np.ones((3, 3), np.uint8)
     lo, hi = cv2.erode(y, k), cv2.dilate(y, k)
-    room = 0.15 * (hi - lo) + 2.0 / 255.0               # etwas Überschwingen ist Schärfe, mehr sind Säume
+    room = 0.15 * (hi - lo) + 2.0 / 255.0               # a little overshoot is sharpness, more is halos
     s = np.clip(s, lo - room, hi + room)
     return np.clip(a + (s - y)[..., None], 0.0, 1.0)
 
@@ -527,15 +527,15 @@ def _faces_of(p):
 
 
 def process(a, fx: dict, faces=None):
-    """Detailbearbeitung auf einem Bild (RGB 0–1) beliebiger Größe: Helligkeitskarte auf der 1600er-Fassung,
-    dann Rauschen (stärker, wo aufgehellt wird), örtliche Tonwerte, zuletzt Struktur in voller Auflösung."""
+    """Detail editing on an image (RGB 0–1) of any size: brightness map on the 1600 version,
+    then noise (stronger where brightened), local tones, finally texture at full resolution."""
     import numpy as np
     tone_on = any(abs(fx.get(k, 0)) >= 0.01 for k in TONE)
     p = _proxy(a)
     if faces is None and (fx.get("fusion", 0) >= 0.01 or fx.get("shadows", 0) > 0 or fx.get("texture", 0) > 0):
         faces = _faces_of(p)
     lg = tone_log_gain(p, fx, faces or []) if tone_on else None
-    rough = _resize(lg, a.shape[1], a.shape[0]) if lg is not None else None     # genügt zum Steuern der Stärke
+    rough = _resize(lg, a.shape[1], a.shape[0]) if lg is not None else None     # enough to steer the strength
     if fx.get("denoise", 0) >= 0.01:
         a = denoise(a, fx["denoise"], rough)
     if lg is not None:
@@ -546,7 +546,7 @@ def process(a, fx: dict, faces=None):
 
 
 def apply(im: Image.Image, fx: dict | None) -> Image.Image:
-    """Bild mit Detailbearbeitung; Farbprofil bleibt erhalten."""
+    """Image with detail editing; the color profile is kept."""
     import numpy as np
     if not fx or not available():
         return im
@@ -557,9 +557,9 @@ def apply(im: Image.Image, fx: dict | None) -> Image.Image:
     return out
 
 
-# -- Analyse und Vorschlag -----------------------------------------------------------------
+# -- Analysis and suggestion ---------------------------------------------------------------
 def _chroma_noise(a255) -> float:
-    """Farbrauschen (0–255) auf halber Größe, wie es ``denoise`` mindert."""
+    """Color noise (0–255) at half size, as ``denoise`` reduces it."""
     import cv2
     import numpy as np
     ycc = cv2.cvtColor(np.clip(a255, 0, 255).astype(np.uint8), cv2.COLOR_RGB2YCrCb)
@@ -568,14 +568,14 @@ def _chroma_noise(a255) -> float:
 
 
 def analyze(full: Image.Image, proxy: Image.Image, faces=None) -> dict:
-    """Rauschen (am Original) und Gegenlicht (an der Vorschau) messen und daraus vorschlagen, wie stark
-    ausgeglichen werden sollte. ``fusion``/``denoise`` 0 heißt: nicht nötig.
-    Gegenlicht wird nur aus Bildteilen außerhalb der Gesichter erkannt (dunkle Haut allein macht kein Gegenlicht),
-    dazu das Lichtverhältnis in den Gesichtern: Sind alle Gesichter deutlich von vorn oder der Seite beleuchtet,
-    ist es kein Gegenlicht."""
+    """Measure noise (on the original) and backlight (on the preview) and suggest from that how strongly
+    to compensate. ``fusion``/``denoise`` 0 means: not needed.
+    Backlight is only detected from image parts outside the faces (dark skin alone is not backlight),
+    plus the light ratio in the faces: if all faces are clearly lit from the front or the side,
+    it is not backlight."""
     import numpy as np
     w, h = full.size
-    side = 1600                                          # Rauschen je Pixel des Originals: die Mitte genügt
+    side = 1600                                          # noise per pixel of the original: the center is enough
     box = (max(0, (w - side) // 2), max(0, (h - side) // 2), min(w, (w + side) // 2), min(h, (h + side) // 2))
     full_a = np.asarray(full.crop(box).convert("RGB"), dtype=np.float32)
     y = _luma(full_a)
@@ -583,7 +583,7 @@ def analyze(full: Image.Image, proxy: Image.Image, faces=None) -> dict:
     chroma = _chroma_noise(full_a)
     p = np.asarray(proxy.convert("RGB"), dtype=np.float32) / 255.0
     long = max(p.shape[:2])
-    if long > ANALYZE:                                   # zum Entscheiden reicht eine kleinere Fassung (schnell)
+    if long > ANALYZE:                                   # a smaller version is enough for deciding (fast)
         k = ANALYZE / long
         p = _resize(p, max(1, round(p.shape[1] * k)), max(1, round(p.shape[0] * k)))
     faces = [f for f in (faces or []) if f.get("score", 1) >= 0.8]
@@ -591,7 +591,7 @@ def analyze(full: Image.Image, proxy: Image.Image, faces=None) -> dict:
     for f in faces:
         a0, a1, b0, b1 = _boxes(p.shape[:2], f, 0.3)
         keep[a0:a1, b0:b1] = False
-    if keep.mean() < 0.2:                                # fast nur Gesicht: das ganze Bild nehmen
+    if keep.mean() < 0.2:                                # almost only face: take the whole image
         keep[:] = True
     py = _luma(p)
     dark = (py < 0.22) & keep
@@ -601,14 +601,14 @@ def analyze(full: Image.Image, proxy: Image.Image, faces=None) -> dict:
     lift = float(lg[dark].mean()) if dark.sum() > 0.005 * n else 0.0
     dark_share, bright_share = float(dark.sum()) / n, float(bright.sum()) / n
     light = face_light(p, faces)
-    lit = bool(light) and min(light) >= 2.0              # alle Gesichter mit deutlichem Licht von vorn/der Seite
-    # Gegenlicht: nennenswerte dunkle Flächen, die die Fusion deutlich anheben würde, neben hellen Flächen
-    # (bewusst streng: dunkle Kleidung neben etwas Himmel ist noch kein Gegenlicht, Fehlalarme kosten Vertrauen)
+    lit = bool(light) and min(light) >= 2.0              # all faces clearly lit from the front/side
+    # Backlight: significant dark areas that the fusion would lift clearly, next to bright areas
+    # (deliberately strict: dark clothing next to a bit of sky is not yet backlight, false alarms cost trust)
     backlit = dark_share >= 0.08 and bright_share >= 0.05 and lift >= 0.75 and not lit
     fusion = round(min(0.8, 0.45 + 0.4 * (lift - 0.75)), 2) if backlit else 0.0
-    # Rauschen: ab etwa 2,5 (Helligkeit) bzw. 1,5 (Farbe, halbe Größe) auf 0–255 sichtbar, vor allem nach dem Aufhellen
+    # Noise: visible from about 2.5 (luminance) or 1.5 (color, half size) on 0–255, especially after brightening
     level = max(ycc_noise / 2.5, chroma / 1.5)
-    if backlit:                                          # aufgehellte Schatten rauschen um den Faktor der Aufhellung mehr
+    if backlit:                                          # brightened shadows get noisier by the brightening factor
         level *= 2.0 ** (0.5 * fusion * lift)
     denoise_s = round(min(0.9, 0.3 + 0.25 * (level - 1.0)), 2) if level >= 1.0 else 0.0
     return {"version": VERSION, "noise": round(ycc_noise, 2), "chromaNoise": round(chroma, 2),

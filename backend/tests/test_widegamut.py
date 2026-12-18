@@ -1,4 +1,4 @@
-"""Fotos mit großem Farbraum (Display P3, Adobe RGB): Erkennung, Vorschau mit Profil, Druck aus dem Original."""
+"""Wide-gamut photos (Display P3, Adobe RGB): detection, preview with profile, printing from the original."""
 
 import io
 
@@ -16,7 +16,7 @@ from calendear.printing import PrinterRegistry, make_print_pdf, proof_image
 
 P3 = rgb_profile("Display P3")
 SRGB = ImageCms.ImageCmsProfile(ImageCms.createProfile("sRGB")).tobytes()
-GREEN, ORANGE = (0, 255, 0), (255, 120, 0)          # Grün liegt in P3 weit außerhalb von sRGB
+GREEN, ORANGE = (0, 255, 0), (255, 120, 0)          # in P3 green lies far outside sRGB
 
 
 def photo(icc=P3, size=(400, 200), left=GREEN, right=ORANGE, fmt="JPEG") -> bytes:
@@ -28,7 +28,7 @@ def photo(icc=P3, size=(400, 200), left=GREEN, right=ORANGE, fmt="JPEG") -> byte
 
 
 def as_browser(data: bytes) -> Image.Image:
-    """So landet das Foto auf der Canvas der Oberfläche: in sRGB umgerechnet (und beschnitten)."""
+    """How the photo ends up on the app's canvas: converted to sRGB (and clipped)."""
     im = Image.open(io.BytesIO(data))
     icc = im.info.get("icc_profile")
     if not icc:
@@ -59,7 +59,7 @@ def codes_of(report):
 def cmyk_at(out: bytes, xy) -> tuple:
     with pikepdf.open(io.BytesIO(out)) as pdf:
         img = pdf.pages[0].Resources.XObject.Im0
-        assert "/LJSource" not in img                 # Herkunftsangabe gehört nicht ins Druck-PDF
+        assert "/LJSource" not in img                 # the source note does not belong in the print PDF
         return ImageChops.invert(Image.open(io.BytesIO(img.read_raw_bytes()))).getpixel(xy)
 
 
@@ -82,7 +82,7 @@ def test_thumbnail_keeps_wide_profile_only():
 
 def test_print_renders_wide_photo_from_original(fogra39):
     original = photo(P3)
-    # Ausschnitt: Zielbild 100 × 50 aus dem ganzen Foto (400 × 200), Zielpixel → Fotopixel: Faktor 4
+    # crop: target image 100 × 50 from the whole photo (400 × 200), target pixel → photo pixel: factor 4
     spec = "<< /Asset (a_1) /M [4 0 0 0 4 0] /Photo [400 200] /BG [255 255 255] /Panels [] >>"
     browser = as_browser(original).resize((100, 50))
     sent = app_pdf(browser, spec)
@@ -91,26 +91,26 @@ def test_print_renders_wide_photo_from_original(fogra39):
     assert not codes_of(r1) & {"rgb-image", "rgb-vector"}
     assert r1["wide"] == {"Display P3": 1} and any(s["code"] == "wide" and "Display P3" in s["text"] for s in r1["summary"])
     assert "wide" not in r0
-    # Links das P3-Grün: aus dem Original kräftiger (weniger Cyan-Verschmutzung durch Magenta) als die beschnittene sRGB-Fassung
+    # left, the P3 green: stronger from the original (less magenta in the cyan) than the clipped sRGB version
     g_plain, g_wide = cmyk_at(plain, (20, 25)), cmyk_at(wide, (20, 25))
     assert g_plain != g_wide
-    # rechts bleibt Orange Orange: Geometrie stimmt (kein Cyan, viel Magenta und Gelb)
+    # right, orange stays orange: geometry is right (no cyan, much magenta and yellow)
     c, m, y, _ = cmyk_at(wide, (80, 25))
     assert c < 40 and m > 100 and y > 200
-    # ohne Original (Datei fehlt): Fassung der Oberfläche, nur ohne Herkunftsangabe
+    # without the original (file missing): the app's version, just without the source note
     fallback, r2 = make_print_pdf(sent, fogra39, original=lambda aid: None)
     assert "wide" not in r2 and cmyk_at(fallback, (20, 25)) == g_plain
 
 
 def test_print_wide_crop_with_offset_rotation_and_panel(fogra39):
     original = photo(P3)
-    # nur die rechte (orange) Hälfte, um 180° gedreht, mit halbtransparenter weißer Fläche über der unteren Hälfte
+    # only the right (orange) half, rotated by 180°, with a semi-transparent white area over the lower half
     spec = "<< /Asset (a_1) /M [-2 0 400 0 -2 200] /Photo [400 200] /BG [255 255 255] /Panels [0 50 100 50 255 255 255 0.5] >>"
     out, rep = make_print_pdf(app_pdf(Image.new("RGB", (100, 100), (0, 0, 0)), spec), fogra39, original=lambda aid: original)
     assert rep["wide"] == {"Display P3": 1}
     top, bottom = cmyk_at(out, (50, 20)), cmyk_at(out, (50, 80))
-    assert top[0] < 40 and top[2] > 200                 # Orange statt des schwarzen Platzhalters
-    assert bottom[1] < top[1] - 40 and bottom[2] < top[2] - 40   # unter der Fläche heller
+    assert top[0] < 40 and top[2] > 200                 # orange instead of the black placeholder
+    assert bottom[1] < top[1] - 40 and bottom[2] < top[2] - 40   # lighter under the area
 
 
 def test_srgb_photo_keeps_browser_rendering(fogra39):
@@ -126,7 +126,7 @@ def test_softproof_uses_photo_profile(fogra39):
     untagged = Image.open(io.BytesIO(photo(None)))
     a, b = proof_image(p3, fogra39, paper=False), proof_image(untagged, fogra39, paper=False)
     assert a.getpixel((10, 10)) != b.getpixel((10, 10))
-    # P3-Grün ist weit außerhalb des Druckfarbraums: Warnung an dieser Stelle
+    # P3 green is far outside the print gamut: warning at this spot
     warned = proof_image(p3, fogra39, paper=False, gamut=True)
     assert any(warned.getpixel((x, 10)) != a.getpixel((x, 10)) for x in range(0, 40))
 
@@ -134,7 +134,7 @@ def test_softproof_uses_photo_profile(fogra39):
 def test_api_print_uses_original_for_wide_photo(tmp_path):
     settings = Settings(data_dir=str(tmp_path / "d"), cache_dir=str(tmp_path / "c"))
     c = TestClient(create_app(settings), base_url="http://localhost")
-    root = tmp_path / "Kalender"
+    root = tmp_path / "Calendar"
     pid = c.post("/api/projects", json={"path": str(root), "calendarYear": 2027}).json()["id"]
     H = {"X-CalenDear-Session": c.post(f"/api/projects/{pid}/lock", json={}).json()["session"]}
     put(str(root), "Photos/05 May/garden.jpg", photo(P3))

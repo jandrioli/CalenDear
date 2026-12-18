@@ -1,4 +1,4 @@
-"""Fotos lesen: Prüfsumme, Größe, Aufnahmedatum, Monat aus Ordner- oder Dateiname, Vorschaubilder."""
+"""Reading photos: checksum, size, capture date, month from folder or file name, previews."""
 
 from __future__ import annotations
 
@@ -11,7 +11,7 @@ from datetime import date
 from PIL import Image, ImageCms, ImageOps
 
 PHOTO_EXT = {".jpg", ".jpeg", ".png", ".webp", ".tif", ".tiff", ".gif"}
-# HEIC/HEIF (iPhone) mit der optionalen Erweiterung pillow-heif: pip install "calendear[heic]"
+# HEIC/HEIF (iPhone) with the optional extension pillow-heif: pip install "calendear[heic]"
 try:
     from pillow_heif import register_heif_opener
     register_heif_opener()
@@ -19,11 +19,11 @@ try:
     PHOTO_EXT |= {".heic", ".heif"}
 except ImportError:
     HEIF = False
-BROWSER_EXT = {".jpg", ".jpeg", ".png", ".webp", ".gif"}            # Formate, die jeder Browser selbst anzeigt
+BROWSER_EXT = {".jpg", ".jpeg", ".png", ".webp", ".gif"}            # formats every browser displays by itself
 
 
 def browser_copy(data: bytes) -> bytes:
-    """Für Formate, die Browser nicht lesen (HEIC, TIFF): JPEG in voller Größe, gedreht wie angezeigt, mit Farbprofil."""
+    """For formats browsers can't read (HEIC, TIFF): full-size JPEG, rotated as displayed, with color profile."""
     with Image.open(io.BytesIO(data)) as im:
         icc = im.info.get("icc_profile")
         im = ImageOps.exif_transpose(im).convert("RGB")
@@ -32,10 +32,8 @@ def browser_copy(data: bytes) -> bytes:
         return out.getvalue()
 _ORIENT_SWAP = {5, 6, 7, 8}
 _MONTH_WORDS = [
-    ["januar", "jänner", "jaenner", "january", "jan"], ["februar", "feber", "february", "feb"],
-    ["märz", "maerz", "march", "mär", "mrz", "mar"], ["april", "apr"], ["mai", "may"], ["juni", "june", "jun"],
-    ["juli", "july", "jul"], ["august", "aug"], ["september", "sept", "sep"], ["oktober", "october", "okt", "oct"],
-    ["november", "nov"], ["dezember", "december", "dez", "dec"],
+    ["january", "jan"], ["february", "feb"], ["march", "mar"], ["april", "apr"], ["may"], ["june", "jun"],
+    ["july", "jul"], ["august", "aug"], ["september", "sept", "sep"], ["october", "oct"], ["november", "nov"], ["december", "dec"],
 ]
 
 
@@ -51,7 +49,7 @@ def sha256_stream(fh, chunk: int = 1 << 20) -> str:
 
 
 def month_from_folder(folder: str) -> int | None:
-    """Monat aus einem Ordnernamen wie „03 März“, „2026-03“ oder „März Ausflug“."""
+    """Month from a folder name like "03 March", "2026-03" or "March trip"."""
     s = folder.lower()
     m = re.search(r"(?:^|\D)(?:19|20)\d{2}[-_ .](0[1-9]|1[0-2])(?:\D|$)", s)
     if m:
@@ -59,7 +57,7 @@ def month_from_folder(folder: str) -> int | None:
     m = re.match(r"^(0?[1-9]|1[0-2])(?:[ _.\-]|$)", s)
     if m:
         return int(m.group(1)) - 1
-    words = set(re.split(r"[^a-zäöü]+", s))
+    words = set(re.split(r"[^a-z]+", s))
     for i, names in enumerate(_MONTH_WORDS):
         if words.intersection(names):
             return i
@@ -77,7 +75,7 @@ def date_from_name(name: str) -> date | None:
 
 
 def inspect(fh) -> dict:
-    """Breite und Höhe (wie angezeigt, also nach EXIF-Drehung) und Aufnahmedatum."""
+    """Width and height (as displayed, i.e. after EXIF rotation) and capture date."""
     info: dict = {"widthPx": 0, "heightPx": 0, "captureDate": None}
     try:
         with Image.open(fh) as im:
@@ -91,14 +89,14 @@ def inspect(fh) -> dict:
                 m = re.match(r"(\d{4}):(\d{2}):(\d{2})", raw)
                 if m and 1900 < int(m.group(1)) < 2200 and 1 <= int(m.group(2)) <= 12:
                     info["captureDate"] = f"{m.group(1)}-{m.group(2)}-{m.group(3)}"
-    except Exception:  # beschädigte oder unbekannte Datei: ohne Metadaten weiter
+    except Exception:  # damaged or unknown file: continue without metadata
         pass
     return info
 
 
 def rgb_profile(im: Image.Image) -> tuple[bytes | None, str]:
-    """Eingebettetes RGB-Farbprofil und sein Name. ``None``, wenn keins da ist oder es sRGB beschreibt
-    (dann gilt das Foto ohnehin als sRGB). Typisch sonst: „Display P3“ vom iPhone, „Adobe RGB“ von Kameras."""
+    """Embedded RGB color profile and its name. ``None`` if there is none or it describes sRGB
+    (then the photo counts as sRGB anyway). Otherwise typically: "Display P3" from the iPhone, "Adobe RGB" from cameras."""
     icc = im.info.get("icc_profile")
     if not icc or im.mode not in ("RGB", "RGBA", "RGBX", "P", "I;16", "I;16B"):
         return None, "sRGB"
@@ -115,11 +113,11 @@ def rgb_profile(im: Image.Image) -> tuple[bytes | None, str]:
 
 
 def make_thumbnail(src_fh, max_px: int, quality: int = 85) -> bytes:
-    """JPEG-Vorschau mit korrekter Ausrichtung; das Original bleibt unverändert.
-    Ein eigenes Farbprofil (etwa Display P3) wird mitgegeben: Browser zeigen die Farben dann richtig und
-    die Druckansicht rechnet vom echten Farbraum aus."""
+    """JPEG preview with correct orientation; the original stays unchanged.
+    A custom color profile (e.g. Display P3) is passed along: browsers then show the colors correctly and
+    the print view calculates from the real color space."""
     with Image.open(src_fh) as im:
-        im.draft("RGB", (max_px, max_px))         # JPEG schon beim Dekodieren verkleinern (schnell)
+        im.draft("RGB", (max_px, max_px))         # shrink JPEG while decoding (fast)
         icc, _ = rgb_profile(im)
         im = ImageOps.exif_transpose(im)
         im = im.convert("RGB")

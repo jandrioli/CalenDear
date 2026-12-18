@@ -1,7 +1,7 @@
-// Prüft die gebaute Oberfläche auf nicht definierte Namen (no-undef): Ein vergessener Name wirft erst zur Laufzeit,
-// und dann nur in dem einen Ablauf, der ihn braucht. Läuft in der CI („Keine undefinierten Namen“, .github/workflows/ci.yml).
+// Checks the built app for undefined names (no-undef): a forgotten name only throws at runtime, and then only in
+// the one flow that needs it. Runs in CI ("No undefined names", .github/workflows/ci.yml).
 const globals = require('globals');
-// in a1_core.js per Object.defineProperty(globalThis, …) angelegt, je nach Sprache
+// created in a1_core.js via Object.defineProperty(globalThis, …), depending on the language
 const FROM_CORE = { MONTHS: 'readonly', MONTHS_SHORT: 'readonly', WD2: 'readonly' };
 module.exports = [{
   files: ['**/*.js'],

@@ -23,7 +23,7 @@ def test_heartbeat_and_release_need_matching_session(tmp_path):
     lock.acquire("a", "Anna")
     with pytest.raises(LockLost):
         lock.heartbeat("b")
-    lock.release("b")                        # fremde Sitzung gibt nichts frei
+    lock.release("b")                        # another session releases nothing
     assert lock.read()[0].session == "a"
 
 
@@ -31,14 +31,14 @@ def test_expired_lock_taken_over_and_stale_writer_stopped(tmp_path):
     lock = ProjectLock(LocalStorage(str(tmp_path)), lease=0.2)
     lock.acquire("a", "Anna")
     time.sleep(0.3)
-    lock.acquire("b", "Bernd")               # kontrollierte Übernahme der abgelaufenen Sperre
+    lock.acquire("b", "Bernd")               # controlled takeover of the expired lock
     with pytest.raises(LockLost):
-        lock.heartbeat("a")                  # alter Besitzer bemerkt den Verlust
+        lock.heartbeat("a")                  # old owner notices the loss
     with pytest.raises(LockLost):
         lock.check("a")
 
 
-# nicht „fork“: der Testprozess hat Threads (OpenCV, Testclient); Windows kennt nur „spawn“
+# not "fork": the test process has threads (OpenCV, test client); Windows only knows "spawn"
 MP_START = "spawn" if sys.platform == "win32" else "forkserver"
 
 
@@ -100,8 +100,8 @@ def _beat(root, sid, start, results):
 
 @pytest.mark.parametrize("round_", range(3))
 def test_concurrent_heartbeats_of_one_session_never_lose_the_lock(tmp_path, round_):
-    """Ein Tab kommt zurück: Sichtbarkeit und Taktgeber schicken gleichzeitig ein Lebenszeichen. Das darf nicht
-    als „anderes Fenster“ gelten – die Sperre gehört weiter derselben Sitzung."""
+    """A tab comes back: visibility and timer send a heartbeat at the same time. That must not count as
+    "another window" – the lock still belongs to the same session."""
     root = str(tmp_path)
     ProjectLock(LocalStorage(root)).acquire("a", "Anna")
     results, start = mp.Queue(), time.time() + 0.5
@@ -116,21 +116,21 @@ def test_concurrent_heartbeats_of_one_session_never_lose_the_lock(tmp_path, roun
 
 
 def test_own_expired_lock_is_renewed_not_lost(tmp_path):
-    """Nach Ruhezustand oder eingefrorenem Tab ist die eigene Sperre abgelaufen, aber niemand hat sie übernommen:
-    Speichern erneuert sie, statt die Bearbeitung zu beenden."""
+    """After sleep or a frozen tab the own lock has expired, but nobody took it over:
+    saving renews it instead of ending the editing."""
     lock = ProjectLock(LocalStorage(str(tmp_path)), lease=0.2)
     lock.acquire("a", "Anna")
     time.sleep(0.3)
     info = lock.check("a")
     assert info.session == "a" and not info.expired
     time.sleep(0.3)
-    lock.acquire("b", "Bernd")               # hat ein anderer übernommen, gilt die Sperre weiter als verloren
+    lock.acquire("b", "Bernd")               # if someone else took over, the lock still counts as lost
     with pytest.raises(LockLost):
         lock.check("a")
 
 
 def _skewed(lock, session, offset):
-    """Sperre so schreiben, als ginge die Uhr des Besitzers um ``offset`` Sekunden falsch."""
+    """Write the lock as if the owner's clock were off by ``offset`` seconds."""
     import json as _json
     now = time.time() + offset
     lock.storage.write(".calendear/lock.json", _json.dumps(
@@ -138,16 +138,16 @@ def _skewed(lock, session, offset):
 
 
 def test_wrong_clocks_do_not_steal_or_keep_locks(tmp_path):
-    """Ob eine fremde Sperre verwaist ist, entscheidet die Uhr des Speichers, nicht die Rechneruhren."""
+    """Whether another session's lock is orphaned is decided by the storage clock, not the computers' clocks."""
     import os
     store = LocalStorage(str(tmp_path))
     store.makedirs(".calendear")
     lock = ProjectLock(store, lease=60)
-    _skewed(lock, "a", -600)                 # Annas Uhr geht 10 Minuten nach: Zeitstempel wirken abgelaufen …
-    with pytest.raises(Locked) as e:         # … aber sie hat gerade geschrieben: keine Übernahme
+    _skewed(lock, "a", -600)                 # Anna's clock is 10 minutes slow: timestamps look expired …
+    with pytest.raises(Locked) as e:         # … but she just wrote: no takeover
         lock.acquire("b", "Bernd")
     assert e.value.age is not None and e.value.age < 5
-    _skewed(lock, "a", +3600)                # Uhr geht eine Stunde vor: Zeitstempel wirken frisch …
+    _skewed(lock, "a", +3600)                # clock is an hour fast: timestamps look fresh …
     old = time.time() - 120
-    os.utime(tmp_path / ".calendear" / "lock.json", (old, old))   # … aber seit 2 Minuten kein Lebenszeichen
+    os.utime(tmp_path / ".calendear" / "lock.json", (old, old))   # … but no heartbeat for 2 minutes
     assert lock.acquire("b", "Bernd").session == "b"

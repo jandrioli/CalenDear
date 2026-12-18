@@ -2,8 +2,6 @@
 
 # CalenDear
 
-**English** · [Deutsch](README.de.md)
-
 **The family photo calendar – from photo folder to Print PDF.**
 
 Assign photos to months, design the pages, place the calendar grid, flip through the result on a wall
@@ -24,7 +22,7 @@ and create a CMYK PDF for the print shop. In the browser, on desktop and phone a
 
 <br>
 
-<img src="docs/images/wand.gif" alt="The finished calendar hangs on a wall and its pages are being turned" width="720">
+<img src="docs/images/wall.gif" alt="The finished calendar hangs on a wall and its pages are being turned" width="720">
 
 </div>
 
@@ -61,7 +59,7 @@ best-suited photos (favorites, aspect ratio, enough resolution), and the calenda
 of the picture. A starting point in seconds instead of hours.
 
 </td>
-<td width="50%"><img src="docs/images/gestalten.webp" alt="Design view with sidebar, page and layout templates"></td>
+<td width="50%"><img src="docs/images/design.webp" alt="Design view with sidebar, page and layout templates"></td>
 </tr>
 <tr>
 <td valign="top">
@@ -83,7 +81,7 @@ whether freely placed frames should follow too. Each photo
 remembers its crop and rotation: replace it, swap it or take it out, and when it comes back it looks as before.
 
 </td>
-<td><img src="docs/images/rahmen.webp" alt="Selected frame with handles and toolbar"></td>
+<td><img src="docs/images/frames.webp" alt="Selected frame with handles and toolbar"></td>
 </tr>
 <tr>
 <td valign="top">
@@ -97,7 +95,7 @@ and a backdrop if needed – for one page or all months at once. With the local 
 check list points out faces cut off at the edge.
 
 </td>
-<td><img src="docs/images/platz.webp" alt="Analysis of calm image areas with the suggested position"></td>
+<td><img src="docs/images/placement.webp" alt="Analysis of calm image areas with the suggested position"></td>
 </tr>
 <tr>
 <td valign="top">
@@ -108,7 +106,7 @@ Import single files, whole folders or by drag and drop. The month comes from the
 capture date or the file name. Every photo belongs to exactly one month; moving it to another is a single step.
 
 </td>
-<td><img src="docs/images/fotos.webp" alt="Photos sorted by month"></td>
+<td><img src="docs/images/photos.webp" alt="Photos sorted by month"></td>
 </tr>
 <tr>
 <td valign="top">
@@ -120,7 +118,7 @@ to the trim and binding, and missing captions – with a jump to the page and, w
 The light table shows all month pages or the print sheets.
 
 </td>
-<td><img src="docs/images/druck.webp" alt="Print view with checklist and light table"></td>
+<td><img src="docs/images/print.webp" alt="Print view with checklist and light table"></td>
 </tr>
 <tr>
 <td valign="top">
@@ -131,7 +129,7 @@ The real work happens on a big screen, but viewing, swapping photos and flipping
 the go – with swiping, tapping and pinch-to-zoom.
 
 </td>
-<td><img src="docs/images/handy.webp" alt="Design view and wall view on a smartphone"></td>
+<td><img src="docs/images/phone.webp" alt="Design view and wall view on a smartphone"></td>
 </tr>
 </table>
 
@@ -145,7 +143,7 @@ the go – with swiping, tapping and pinch-to-zoom.
 - **Calendar grid:** Strip, column, grid or double grid (two weeks side by side, wide and flat, with the month name centered above), freely movable, with a backdrop of adjustable opacity. Four designs (Classic, Modern, Calm, Bold), shown as previews of the actual month, plus details: month name, weekday labels, week separation, day number weight and, for the strip, full page width. Whatever you pick, the layout follows fixed rules: equal-width figures, never-crowded cells, clear week breaks, no text below 6 pt, and it always fits on the page. Public holidays by German state, school holidays as a fine line (named below the grid or not), week numbers, birthdays as a dot, with names, or both (also from `.vcf` contacts).
 - **Fonts:** Jost by default. Headings (cover title, month names, index headings) and the calendar grid with all other texts can each get their own font: any of the free [Google Fonts](https://fonts.google.com), your own font files (TTF, OTF or WOFF with the service; TTF without it), or one of the suggested pairs such as Playfair Display with Lato. The dialog shows the choice on your current page right away. The service prepares each font for print (static weights, TrueType outlines, only the characters the calendar uses), refuses fonts whose license forbids embedding, and keeps them in the project folder, so everyone working on the calendar has the same fonts. Without the service, Google Fonts come as ready-made TrueType files from [Fontsource](https://fontsource.org) and stay in your browser; they cover Western European characters, for others such as Š or Ž use the service.
 - **Compact view:** The button next to the save status in the top bar shrinks the bars, side panels, spacing and text, so the page gets more room on smaller screens (on a 1280 × 720 window about a third larger). Everything stays usable; the browser remembers the choice.
-- **Languages:** The app is available in English and German. It follows your browser's language and can be switched at any time. The printed calendar has its own language setting for month names, weekdays, holidays and the photo index – so you can work in one language and print in the other. So far, only German public holidays and school holidays (for each of Germany's states) are supported.
+- **Languages:** The app is available in English and German, and more languages can be added as translation files without touching the code (see [CONTRIBUTING](CONTRIBUTING.md#languages-and-translations)). It follows your browser's language and can be switched at any time. The printed calendar has its own language setting for month names, weekdays, holidays and the photo index – so you can work in one language and print in the other. So far, only German public holidays and school holidays (for each of Germany's states) are supported.
 - **Photo index:** For each page a thumbnail with a text for the page, captions for the photos, or both – any combination, even a caption for just one photo; numbers only appear on photos with a caption. They follow the reading order on the page (top to bottom, left to right); arrows next to the captions change the order. With double-sided printing the back of the index sheets can carry photos too; they get their own entry. With two photos per month, what follows the month is up to you ("January, photo A", "January A" or just "January"). Or free text. Columns, thumbnails left of or above the text, thumbnail size, text size, spacing and the margin to the page edge are adjustable, also as numbers (the top margin never reaches into the binding holes). *Pages for the index* fits everything onto exactly the number of pages you choose: CalenDear finds the largest size that fits, spreads the rows evenly and never goes below 6 pt. Optionally with photos behind the text: pick one of the page layouts as the index background, choose the photos per page and lay a light or dark veil over them so the text stays readable, either over the whole page or as a box behind each text block. Text color and fonts can be chosen right in the index tab; automatically the text is dark on a light background and light on a dark one.
 - **Print PDF:** PDF/X-1a or PDF/X-4 with the print shop's color profile, a check report and storage in `Export/` (with the local service, see [below](#print-pdf-and-color-management)).
 - **Binding:** Wire binding and hanger cut-out as guideline values or with measurements from the print shop's data sheet.
@@ -170,7 +168,7 @@ the go – with swiping, tapping and pinch-to-zoom.
 Open the **[online version](https://jandrioli.github.io/CalenDear/app/)**. It starts with sample pictures.
 Your own photos stay in the browser (IndexedDB) and are never uploaded anywhere.
 
-It works just the same without internet: clone the repository and open `prototyp/dist/index.html` in your browser.
+It works just the same without internet: clone the repository and open `prototype/dist/index.html` in your browser.
 
 ### On your computer (recommended)
 
@@ -230,7 +228,7 @@ The first time you open it, you create the project folder, for example `~/Pictur
 photos into the month folders – bit by bit, from several people and with other programs; they will be there
 when you open the app.
 
-<img src="docs/images/projekt.webp" alt="Project selection at startup and project folder card" width="720">
+<img src="docs/images/project.webp" alt="Project selection at startup and project folder card" width="720">
 
 To use it from your phone on your home network, start it with `--host 0.0.0.0` (for example
 `./calendear.sh --host 0.0.0.0`, on Windows `CalenDear.bat --host 0.0.0.0`; the firewall may ask whether to allow
@@ -277,7 +275,7 @@ With the local service, CalenDear creates a **Print PDF conforming to PDF/X-1a:2
 3. It writes PDF/X-1a (PDF 1.3, the most widely accepted) or PDF/X-4 (PDF 1.6 with XMP metadata, also takes ICC version 4 profiles) with an output condition (OutputIntent including the embedded profile), bleed box and trim box.
 4. A **preflight** checks the finished file and shows the report in the app; the PDF ends up in `Export/`.
 
-<img src="docs/images/druckpdf.webp" alt="Print PDF card with print profile and a passed check report" width="420" align="right">
+<img src="docs/images/printpdf.webp" alt="Print PDF card with print profile and a passed check report" width="420" align="right">
 
 | The preflight checks | |
 |---|---|
@@ -337,7 +335,7 @@ and the face detection model.
 ```mermaid
 flowchart LR
   subgraph Browser["Browser (desktop or phone)"]
-    UI["User interface<br/>prototyp/ – a single HTML file"]
+    UI["User interface<br/>prototype/ – a single HTML file"]
     IDB[("IndexedDB<br/>only without the service")]
   end
   subgraph Computer["Your own computer"]
@@ -354,10 +352,10 @@ GitHub Pages), it works in the browser only, as before.
 
 | Folder | Contents |
 |---|---|
-| [`prototyp/`](prototyp) | The user interface: vanilla JavaScript with no framework and no build dependencies. Pages are described in millimeters and drawn from that as SVG (editor) and as PDF (export). Its own CMYK JPEG encoder and PDF writer. |
+| [`prototype/`](prototype) | The user interface: vanilla JavaScript with no framework and no build dependencies. Pages are described in millimeters and drawn from that as SVG (editor) and as PDF (export). Its own CMYK JPEG encoder and PDF writer. |
 | [`backend/`](backend) | The local service: Python, FastAPI, Pillow. Storage adapter with atomic operations, project lock with lease, manifest with revision and ETag, journal for file moves. |
 | [`docs/`](docs) | UX review and the images for this README. |
-| [`tools/`](tools) | `screenshots.cjs` and `screenshots-dienst.cjs` create the images in `docs/images/` (English) and `docs/images/de/` (German), `e2e-dienst.cjs` tests the app and the service together in the browser, `i18n-check.cjs` finds missing English translations in the browser, `i18n-keys.cjs` checks them in CI, `package.sh` builds the download ZIP and the wheel (`--check` starts it once). |
+| [`tools/`](tools) | `screenshots.cjs` and `screenshots-service.cjs` create the images in `docs/images/`, `e2e-service.cjs` tests the app and the service together in the browser, `i18n.cjs` collects the texts for translation and checks the PO files (also in CI), `i18n-check.cjs` finds missing translations in the browser, `package.sh` builds the download ZIP and the wheel (`--check` starts it once). |
 
 <details>
 <summary>Prototype files</summary>
@@ -365,7 +363,7 @@ GitHub Pages), it works in the browser only, as before.
 | File | Contents |
 |---|---|
 | `src/style.css`, `src/body.html` | User interface |
-| `src/i18n.js`, `src/i18n/en_*.js` | Language switching and the English dictionaries |
+| `src/i18n.js`, `locales/*.po` | Language selection and the translations (gettext PO files) |
 | `src/a1_core.js` | Formats, colors, holidays, templates, state, undo, saving |
 | `src/a2_photos.js` | Import, EXIF, month detection, sample pictures |
 | `src/a3_render.js` | Geometry in mm, calendar grid, photo index, SVG rendering, binding |
@@ -385,7 +383,7 @@ GitHub Pages), it works in the browser only, as before.
 | `src/b8_fonts.js` | Fonts: reading TrueType metrics, loading the project's fonts, the font picker |
 | `src/jpeg.js`, `src/pdf.js` | CMYK JPEG encoder and minimal PDF writer |
 | `src/schoolholidays.js` | School holidays 2025–2028 for each German state |
-| `fonts/fonts.js` | Jost (Regular, SemiBold), reduced to Windows-1252; created with `prototyp/tools/mkfont.py` |
+| `fonts/fonts.js` | Jost (Regular, SemiBold), reduced to Windows-1252; created with `prototype/tools/mkfont.py` |
 | `fonts/plex/` | IBM Plex Sans and Mono for the app's interface, embedded by `build.sh` |
 
 </details>
@@ -393,7 +391,7 @@ GitHub Pages), it works in the browser only, as before.
 ### Build and test it yourself
 
 ```sh
-prototyp/build.sh                         # → prototyp/dist/index.html
+prototype/build.sh                         # → prototype/dist/index.html
 cd backend && pip install -e '.[dev]' && pytest
 ```
 
@@ -401,7 +399,7 @@ cd backend && pip install -e '.[dev]' && pytest
 
 - [x] Clickable prototype with design, photo index, wall view and Draft PDF
 - [x] Local service with project folder, lock and journal
-- [x] UX review by independent agents ([results](docs/UX-PRUEFUNG.md), in German)
+- [x] UX review by independent agents ([results](docs/UX-REVIEW.md))
 - [x] App connected to the local service (project selection, sync, month folders as the source, export into the folder)
 - [x] Nextcloud/WebDAV as a second storage location (lock checked on the server, app password stored locally)
 - [x] Print PDF in the service: ICC color management (LittleCMS), PDF/X-1a, print profiles, preflight
@@ -415,7 +413,7 @@ cd backend && pip install -e '.[dev]' && pytest
 - [x] Burst series: best photo suggested
 - [x] Texture, noise reduction that follows brightening, print sharpening without fringes, print loupe
 - [x] Version 1.0: download with start scripts for macOS, Windows and Linux ([changelog](CHANGELOG.md))
-- [x] [Website](https://jandrioli.github.io/CalenDear/) in English and German, without third-party resources
+- [x] [Website](https://jandrioli.github.io/CalenDear/) without third-party resources
 - [x] Fonts: Google Fonts and your own fonts for headings and texts, embedded in every PDF
 - [ ] Public holidays for more countries
 - [ ] Real exposure brackets (several shots of the same moment) merged instead of synthetic exposures
@@ -432,9 +430,9 @@ tested and reviewed is described in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 - **Origin:** CalenDear is a fork of [Lichtjahr](https://github.com/jo-tud/Lichtjahr) by the Lichtjahr contributors.
 - **Code:** [MIT License](LICENSE)
-- **Font:** [Jost](https://github.com/indestructible-type/Jost) by indestructible type\*, SIL Open Font License 1.1 ([`prototyp/fonts/OFL.txt`](prototyp/fonts/OFL.txt)). Fonts you pick from Google Fonts keep their own licenses (mostly SIL OFL); they are downloaded only when you use the font list (via the service, or via [Fontsource](https://fontsource.org) without it) and are not part of this repository.
-- **App font:** [IBM Plex](https://github.com/IBM/plex) Sans and Mono by IBM, SIL Open Font License 1.1 ([`prototyp/fonts/plex/OFL.txt`](prototyp/fonts/plex/OFL.txt)), embedded in the app
-- **School holidays:** Contains information from [OpenHolidays API](https://www.openholidaysapi.org), which is made available here under the [Open Database License (ODbL) 1.0](https://opendatacommons.org/licenses/odbl/1-0/). The extract in `prototyp/src/schoolholidays.js` is also licensed under the ODbL. No guarantee of accuracy.
+- **Font:** [Jost](https://github.com/indestructible-type/Jost) by indestructible type\*, SIL Open Font License 1.1 ([`prototype/fonts/OFL.txt`](prototype/fonts/OFL.txt)). Fonts you pick from Google Fonts keep their own licenses (mostly SIL OFL); they are downloaded only when you use the font list (via the service, or via [Fontsource](https://fontsource.org) without it) and are not part of this repository.
+- **App font:** [IBM Plex](https://github.com/IBM/plex) Sans and Mono by IBM, SIL Open Font License 1.1 ([`prototype/fonts/plex/OFL.txt`](prototype/fonts/plex/OFL.txt)), embedded in the app
+- **School holidays:** Contains information from [OpenHolidays API](https://www.openholidaysapi.org), which is made available here under the [Open Database License (ODbL) 1.0](https://opendatacommons.org/licenses/odbl/1-0/). The extract in `prototype/src/schoolholidays.js` is also licensed under the ODbL. No guarantee of accuracy.
 - **Face recognition:** [SFace](https://github.com/opencv/opencv_zoo/tree/main/models/face_recognition_sface) (OpenCV Zoo), Apache License 2.0; not included in the repository, downloaded on first use and checked against its SHA-256.
 - **Face detection:** [YuNet](https://github.com/opencv/opencv_zoo/tree/main/models/face_detection_yunet) by Shiqi Yu, MIT license ([`backend/calendear/models/`](backend/calendear/models)); it finds faces, it does not recognize people. Test photos in `backend/tests/data/` are NASA portraits in the public domain.
 - **ICC print profiles:** `ISOcoated_v2_300_bas.icc` and `PSO_Uncoated_ISO12647_bas.icc` by basICColor GmbH, zlib/libpng license ([`backend/calendear/icc/`](backend/calendear/icc))

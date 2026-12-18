@@ -1,12 +1,12 @@
-# Veröffentlicht die Website unter https://<owner>.github.io/<repo>/: Landingpage (site/, englisch und unter /de/
-# deutsch), die App unter /app/ und die Bilder aus docs/images unter /images/.
-# Einmalig nötig: Settings → Pages → Source: „GitHub Actions“.
-name: Online-Version
+# Publishes the website at https://<owner>.github.io/<repo>/: landing page (site/),
+# the app under /app/ and the images from docs/images under /images/.
+# Needed once: Settings → Pages → Source: "GitHub Actions".
+name: Online version
 
 on:
   push:
     branches: [main]
-    paths: ["prototyp/dist/**", "docs/images/**", "site/**", ".github/workflows/pages.yml"]
+    paths: ["prototype/dist/**", "docs/images/**", "site/**", ".github/workflows/pages.yml"]
   workflow_dispatch:
 
 permissions:
@@ -26,11 +26,11 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - name: Seite zusammenstellen
+      - name: Assemble site
         run: |
           mkdir -p _site/app
           cp -r site/. _site/
-          cp prototyp/dist/index.html _site/app/index.html
+          cp prototype/dist/index.html _site/app/index.html
           cp -r docs/images _site/images
           touch _site/.nojekyll
       - uses: actions/configure-pages@v5

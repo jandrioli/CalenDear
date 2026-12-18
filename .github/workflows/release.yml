@@ -1,6 +1,6 @@
 # Release: Paket (Wheel mit Oberfläche) und ZIP mit Startskripten als GitHub-Release, Notizen aus CHANGELOG.md.
 # Auslösen auf zwei Wegen:
-#   - Tag „v1.2.3“ pushen (muss zur Version in backend/lichtjahr/__init__.py passen), oder
+#   - Tag „v1.2.3“ pushen (muss zur Version in backend/calendear/__init__.py passen), oder
 #   - Actions → Release → „Run workflow“: setzt den Tag „v<Version>“ selbst auf den gewählten Stand.
 name: Release
 
@@ -28,12 +28,12 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          v=$(sed -n 's/^__version__ = "\(.*\)"/\1/p' backend/lichtjahr/__init__.py)
+          v=$(sed -n 's/^__version__ = "\(.*\)"/\1/p' backend/calendear/__init__.py)
           if [ "$GITHUB_EVENT_NAME" = push ] && [ "v$v" != "$GITHUB_REF_NAME" ]; then
             echo "::error::Tag $GITHUB_REF_NAME passt nicht zur Version $v"; exit 1
           fi
           if gh release view "v$v" >/dev/null 2>&1; then
-            echo "::error::Release v$v gibt es schon. Version in backend/lichtjahr/__init__.py erhöhen."; exit 1
+            echo "::error::Release v$v gibt es schon. Version in backend/calendear/__init__.py erhöhen."; exit 1
           fi
           echo "VERSION=$v" >> "$GITHUB_ENV"
       - name: Bauen und prüfen
@@ -46,5 +46,5 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "v$VERSION" release/Lichtjahr-$VERSION.zip release/lichtjahr-$VERSION-py3-none-any.whl \
-            --target "$GITHUB_SHA" --title "Lichtjahr $VERSION" --notes-file notes.md
+          gh release create "v$VERSION" release/CalenDear-$VERSION.zip release/calendear-$VERSION-py3-none-any.whl \
+            --target "$GITHUB_SHA" --title "CalenDear $VERSION" --notes-file notes.md

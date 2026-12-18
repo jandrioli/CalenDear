@@ -1,7 +1,7 @@
 #!/bin/sh
 cd "$(dirname "$0")"
 {
-  echo '<title>Lichtjahr</title>'
+  echo '<title>CalenDear</title>'
   # Schrift der Oberfläche (IBM Plex, OFL) eingebettet: die App lädt nichts von fremden Servern
   printf '<style>'
   printf '@font-face{font-family:"IBM Plex Sans";font-weight:400 600;font-display:swap;src:url(data:font/woff2;base64,%s) format("woff2")}' "$(base64 < fonts/plex/IBMPlexSans-Var.woff2 | tr -d '\n')"

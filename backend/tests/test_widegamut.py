@@ -9,10 +9,10 @@ from PIL import Image, ImageChops, ImageCms
 
 from conftest import put
 from iccgen import ADOBE_D50, rgb_profile
-from lichtjahr.api import create_app
-from lichtjahr.config import Settings
-from lichtjahr.media import make_thumbnail, rgb_profile as detect
-from lichtjahr.printing import PrinterRegistry, make_print_pdf, proof_image
+from calendear.api import create_app
+from calendear.config import Settings
+from calendear.media import make_thumbnail, rgb_profile as detect
+from calendear.printing import PrinterRegistry, make_print_pdf, proof_image
 
 P3 = rgb_profile("Display P3")
 SRGB = ImageCms.ImageCmsProfile(ImageCms.createProfile("sRGB")).tobytes()
@@ -136,7 +136,7 @@ def test_api_print_uses_original_for_wide_photo(tmp_path):
     c = TestClient(create_app(settings), base_url="http://localhost")
     root = tmp_path / "Kalender"
     pid = c.post("/api/projects", json={"path": str(root), "calendarYear": 2027}).json()["id"]
-    H = {"X-Lichtjahr-Session": c.post(f"/api/projects/{pid}/lock", json={}).json()["session"]}
+    H = {"X-CalenDear-Session": c.post(f"/api/projects/{pid}/lock", json={}).json()["session"]}
     put(str(root), "Photos/05 May/garden.jpg", photo(P3))
     aid = c.post(f"/api/projects/{pid}/scan", headers=H).json()["added"][0]
     aid = aid["id"] if isinstance(aid, dict) else aid

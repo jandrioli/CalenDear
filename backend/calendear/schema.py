@@ -1,4 +1,4 @@
-"""Projektformat (Manifest ``lichtjahr.json``), Schema-Version 1.
+"""Projektformat (Manifest ``calendear.json``), Schema-Version 1.
 
 Fotos werden streng beschrieben; der Gestaltungsstand (Seiten, Rahmen, Kalendarium) gehört dem Editor und
 wird hier als JSON-Objekt mitgeführt, damit Editor und Dienst unabhängig weiterentwickelt werden können.
@@ -25,8 +25,8 @@ MONTHS = MONTH_NAMES["de"]
 PHOTO_DIR = PHOTO_DIRS["de"]
 NO_MONTH_DIR = NO_MONTH_DIRS["de"]
 EXPORT_DIR = "Export"
-MANIFEST = "lichtjahr.json"
-META_DIR = ".lichtjahr"
+MANIFEST = "calendear.json"
+META_DIR = ".calendear"
 
 
 def lang_of(lang: str | None) -> str:

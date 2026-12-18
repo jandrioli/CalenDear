@@ -14,7 +14,7 @@ const LANGS = { en: 'English', de: 'Deutsch' };
 const I18N_MISSING = new Set();
 
 function detectLang() {
-  try { const saved = localStorage.getItem('lj-lang'); if (saved && LANGS[saved]) return saved; } catch (e) { /* egal */ }
+  try { const saved = localStorage.getItem('cd-lang'); if (saved && LANGS[saved]) return saved; } catch (e) { /* egal */ }
   const prefs = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'en']).map(l => String(l).toLowerCase());
   const first = prefs.find(l => /^(de|en)\b/.test(l));
   return first && first.startsWith('de') ? 'de' : 'en';
@@ -54,7 +54,7 @@ function applyStaticTexts(root = document) {
 function setLang(lang) {
   if (!LANGS[lang] || lang === LANG) return;
   LANG = lang;
-  try { localStorage.setItem('lj-lang', lang); } catch (e) { /* egal */ }
+  try { localStorage.setItem('cd-lang', lang); } catch (e) { /* egal */ }
   document.documentElement.lang = lang;
   applyStaticTexts();
   if (typeof renderAll === 'function') renderAll();

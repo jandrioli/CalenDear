@@ -5,10 +5,10 @@ set -e
 new="$1"
 case "$new" in [0-9]*.[0-9]*.[0-9]*) ;; *) echo "Aufruf: tools/version.sh X.Y.Z" >&2; exit 1 ;; esac
 cd "$(dirname "$0")/.."
-old=$(sed -n 's/^__version__ = "\(.*\)"/\1/p' backend/lichtjahr/__init__.py)
+old=$(sed -n 's/^__version__ = "\(.*\)"/\1/p' backend/calendear/__init__.py)
 [ "$old" = "$new" ] && { echo "Schon $new"; exit 0; }
 oldmm=${old%.*}; newmm=${new%.*}
-files="backend/lichtjahr/__init__.py README.md README.de.md backend/README.md backend/README.de.md site/index.html site/de/index.html"
+files="backend/calendear/__init__.py README.md README.de.md backend/README.md backend/README.de.md site/index.html site/de/index.html"
 for f in $files; do
   # volle Nummer überall, „Version 1.3“ / „in 1.3“ auf der Website als Kurzform
   sed -i.bak -e "s/$(echo "$old" | sed 's/\./\\./g')/$new/g" "$f"

@@ -1,6 +1,6 @@
 """Projektweite Bearbeitungssperre mit begrenzter Laufzeit (Lease).
 
-Die Sperrdatei ``.lichtjahr/lock.json`` enthält eine zufällige Sitzungs-ID, Bearbeiter, Gerät,
+Die Sperrdatei ``.calendear/lock.json`` enthält eine zufällige Sitzungs-ID, Bearbeiter, Gerät,
 Erstellzeit, letzten Herzschlag und Ablaufzeit. Erwerb, Erneuern und Freigeben laufen ausschließlich
 über die atomaren Grundoperationen des Speichers (exklusives Anlegen, Ersetzen mit ETag-Prüfung):
 

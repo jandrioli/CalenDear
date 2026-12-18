@@ -4,7 +4,7 @@
    TrueType mit WinAnsi-Kodierung. Schlüssel der Textstücke: 'regular'/'bold' für Kalendarium und Texte,
    'hregular'/'hbold' für Überschriften (Monatsname, Titel). Im Editor heißen die Familien CalText und CalHead.
 
-   Woher die Dateien kommen: mit dem Dienst aus dem Projektordner (.lichtjahr/fonts, auch Google Fonts landen
+   Woher die Dateien kommen: mit dem Dienst aus dem Projektordner (.calendear/fonts, auch Google Fonts landen
    dort), ohne Dienst aus dem Browser-Speicher (eigene TrueType-Dateien und Google Fonts von Fontsource). */
 const JOST = { regular: FONTS.regular, bold: FONTS.bold };
 FONTS.hregular = FONTS.regular; FONTS.hbold = FONTS.bold;

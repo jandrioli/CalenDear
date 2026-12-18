@@ -1,8 +1,8 @@
 @echo off
-rem Lichtjahr starten (Windows). Im Release-Ordner liegt diese Datei neben dem Paket lichtjahr-*.whl;
+rem CalenDear starten (Windows). Im Release-Ordner liegt diese Datei neben dem Paket calendear-*.whl;
 rem im Repository nimmt sie den Dienst aus backend\ und die Oberflaeche aus prototyp\dist.
 rem Benoetigt wird nur uv (https://docs.astral.sh/uv/): es richtet Python und alle Pakete im Benutzerordner ein.
-rem Weitere Angaben werden an "lichtjahr serve" durchgereicht, z. B. --host 0.0.0.0 fuer das Handy.
+rem Weitere Angaben werden an "calendear serve" durchgereicht, z. B. --host 0.0.0.0 fuer das Handy.
 rem Texte ohne Umlaute, damit sie in jeder Konsole lesbar bleiben.
 setlocal
 set "HERE=%~dp0"
@@ -13,12 +13,12 @@ for /f %%l in ('powershell -NoProfile -Command "(Get-Culture).TwoLetterISOLangua
 where uv >nul 2>nul
 if not errorlevel 1 goto have_uv
 if defined DE (
-  echo Lichtjahr braucht einmalig das Hilfsprogramm uv ^(von Astral^). Es richtet Python und alles Weitere
-  echo fuer Lichtjahr in deinem Benutzerordner ein; systemweit wird nichts installiert.
+  echo CalenDear braucht einmalig das Hilfsprogramm uv ^(von Astral^). Es richtet Python und alles Weitere
+  echo fuer CalenDear in deinem Benutzerordner ein; systemweit wird nichts installiert.
   set /p "ANSWER=uv jetzt installieren? [J/n] "
 ) else (
-  echo Lichtjahr needs the helper program uv ^(by Astral^) once. It sets up Python and everything else
-  echo for Lichtjahr in your user folder; nothing is installed system-wide.
+  echo CalenDear needs the helper program uv ^(by Astral^) once. It sets up Python and everything else
+  echo for CalenDear in your user folder; nothing is installed system-wide.
   set /p "ANSWER=Install uv now? [Y/n] "
 )
 if /i "%ANSWER%"=="n" goto cancelled
@@ -32,17 +32,17 @@ if errorlevel 1 goto failed
 set "FROM="
 set "STATIC="
 set "REFRESH="
-for %%f in ("%HERE%lichtjahr-*.whl") do set "FROM=%%~ff"
+for %%f in ("%HERE%calendear-*.whl") do set "FROM=%%~ff"
 if defined FROM goto start
 if not exist "%HERE%..\backend\pyproject.toml" goto missing
 set "FROM=%HERE%..\backend"
 set "STATIC=--static "%HERE%..\prototyp\dist""
 rem im Repository: geaenderten Code jedes Mal neu bauen
-set "REFRESH=--reinstall-package lichtjahr"
+set "REFRESH=--reinstall-package calendear"
 
 :start
-if defined DE (echo Lichtjahr startet. Beim ersten Mal werden etwa 150 MB geladen, das dauert ein paar Minuten.) else (echo Starting Lichtjahr. The first start downloads about 150 MB and takes a few minutes.)
-uvx --python 3.12 %REFRESH% --from "%FROM%" --with pillow-heif lichtjahr serve %STATIC% %*
+if defined DE (echo CalenDear startet. Beim ersten Mal werden etwa 150 MB geladen, das dauert ein paar Minuten.) else (echo Starting CalenDear. The first start downloads about 150 MB and takes a few minutes.)
+uvx --python 3.12 %REFRESH% --from "%FROM%" --with pillow-heif calendear serve %STATIC% %*
 goto done
 
 :cancelled
@@ -54,7 +54,7 @@ if defined DE (echo uv liess sich nicht installieren. Bitte selbst installieren:
 goto done
 
 :missing
-if defined DE (echo Das Lichtjahr-Paket ^(lichtjahr-*.whl^) fehlt neben dieser Datei.) else (echo The Lichtjahr package ^(lichtjahr-*.whl^) is missing next to this file.)
+if defined DE (echo Das CalenDear-Paket ^(calendear-*.whl^) fehlt neben dieser Datei.) else (echo The CalenDear package ^(calendear-*.whl^) is missing next to this file.)
 
 :done
 pause

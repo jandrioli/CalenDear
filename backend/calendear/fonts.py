@@ -10,7 +10,7 @@ kommt:
 * Einbetten erlaubt: Schriften mit „Restricted License“ (OS/2 fsType) werden abgelehnt.
 
 Google Fonts lädt der Dienst, nicht der Browser: Erst wenn jemand eine Schrift auswählt, fragt er Google
-nach dem Verzeichnis bzw. der Schrift. Die Dateien landen im Projektordner unter ``.lichtjahr/fonts``, damit
+nach dem Verzeichnis bzw. der Schrift. Die Dateien landen im Projektordner unter ``.calendear/fonts``, damit
 alle, die am Kalender arbeiten, dieselben Schriften haben – auch ohne Internet.
 """
 
@@ -27,7 +27,7 @@ from .schema import META_DIR
 
 CATALOG_URL = "https://fonts.google.com/metadata/fonts"
 CSS_URL = "https://fonts.googleapis.com/css2"
-LEGACY_UA = "Lichtjahr (+https://github.com/jo-tud/Lichtjahr)"   # ohne Browser-Kennung liefert Google TrueType statt WOFF2
+LEGACY_UA = "CalenDear (+https://github.com/jandrioli/CalenDear)"   # ohne Browser-Kennung liefert Google TrueType statt WOFF2
 CATALOG_MAX_AGE = 7 * 86400
 REGULAR, BOLD = 400, 600                       # „fett“ im Kalender ist halbfett, wie bei Jost
 CP1252 = "€‚ƒ„…†‡ˆ‰Š‹ŒŽ‘’“”•–—˜™š›œžŸ"

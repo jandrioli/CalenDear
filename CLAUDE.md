@@ -10,7 +10,7 @@
 - Antworten an den Nutzer auf Deutsch.
 - Sprachen: Englisch ist Standard für App und Doku, Deutsch gleichwertig. In der Oberfläche stehen die Texte
   deutsch im Quelltext und sind der Schlüssel für `_t()` (Oberfläche) bzw. `_tc()` (gedruckter Kalender);
-  englische Wörterbücher in `prototyp/src/i18n/en_*.js`, im Dienst `backend/lichtjahr/i18n.py`. Neue Texte immer
+  englische Wörterbücher in `prototyp/src/i18n/en_*.js`, im Dienst `backend/calendear/i18n.py`. Neue Texte immer
   mit Übersetzung anlegen; `node tools/i18n-check.cjs` findet Lücken. README.md (Englisch) und README.de.md
   gemeinsam pflegen, ebenso backend/README.md und backend/README.de.md.
 - Andere Programme im README nicht abwertend vergleichen; nur die Erfahrung beim Kalendermachen beschreiben.
@@ -30,7 +30,7 @@
 - Eine einzelne HTML-Datei, gebaut mit `prototyp/build.sh` aus `prototyp/src/`. Nach Änderungen neu bauen
   und `prototyp/dist/kalenderwerkstatt.html` mit committen.
 - Zwei Exporte: der PDF-Entwurf im Browser (CMYK ohne ICC-Profil, nicht druckfertig) und das Druck-PDF über den
-  Dienst (`backend/lichtjahr/printing.py`: LittleCMS, PDF/X-1a, Preflight). Auch das Druck-PDF nicht als
+  Dienst (`backend/calendear/printing.py`: LittleCMS, PDF/X-1a, Preflight). Auch das Druck-PDF nicht als
   „zertifiziert“ bezeichnen: geprüft wird mit dem eigenen Preflight. Keine ECI- oder Adobe-Profile ins Repo.
 - Vor einem Push im Browser testen (Playwright mit Chromium ist in der Cloud-Umgebung vorhanden),
   Desktop und Handy-Größe, und das exportierte PDF rendern.

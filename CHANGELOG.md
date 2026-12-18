@@ -1,8 +1,15 @@
 # Changelog
 
-All notable changes to Lichtjahr. Versions follow [Semantic Versioning](https://semver.org/).
+All notable changes to CalenDear (a fork of Lichtjahr; entries up to 1.6.3 use the old name). Versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
+
+### Changed
+- Renamed from Lichtjahr to CalenDear, everywhere: the Python package and command are now `calendear`, a project
+  folder holds `calendear.json` and `.calendear/`, the service keeps its data in `calendear` folders, the start
+  scripts are `calendear.sh`, `CalenDear.bat` and `CalenDear.command`, and the HTTP headers are
+  `X-CalenDear-Session` and `X-CalenDear-Box`. There is no migration: project folders and settings from Lichtjahr
+  are not picked up.
 
 ## [1.6.3] – 2026-12-10
 

@@ -1,12 +1,12 @@
 #!/usr/bin/env node
-// Translations as gettext PO files, for the app (prototyp/locales) and the local service (backend/calendear/locales).
+// Translations as gettext PO files, for the app (prototype/locales) and the local service (backend/calendear/locales).
 //
 //   node tools/i18n.cjs extract       collect texts from the code into the templates (app.pot, service.pot) and
 //                                     update every <lang>.po: new texts are added untranslated, removed ones dropped
 //   node tools/i18n.cjs check         fail if a template is out of date or a translation breaks a placeholder;
 //                                     report untranslated texts per language (--strict: fail on those, too)
 //   node tools/i18n.cjs init <lang>   start a new language, e.g. fr or pt_BR (both domains)
-//   node tools/i18n.cjs js            print the app's catalogs as JavaScript (used by prototyp/build.sh)
+//   node tools/i18n.cjs js            print the app's catalogs as JavaScript (used by prototype/build.sh)
 //
 // Texts are found by their markers: _t, _tc, _tl, _N ('text'), _tp, _tcp, _tlp ('context', 'text'),
 // _tn, _tcn ('singular', 'plural', n); in Python _t, _N ("text") and _tn ("singular", "plural", n).
@@ -17,7 +17,7 @@ const path = require('path');
 
 const ROOT = path.resolve(__dirname, '..');
 const DOMAINS = {
-  app: { dir: 'prototyp/locales', pot: 'app.pot', collect: collectApp },
+  app: { dir: 'prototype/locales', pot: 'app.pot', collect: collectApp },
   service: { dir: 'backend/calendear/locales', pot: 'service.pot', collect: collectService },
 };
 // Plural rules for new languages (gettext Plural-Forms); others start with the English rule
@@ -74,10 +74,10 @@ const key = (e) => (e.msgctxt ? e.msgctxt + '\u0004' : '') + e.msgid;
 const rel = (p) => path.relative(ROOT, p).split(path.sep).join('/');
 
 function collectApp() {
-  const out = catalog(), dir = path.join(ROOT, 'prototyp/src');
+  const out = catalog(), dir = path.join(ROOT, 'prototype/src');
   const decode = (s) => s.replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
   const html = fs.readFileSync(path.join(dir, 'body.html'), 'utf8');
-  for (const m of html.matchAll(/data-i18n(?:-label|-title)?="([^"]*)"/g)) out.add({ msgid: decode(m[1]) }, 'prototyp/src/body.html', lineOf(html, m.index));
+  for (const m of html.matchAll(/data-i18n(?:-label|-title)?="([^"]*)"/g)) out.add({ msgid: decode(m[1]) }, 'prototype/src/body.html', lineOf(html, m.index));
   for (const f of fs.readdirSync(dir).filter(f => f.endsWith('.js')).sort()) {
     const file = path.join(dir, f), src = fs.readFileSync(file, 'utf8');
     if (f === 'schoolholidays.js') {
@@ -248,7 +248,7 @@ function js() {
     data[tag] = msgs;
     code += `I18N_DATA[${JSON.stringify(tag)}] = { plural: (n) => +(${rule}), msgs: ${JSON.stringify(msgs)} };\n`;
   }
-  process.stdout.write('// Translations, generated from prototyp/locales/*.po by tools/i18n.cjs\nconst I18N_DATA = {};\n' + code);
+  process.stdout.write('// Translations, generated from prototype/locales/*.po by tools/i18n.cjs\nconst I18N_DATA = {};\n' + code);
 }
 
 if (require.main === module) {

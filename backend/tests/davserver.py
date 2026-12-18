@@ -1,7 +1,7 @@
-"""Kleiner WebDAV-Server für die Tests (WsgiDAV), mit zwei Anpassungen, die Nextcloud ebenso bietet:
+"""Small WebDAV server for the tests (WsgiDAV), with two adjustments that Nextcloud offers as well:
 
-* ETags ändern sich mit jedem neuen Inhalt (WsgiDAV leitet sie sonst aus Größe und Sekunde ab), und
-* Anfragen werden nacheinander bearbeitet, sodass bedingte Anfragen atomar sind.
+* ETags change with every new content (otherwise WsgiDAV derives them from size and second), and
+* requests are handled one after another, so conditional requests are atomic.
 """
 
 from __future__ import annotations
@@ -49,8 +49,8 @@ class DavServer:
             with gate:
                 return list(app(environ, start_response))
 
-        # Warteschlange größer als die gleichzeitigen Verbindungen im Test: Windows weist sonst die
-        # überzähligen ab (Voreinstellung 5), statt sie warten zu lassen
+        # Backlog larger than the concurrent connections in the tests: otherwise Windows refuses the
+        # extra ones (default 5) instead of letting them wait
         self.server = wsgi.Server(("127.0.0.1", self.port), serial, numthreads=8, request_queue_size=64)
         self.server.prepare()
         threading.Thread(target=self.server.serve, daemon=True).start()

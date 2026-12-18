@@ -1,17 +1,17 @@
-"""Schriften für den Kalender: Google Fonts und eigene Dateien.
+"""Fonts for the calendar: Google Fonts and custom files.
 
-Die Oberfläche setzt Text selbst (Breiten aus der Schrift) und bettet die Schrift als TrueType mit
-WinAnsi-Kodierung ins PDF ein. Darum bringt der Dienst jede Schrift in dieselbe Form, bevor sie ins Projekt
-kommt:
+The user interface sets text itself (widths from the font) and embeds the font as TrueType with
+WinAnsi encoding in the PDF. That's why the service brings every font into the same form before it goes into
+the project:
 
-* statisch: variable Schriften werden auf die gewünschte Strichstärke festgelegt,
-* TrueType-Umrisse: OpenType mit CFF-Umrissen wird umgerechnet (kubisch → quadratisch),
-* Teilmenge: nur die Zeichen, die der Kalender druckt (Latin-1 und die Windows-Sonderzeichen),
-* Einbetten erlaubt: Schriften mit „Restricted License“ (OS/2 fsType) werden abgelehnt.
+* static: variable fonts are pinned to the desired weight,
+* TrueType outlines: OpenType with CFF outlines is converted (cubic → quadratic),
+* subset: only the characters the calendar prints (Latin-1 and the Windows special characters),
+* embedding allowed: fonts with "Restricted License" (OS/2 fsType) are rejected.
 
-Google Fonts lädt der Dienst, nicht der Browser: Erst wenn jemand eine Schrift auswählt, fragt er Google
-nach dem Verzeichnis bzw. der Schrift. Die Dateien landen im Projektordner unter ``.calendear/fonts``, damit
-alle, die am Kalender arbeiten, dieselben Schriften haben – auch ohne Internet.
+Google Fonts are loaded by the service, not the browser: only when someone selects a font does it ask Google
+for the directory or the font. The files end up in the project folder under ``.calendear/fonts``, so that
+everyone working on the calendar has the same fonts – even without internet.
 """
 
 from __future__ import annotations
@@ -27,12 +27,12 @@ from .schema import META_DIR
 
 CATALOG_URL = "https://fonts.google.com/metadata/fonts"
 CSS_URL = "https://fonts.googleapis.com/css2"
-LEGACY_UA = "CalenDear (+https://github.com/jandrioli/CalenDear)"   # ohne Browser-Kennung liefert Google TrueType statt WOFF2
+LEGACY_UA = "CalenDear (+https://github.com/jandrioli/CalenDear)"   # without a browser identifier Google delivers TrueType instead of WOFF2
 CATALOG_MAX_AGE = 7 * 86400
-REGULAR, BOLD = 400, 600                       # „fett“ im Kalender ist halbfett, wie bei Jost
+REGULAR, BOLD = 400, 600                       # "bold" in the calendar is semibold, as with Jost
 CP1252 = "€‚ƒ„…†‡ˆ‰Š‹ŒŽ‘’“”•–—˜™š›œžŸ"
 WINANSI = [*range(0x20, 0x7F), *range(0xA0, 0x100), *(ord(c) for c in CP1252)]
-NEEDED = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789ÄÖÜäöüß.,:;-–()/"   # ohne die geht es nicht
+NEEDED = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789.,:;-–()/"   # can't do without these
 MAX_FONT_BYTES = 30 * 1024 * 1024
 
 
@@ -42,7 +42,7 @@ class FontError(Exception):
 
 def slug(text: str) -> str:
     s = re.sub(r"[^A-Za-z0-9]+", "-", text).strip("-").lower()
-    return s[:60] or "schrift"
+    return s[:60] or "font"
 
 
 # -- Google Fonts ------------------------------------------------------------------------------
@@ -52,8 +52,8 @@ def _client():
 
 
 def catalog(cache_dir: str, fetch=None) -> list[dict]:
-    """Verzeichnis der Google Fonts mit lateinischen Zeichen und normalem Schnitt, beliebteste zuerst.
-    Wird eine Woche zwischengespeichert; ohne Internet gilt der letzte Stand."""
+    """Directory of Google Fonts with Latin characters and a regular style, most popular first.
+    Cached for a week; without internet the last state applies."""
     path = os.path.join(cache_dir, "fonts", "google-catalog.json")
     try:
         if time.time() - os.path.getmtime(path) < CATALOG_MAX_AGE:
@@ -96,7 +96,7 @@ def _get(url: str, **kw) -> bytes:
 
 
 def bold_weight(weights: list[int]) -> int | None:
-    """Halbfett, sonst fett, sonst der nächste kräftigere Schnitt; None, wenn es nur den normalen gibt."""
+    """Semibold, otherwise bold, otherwise the next heavier style; None if there is only the regular one."""
     for w in (BOLD, 700, 500, 800, 900):
         if w in weights:
             return w
@@ -104,7 +104,7 @@ def bold_weight(weights: list[int]) -> int | None:
 
 
 def google_files(family: str, cache_dir: str, weights: list[int] | None = None, get=_get) -> dict:
-    """Normalen und kräftigen Schnitt einer Google-Schrift laden und aufbereiten (zwischengespeichert)."""
+    """Load and prepare the regular and heavy style of a Google font (cached)."""
     folder = os.path.join(cache_dir, "fonts", "google", slug(family))
     meta_path = os.path.join(folder, "font.json")
     try:
@@ -147,9 +147,9 @@ def google_files(family: str, cache_dir: str, weights: list[int] | None = None, 
     return info
 
 
-# -- Aufbereiten -------------------------------------------------------------------------------
+# -- Preparing ---------------------------------------------------------------------------------
 def _to_truetype(font) -> None:
-    """CFF-Umrisse (OpenType/PostScript) in TrueType-Umrisse umrechnen."""
+    """Convert CFF outlines (OpenType/PostScript) to TrueType outlines."""
     from fontTools.pens.cu2quPen import Cu2QuPen
     from fontTools.pens.ttGlyphPen import TTGlyphPen
     from fontTools.ttLib import newTable
@@ -178,11 +178,11 @@ def _to_truetype(font) -> None:
     font["head"].glyphDataFormat = 0
     font.sfntVersion = "\x00\x01\x00\x00"
     if "post" in font:
-        font["post"].formatType = 3.0          # ohne Glyphennamen; das PDF findet die Zeichen über die cmap
+        font["post"].formatType = 3.0          # without glyph names; the PDF finds the characters via the cmap
 
 
 def normalize(data: bytes, weight: int = REGULAR) -> tuple[bytes, dict]:
-    """Beliebige TTF/OTF/WOFF-Datei → statische TrueType-Schrift mit den Zeichen des Kalenders."""
+    """Any TTF/OTF/WOFF file → static TrueType font with the calendar's characters."""
     from fontTools import subset
     from fontTools.ttLib import TTFont
 
@@ -190,7 +190,7 @@ def normalize(data: bytes, weight: int = REGULAR) -> tuple[bytes, dict]:
         raise FontError(_t("The font file is too large."))
     try:
         font = TTFont(io.BytesIO(data), lazy=False)
-    except Exception as e:                      # TTLibError, aber auch kaputte Tabellen
+    except Exception as e:                      # TTLibError, but also broken tables
         raise FontError(_t("Not a readable font file (TrueType, OpenType or WOFF expected).")) from e
     if "OS/2" in font and font["OS/2"].fsType & 0x000F == 0x0002:
         raise FontError(_t("The license of this font does not allow embedding it in a PDF."))
@@ -209,7 +209,7 @@ def normalize(data: bytes, weight: int = REGULAR) -> tuple[bytes, dict]:
     if sum(c.isalpha() for c in missing) > 10:
         raise FontError(_t("This font has no Latin letters."))
     opts = subset.Options()
-    opts.layout_features = []                  # Kerning und Ligaturen setzt der Kalender nicht
+    opts.layout_features = []                  # the calendar does not set kerning and ligatures
     opts.name_IDs = ["*"]
     opts.name_languages = ["*"]
     opts.notdef_outline = True
@@ -228,7 +228,7 @@ def normalize(data: bytes, weight: int = REGULAR) -> tuple[bytes, dict]:
 
 
 def from_uploads(regular: bytes, bold: bytes | None) -> tuple[dict, dict]:
-    """Eigene Schrift: ein oder zwei Dateien. Eine variable Datei liefert beide Schnitte."""
+    """Custom font: one or two files. A variable file provides both styles."""
     reg, meta = normalize(regular, REGULAR)
     files = {"regular": reg}
     if bold:
@@ -241,7 +241,7 @@ def from_uploads(regular: bytes, bold: bytes | None) -> tuple[dict, dict]:
     return files, meta
 
 
-# -- Im Projekt --------------------------------------------------------------------------------
+# -- In the project ----------------------------------------------------------------------------
 FONT_DIR = f"{META_DIR}/fonts"
 INDEX = f"{FONT_DIR}/fonts.json"
 
@@ -257,7 +257,7 @@ def project_fonts(storage) -> list[dict]:
 
 
 def add_to_project(storage, family: str, files: dict[str, bytes], source: str, license: str, missing: list[str]) -> dict:
-    """Schnitte ablegen und ins Verzeichnis der Projektschriften eintragen (gleiche Familie: ersetzen)."""
+    """Store the styles and add them to the directory of project fonts (same family: replace)."""
     storage.makedirs(FONT_DIR)
     base = slug(f"{source}-{family}")
     entry = {"id": base, "family": family, "source": source, "license": license, "missing": missing, "files": {}}

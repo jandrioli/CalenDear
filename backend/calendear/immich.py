@@ -1,8 +1,8 @@
-"""Nur lesende Verbindung zu einer Immich-Instanz: Alben auflisten, Originale laden.
+"""Read-only connection to an Immich instance: list albums, load originals.
 
-Adresse und API-Schlüssel liegen wie die WebDAV-Zugangsdaten in ``credentials.json`` im Datenordner (0600),
-unter dem Eintrag ``immich`` (username = Adresse, password = Schlüssel). Sie gelten für alle Kalender dieser
-Installation; ins Projekt und in den Browser gelangt der Schlüssel nie."""
+Like the WebDAV credentials, address and API key are stored in ``credentials.json`` in the data folder (0600),
+under the entry ``immich`` (username = address, password = key). They apply to all calendars of this
+installation; the key never reaches the project or the browser."""
 
 import re
 from uuid import UUID

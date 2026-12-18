@@ -96,8 +96,8 @@ msgstr "Bitte eine Google-Schrift wählen oder eine Schriftdatei hochladen."
 msgid "The font file is missing from the project folder."
 msgstr "Die Schriftdatei fehlt im Projektordner."
 
-#: backend/calendear/api.py:533 backend/calendear/project.py:302
-#: backend/calendear/project.py:331
+#: backend/calendear/api.py:533 backend/calendear/project.py:301
+#: backend/calendear/project.py:330
 msgid "Photo not found."
 msgstr "Foto nicht gefunden."
 
@@ -216,8 +216,8 @@ msgid "Access key; generated automatically for network access"
 msgstr "Zugriffsschlüssel; wird bei Netzzugriff automatisch erzeugt"
 
 #: backend/calendear/cli.py:292
-msgid "Folder with the app (default: inside the package or prototyp/dist)"
-msgstr "Ordner mit der Oberfläche (Standard: im Paket bzw. prototyp/dist)"
+msgid "Folder with the app (default: inside the package or prototype/dist)"
+msgstr "Ordner mit der Oberfläche (Standard: im Paket bzw. prototype/dist)"
 
 #: backend/calendear/cli.py:293
 msgid "Don’t open the browser automatically"
@@ -240,8 +240,8 @@ msgid "Title (default: “Family Calendar”)"
 msgstr "Titel (Standard: „Familienkalender“)"
 
 #: backend/calendear/cli.py:301
-msgid "Language of the folder names (default: system language)"
-msgstr "Sprache der Ordnernamen (Standard: Systemsprache)"
+msgid "Calendar language (default: system language)"
+msgstr "Kalendersprache (Standard: Systemsprache)"
 
 #: backend/calendear/faces.py:132
 msgid "The downloaded model is damaged (checksum mismatch). Please try again."
@@ -553,47 +553,47 @@ msgstr "Das Projekt wurde inzwischen geändert (Revision {revision})."
 msgid "This folder already contains a CalenDear project."
 msgstr "In diesem Ordner gibt es schon ein CalenDear-Projekt."
 
-#: backend/calendear/project.py:118
+#: backend/calendear/project.py:117
 msgid "There is no CalenDear project here (calendear.json is missing)."
 msgstr "Hier liegt kein CalenDear-Projekt (calendear.json fehlt)."
 
-#: backend/calendear/project.py:128
+#: backend/calendear/project.py:127
 msgid "calendear.json is damaged: {error}"
 msgstr "calendear.json ist beschädigt: {error}"
 
-#: backend/calendear/project.py:130
+#: backend/calendear/project.py:129
 msgid "The project was created with a newer version of CalenDear."
 msgstr "Das Projekt stammt aus einer neueren CalenDear-Version."
 
-#: backend/calendear/project.py:134
+#: backend/calendear/project.py:133
 msgid "calendear.json is invalid: {error}"
 msgstr "calendear.json ist ungültig: {error}"
 
-#: backend/calendear/project.py:247
+#: backend/calendear/project.py:246
 msgid "{name}: not a supported image format (JPEG, PNG, WebP, TIFF, GIF)."
 msgstr "{name}: kein unterstütztes Bildformat (JPEG, PNG, WebP, TIFF, GIF)."
 
-#: backend/calendear/project.py:248
+#: backend/calendear/project.py:247
 msgid "For HEIC, install the extension: pip install 'calendear[heic]'"
 msgstr "Für HEIC die Erweiterung installieren: pip install 'calendear[heic]'"
 
-#: backend/calendear/project.py:367
+#: backend/calendear/project.py:366
 msgid "Move completed: {src} → {dst}"
 msgstr "Verschiebung abgeschlossen: {src} → {dst}"
 
-#: backend/calendear/project.py:370
+#: backend/calendear/project.py:369
 msgid "Move not carried out, the file is still in {src}"
 msgstr "Verschiebung nicht ausgeführt, Datei liegt weiter in {src}"
 
-#: backend/calendear/project.py:373
+#: backend/calendear/project.py:372
 msgid "Unclear state, please check: {src} / {dst}"
 msgstr "Unklarer Stand, bitte prüfen: {src} / {dst}"
 
-#: backend/calendear/project.py:393
+#: backend/calendear/project.py:392
 msgid "Invalid format: {error}"
 msgstr "Ungültiges Format: {error}"
 
-#: backend/calendear/project.py:409
+#: backend/calendear/project.py:408
 msgid "Export: PDF files only."
 msgstr "Export: nur PDF-Dateien."
 

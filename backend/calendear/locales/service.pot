@@ -95,8 +95,8 @@ msgstr ""
 msgid "The font file is missing from the project folder."
 msgstr ""
 
-#: backend/calendear/api.py:533 backend/calendear/project.py:302
-#: backend/calendear/project.py:331
+#: backend/calendear/api.py:533 backend/calendear/project.py:301
+#: backend/calendear/project.py:330
 msgid "Photo not found."
 msgstr ""
 
@@ -215,7 +215,7 @@ msgid "Access key; generated automatically for network access"
 msgstr ""
 
 #: backend/calendear/cli.py:292
-msgid "Folder with the app (default: inside the package or prototyp/dist)"
+msgid "Folder with the app (default: inside the package or prototype/dist)"
 msgstr ""
 
 #: backend/calendear/cli.py:293
@@ -239,7 +239,7 @@ msgid "Title (default: “Family Calendar”)"
 msgstr ""
 
 #: backend/calendear/cli.py:301
-msgid "Language of the folder names (default: system language)"
+msgid "Calendar language (default: system language)"
 msgstr ""
 
 #: backend/calendear/faces.py:132
@@ -552,47 +552,47 @@ msgstr ""
 msgid "This folder already contains a CalenDear project."
 msgstr ""
 
-#: backend/calendear/project.py:118
+#: backend/calendear/project.py:117
 msgid "There is no CalenDear project here (calendear.json is missing)."
 msgstr ""
 
-#: backend/calendear/project.py:128
+#: backend/calendear/project.py:127
 msgid "calendear.json is damaged: {error}"
 msgstr ""
 
-#: backend/calendear/project.py:130
+#: backend/calendear/project.py:129
 msgid "The project was created with a newer version of CalenDear."
 msgstr ""
 
-#: backend/calendear/project.py:134
+#: backend/calendear/project.py:133
 msgid "calendear.json is invalid: {error}"
 msgstr ""
 
-#: backend/calendear/project.py:247
+#: backend/calendear/project.py:246
 msgid "{name}: not a supported image format (JPEG, PNG, WebP, TIFF, GIF)."
 msgstr ""
 
-#: backend/calendear/project.py:248
+#: backend/calendear/project.py:247
 msgid "For HEIC, install the extension: pip install 'calendear[heic]'"
 msgstr ""
 
-#: backend/calendear/project.py:367
+#: backend/calendear/project.py:366
 msgid "Move completed: {src} → {dst}"
 msgstr ""
 
-#: backend/calendear/project.py:370
+#: backend/calendear/project.py:369
 msgid "Move not carried out, the file is still in {src}"
 msgstr ""
 
-#: backend/calendear/project.py:373
+#: backend/calendear/project.py:372
 msgid "Unclear state, please check: {src} / {dst}"
 msgstr ""
 
-#: backend/calendear/project.py:393
+#: backend/calendear/project.py:392
 msgid "Invalid format: {error}"
 msgstr ""
 
-#: backend/calendear/project.py:409
+#: backend/calendear/project.py:408
 msgid "Export: PDF files only."
 msgstr ""
 

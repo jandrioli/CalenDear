@@ -38,8 +38,8 @@ def dav(tmp_path_factory):
     server.stop()
 
 
-def make_storage(kind, tmp_path, dav, name="Kalender"):
-    """Speicher und der Ordner auf der Platte, in dem seine Dateien wirklich liegen (zum Hineinlegen in Tests)."""
+def make_storage(kind, tmp_path, dav, name="Calendar"):
+    """Storage and the folder on disk where its files really live (for putting files there in tests)."""
     if kind == "local":
         root = tmp_path / name
         root.mkdir(exist_ok=True)
@@ -61,6 +61,6 @@ def project(request, tmp_path, dav):
 
 @pytest.fixture
 def session(project):
-    sid = "sitzung-a"
+    sid = "session-a"
     project.lock.acquire(sid, "Test")
     return sid

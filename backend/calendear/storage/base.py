@@ -1,12 +1,12 @@
-"""Gemeinsame Schnittstelle aller Speicherorte.
+"""Common interface of all storage locations.
 
-Pfade sind immer relativ zum Projektordner und verwenden ``/`` als Trenner. Für Sperre und Manifest
-braucht es zwei atomare Grundoperationen, die jeder Adapter verlässlich anbieten muss:
+Paths are always relative to the project folder and use ``/`` as separator. The lock and the manifest
+need two atomic primitives that every adapter must provide reliably:
 
-* ``create_exclusive`` – Datei nur anlegen, wenn sie noch nicht existiert
-* ``replace`` mit ``if_match`` – Datei nur ersetzen, wenn ihr Inhalt (ETag) unverändert ist
+* ``create_exclusive`` – create the file only if it does not exist yet
+* ``replace`` with ``if_match`` – replace the file only if its content (ETag) is unchanged
 
-Ein Adapter, der das nicht garantieren kann, darf keine Sperre vortäuschen.
+An adapter that cannot guarantee this must not pretend to offer a lock.
 """
 
 from __future__ import annotations
@@ -16,7 +16,7 @@ from typing import Iterator, Protocol
 
 
 class StorageError(Exception):
-    """Basisklasse für Fehler des Speichers."""
+    """Base class for storage errors."""
 
 
 class NotFound(StorageError):
@@ -28,12 +28,12 @@ class AlreadyExists(StorageError):
 
 
 class Conflict(StorageError):
-    """Die Datei wurde zwischenzeitlich verändert (ETag passt nicht)."""
+    """The file was changed in the meantime (ETag does not match)."""
 
 
 @dataclass(frozen=True)
 class Entry:
-    path: str          # relativ zum Projektordner
+    path: str          # relative to the project folder
     size: int
     mtime_ns: int
     is_dir: bool = False
@@ -45,8 +45,8 @@ class Storage(Protocol):
     def describe(self) -> str: ...
     def exists(self, path: str) -> bool: ...
     def stat(self, path: str) -> Entry: ...
-    def age(self, path: str) -> float: ...  # Sekunden seit dem letzten Schreiben, gemessen mit der Uhr des Speichers
-    def version(self, path: str) -> str: ...  # ändert sich bei jedem Schreiben (ETag o. Ä.), ohne die Datei zu lesen
+    def age(self, path: str) -> float: ...  # seconds since the last write, measured with the storage's clock
+    def version(self, path: str) -> str: ...  # changes on every write (ETag or similar), without reading the file
     def walk(self, prefix: str) -> Iterator[Entry]: ...
     def read(self, path: str) -> tuple[bytes, str]: ...
     def open_read(self, path: str): ...

@@ -1,9 +1,9 @@
-"""Kleines RGB-Matrixprofil (ICC v2) für Tests, etwa Display P3: Primärvalenzen von DCI-P3 mit D65-Weiß,
-nach D50 angepasst (Bradford), Gradation wie sRGB. Selbst erzeugt, damit kein fremdes Profil im Repo liegt."""
+"""Small RGB matrix profile (ICC v2) for tests, e.g. Display P3: DCI-P3 primaries with D65 white,
+adapted to D50 (Bradford), tone curve like sRGB. Self-generated so that no third-party profile sits in the repo."""
 
 import struct
 
-# Display P3, auf D50 angepasst (Bradford), Spalten = R, G, B
+# Display P3, adapted to D50 (Bradford), columns = R, G, B
 P3_D50 = ((0.515102, 0.241182, -0.001050), (0.291965, 0.692236, 0.041882), (0.157153, 0.066582, 0.784073))
 ADOBE_D50 = ((0.609741, 0.311111, 0.019470), (0.205276, 0.625671, 0.060867), (0.149185, 0.063217, 0.744568))
 

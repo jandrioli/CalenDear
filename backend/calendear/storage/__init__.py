@@ -1,4 +1,4 @@
-"""Speicheradapter: lokaler Ordner und WebDAV mit gleicher Schnittstelle."""
+"""Storage adapters: local folder and WebDAV with the same interface."""
 
 from .base import Entry, Storage, StorageError, NotFound, AlreadyExists, Conflict
 from .local import LocalStorage

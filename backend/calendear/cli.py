@@ -1,4 +1,4 @@
-"""Befehlszeile: ``calendear serve`` startet den Dienst, ``calendear init`` legt ein Projekt an."""
+"""Command line: ``calendear serve`` starts the service, ``calendear init`` creates a project."""
 
 from __future__ import annotations
 
@@ -11,12 +11,12 @@ from datetime import date
 from urllib.parse import urlencode
 
 from . import __version__
-from .i18n import _t, set_lang, system_lang
+from .i18n import LANGS, _t, set_lang, system_lang
 
 
 def _repo_static() -> str | None:
     here = os.path.dirname(os.path.abspath(__file__))
-    for candidate in (os.path.join(here, "static"), os.path.join(here, "..", "..", "prototyp", "dist")):
+    for candidate in (os.path.join(here, "static"), os.path.join(here, "..", "..", "prototype", "dist")):
         if os.path.isfile(os.path.join(candidate, "index.html")):
             return os.path.abspath(candidate)
     return None
@@ -32,11 +32,11 @@ def _is_loopback(host: str) -> bool:
 
 
 def _lan_ip() -> str | None:
-    """Adresse dieses Rechners im Heimnetz (für den Link aufs Handy). Es wird nichts gesendet."""
+    """Address of this machine in the home network (for the link to the phone). Nothing is sent."""
     import socket
     try:
         with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as s:
-            s.connect(("192.0.2.1", 9))                  # Dokumentationsadresse, nur zur Routenwahl
+            s.connect(("192.0.2.1", 9))                  # documentation address, only for route selection
             ip = s.getsockname()[0]
         return None if ip.startswith("127.") else ip
     except OSError:
@@ -44,7 +44,7 @@ def _lan_ip() -> str | None:
 
 
 def _url_host(host: str, for_browser: bool = False) -> str:
-    """Rechnername für Adressen: localhost für diesen Rechner, sonst die Bind-Adresse (IPv6 in Klammern)."""
+    """Host name for addresses: localhost for this machine, otherwise the bind address (IPv6 in brackets)."""
     if host in ("", "localhost", "127.0.0.1", "0.0.0.0", "::"):
         if host in ("0.0.0.0", "::") and not for_browser:
             return _lan_ip() or "localhost"
@@ -53,7 +53,7 @@ def _url_host(host: str, for_browser: bool = False) -> str:
 
 
 def _probe(host: str, port: int) -> dict | None:
-    """Antwort von /api/health, wenn dort CalenDear läuft, sonst None."""
+    """Response of /api/health if CalenDear is running there, otherwise None."""
     import json
     import urllib.request
     target = "127.0.0.1" if host in ("", "localhost", "0.0.0.0") else "::1" if host == "::" else host
@@ -62,14 +62,14 @@ def _probe(host: str, port: int) -> dict | None:
         with urllib.request.urlopen(f"http://{target}:{port}/api/health", timeout=1.5) as r:
             data = json.loads(r.read().decode("utf-8"))
         return data if isinstance(data, dict) and data.get("ok") else None
-    except Exception:                                 # nichts oder ein anderes Programm
+    except Exception:                                 # nothing, or another program
         return None
 
 
 def _bind(host: str, port: int):
-    """Socket auf host:port binden und lauschen lassen; None, wenn der Port belegt ist. Der Dienst übernimmt
-    genau diesen Socket, damit zwischen Prüfen und Starten niemand anderes den Port nehmen kann.
-    Andere Fehler (Adresse gibt es auf diesem Rechner nicht, kein IPv6) gehen als OSError weiter."""
+    """Bind a socket to host:port and listen; None if the port is taken. The service takes over
+    exactly this socket, so that nobody else can grab the port between checking and starting.
+    Other errors (address does not exist on this machine, no IPv6) are passed on as OSError."""
     import errno
     import socket
     if not 0 < port < 65536:
@@ -78,9 +78,9 @@ def _bind(host: str, port: int):
     family = socket.AF_INET6 if ":" in bind else socket.AF_INET
     sock = socket.socket(family, socket.SOCK_STREAM)
     try:
-        if os.name == "nt":                           # nicht teilen: kein zweites Programm auf demselben Port
+        if os.name == "nt":                           # don't share: no second program on the same port
             sock.setsockopt(socket.SOL_SOCKET, getattr(socket, "SO_EXCLUSIVEADDRUSE", socket.SO_REUSEADDR), 1)
-        else:                                         # wie uvicorn: Neustart direkt nach dem Beenden möglich
+        else:                                         # like uvicorn: restart possible right after stopping
             sock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
         sock.bind((bind, port))
         sock.listen(128)
@@ -94,8 +94,8 @@ def _bind(host: str, port: int):
 
 
 class _Running:
-    """Die laufende Instanz in diesem Datenordner (running.json, nur für den Besitzer lesbar, enthält den
-    Zugriffsschlüssel). So öffnet ein zweiter Start dieselbe Adresse, statt einen zweiten Dienst zu starten."""
+    """The running instance in this data folder (running.json, readable only by the owner, contains the
+    access key). That way a second start opens the same address instead of starting a second service."""
 
     def __init__(self, data_dir: str) -> None:
         self.path = os.path.join(data_dir, "running.json")
@@ -126,8 +126,8 @@ class _Running:
                 pass
 
     def find(self) -> tuple[dict, dict] | None:
-        """(running.json, Health) der Instanz dieses Datenordners, wenn sie noch antwortet – auf welchem Port
-        auch immer sie läuft (sie kann einem belegten Port ausgewichen sein)."""
+        """(running.json, health) of this data folder's instance, if it still answers – on whatever port
+        it is running (it may have switched away from a taken port)."""
         info = self.read()
         port = info.get("port")
         if not isinstance(port, int):
@@ -139,7 +139,7 @@ class _Running:
 
 
 def _open_when_started(server, url: str) -> None:
-    """Browser öffnen, sobald uvicorn wirklich lauscht (im Hintergrund)."""
+    """Open the browser as soon as uvicorn is really listening (in the background)."""
     import threading
     import time
     import webbrowser
@@ -173,7 +173,7 @@ def cmd_serve(args: argparse.Namespace) -> int:
     settings = Settings.default(args.data_dir, args.cache_dir, token)
     running = _Running(settings.data_dir)
     query = {}
-    if args.path:                                    # Projekt gleich öffnen: in die Liste aufnehmen
+    if args.path:                                    # open the project right away: add it to the list
         from .config import Registry
         from .project import Project, ProjectError
         from .storage import LocalStorage
@@ -183,13 +183,13 @@ def cmd_serve(args: argparse.Namespace) -> int:
             print(_t("{path}: {error}  Create a new project with “calendear init {path}”.", path=args.path, error=e), file=sys.stderr)
             return 1
         Registry(settings).remember({"id": s["id"], "title": s["title"], "calendarYear": s["calendarYear"], "storage": s["storage"]})
-        query["projekt"] = s["id"]
+        query["project"] = s["id"]
         print(_t("Project: {title} {year} ({location})", title=s["title"], year=s["calendarYear"], location=s["storage"]["location"]))
 
-    # Zuerst nach der eigenen Instanz sehen (vor dem Binden: unter macOS gelänge das Binden an 127.0.0.1 auch
-    # neben einer Instanz, die auf allen Adressen lauscht)
+    # First look for our own instance (before binding: on macOS binding to 127.0.0.1 would also succeed
+    # next to an instance that listens on all addresses)
     mine = running.find()
-    if mine:                                         # schon gestartet (z. B. zweimal doppelgeklickt): dorthin
+    if mine:                                         # already started (e.g. double-clicked twice): go there
         info, health = mine
         if health.get("version") != __version__:
             print(_t("CalenDear {version} is still running in another window. Please quit it there and start again.",
@@ -205,7 +205,7 @@ def cmd_serve(args: argparse.Namespace) -> int:
         return 0
     try:
         port, sock = args.port, None
-        for port in range(args.port, min(args.port + 20, 65536)):      # belegt: die nächsten freien probieren
+        for port in range(args.port, min(args.port + 20, 65536)):      # taken: try the next free ones
             sock = _bind(args.host, port)
             if sock:
                 break
@@ -262,7 +262,7 @@ def cmd_init(args: argparse.Namespace) -> int:
 
 
 def with_default_command(argv: list[str]) -> list[str]:
-    """Ohne Befehl gilt „serve“, auch mit Optionen davor oder danach (``calendear --data-dir X --no-browser``)."""
+    """Without a command "serve" applies, also with options before or after it (``calendear --data-dir X --no-browser``)."""
     i = 0
     while i < len(argv) and argv[i] in ("--data-dir", "--cache-dir") or i < len(argv) and argv[i].startswith(("--data-dir=", "--cache-dir=")):
         i += 1 if "=" in argv[i] else 2
@@ -272,12 +272,12 @@ def with_default_command(argv: list[str]) -> list[str]:
 
 
 def main(argv: list[str] | None = None) -> None:
-    for stream in (sys.stdout, sys.stderr):           # Umlaute und Pfeile auch in alten Windows-Konsolen
+    for stream in (sys.stdout, sys.stderr):           # accented letters and arrows also in old Windows consoles
         try:
             stream.reconfigure(errors="replace")
         except (AttributeError, ValueError):
             pass
-    set_lang(system_lang())                            # vor dem Parser, damit auch die Hilfe übersetzt ist
+    set_lang(system_lang())                            # before the parser, so that the help is translated too
     parser = argparse.ArgumentParser(prog="calendear", description=_t("Local service for the family photo calendar."))
     parser.add_argument("--version", action="version", version=f"calendear {__version__}")
     parser.add_argument("--data-dir", help=_t("Where the project list and drafts are kept (default depends on the operating system, see README)"))
@@ -289,7 +289,7 @@ def main(argv: list[str] | None = None) -> None:
     s.add_argument("--host", default="127.0.0.1", help=_t("Bind address; 0.0.0.0 for access from your home network"))
     s.add_argument("--port", type=int, default=8470)
     s.add_argument("--token", help=_t("Access key; generated automatically for network access"))
-    s.add_argument("--static", help=_t("Folder with the app (default: inside the package or prototyp/dist)"))
+    s.add_argument("--static", help=_t("Folder with the app (default: inside the package or prototype/dist)"))
     s.add_argument("--no-browser", action="store_true", help=_t("Don’t open the browser automatically"))
     s.set_defaults(func=cmd_serve)
 
@@ -298,7 +298,7 @@ def main(argv: list[str] | None = None) -> None:
     i.add_argument("--year", type=int, default=date.today().year + 1, help=_t("Calendar year (default: next year)"))
     i.add_argument("--source-year", type=int, help=_t("Year the photos are from (default: calendar year − 1)"))
     i.add_argument("--title", help=_t("Title (default: “Family Calendar”)"))
-    i.add_argument("--language", choices=["en", "de"], help=_t("Language of the folder names (default: system language)"))
+    i.add_argument("--language", choices=LANGS, help=_t("Calendar language (default: system language)"))
     i.set_defaults(func=cmd_init)
 
     args = parser.parse_args(with_default_command(list(sys.argv[1:] if argv is None else argv)))

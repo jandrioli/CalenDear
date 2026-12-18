@@ -1,7 +1,7 @@
-# Release: Paket (Wheel mit Oberfläche) und ZIP mit Startskripten als GitHub-Release, Notizen aus CHANGELOG.md.
-# Auslösen auf zwei Wegen:
-#   - Tag „v1.2.3“ pushen (muss zur Version in backend/calendear/__init__.py passen), oder
-#   - Actions → Release → „Run workflow“: setzt den Tag „v<Version>“ selbst auf den gewählten Stand.
+# Release: package (wheel with the app) and ZIP with start scripts as a GitHub release, notes from CHANGELOG.md.
+# Two ways to trigger it:
+#   - push a tag "v1.2.3" (must match the version in backend/calendear/__init__.py), or
+#   - Actions → Release → "Run workflow": sets the tag "v<version>" itself on the chosen commit.
 name: Release
 
 on:
@@ -24,25 +24,25 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Version prüfen
+      - name: Check version
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           v=$(sed -n 's/^__version__ = "\(.*\)"/\1/p' backend/calendear/__init__.py)
           if [ "$GITHUB_EVENT_NAME" = push ] && [ "v$v" != "$GITHUB_REF_NAME" ]; then
-            echo "::error::Tag $GITHUB_REF_NAME passt nicht zur Version $v"; exit 1
+            echo "::error::Tag $GITHUB_REF_NAME does not match version $v"; exit 1
           fi
           if gh release view "v$v" >/dev/null 2>&1; then
-            echo "::error::Release v$v gibt es schon. Version in backend/calendear/__init__.py erhöhen."; exit 1
+            echo "::error::Release v$v already exists. Bump the version in backend/calendear/__init__.py."; exit 1
           fi
           echo "VERSION=$v" >> "$GITHUB_ENV"
-      - name: Bauen und prüfen
+      - name: Build and check
         run: tools/package.sh --check
-      - name: Notizen aus CHANGELOG.md
+      - name: Notes from CHANGELOG.md
         run: |
           awk -v v="$VERSION" '$0 ~ "^## \\[?"v"\\]?" {on=1; next} on && /^## / {exit} on {print}' CHANGELOG.md > notes.md
-          [ -s notes.md ] || { echo "::error::Kein Abschnitt für $VERSION in CHANGELOG.md"; exit 1; }
-      - name: Release anlegen
+          [ -s notes.md ] || { echo "::error::No section for $VERSION in CHANGELOG.md"; exit 1; }
+      - name: Create release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

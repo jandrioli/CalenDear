@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   backend:
-    name: Lokaler Dienst (Python ${{ matrix.python }})
+    name: Local service (Python ${{ matrix.python }})
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -30,7 +30,7 @@ jobs:
       - run: pytest -q
 
   windows:
-    name: Lokaler Dienst unter Windows
+    name: Local service on Windows
     runs-on: windows-latest
     defaults:
       run:
@@ -46,41 +46,41 @@ jobs:
       - run: pytest -q
 
   package:
-    name: Paket und Download bauen
+    name: Build package and download
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Bauen und in frischer Umgebung starten
+      - name: Build and start in a fresh environment
         run: tools/package.sh --check
-      - name: Startskripte prüfen
+      - name: Check start scripts
         run: sh -n start/calendear.sh
 
   prototype:
-    name: Oberfläche bauen
+    name: Build app
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Bauen
-        run: prototyp/build.sh
-      - name: JavaScript-Syntax prüfen
+      - name: Build
+        run: prototype/build.sh
+      - name: Check JavaScript syntax
         run: |
-          node -e "const h=require('fs').readFileSync('prototyp/dist/kalenderwerkstatt.html','utf8');require('fs').writeFileSync('/tmp/app.js',h.match(/<script>([\s\S]*)<\/script>/)[1])"
+          node -e "const h=require('fs').readFileSync('prototype/dist/calendear.html','utf8');require('fs').writeFileSync('/tmp/app.js',h.match(/<script>([\s\S]*)<\/script>/)[1])"
           node --check /tmp/app.js
-      - name: Keine undefinierten Namen
+      - name: No undefined names
         run: |
           mkdir -p /tmp/lint && cp tools/eslint.config.cjs /tmp/app.js /tmp/lint/
           cd /tmp/lint && npm install --silent --no-save --no-package-lock eslint@9.39.1 globals@16.5.0 && npx eslint app.js
-      - name: Übersetzungen vollständig
+      - name: Translations complete
         run: node tools/i18n.cjs check
-      - name: Gebaute Dateien sind aktuell
+      - name: Built files are up to date
         run: |
-          git diff --exit-code -- prototyp/dist || {
-            echo "::error::prototyp/dist ist nicht aktuell. Bitte prototyp/build.sh ausführen und das Ergebnis committen."
+          git diff --exit-code -- prototype/dist || {
+            echo "::error::prototype/dist is out of date. Please run prototype/build.sh and commit the result."
             exit 1
           }

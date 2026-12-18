@@ -1,4 +1,4 @@
-"""Übergabe der Bearbeitung: anfragen, beantworten, übergeben, notfalls übernehmen."""
+"""Handing over editing: request, answer, hand over, take over if necessary."""
 
 import os
 import time
@@ -10,7 +10,7 @@ from calendear.config import Settings
 
 
 def two_people(tmp_path):
-    root = tmp_path / "Kalender"
+    root = tmp_path / "Calendar"
     anna = TestClient(create_app(Settings(data_dir=str(tmp_path / "a"), cache_dir=str(tmp_path / "ac"))), base_url="http://localhost")
     pid = anna.post("/api/projects", json={"path": str(root), "calendarYear": 2027}).json()["id"]
     bernd = TestClient(create_app(Settings(data_dir=str(tmp_path / "b"), cache_dir=str(tmp_path / "bc"))), base_url="http://localhost")
@@ -26,29 +26,29 @@ def test_request_answer_and_hand_over(tmp_path):
     b = {"X-CalenDear-Session": r["session"]}
     assert r["request"]["mine"] and r["request"]["status"] == "open"
     seen = anna.post(f"/api/projects/{pid}/lock/heartbeat", headers=a, json={}).json()["request"]
-    assert seen["name"] == "Bernd" and not seen["mine"]               # Anna sieht die Anfrage beim Lebenszeichen
+    assert seen["name"] == "Bernd" and not seen["mine"]               # Anna sees the request on heartbeat
     anna.post(f"/api/projects/{pid}/lock/answer", headers=a, json={"status": "later", "minutes": 5})
     st = bernd.get(f"/api/projects/{pid}/lock", headers=b).json()["request"]
     assert st["status"] == "later" and st["minutes"] == 5 and st["forceIn"] > 300
-    assert bernd.post(f"/api/projects/{pid}/lock/answer", headers=b, json={"status": "declined"}).status_code == 423   # nur wer bearbeitet
+    assert bernd.post(f"/api/projects/{pid}/lock/answer", headers=b, json={"status": "declined"}).status_code == 423   # only the editor
     got = anna.post(f"/api/projects/{pid}/lock/handover", headers=a).json()["lock"]
     assert got["holder"] == "Bernd"
     assert bernd.post(f"/api/projects/{pid}/lock", headers=b, json={"holder": "Bernd"}).status_code == 200
     assert anna.post(f"/api/projects/{pid}/lock/heartbeat", headers=a, json={}).status_code == 423
-    assert bernd.get(f"/api/projects/{pid}/lock", headers=b).json()["request"] is None   # Anfrage erledigt
+    assert bernd.get(f"/api/projects/{pid}/lock", headers=b).json()["request"] is None   # request settled
 
 
 def test_force_only_after_waiting_and_not_after_decline(tmp_path):
     anna, bernd, pid, a, root = two_people(tmp_path)
-    assert bernd.post(f"/api/projects/{pid}/lock/force", json={"holder": "Bernd"}).status_code == 409   # ohne Anfrage
+    assert bernd.post(f"/api/projects/{pid}/lock/force", json={"holder": "Bernd"}).status_code == 409   # without a request
     b = {"X-CalenDear-Session": bernd.post(f"/api/projects/{pid}/lock/request", json={"holder": "Bernd"}).json()["session"]}
-    assert bernd.post(f"/api/projects/{pid}/lock/force", headers=b, json={"holder": "Bernd"}).status_code == 409   # zu früh
+    assert bernd.post(f"/api/projects/{pid}/lock/force", headers=b, json={"holder": "Bernd"}).status_code == 409   # too early
     old = time.time() - 60
-    os.utime(root / ".calendear" / "handover.json", (old, old))       # eine Minute ohne Antwort
+    os.utime(root / ".calendear" / "handover.json", (old, old))       # one minute without an answer
     r = bernd.post(f"/api/projects/{pid}/lock/force", headers=b, json={"holder": "Bernd"})
     assert r.status_code == 200 and r.json()["lock"]["holder"] == "Bernd"
     assert anna.post(f"/api/projects/{pid}/lock/heartbeat", headers=a, json={}).status_code == 423
-    # Ablehnen: dann gibt es kein Übernehmen, nur eine neue Anfrage
+    # declined: then there is no takeover, only a new request
     a2 = {"X-CalenDear-Session": anna.post(f"/api/projects/{pid}/lock/request", json={"holder": "Anna"}).json()["session"]}
     bernd.post(f"/api/projects/{pid}/lock/answer", headers=b, json={"status": "declined"})
     os.utime(root / ".calendear" / "handover.json", (old, old))
@@ -62,12 +62,12 @@ def test_heartbeat_updates_name(tmp_path):
 
 
 def test_viewer_sees_when_the_project_changed(tmp_path):
-    """Wer nur ansieht, erkennt am Stempel im Sperrstatus, dass gespeichert wurde, ohne das Manifest zu laden."""
+    """A viewer sees from the stamp in the lock status that something was saved, without loading the manifest."""
     anna, bernd, pid, a, _ = two_people(tmp_path)
     s0 = bernd.get(f"/api/projects/{pid}/lock").json()["stamp"]
     man = bernd.get(f"/api/projects/{pid}/manifest").json()
     assert s0 and man["stamp"] == s0
-    assert bernd.get(f"/api/projects/{pid}/lock").json()["stamp"] == s0             # nichts gespeichert: gleich
+    assert bernd.get(f"/api/projects/{pid}/lock").json()["stamp"] == s0             # nothing saved: unchanged
     anna.post(f"/api/projects/{pid}/save", headers=a, json={"editor": {"v": 1, "doc": {"gap": 4}}})
     s1 = bernd.get(f"/api/projects/{pid}/lock").json()["stamp"]
     assert s1 != s0

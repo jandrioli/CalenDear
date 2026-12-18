@@ -1,4 +1,4 @@
-"""Bilder verbessern: dasselbe Rezept in Oberfläche (JavaScript) und Dienst (numpy), Druckausgleich, Schärfung."""
+"""Image enhancement: the same recipe in the app (JavaScript) and the service (numpy), print compensation, sharpening."""
 
 import io
 import json
@@ -23,7 +23,7 @@ PIXELS = [[0, 0, 0], [255, 255, 255], [128, 128, 128], [200, 120, 60], [30, 80, 
 
 
 def node_out(script: str) -> str:
-    """Skript über eine Datei an Node geben: als Argument wäre es für Windows zu lang (WinError 206)."""
+    """Pass the script to Node via a file: as an argument it would be too long for Windows (WinError 206)."""
     with tempfile.NamedTemporaryFile("w", suffix=".js", delete=False, encoding="utf-8") as fh:
         fh.write(script)
     try:
@@ -39,7 +39,7 @@ def printers(tmp_path):
 
 @pytest.mark.skipif(not shutil.which("node"), reason="Node.js fehlt")
 def test_same_result_in_app_and_service():
-    js = open(os.path.join(ROOT, "prototyp", "src", "b4_adjust.js"), encoding="utf-8").read()
+    js = open(os.path.join(ROOT, "prototype", "src", "b4_adjust.js"), encoding="utf-8").read()
     script = js + f"""
 const S = {{ doc: {{ adjust: {{}} }} }};
 const out = {json.dumps(RECIPES)}.map(r => {{ const c = compileAdjust(r); return {{ c, px: {json.dumps(PIXELS)}.map(p => adjustRGB(p, c)) }}; }});
@@ -86,14 +86,14 @@ def _cmyk(out: bytes) -> Image.Image:
 
 def test_print_tune_sharpens_and_reports(printers):
     im = Image.new("RGB", (200, 100), (230, 230, 230))
-    im.paste((40, 40, 40), (100, 0, 200, 100))                        # harte Kante
+    im.paste((40, 40, 40), (100, 0, 200, 100))                        # hard edge
     plain, r0 = make_print_pdf(_pdf(im), printers.get("fogra39"))
     tuned, r1 = make_print_pdf(_pdf(im), printers.get("fogra39"), tune=True)
     assert "tune" not in r0 and r1["tune"]["midtones"] > 0 and any(s["code"] == "tune" for s in r1["summary"])
     a, b = _cmyk(plain), _cmyk(tuned)
     edge = lambda c: ImageStat.Stat(c.crop((92, 10, 108, 90)).split()[3]).stddev[0]   # noqa: E731
-    assert edge(b) > edge(a)                                           # Kante nach dem Schärfen steiler
-    assert ImageChops.difference(a.crop((10, 10, 60, 90)), b.crop((10, 10, 60, 90))).getbbox() is None   # Flächen bleiben gleich
+    assert edge(b) > edge(a)                                           # edge steeper after sharpening
+    assert ImageChops.difference(a.crop((10, 10, 60, 90)), b.crop((10, 10, 60, 90))).getbbox() is None   # flat areas stay the same
 
 
 def test_wide_photo_gets_recipe_and_tune_in_service(printers):
@@ -104,17 +104,17 @@ def test_wide_photo_gets_recipe_and_tune_in_service(printers):
     bright = {"exposure": .8}
 
     if shutil.which("node"):
-        js = open(os.path.join(ROOT, "prototyp", "src", "b4_adjust.js"), encoding="utf-8").read()
+        js = open(os.path.join(ROOT, "prototype", "src", "b4_adjust.js"), encoding="utf-8").read()
         c = json.loads(node_out(js + f"const S={{doc:{{}}}};process.stdout.write(JSON.stringify(compileAdjust({json.dumps(bright)})))"))
     else:
         pytest.skip("Node.js fehlt")
     adj = f" /AdjM [{' '.join(map(str, c['m']))}] /AdjL [{' '.join(map(str, c['lut']))}]"
     grey = Image.new("RGB", (100, 50), (90, 90, 90))
-    k = lambda out: _cmyk(out).getpixel((50, 25))[3]                   # noqa: E731  Schwarzanteil
+    k = lambda out: _cmyk(out).getpixel((50, 25))[3]                   # noqa: E731  black share
     p0, _ = make_print_pdf(_pdf(grey, f"<< {base} >>"), printers.get("fogra39"), original=lambda a: original)
     p1, _ = make_print_pdf(_pdf(grey, f"<< {base}{adj} >>"), printers.get("fogra39"), original=lambda a: original)
     p2, _ = make_print_pdf(_pdf(grey, f"<< {base}{adj} >>"), printers.get("fogra39"), original=lambda a: original, tune=True)
-    assert k(p1) < k(p0) - 10 and k(p2) < k(p1)                        # heller durch Rezept, noch heller mit Ausgleich
+    assert k(p1) < k(p0) - 10 and k(p2) < k(p1)                        # lighter with recipe, lighter still with compensation
 
 
 def test_proof_applies_recipe_and_tune(tmp_path):
@@ -140,38 +140,38 @@ def test_proof_applies_recipe_and_tune(tmp_path):
 
 @pytest.mark.skipif(not shutil.which("node"), reason="Node.js fehlt")
 def test_auto_rules():
-    """Automatik: dunkel/blaustichig wird heller und neutraler, Sonnenuntergang bleibt warm, ein gut belichtetes Foto
-    mit dunklem Hintergrund und dunklem Gesicht wird kaum aufgehellt (kein Hautton als Ziel)."""
-    js = open(os.path.join(ROOT, "prototyp", "src", "b4_adjust.js"), encoding="utf-8").read()
+    """Auto: dark/blue-tinted gets lighter and more neutral, a sunset stays warm, a well-exposed photo with a dark
+    background and a dark face is barely lightened (no skin tone as a target)."""
+    js = open(os.path.join(ROOT, "prototype", "src", "b4_adjust.js"), encoding="utf-8").read()
     script = js + """
 const S = { doc: {} };
 function img(w, h, fn) { const d = new Uint8ClampedArray(w * h * 4); for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const c = fn(x / w, y / h), i = (y * w + x) * 4; d[i] = c[0]; d[i + 1] = c[1]; d[i + 2] = c[2]; d[i + 3] = 255; } return { w, h, data: d }; }
 const dark = img(100, 80, (x, y) => [40 + 50 * x, 50 + 50 * x, 90 + 60 * x]);
 const sunset = img(100, 80, (x, y) => y < .75 ? [250 - 40 * y, 140 - 60 * y, 60] : [40, 22, 30]);
-// dunkler Hintergrund, dunkles Gesicht in der Mitte, helle Lichter (weißer Anzug unten)
+// dark background, dark face in the middle, bright highlights (white suit at the bottom)
 const portrait = img(100, 100, (x, y) => (x > .35 && x < .65 && y > .2 && y < .5) ? [95, 65, 50] : y > .75 ? [245, 245, 240] : [30, 40, 60]);
 const face = [{ x: .35, y: .2, w: .3, h: .3, score: .95 }];
-// Gegenlicht: großer heller Himmel, dunkles Motiv in der Mitte
+// backlight: large bright sky, dark subject in the middle
 const backlit = img(100, 100, (x, y) => (x > .3 && x < .7 && y > .3) ? [40, 34, 30] : [236, 240, 248]);
 process.stdout.write(JSON.stringify({ dark: autoRecipe(photoStats(dark)), sunset: autoRecipe(photoStats(sunset)), portrait: autoRecipe(photoStats(portrait, face)),
   brightScene: autoRecipe(photoStats(backlit)), backlit: autoRecipe(photoStats(backlit), { backlit: true }),
   detailOnly: compileAdjust({ fusion: .5, denoise: .3 }) }));"""
     r = json.loads(node_out(script))
-    # dunkel und blaustichig: heller; der reine Farbverlauf narrt Gray-Edge, die Schätzer sind uneins → höchstens wenig
+    # dark and blue-tinted: lighter; the pure gradient fools Gray-Edge, the estimators disagree → little at most
     assert r["dark"]["ev"] > .15 and r["dark"].get("wbB", 1) <= 1
-    assert "wbR" not in r["sunset"] and "wbB" not in r["sunset"]          # Sonnenuntergang bleibt warm
-    assert r["portrait"].get("ev", 0) <= .35                              # helle Lichter vorhanden: kaum aufhellen
-    # Gegenlicht (Vorschlag des Dienstes): nicht abdunkeln, sonst versinkt das Motiv wieder
+    assert "wbR" not in r["sunset"] and "wbB" not in r["sunset"]          # sunset stays warm
+    assert r["portrait"].get("ev", 0) <= .35                              # bright highlights present: barely lighten
+    # backlight (suggested by the service): do not darken, or the subject sinks again
     assert r["brightScene"].get("ev", 0) <= 0 and r["backlit"].get("ev", 0) >= 0
-    assert r["detailOnly"] is None                     # nur Detailbearbeitung: kein Farbfilter in der Vorschau
+    assert r["detailOnly"] is None                     # detail editing only: no color filter in the preview
 
 
 @pytest.mark.skipif(not shutil.which("node"), reason="Node.js fehlt")
 def test_auto_is_the_same_for_every_skin_tone():
-    """Fairness der Automatik: Gesichter zählen in keiner Statistik (Belichtung, Weißabgleich) und dienen nur als
-    Grenzen. Dieselbe Szene mit heller oder dunkler Haut ergibt dieselbe Korrektur. Dazu: Hoch-Key bleibt hell,
-    ein Farbstich wird von der Mehrheit der Schätzer erkannt."""
-    js = open(os.path.join(ROOT, "prototyp", "src", "b4_adjust.js"), encoding="utf-8").read()
+    """Fairness of auto: faces count in no statistic (exposure, white balance) and serve only as limits.
+    The same scene with light or dark skin gives the same correction. Also: high key stays bright,
+    a color cast is detected by the majority of the estimators."""
+    js = open(os.path.join(ROOT, "prototype", "src", "b4_adjust.js"), encoding="utf-8").read()
     script = js + """
 const S = { doc: {} };
 function img(w, h, fn) { const d = new Uint8ClampedArray(w * h * 4); for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const c = fn(x / w, y / h, x, y), i = (y * w + x) * 4; d[i] = c[0]; d[i + 1] = c[1]; d[i + 2] = c[2]; d[i + 3] = 255; } return { w, h, data: d }; }
@@ -187,6 +187,6 @@ process.stdout.write(JSON.stringify({ light: autoRecipe(photoStats(light, face))
     r = json.loads(node_out(script))
     for k in ("ev", "wbR", "wbB"):
         assert abs(r["light"].get(k, 0 if k == "ev" else 1) - r["dark"].get(k, 0 if k == "ev" else 1)) < .02, (k, r["light"], r["dark"])
-    assert abs(r["snow"].get("ev", 0)) < .25                              # Schnee bleibt hell
-    assert r["cast"]["wbB"] < 1 and r["cast"]["wbR"] > 1 and r["castStats"]["conf"] > .5   # Blaustich erkannt, einig
+    assert abs(r["snow"].get("ev", 0)) < .25                              # snow stays bright
+    assert r["cast"]["wbB"] < 1 and r["cast"]["wbR"] > 1 and r["castStats"]["conf"] > .5   # blue cast detected, estimators agree
 

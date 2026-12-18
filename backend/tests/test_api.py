@@ -16,36 +16,36 @@ def client(tmp_path, token=None):
 
 def test_full_flow(tmp_path):
     c = client(tmp_path)
-    root = tmp_path / "Kalender 2027"
-    r = c.post("/api/projects", json={"path": str(root), "calendarYear": 2027, "title": "Unser Jahr", "language": "de"})
+    root = tmp_path / "Calendar 2027"
+    r = c.post("/api/projects", json={"path": str(root), "calendarYear": 2027, "title": "Our Year", "language": "en"})
     assert r.status_code == 200, r.text
     pid = r.json()["id"]
     assert c.get("/api/projects").json()[0]["id"] == pid
 
-    # ohne Sperre darf nichts geändert werden
+    # nothing may be changed without the lock
     assert c.post(f"/api/projects/{pid}/scan").status_code == 423
     lock = c.post(f"/api/projects/{pid}/lock", json={"holder": "Anna"}).json()
     sid = lock["session"]
     H = {"X-CalenDear-Session": sid}
 
-    # zweiter Client sieht, wer bearbeitet
+    # second client sees who is editing
     other = c.post(f"/api/projects/{pid}/lock", json={"holder": "Bernd"}, headers={"X-CalenDear-Session": "zweiter"})
     assert other.status_code == 423 and other.json()["lock"]["holder"] == "Anna"
 
-    put(str(root), "Fotos/02 Februar/schnee.jpg", photo_bytes())
+    put(str(root), "Photos/02 February/snow.jpg", photo_bytes())
     rep = c.post(f"/api/projects/{pid}/scan", headers=H).json()
     assert len(rep["added"]) == 1
     up = c.post(f"/api/projects/{pid}/assets", headers=H, data={"month": "6"},
-                files={"file": ("see.jpg", photo_bytes(color=(0, 90, 200)), "image/jpeg")})
-    assert up.status_code == 200 and up.json()["path"] == "Fotos/07 Juli/see.jpg"
+                files={"file": ("lake.jpg", photo_bytes(color=(0, 90, 200)), "image/jpeg")})
+    assert up.status_code == 200 and up.json()["path"] == "Photos/07 July/lake.jpg"
     assets = c.get(f"/api/projects/{pid}/assets").json()
     assert len(assets) == 2
     t = c.get(f"/api/projects/{pid}/assets/{assets[0]['id']}/thumb?size=120")
     assert t.status_code == 200 and t.headers["content-type"] == "image/jpeg"
     mv = c.post(f"/api/projects/{pid}/assets/{assets[0]['id']}/move", headers=H, json={"month": 0})
-    assert mv.json()["path"].startswith("Fotos/01 Januar/")
+    assert mv.json()["path"].startswith("Photos/01 January/")
 
-    # Gestaltungsstand speichern; veralteter Stand wird abgewiesen statt überschrieben
+    # save the design state; a stale state is rejected instead of overwritten
     rev = c.get(f"/api/projects/{pid}/manifest").json()["revision"]
     ok = c.patch(f"/api/projects/{pid}/editor", headers={**H, "If-Match": str(rev)}, json={"doc": {"gap": 3}})
     assert ok.status_code == 200 and ok.json()["revision"] == rev + 1
@@ -59,14 +59,14 @@ def test_full_flow(tmp_path):
 
 def test_open_existing_folder_and_token(tmp_path):
     c = client(tmp_path)
-    root = tmp_path / "Projekt"
+    root = tmp_path / "Project"
     pid = c.post("/api/projects", json={"path": str(root), "calendarYear": 2028}).json()["id"]
-    c2 = client(tmp_path / "anderer-rechner", token="geheim")
+    c2 = client(tmp_path / "other-computer", token="secret")
     assert c2.post("/api/projects/open", json={"path": str(root)}).status_code == 401
-    r = c2.post("/api/projects/open", json={"path": str(root)}, headers={"Authorization": "Bearer geheim"})
+    r = c2.post("/api/projects/open", json={"path": str(root)}, headers={"Authorization": "Bearer secret"})
     assert r.status_code == 200 and r.json()["id"] == pid and r.json()["sourceYear"] == 2027
     assert c2.get("/api/health").status_code == 200
-    # Zweite Person legt „neu“ an, wo schon ein Projekt liegt: 409 statt eines allgemeinen Fehlers, nichts überschrieben
+    # a second person creates "new" where a project already exists: 409 instead of a generic error, nothing overwritten
     c3 = client(tmp_path / "mitstreiterin")
     dup = c3.post("/api/projects", json={"path": str(root), "calendarYear": 2030})
     assert dup.status_code == 409
@@ -79,8 +79,8 @@ def test_foreign_host_is_rejected_without_token(tmp_path):
     assert c.get("/api/projects", headers={"Host": "127.0.0.1:8470"}).status_code == 200
     assert c.get("/api/projects", headers={"Host": "[::1]:8470"}).status_code == 200
     assert c.get("/api/projects", headers={"Host": "boese.example:8470"}).status_code == 403
-    t = client(tmp_path / "netz", token="geheim")                 # mit Schlüssel: jeder Hostname, aber nur mit Schlüssel
-    assert t.get("/api/projects", headers={"Host": "192.168.1.20:8470", "Authorization": "Bearer geheim"}).status_code == 200
+    t = client(tmp_path / "network", token="secret")                 # with a token: any host name, but only with the token
+    assert t.get("/api/projects", headers={"Host": "192.168.1.20:8470", "Authorization": "Bearer secret"}).status_code == 200
 
 
 def test_save_export_upload_duplicate_and_draft(tmp_path):
@@ -88,20 +88,20 @@ def test_save_export_upload_duplicate_and_draft(tmp_path):
     root = tmp_path / "K"
     pid = c.post("/api/projects", json={"path": str(root), "calendarYear": 2027}).json()["id"]
     H = {"X-CalenDear-Session": c.post(f"/api/projects/{pid}/lock", json={}).json()["session"]}
-    f = {"file": ("see.jpg", photo_bytes(), "image/jpeg")}
+    f = {"file": ("lake.jpg", photo_bytes(), "image/jpeg")}
     a = c.post(f"/api/projects/{pid}/assets", headers=H, data={"month": "6"}, files=f).json()
-    again = c.post(f"/api/projects/{pid}/assets", headers=H, data={"month": "1"}, files={"file": ("see.jpg", photo_bytes(), "image/jpeg")}).json()
+    again = c.post(f"/api/projects/{pid}/assets", headers=H, data={"month": "1"}, files={"file": ("lake.jpg", photo_bytes(), "image/jpeg")}).json()
     assert a["duplicate"] is False and again["duplicate"] is True and again["id"] == a["id"]
 
     r = c.post(f"/api/projects/{pid}/save", headers=H, json={"editor": {"v": 1, "doc": {"year": 2027}}, "calendarYear": 2027,
-                                                               "assets": {a["id"]: {"caption": "Am See", "excluded": True}}})
+                                                               "assets": {a["id"]: {"caption": "At the lake", "excluded": True}}})
     assert r.status_code == 200, r.text
     man = c.get(f"/api/projects/{pid}/manifest").json()
-    assert man["editor"]["v"] == 1 and man["assets"][0]["caption"] == "Am See" and man["assets"][0]["excluded"] is True
-    assert c.post(f"/api/projects/{pid}/save", json={"editor": {}}).status_code == 423          # ohne Sperre
+    assert man["editor"]["v"] == 1 and man["assets"][0]["caption"] == "At the lake" and man["assets"][0]["excluded"] is True
+    assert c.post(f"/api/projects/{pid}/save", json={"editor": {}}).status_code == 423          # without lock
 
-    e = c.post(f"/api/projects/{pid}/export", headers=H, files={"file": ("Kalender-2027.pdf", b"%PDF-1.6", "application/pdf")})
-    assert e.json()["path"] == "Export/Kalender-2027.pdf" and (root / "Export" / "Kalender-2027.pdf").read_bytes() == b"%PDF-1.6"
+    e = c.post(f"/api/projects/{pid}/export", headers=H, files={"file": ("Calendar-2027.pdf", b"%PDF-1.6", "application/pdf")})
+    assert e.json()["path"] == "Export/Calendar-2027.pdf" and (root / "Export" / "Calendar-2027.pdf").read_bytes() == b"%PDF-1.6"
 
     assert c.get(f"/api/projects/{pid}/draft").status_code == 204
     c.put(f"/api/projects/{pid}/draft", json={"savedAt": "2027-01-01T10:00:00Z", "editor": {}})
@@ -113,7 +113,7 @@ def test_save_export_upload_duplicate_and_draft(tmp_path):
 def test_serve_with_path_registers_project(tmp_path, monkeypatch, capsys):
     from calendear import cli
 
-    root = tmp_path / "Kalender"
+    root = tmp_path / "Calendar"
     base = ["--data-dir", str(tmp_path / "d"), "--cache-dir", str(tmp_path / "c")]
     with pytest.raises(SystemExit):
         cli.main([*base, "init", str(root), "--year", "2027"])
@@ -126,7 +126,7 @@ def test_serve_with_path_registers_project(tmp_path, monkeypatch, capsys):
         cli.main([*base, "serve", "--no-browser", "--port", str(port), str(root)])
     assert ex.value.code == 0
     ids = [e["id"] for e in json.loads((tmp_path / "d" / "projects.json").read_text())]
-    assert len(ids) == 1 and f"?projekt={ids[0]}" in capsys.readouterr().out
+    assert len(ids) == 1 and f"?project={ids[0]}" in capsys.readouterr().out
     with pytest.raises(SystemExit) as ex:
         cli.main([*base, "serve", str(tmp_path / "leer")])
     assert ex.value.code == 1
@@ -138,13 +138,13 @@ def test_languages_messages_and_folder_names(tmp_path):
     assert en.status_code == 200 and en.json()["title"] == "Family Calendar" and en.json()["language"] == "en"
     assert (tmp_path / "Calendar" / "Photos" / "03 March").is_dir() and (tmp_path / "Calendar" / "Photos" / "No month").is_dir()
     assert en.json()["storage"]["folders"]["months"][11] == "12 December"
-    de = c.post("/api/projects", json={"path": str(tmp_path / "Kalender")}, headers={"Accept-Language": "de-DE,de;q=0.9"})
-    assert de.status_code == 422                                       # Kalenderjahr fehlt
-    de = c.post("/api/projects", json={"path": str(tmp_path / "Kalender"), "calendarYear": 2027}, headers={"Accept-Language": "de-DE,de;q=0.9"})
-    assert de.json()["title"] == "Familienkalender" and (tmp_path / "Kalender" / "Fotos" / "03 März").is_dir()
+    de = c.post("/api/projects", json={"path": str(tmp_path / "Second")}, headers={"Accept-Language": "de-DE,de;q=0.9"})
+    assert de.status_code == 422                                       # calendar year missing
+    de = c.post("/api/projects", json={"path": str(tmp_path / "Second"), "calendarYear": 2027}, headers={"Accept-Language": "de-DE,de;q=0.9"})
+    assert de.json()["title"] == "Familienkalender" and (tmp_path / "Second" / "Photos" / "03 March").is_dir()
     pid = en.json()["id"]
     H = {"X-CalenDear-Session": c.post(f"/api/projects/{pid}/lock", json={}).json()["session"]}
-    put(str(tmp_path / "Calendar"), "Photos/02 February/snow.jpg", photo_bytes())
+    put(str(tmp_path / "Calendar"), "Photos/02 Februaryy/snow.jpg", photo_bytes())
     assert len(c.post(f"/api/projects/{pid}/scan", headers=H).json()["added"]) == 1
     a = c.get(f"/api/projects/{pid}/assets").json()[0]
     assert a["month"] == 1
@@ -164,7 +164,7 @@ def test_immich_album_and_original_import(tmp_path, monkeypatch, timeline):
     aid = "12345678-1234-4234-8234-123456789abc"
     album = "12345678-1234-4234-8234-123456789abd"
     original = photo_bytes()
-    asset = {"id": aid, "type": "IMAGE", "originalFileName": "see.jpg", "localDateTime": "2026-07-12T02:00:00Z"}
+    asset = {"id": aid, "type": "IMAGE", "originalFileName": "lake.jpg", "localDateTime": "2026-07-12T02:00:00Z"}
     requests = []
 
     def reply(request):
@@ -187,8 +187,8 @@ def test_immich_album_and_original_import(tmp_path, monkeypatch, timeline):
         return httpx.Response(200, content=original)
 
     c = client(tmp_path)
-    root = tmp_path / "Kalender"
-    pid = c.post("/api/projects", json={"path": str(root), "calendarYear": 2027, "language": "de"}).json()["id"]
+    root = tmp_path / "Calendar"
+    pid = c.post("/api/projects", json={"path": str(root), "calendarYear": 2027, "language": "en"}).json()["id"]
     base = f"/api/projects/{pid}/immich"
     assert c.post(f"{base}/albums/{album}").status_code == 423
     headers = {"X-CalenDear-Session": c.post(f"/api/projects/{pid}/lock", json={}).json()["session"]}
@@ -198,7 +198,7 @@ def test_immich_album_and_original_import(tmp_path, monkeypatch, timeline):
     assert c.post(f"{base}/albums/{album}", headers=headers).json() == {"assets": [aid]}
     r = c.post(f"{base}/assets/{aid}", json={"month": None}, headers=headers)
     assert r.status_code == 200 and r.json()["month"] == 6
-    assert (root / "Fotos/07 Juli/see.jpg").read_bytes() == original
+    assert (root / "Photos/07 July/lake.jpg").read_bytes() == original
     duplicate = c.post(f"{base}/assets/{aid}", json={"month": 0}, headers=headers).json()
     assert duplicate["duplicate"] and duplicate["id"] == r.json()["id"]
     assert requests.count(f"/api/assets/{aid}/original") == 2
@@ -225,7 +225,7 @@ def test_immich_connection(tmp_path, monkeypatch):
     assert c.put(path, json={"origin": "https://other.example.org"}).status_code == 400
     assert c.put(path, json={"origin": origin, "key": "other"}, headers={"Origin": "https://other.example.org"}).status_code == 403
     assert immich.connection(creds) == (origin, "test-key")
-    if os.name == "posix":                                    # zusammen mit den WebDAV-Zugangsdaten, nur für den Besitzer
+    if os.name == "posix":                                    # together with the WebDAV credentials, owner only
         assert os.stat(creds.path).st_mode & 0o777 == 0o600
     remote = client(tmp_path / "lan", token="secret")
     assert remote.put(path, json={"origin": origin, "key": "other"}, headers={"Authorization": "Bearer secret"}).status_code == 403

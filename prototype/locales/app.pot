@@ -10,16 +10,16 @@ msgstr ""
 msgid "Steps"
 msgstr ""
 
-#: prototype/src/body.html:4 prototype/src/a4_ui.js:145
+#: prototype/src/body.html:4 prototype/src/a4_ui.js:146
 msgid "Project"
 msgstr ""
 
-#: prototype/src/body.html:5 prototype/src/a4_ui.js:413
-#: prototype/src/a4_ui.js:414 prototype/src/b1_service.js:391
+#: prototype/src/body.html:5 prototype/src/a4_ui.js:414
+#: prototype/src/a4_ui.js:415 prototype/src/b1_service.js:391
 msgid "Photos"
 msgstr ""
 
-#: prototype/src/body.html:6 prototype/src/a4_ui.js:521
+#: prototype/src/body.html:6 prototype/src/a4_ui.js:522
 #: prototype/src/b1_service.js:391
 msgid "Design"
 msgstr ""
@@ -28,7 +28,7 @@ msgstr ""
 msgid "Flip through the finished calendar hanging on a wall"
 msgstr ""
 
-#: prototype/src/body.html:10 prototype/src/a4_ui.js:257
+#: prototype/src/body.html:10 prototype/src/a4_ui.js:258
 msgid "On the wall"
 msgstr ""
 
@@ -42,7 +42,7 @@ msgstr ""
 
 #: prototype/src/body.html:14 prototype/src/a5_actions.js:532
 #: prototype/src/a5_actions.js:535 prototype/src/a5_actions.js:536
-#: prototype/src/a5_actions.js:962 prototype/src/a7_export.js:318
+#: prototype/src/a5_actions.js:962 prototype/src/a7_export.js:325
 #: prototype/src/a9_place.js:114 prototype/src/b1_service.js:332
 #: prototype/src/b1_service.js:646 prototype/src/b1_service.js:835
 #: prototype/src/b4_adjust.js:445 prototype/src/b5_series.js:116
@@ -70,7 +70,7 @@ msgstr ""
 msgid "Load your own photos"
 msgstr ""
 
-#: prototype/src/body.html:21 prototype/src/a4_ui.js:132
+#: prototype/src/body.html:21 prototype/src/a4_ui.js:133
 msgid "Hide"
 msgstr ""
 
@@ -136,7 +136,7 @@ msgid "Gray"
 msgstr ""
 
 #: prototype/src/a1_core.js:36 prototype/src/a4_ui.js:119
-#: prototype/src/a4_ui.js:553
+#: prototype/src/a4_ui.js:554
 msgid "Red"
 msgstr ""
 
@@ -461,8 +461,8 @@ msgstr ""
 msgid "Index back"
 msgstr ""
 
-#: prototype/src/a1_core.js:263 prototype/src/a4_ui.js:412
-#: prototype/src/a4_ui.js:562 prototype/src/b1_service.js:723
+#: prototype/src/a1_core.js:263 prototype/src/a4_ui.js:413
+#: prototype/src/a4_ui.js:563 prototype/src/b1_service.js:723
 msgid "Title"
 msgstr ""
 
@@ -539,11 +539,11 @@ msgstr ""
 msgid "{n} of {total}"
 msgstr ""
 
-#: prototype/src/a2_photos.js:121 prototype/src/a4_ui.js:194
+#: prototype/src/a2_photos.js:121 prototype/src/a4_ui.js:195
 msgid "Design calendar automatically"
 msgstr ""
 
-#: prototype/src/a2_photos.js:130 prototype/src/a4_ui.js:199
+#: prototype/src/a2_photos.js:130 prototype/src/a4_ui.js:200
 msgid "unknown"
 msgstr ""
 
@@ -758,7 +758,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: prototype/src/a3_render.js:88 prototype/src/a3_render.js:108
-#: prototype/src/a3_render.js:109 prototype/src/a4_ui.js:540
+#: prototype/src/a3_render.js:109 prototype/src/a4_ui.js:541
 msgid "{d} {name}"
 msgstr ""
 
@@ -800,7 +800,7 @@ msgstr ""
 msgid "No text yet. Write it on the right under “Photo index”."
 msgstr ""
 
-#: prototype/src/a3_render.js:632 prototype/src/a4_ui.js:638
+#: prototype/src/a3_render.js:632 prototype/src/a4_ui.js:639
 msgid "No photos on the pages yet."
 msgstr ""
 
@@ -836,8 +836,8 @@ msgstr ""
 msgid "{month}, another photo"
 msgstr ""
 
-#: prototype/src/a4_ui.js:86 prototype/src/a4_ui.js:549
-#: prototype/src/a4_ui.js:565
+#: prototype/src/a4_ui.js:86 prototype/src/a4_ui.js:550
+#: prototype/src/a4_ui.js:566
 msgid "Size"
 msgstr ""
 
@@ -881,7 +881,7 @@ msgstr ""
 msgid "Use the backs for"
 msgstr ""
 
-#: prototype/src/a4_ui.js:96 prototype/src/a4_ui.js:261
+#: prototype/src/a4_ui.js:96 prototype/src/a4_ui.js:262
 msgid "Opened"
 msgstr ""
 
@@ -937,7 +937,7 @@ msgstr ""
 msgid "after {page}"
 msgstr ""
 
-#: prototype/src/a4_ui.js:101 prototype/src/a4_ui.js:209
+#: prototype/src/a4_ui.js:101 prototype/src/a4_ui.js:210
 #: prototype/src/a5_actions.js:476 prototype/src/a5_actions.js:564
 #: prototype/src/b2_print.js:188
 msgid "Remove"
@@ -971,7 +971,7 @@ msgstr ""
 msgid "Paper / background"
 msgstr ""
 
-#: prototype/src/a4_ui.js:110 prototype/src/a4_ui.js:728
+#: prototype/src/a4_ui.js:110 prototype/src/a4_ui.js:729
 msgid "Font"
 msgstr ""
 
@@ -991,19 +991,19 @@ msgstr ""
 msgid "Style"
 msgstr ""
 
-#: prototype/src/a4_ui.js:114 prototype/src/a4_ui.js:545
+#: prototype/src/a4_ui.js:114 prototype/src/a4_ui.js:546
 msgid "Strip"
 msgstr ""
 
-#: prototype/src/a4_ui.js:114 prototype/src/a4_ui.js:545
+#: prototype/src/a4_ui.js:114 prototype/src/a4_ui.js:546
 msgid "Column"
 msgstr ""
 
-#: prototype/src/a4_ui.js:114 prototype/src/a4_ui.js:545
+#: prototype/src/a4_ui.js:114 prototype/src/a4_ui.js:546
 msgid "Grid"
 msgstr ""
 
-#: prototype/src/a4_ui.js:114 prototype/src/a4_ui.js:545
+#: prototype/src/a4_ui.js:114 prototype/src/a4_ui.js:546
 msgid "Double grid"
 msgstr ""
 
@@ -1023,18 +1023,18 @@ msgstr ""
 msgid "Show holiday names"
 msgstr ""
 
-#: prototype/src/a4_ui.js:119 prototype/src/a4_ui.js:553
+#: prototype/src/a4_ui.js:119 prototype/src/a4_ui.js:554
 msgid "Sundays and holidays"
 msgstr ""
 
-#: prototype/src/a4_ui.js:119 prototype/src/a4_ui.js:515
-#: prototype/src/a4_ui.js:523 prototype/src/a4_ui.js:526
-#: prototype/src/a4_ui.js:553
+#: prototype/src/a4_ui.js:119 prototype/src/a4_ui.js:516
+#: prototype/src/a4_ui.js:524 prototype/src/a4_ui.js:527
+#: prototype/src/a4_ui.js:554
 msgid "Bold"
 msgstr ""
 
-#: prototype/src/a4_ui.js:119 prototype/src/a4_ui.js:526
-#: prototype/src/a4_ui.js:553
+#: prototype/src/a4_ui.js:119 prototype/src/a4_ui.js:527
+#: prototype/src/a4_ui.js:554
 msgid "Regular"
 msgstr ""
 
@@ -1067,14 +1067,14 @@ msgid "Shown subtly in the calendar grid and with names in the photo index."
 msgstr ""
 
 #: prototype/src/a4_ui.js:126 prototype/src/a4_ui.js:126
-#: prototype/src/a4_ui.js:541 prototype/src/a4_ui.js:541
+#: prototype/src/a4_ui.js:542 prototype/src/a4_ui.js:542
 #: prototype/src/b2_print.js:145 prototype/src/b6_people.js:99
 #: prototype/src/b6_people.js:99
 msgid "Name"
 msgstr ""
 
 #: prototype/src/a4_ui.js:127 prototype/src/a4_ui.js:127
-#: prototype/src/a4_ui.js:541 prototype/src/a4_ui.js:541
+#: prototype/src/a4_ui.js:542 prototype/src/a4_ui.js:542
 msgid "Day"
 msgstr ""
 
@@ -1107,537 +1107,541 @@ msgid "Add birthday"
 msgstr ""
 
 #: prototype/src/a4_ui.js:131
-msgid "Import from contacts (.vcf)"
+msgid "Import birthdays (.vcf, .ics, .txt)"
 msgstr ""
 
 #: prototype/src/a4_ui.js:132
-msgid "In the calendar grid"
-msgstr ""
-
-#: prototype/src/a4_ui.js:132
-msgid "Dot"
-msgstr ""
-
-#: prototype/src/a4_ui.js:132
-msgid "With names"
+msgid "A plain text file has one event per line: DD/MM Description (for example 24/12 Christmas)."
 msgstr ""
 
 #: prototype/src/a4_ui.js:133
+msgid "In the calendar grid"
+msgstr ""
+
+#: prototype/src/a4_ui.js:133
+msgid "Dot"
+msgstr ""
+
+#: prototype/src/a4_ui.js:133
+msgid "With names"
+msgstr ""
+
+#: prototype/src/a4_ui.js:134
 msgid "Also a dot at the day number"
 msgstr ""
 
-#: prototype/src/a4_ui.js:134
+#: prototype/src/a4_ui.js:135
 msgid "List in the photo index"
 msgstr ""
 
-#: prototype/src/a4_ui.js:134
+#: prototype/src/a4_ui.js:135
 msgid "With age, if a year of birth is given."
 msgstr ""
 
-#: prototype/src/a4_ui.js:136
+#: prototype/src/a4_ui.js:137
 msgid "Binding and bleed"
 msgstr ""
 
-#: prototype/src/a4_ui.js:136
+#: prototype/src/a4_ui.js:137
 msgid "Only shown on screen, not printed. The defaults are general guidelines, not taken from a print shop’s spec sheet."
 msgstr ""
 
-#: prototype/src/a4_ui.js:137
+#: prototype/src/a4_ui.js:138
 msgid "Binding at the top"
 msgstr ""
 
-#: prototype/src/a4_ui.js:138
+#: prototype/src/a4_ui.js:139
 msgid "Wire-O 3:1, typical values"
 msgstr ""
 
-#: prototype/src/a4_ui.js:138
+#: prototype/src/a4_ui.js:139
 msgid "Wire-O 2:1, typical values"
 msgstr ""
 
-#: prototype/src/a4_ui.js:138
+#: prototype/src/a4_ui.js:139
 msgid "Spiral, typical values"
 msgstr ""
 
-#: prototype/src/a4_ui.js:138
+#: prototype/src/a4_ui.js:139
 msgid "Custom values from the spec sheet"
 msgstr ""
 
-#: prototype/src/a4_ui.js:138
+#: prototype/src/a4_ui.js:139
 msgid "No binding holes"
 msgstr ""
 
-#: prototype/src/a4_ui.js:139
+#: prototype/src/a4_ui.js:140
 msgid "Hole pitch mm"
 msgstr ""
 
-#: prototype/src/a4_ui.js:139
+#: prototype/src/a4_ui.js:140
 msgid "Hole width mm"
 msgstr ""
 
-#: prototype/src/a4_ui.js:139
+#: prototype/src/a4_ui.js:140
 msgid "Hole height mm"
 msgstr ""
 
-#: prototype/src/a4_ui.js:139
+#: prototype/src/a4_ui.js:140
 msgid "Hole center from edge mm"
 msgstr ""
 
-#: prototype/src/a4_ui.js:140
+#: prototype/src/a4_ui.js:141
 msgid "Half-round cutout for the hanger"
 msgstr ""
 
-#: prototype/src/a4_ui.js:141
+#: prototype/src/a4_ui.js:142
 msgid "Cutout width"
 msgstr ""
 
-#: prototype/src/a4_ui.js:141
+#: prototype/src/a4_ui.js:142
 msgid "Cutout depth"
 msgstr ""
 
-#: prototype/src/a4_ui.js:142 prototype/src/a4_ui.js:258
+#: prototype/src/a4_ui.js:143 prototype/src/a4_ui.js:259
 #: prototype/src/b2_print.js:77
 msgid "Bleed"
 msgstr ""
 
-#: prototype/src/a4_ui.js:143
+#: prototype/src/a4_ui.js:144
 msgid "Most print shops require 3 mm bleed. Photos at the edge extend into the bleed."
 msgstr ""
 
-#: prototype/src/a4_ui.js:145
+#: prototype/src/a4_ui.js:146
 msgid "Everything is stored only in this browser. With the local service, you work in a project folder with month folders instead (see README)."
 msgstr ""
 
-#: prototype/src/a4_ui.js:146
+#: prototype/src/a4_ui.js:147
 msgid "Reload sample project"
 msgstr ""
 
-#: prototype/src/a4_ui.js:146
+#: prototype/src/a4_ui.js:147
 msgid "Start an empty project"
 msgstr ""
 
-#: prototype/src/a4_ui.js:148 prototype/src/i18n.js:111
+#: prototype/src/a4_ui.js:149 prototype/src/i18n.js:111
 #: prototype/src/i18n.js:111
 msgid "Language"
 msgstr ""
 
-#: prototype/src/a4_ui.js:148
+#: prototype/src/a4_ui.js:149
 msgid "Language of the app, remembered in this browser. The language of the printed calendar is set under “Calendar grid”."
 msgstr ""
 
-#: prototype/src/a4_ui.js:152
+#: prototype/src/a4_ui.js:153
 msgid "Preview"
 msgstr ""
 
-#: prototype/src/a4_ui.js:154
+#: prototype/src/a4_ui.js:155
 msgid "Continue to Design"
 msgstr ""
 
-#: prototype/src/a4_ui.js:165
+#: prototype/src/a4_ui.js:166
 msgid "The file is missing from the project folder"
 msgstr ""
 
-#: prototype/src/a4_ui.js:165
+#: prototype/src/a4_ui.js:166
 msgid "missing"
 msgstr ""
 
-#: prototype/src/a4_ui.js:165
+#: prototype/src/a4_ui.js:166
 msgid "Low resolution"
 msgstr ""
 
-#: prototype/src/a4_ui.js:165
+#: prototype/src/a4_ui.js:166
 msgid "small"
 msgstr ""
 
-#: prototype/src/a4_ui.js:175
+#: prototype/src/a4_ui.js:176
 msgid "Not assigned to a month yet"
 msgstr ""
 
-#: prototype/src/a4_ui.js:175
+#: prototype/src/a4_ui.js:176
 msgid "{n} used"
 msgstr ""
 
-#: prototype/src/a4_ui.js:175
+#: prototype/src/a4_ui.js:176
 msgid "Sort {photos} by capture date"
 msgstr ""
 
-#: prototype/src/a4_ui.js:176
+#: prototype/src/a4_ui.js:177
 msgid "Drag photos here"
 msgstr ""
 
-#: prototype/src/a4_ui.js:182
+#: prototype/src/a4_ui.js:183
 msgid "Add photos"
 msgstr ""
 
-#: prototype/src/a4_ui.js:183
+#: prototype/src/a4_ui.js:184
 msgid "Add folder"
 msgstr ""
 
-#: prototype/src/a4_ui.js:184
+#: prototype/src/a4_ui.js:185
 msgid "Remove sample photos"
 msgstr ""
 
-#: prototype/src/a4_ui.js:185 prototype/src/b1_service.js:589
+#: prototype/src/a4_ui.js:186 prototype/src/b1_service.js:589
 msgid "Import Immich album"
 msgstr ""
 
-#: prototype/src/a4_ui.js:186
+#: prototype/src/a4_ui.js:187
 msgid "Pick up new, moved and missing files in the month folders"
 msgstr ""
 
-#: prototype/src/a4_ui.js:186 prototype/src/b1_service.js:690
+#: prototype/src/a4_ui.js:187 prototype/src/b1_service.js:690
 msgid "Sync folders"
 msgstr ""
 
-#: prototype/src/a4_ui.js:188
+#: prototype/src/a4_ui.js:189
 msgid "{photos} · {n} without a month"
 msgstr ""
 
-#: prototype/src/a4_ui.js:190
+#: prototype/src/a4_ui.js:191
 msgid "Could not open {files}"
 msgstr ""
 
-#: prototype/src/a4_ui.js:192
+#: prototype/src/a4_ui.js:193
 msgid "For HEIC photos, the local service needs its extension: pip install \"calendear[heic]\"."
 msgstr ""
 
-#: prototype/src/a4_ui.js:192
+#: prototype/src/a4_ui.js:193
 msgid "This browser can’t read HEIC photos from an iPhone. With the local service they work directly, usually in Safari too; otherwise go to Settings → Camera → Formats on the iPhone and choose “Most Compatible”, or share the photos as JPEG."
 msgstr ""
 
-#: prototype/src/a4_ui.js:192
+#: prototype/src/a4_ui.js:193
 msgid "Other files are probably damaged or not photos."
 msgstr ""
 
-#: prototype/src/a4_ui.js:193 prototype/src/b1_service.js:318
+#: prototype/src/a4_ui.js:194 prototype/src/b1_service.js:318
 msgid "Got it"
 msgstr ""
 
-#: prototype/src/a4_ui.js:194
+#: prototype/src/a4_ui.js:195
 msgid "Put photos on the pages"
 msgstr ""
 
-#: prototype/src/a4_ui.js:194
+#: prototype/src/a4_ui.js:195
 msgid "The app picks a layout for empty pages, fills in photos from their month and places the calendar grids in calm spots. Everything stays editable afterwards."
 msgstr ""
 
-#: prototype/src/a4_ui.js:195
+#: prototype/src/a4_ui.js:196
 msgid "Only photos with {name}"
 msgstr ""
 
-#: prototype/src/a4_ui.js:195
+#: prototype/src/a4_ui.js:196
 msgid "Show all photos"
 msgstr ""
 
-#: prototype/src/a4_ui.js:196
+#: prototype/src/a4_ui.js:197
 msgid "Drag photos or whole folders here; they are copied into the project’s month folders."
 msgstr ""
 
-#: prototype/src/a4_ui.js:196
+#: prototype/src/a4_ui.js:197
 msgid "Drag photos or whole folders here."
 msgstr ""
 
-#: prototype/src/a4_ui.js:196
+#: prototype/src/a4_ui.js:197
 msgid "The month is read from the <b>folder name</b> (e.g. “03 March” or “2026-03”), the <b>capture date</b> or the <b>file name</b> (e.g. IMG_20260314)."
 msgstr ""
 
-#: prototype/src/a4_ui.js:196
+#: prototype/src/a4_ui.js:197
 msgid "You can also put files directly into the month folders and then sync."
 msgstr ""
 
-#: prototype/src/a4_ui.js:199
+#: prototype/src/a4_ui.js:200
 msgid "File"
 msgstr ""
 
-#: prototype/src/a4_ui.js:199
+#: prototype/src/a4_ui.js:200
 msgid "Taken"
 msgstr ""
 
-#: prototype/src/a4_ui.js:200
+#: prototype/src/a4_ui.js:201
 msgid "Month from"
 msgstr ""
 
-#: prototype/src/a4_ui.js:200
+#: prototype/src/a4_ui.js:201
 msgid "Resolution"
 msgstr ""
 
-#: prototype/src/a4_ui.js:201
+#: prototype/src/a4_ui.js:202
 msgid "Largest print"
 msgstr ""
 
-#: prototype/src/a4_ui.js:201
+#: prototype/src/a4_ui.js:202
 msgid "{w} × {h} cm at 300 dpi"
 msgstr ""
 
-#: prototype/src/a4_ui.js:202 prototype/src/a4_ui.js:396
+#: prototype/src/a4_ui.js:203 prototype/src/a4_ui.js:397
 msgid "Caption for the photo index"
 msgstr ""
 
-#: prototype/src/a4_ui.js:202
+#: prototype/src/a4_ui.js:203
 msgid "e.g. Sledding on the hill"
 msgstr ""
 
-#: prototype/src/a4_ui.js:206
+#: prototype/src/a4_ui.js:207
 msgid "{n} selected"
 msgstr ""
 
-#: prototype/src/a4_ui.js:207
+#: prototype/src/a4_ui.js:208
 msgid "Move to"
 msgstr ""
 
-#: prototype/src/a4_ui.js:207
+#: prototype/src/a4_ui.js:208
 msgid "Move to …"
 msgstr ""
 
-#: prototype/src/a4_ui.js:207 prototype/src/b5_series.js:98
+#: prototype/src/a4_ui.js:208 prototype/src/b5_series.js:98
 msgid "No month"
 msgstr ""
 
-#: prototype/src/a4_ui.js:208 prototype/src/b9_lightbox.js:46
+#: prototype/src/a4_ui.js:209 prototype/src/b9_lightbox.js:46
 msgid "★ Favorite"
 msgstr ""
 
-#: prototype/src/a4_ui.js:209
+#: prototype/src/a4_ui.js:210
 msgid "Really remove?"
 msgstr ""
 
-#: prototype/src/a4_ui.js:210 prototype/src/a4_ui.js:321
+#: prototype/src/a4_ui.js:211 prototype/src/a4_ui.js:322
 #: prototype/src/b6_people.js:102
 msgid "Done"
 msgstr ""
 
-#: prototype/src/a4_ui.js:216
+#: prototype/src/a4_ui.js:217
 msgid "Pages"
 msgstr ""
 
-#: prototype/src/a4_ui.js:230
+#: prototype/src/a4_ui.js:231
 msgid "Empty frames"
 msgstr ""
 
-#: prototype/src/a4_ui.js:252
+#: prototype/src/a4_ui.js:253
 msgid "Previous page"
 msgstr ""
 
-#: prototype/src/a4_ui.js:253
+#: prototype/src/a4_ui.js:254
 msgid "Next page"
 msgstr ""
 
-#: prototype/src/a4_ui.js:254
+#: prototype/src/a4_ui.js:255
 msgid "Zoom out"
 msgstr ""
 
-#: prototype/src/a4_ui.js:254
+#: prototype/src/a4_ui.js:255
 msgid "Fit to window"
 msgstr ""
 
-#: prototype/src/a4_ui.js:254
+#: prototype/src/a4_ui.js:255
 msgid "Zoom in"
 msgstr ""
 
-#: prototype/src/a4_ui.js:255
+#: prototype/src/a4_ui.js:256
 msgid "Fill empty pages with layouts and photos from their month, place calendar grids in calm spots"
 msgstr ""
 
-#: prototype/src/a4_ui.js:255
+#: prototype/src/a4_ui.js:256
 msgid "Auto design"
 msgstr ""
 
-#: prototype/src/a4_ui.js:256 prototype/src/a4_ui.js:256
+#: prototype/src/a4_ui.js:257 prototype/src/a4_ui.js:257
 msgid "Roll a new variant for this page"
 msgstr ""
 
-#: prototype/src/a4_ui.js:259
+#: prototype/src/a4_ui.js:260
 msgid "Binding"
 msgstr ""
 
-#: prototype/src/a4_ui.js:260
+#: prototype/src/a4_ui.js:261
 msgid "Guides"
 msgstr ""
 
-#: prototype/src/a4_ui.js:262 prototype/src/a8_wall.js:33
+#: prototype/src/a4_ui.js:263 prototype/src/a8_wall.js:33
 msgid "Show colors the way they will look printed with the print profile (soft proof)"
 msgstr ""
 
-#: prototype/src/a4_ui.js:262 prototype/src/a8_wall.js:33
+#: prototype/src/a4_ui.js:263 prototype/src/a8_wall.js:33
 msgid "Print preview"
 msgstr ""
 
-#: prototype/src/a4_ui.js:286
+#: prototype/src/a4_ui.js:287
 msgid "{d} dpi · too low"
 msgstr ""
 
-#: prototype/src/a4_ui.js:286
+#: prototype/src/a4_ui.js:287
 msgid "{d} dpi · borderline"
 msgstr ""
 
-#: prototype/src/a4_ui.js:289
+#: prototype/src/a4_ui.js:290
 msgid "Brightness"
 msgstr ""
 
-#: prototype/src/a4_ui.js:289
+#: prototype/src/a4_ui.js:290
 msgid "Contrast"
 msgstr ""
 
-#: prototype/src/a4_ui.js:289
+#: prototype/src/a4_ui.js:290
 msgid "Warmth"
 msgstr ""
 
-#: prototype/src/a4_ui.js:289
+#: prototype/src/a4_ui.js:290
 msgid "Color"
 msgstr ""
 
-#: prototype/src/a4_ui.js:290
+#: prototype/src/a4_ui.js:291
 msgid "Highlights"
 msgstr ""
 
-#: prototype/src/a4_ui.js:290
+#: prototype/src/a4_ui.js:291
 msgid "Shadows"
 msgstr ""
 
-#: prototype/src/a4_ui.js:290
+#: prototype/src/a4_ui.js:291
 msgid "Tint"
 msgstr ""
 
-#: prototype/src/a4_ui.js:290
+#: prototype/src/a4_ui.js:291
 msgid "Clarity"
 msgstr ""
 
-#: prototype/src/a4_ui.js:290
+#: prototype/src/a4_ui.js:291
 msgid "Texture"
 msgstr ""
 
-#: prototype/src/a4_ui.js:292
+#: prototype/src/a4_ui.js:293
 msgid "Fix backlight"
 msgstr ""
 
-#: prototype/src/a4_ui.js:292 prototype/src/b4_adjust.js:348
+#: prototype/src/a4_ui.js:293 prototype/src/b4_adjust.js:348
 msgid "Reduce noise"
 msgstr ""
 
-#: prototype/src/a4_ui.js:301
+#: prototype/src/a4_ui.js:302
 msgid "No look"
 msgstr ""
 
-#: prototype/src/a4_ui.js:301
+#: prototype/src/a4_ui.js:302
 msgid "Vivid"
 msgstr ""
 
-#: prototype/src/a4_ui.js:301
+#: prototype/src/a4_ui.js:302
 msgid "Warm"
 msgstr ""
 
-#: prototype/src/a4_ui.js:301
+#: prototype/src/a4_ui.js:302
 msgid "Soft"
 msgstr ""
 
-#: prototype/src/a4_ui.js:301
+#: prototype/src/a4_ui.js:302
 msgid "Film"
 msgstr ""
 
-#: prototype/src/a4_ui.js:301
+#: prototype/src/a4_ui.js:302
 msgid "Black & white"
 msgstr ""
 
-#: prototype/src/a4_ui.js:301
+#: prototype/src/a4_ui.js:302
 msgid "B&W strong"
 msgstr ""
 
-#: prototype/src/a4_ui.js:313 prototype/src/a4_ui.js:387
+#: prototype/src/a4_ui.js:314 prototype/src/a4_ui.js:388
 msgid "Enhance photo"
 msgstr ""
 
-#: prototype/src/a4_ui.js:314
+#: prototype/src/a4_ui.js:315
 msgid "Exposure, white balance, contrast, color, backlight and noise automatically, with priority for faces"
 msgstr ""
 
-#: prototype/src/a4_ui.js:314
+#: prototype/src/a4_ui.js:315
 msgid "Exposure, white balance, contrast and color automatically, with priority for faces"
 msgstr ""
 
-#: prototype/src/a4_ui.js:314 prototype/src/a4_ui.js:630
+#: prototype/src/a4_ui.js:315 prototype/src/a4_ui.js:631
 msgid "Auto"
 msgstr ""
 
-#: prototype/src/a4_ui.js:315
+#: prototype/src/a4_ui.js:316
 msgid "Strength"
 msgstr ""
 
-#: prototype/src/a4_ui.js:316
+#: prototype/src/a4_ui.js:317
 msgid "All photos automatically"
 msgstr ""
 
-#: prototype/src/a4_ui.js:317
+#: prototype/src/a4_ui.js:318
 msgid "Match months"
 msgstr ""
 
-#: prototype/src/a4_ui.js:318
+#: prototype/src/a4_ui.js:319
 msgid "Press and hold to see the original"
 msgstr ""
 
-#: prototype/src/a4_ui.js:318
+#: prototype/src/a4_ui.js:319
 msgid "Original"
 msgstr ""
 
-#: prototype/src/a4_ui.js:320
+#: prototype/src/a4_ui.js:321
 msgid "Reset"
 msgstr ""
 
-#: prototype/src/a4_ui.js:322
+#: prototype/src/a4_ui.js:323
 msgid "Looks"
 msgstr ""
 
-#: prototype/src/a4_ui.js:323
+#: prototype/src/a4_ui.js:324
 msgid "Look strength"
 msgstr ""
 
-#: prototype/src/a4_ui.js:325
+#: prototype/src/a4_ui.js:326
 msgid "Fewer sliders"
 msgstr ""
 
-#: prototype/src/a4_ui.js:325
+#: prototype/src/a4_ui.js:326
 msgid "Highlights, shadows, backlight …"
 msgstr ""
 
-#: prototype/src/a4_ui.js:325
+#: prototype/src/a4_ui.js:326
 msgid "Highlights, shadows, tint …"
 msgstr ""
 
-#: prototype/src/a4_ui.js:334
+#: prototype/src/a4_ui.js:335
 msgid "CalenDear suggests the best photo of each series; the other {n} can be set aside with one click."
 msgstr ""
 
-#: prototype/src/a4_ui.js:335
+#: prototype/src/a4_ui.js:336
 msgid "Compare"
 msgstr ""
 
-#: prototype/src/a4_ui.js:341
+#: prototype/src/a4_ui.js:342
 msgid "W"
 msgstr ""
 
-#: prototype/src/a4_ui.js:341
+#: prototype/src/a4_ui.js:342
 msgid "Width in mm"
 msgstr ""
 
-#: prototype/src/a4_ui.js:341
+#: prototype/src/a4_ui.js:342
 msgid "H"
 msgstr ""
 
-#: prototype/src/a4_ui.js:341
+#: prototype/src/a4_ui.js:342
 msgid "Height in mm"
 msgstr ""
 
-#: prototype/src/a4_ui.js:341
+#: prototype/src/a4_ui.js:342
 msgid "Distance from the left edge in mm"
 msgstr ""
 
-#: prototype/src/a4_ui.js:341
+#: prototype/src/a4_ui.js:342
 msgid "Distance from the top edge in mm"
 msgstr ""
 
-#: prototype/src/a4_ui.js:375
+#: prototype/src/a4_ui.js:376
 msgid "Tap the frame to swap with."
 msgstr ""
 
-#: prototype/src/a4_ui.js:375 prototype/src/a5_actions.js:274
+#: prototype/src/a4_ui.js:376 prototype/src/a5_actions.js:274
 #: prototype/src/a5_actions.js:383 prototype/src/a5_actions.js:401
 #: prototype/src/a5_actions.js:476 prototype/src/a5_actions.js:486
 #: prototype/src/a5_actions.js:495 prototype/src/a5_actions.js:564
@@ -1651,1088 +1655,1088 @@ msgstr ""
 msgid "Cancel"
 msgstr ""
 
-#: prototype/src/a4_ui.js:377
+#: prototype/src/a4_ui.js:378
 msgid "The index is created automatically from all pages. Captions on the right under “Index”, photos behind it under “Background”."
 msgstr ""
 
-#: prototype/src/a4_ui.js:377
+#: prototype/src/a4_ui.js:378
 msgid "Photo selected: tap a frame to place it."
 msgstr ""
 
-#: prototype/src/a4_ui.js:377
+#: prototype/src/a4_ui.js:378
 msgid "Tap a frame to select it. Double-tap to edit the crop. Long-press and drag to move a selected frame or swap photos. Double-tap an empty spot to add a frame there."
 msgstr ""
 
-#: prototype/src/a4_ui.js:377
+#: prototype/src/a4_ui.js:378
 msgid "Drag a photo into a frame. Click a frame to select it, then drag it or resize it by its corners and edges. Double-click to edit the crop. Drag a photo onto another frame to swap the two. New frame: double-click an empty spot, or drag with Ctrl (Mac: ⌘)."
 msgstr ""
 
-#: prototype/src/a4_ui.js:386
+#: prototype/src/a4_ui.js:387
 msgid "Done cropping"
 msgstr ""
 
-#: prototype/src/a4_ui.js:386
+#: prototype/src/a4_ui.js:387
 msgid "Edit crop"
 msgstr ""
 
-#: prototype/src/a4_ui.js:387
+#: prototype/src/a4_ui.js:388
 msgid "Photo enhanced ✓"
 msgstr ""
 
-#: prototype/src/a4_ui.js:389 prototype/src/a4_ui.js:389
-#: prototype/src/a4_ui.js:389
+#: prototype/src/a4_ui.js:390 prototype/src/a4_ui.js:390
+#: prototype/src/a4_ui.js:390
 msgid "Zoom"
 msgstr ""
 
-#: prototype/src/a4_ui.js:390
+#: prototype/src/a4_ui.js:391
 msgid "Rotate"
 msgstr ""
 
-#: prototype/src/a4_ui.js:390 prototype/src/a4_ui.js:390
+#: prototype/src/a4_ui.js:391 prototype/src/a4_ui.js:391
 msgid "Rotate photo"
 msgstr ""
 
-#: prototype/src/a4_ui.js:391
+#: prototype/src/a4_ui.js:392
 msgid "Rotate 90°"
 msgstr ""
 
-#: prototype/src/a4_ui.js:392 prototype/src/a4_ui.js:654
+#: prototype/src/a4_ui.js:393 prototype/src/a4_ui.js:655
 msgid "Fill"
 msgstr ""
 
-#: prototype/src/a4_ui.js:392
+#: prototype/src/a4_ui.js:393
 msgid "Show whole"
 msgstr ""
 
-#: prototype/src/a4_ui.js:393
+#: prototype/src/a4_ui.js:394
 msgid "Hold while zooming and moving"
 msgstr ""
 
-#: prototype/src/a4_ui.js:393
+#: prototype/src/a4_ui.js:394
 msgid "Always show the whole photo"
 msgstr ""
 
-#: prototype/src/a4_ui.js:393
+#: prototype/src/a4_ui.js:394
 msgid "Always fill the frame"
 msgstr ""
 
-#: prototype/src/a4_ui.js:395
+#: prototype/src/a4_ui.js:396
 msgid "Drag the photo, pinch to zoom."
 msgstr ""
 
-#: prototype/src/a4_ui.js:395
+#: prototype/src/a4_ui.js:396
 msgid "Drag the photo, scroll to zoom. Esc to finish."
 msgstr ""
 
-#: prototype/src/a4_ui.js:397 prototype/src/a5_actions.js:894
+#: prototype/src/a4_ui.js:398 prototype/src/a5_actions.js:894
 msgid "Swap"
 msgstr ""
 
-#: prototype/src/a4_ui.js:398
+#: prototype/src/a4_ui.js:399
 msgid "Remove photo"
 msgstr ""
 
-#: prototype/src/a4_ui.js:399
+#: prototype/src/a4_ui.js:400
 msgid "Empty frame: tap a photo in the list below to place it here."
 msgstr ""
 
-#: prototype/src/a4_ui.js:399
+#: prototype/src/a4_ui.js:400
 msgid "Empty frame: drag in a photo from the list on the right, or click one."
 msgstr ""
 
-#: prototype/src/a4_ui.js:400 prototype/src/b1_service.js:589
+#: prototype/src/a4_ui.js:401 prototype/src/b1_service.js:589
 msgid "Place Immich photo"
 msgstr ""
 
-#: prototype/src/a4_ui.js:401
+#: prototype/src/a4_ui.js:402
 msgid "template"
 msgstr ""
 
-#: prototype/src/a4_ui.js:402
+#: prototype/src/a4_ui.js:403
 msgid "Split into two frames side by side"
 msgstr ""
 
-#: prototype/src/a4_ui.js:402
+#: prototype/src/a4_ui.js:403
 msgid "Split ◫"
 msgstr ""
 
-#: prototype/src/a4_ui.js:402
+#: prototype/src/a4_ui.js:403
 msgid "Split into two frames on top of each other"
 msgstr ""
 
-#: prototype/src/a4_ui.js:402
+#: prototype/src/a4_ui.js:403
 msgid "Split ⊟"
 msgstr ""
 
-#: prototype/src/a4_ui.js:403
+#: prototype/src/a4_ui.js:404
 msgid "Duplicate"
 msgstr ""
 
-#: prototype/src/a4_ui.js:404 prototype/src/a4_ui.js:404
+#: prototype/src/a4_ui.js:405 prototype/src/a4_ui.js:405
 msgid "Bring forward"
 msgstr ""
 
-#: prototype/src/a4_ui.js:404 prototype/src/a4_ui.js:404
+#: prototype/src/a4_ui.js:405 prototype/src/a4_ui.js:405
 msgid "Send backward"
 msgstr ""
 
-#: prototype/src/a4_ui.js:405
+#: prototype/src/a4_ui.js:406
 msgid "Border"
 msgstr ""
 
-#: prototype/src/a4_ui.js:405 prototype/src/a4_ui.js:405
+#: prototype/src/a4_ui.js:406 prototype/src/a4_ui.js:406
 msgid "Border around the frame"
 msgstr ""
 
-#: prototype/src/a4_ui.js:406
+#: prototype/src/a4_ui.js:407
 msgid "only shows when the frame lies on top of another"
 msgstr ""
 
-#: prototype/src/a4_ui.js:407
+#: prototype/src/a4_ui.js:408
 msgid "Delete frame"
 msgstr ""
 
-#: prototype/src/a4_ui.js:412
+#: prototype/src/a4_ui.js:413
 msgid "Index"
 msgstr ""
 
-#: prototype/src/a4_ui.js:412 prototype/src/b1_service.js:682
+#: prototype/src/a4_ui.js:413 prototype/src/b1_service.js:682
 msgid "Calendar"
 msgstr ""
 
-#: prototype/src/a4_ui.js:413
+#: prototype/src/a4_ui.js:414
 msgid "Background"
 msgstr ""
 
-#: prototype/src/a4_ui.js:414
+#: prototype/src/a4_ui.js:415
 msgid "Layout"
 msgstr ""
 
-#: prototype/src/a4_ui.js:437
+#: prototype/src/a4_ui.js:438
 msgid "Own month ({month})"
 msgstr ""
 
-#: prototype/src/a4_ui.js:437 prototype/src/a4_ui.js:443
-#: prototype/src/a4_ui.js:501
+#: prototype/src/a4_ui.js:438 prototype/src/a4_ui.js:444
+#: prototype/src/a4_ui.js:502
 msgid "Favorites"
 msgstr ""
 
-#: prototype/src/a4_ui.js:438
+#: prototype/src/a4_ui.js:439
 msgid "This page automatically"
 msgstr ""
 
-#: prototype/src/a4_ui.js:439 prototype/src/a4_ui.js:499
+#: prototype/src/a4_ui.js:440 prototype/src/a4_ui.js:500
 msgid "Photos from"
 msgstr ""
 
-#: prototype/src/a4_ui.js:443 prototype/src/a4_ui.js:501
+#: prototype/src/a4_ui.js:444 prototype/src/a4_ui.js:502
 msgid "All photos"
 msgstr ""
 
-#: prototype/src/a4_ui.js:444
+#: prototype/src/a4_ui.js:445
 msgid "🎲 New variant"
 msgstr ""
 
-#: prototype/src/a4_ui.js:445
+#: prototype/src/a4_ui.js:446
 msgid "Every roll: another layout, other photos, the calendar grid in a calm spot. Favorites come up more often; Undo brings back the previous variant. In brackets: free photos."
 msgstr ""
 
-#: prototype/src/a4_ui.js:451
+#: prototype/src/a4_ui.js:452
 msgid "Your layouts"
 msgstr ""
 
-#: prototype/src/a4_ui.js:452 prototype/src/a4_ui.js:544
+#: prototype/src/a4_ui.js:453 prototype/src/a4_ui.js:545
 msgid "For all months"
 msgstr ""
 
-#: prototype/src/a4_ui.js:452 prototype/src/a5_actions.js:392
+#: prototype/src/a4_ui.js:453 prototype/src/a5_actions.js:392
 msgid "Rename"
 msgstr ""
 
-#: prototype/src/a4_ui.js:452 prototype/src/a5_actions.js:401
+#: prototype/src/a4_ui.js:453 prototype/src/a5_actions.js:401
 msgid "Delete"
 msgstr ""
 
-#: prototype/src/a4_ui.js:453
+#: prototype/src/a4_ui.js:454
 msgid "Page layout"
 msgstr ""
 
-#: prototype/src/a4_ui.js:454
+#: prototype/src/a4_ui.js:455
 msgid "The template is the starting point. Afterwards, frames can be freely moved, resized, overlapped, duplicated and deleted; a deleted frame leaves no gap, its neighbours grow into the space. When you switch layouts, the photos keep their order."
 msgstr ""
 
-#: prototype/src/a4_ui.js:455
+#: prototype/src/a4_ui.js:456
 msgid "Add frame"
 msgstr ""
 
-#: prototype/src/a4_ui.js:455
+#: prototype/src/a4_ui.js:456
 msgid "Reset frames to template"
 msgstr ""
 
-#: prototype/src/a4_ui.js:456 prototype/src/a5_actions.js:364
+#: prototype/src/a4_ui.js:457 prototype/src/a5_actions.js:364
 msgid "Save as your own layout"
 msgstr ""
 
-#: prototype/src/a4_ui.js:457
+#: prototype/src/a4_ui.js:458
 msgid "Your own layout: arrange the frames on this page – split, move, resize, delete – and save. It is then available on every page."
 msgstr ""
 
-#: prototype/src/a4_ui.js:459
+#: prototype/src/a4_ui.js:460
 msgid "Gap between photos (all pages)"
 msgstr ""
 
-#: prototype/src/a4_ui.js:460
+#: prototype/src/a4_ui.js:461
 msgid "Custom gap for this page only"
 msgstr ""
 
-#: prototype/src/a4_ui.js:461 prototype/src/a4_ui.js:461
+#: prototype/src/a4_ui.js:462 prototype/src/a4_ui.js:462
 msgid "Gap on this page"
 msgstr ""
 
-#: prototype/src/a4_ui.js:462
+#: prototype/src/a4_ui.js:463
 msgid "Outer margin (all pages)"
 msgstr ""
 
-#: prototype/src/a4_ui.js:463 prototype/src/a4_ui.js:476
+#: prototype/src/a4_ui.js:464 prototype/src/a4_ui.js:477
 msgid "Fill empty frames"
 msgstr ""
 
-#: prototype/src/a4_ui.js:463 prototype/src/a4_ui.js:476
+#: prototype/src/a4_ui.js:464 prototype/src/a4_ui.js:477
 msgid "Clear page"
 msgstr ""
 
-#: prototype/src/a4_ui.js:470
+#: prototype/src/a4_ui.js:471
 msgid "Index background"
 msgstr ""
 
-#: prototype/src/a4_ui.js:470
+#: prototype/src/a4_ui.js:471
 msgid "No photos"
 msgstr ""
 
-#: prototype/src/a4_ui.js:471
+#: prototype/src/a4_ui.js:472
 msgid "Photos lie behind the text of the index. The layout applies to all index pages; you choose the photos per page."
 msgstr ""
 
-#: prototype/src/a4_ui.js:472
+#: prototype/src/a4_ui.js:473
 msgid "Behind the text"
 msgstr ""
 
-#: prototype/src/a4_ui.js:472 prototype/src/a4_ui.js:551
-#: prototype/src/a4_ui.js:567
+#: prototype/src/a4_ui.js:473 prototype/src/a4_ui.js:552
+#: prototype/src/a4_ui.js:568
 msgid "Light"
 msgstr ""
 
-#: prototype/src/a4_ui.js:472 prototype/src/a4_ui.js:551
-#: prototype/src/a4_ui.js:567
+#: prototype/src/a4_ui.js:473 prototype/src/a4_ui.js:552
+#: prototype/src/a4_ui.js:568
 msgid "Dark"
 msgstr ""
 
-#: prototype/src/a4_ui.js:472
+#: prototype/src/a4_ui.js:473
 msgid "Nothing"
 msgstr ""
 
-#: prototype/src/a4_ui.js:473
+#: prototype/src/a4_ui.js:474
 msgid "Veil over the page"
 msgstr ""
 
-#: prototype/src/a4_ui.js:473
+#: prototype/src/a4_ui.js:474
 msgid "Box behind the text"
 msgstr ""
 
-#: prototype/src/a4_ui.js:474
+#: prototype/src/a4_ui.js:475
 msgid "Veil strength"
 msgstr ""
 
-#: prototype/src/a4_ui.js:475
+#: prototype/src/a4_ui.js:476
 msgid "Light veil with dark text."
 msgstr ""
 
-#: prototype/src/a4_ui.js:475
+#: prototype/src/a4_ui.js:476
 msgid "Dark veil with light text."
 msgstr ""
 
-#: prototype/src/a4_ui.js:475
+#: prototype/src/a4_ui.js:476
 msgid "Below 50 % the text may be hard to read."
 msgstr ""
 
-#: prototype/src/a4_ui.js:475
+#: prototype/src/a4_ui.js:476
 msgid "Without a veil the text may be hard to read on busy photos."
 msgstr ""
 
-#: prototype/src/a4_ui.js:482
+#: prototype/src/a4_ui.js:483
 msgid "Sheet"
 msgstr ""
 
-#: prototype/src/a4_ui.js:483
+#: prototype/src/a4_ui.js:484
 msgid "Another photo for {month}"
 msgstr ""
 
-#: prototype/src/a4_ui.js:484
+#: prototype/src/a4_ui.js:485
 msgid "Free sheet after this"
 msgstr ""
 
-#: prototype/src/a4_ui.js:485
+#: prototype/src/a4_ui.js:486
 msgid "Remove this sheet"
 msgstr ""
 
-#: prototype/src/a4_ui.js:486
+#: prototype/src/a4_ui.js:487
 msgid "Move or swap {month} …"
 msgstr ""
 
-#: prototype/src/a4_ui.js:487
+#: prototype/src/a4_ui.js:488
 msgid "Or long-press it in the page strip and drag it onto another month."
 msgstr ""
 
-#: prototype/src/a4_ui.js:487
+#: prototype/src/a4_ui.js:488
 msgid "Or drag it onto another month in the page strip."
 msgstr ""
 
-#: prototype/src/a4_ui.js:488
+#: prototype/src/a4_ui.js:489
 msgid "Another photo is an extra sheet with the same calendar grid, so you can pick the nicer one when hanging it up."
 msgstr ""
 
-#: prototype/src/a4_ui.js:501
+#: prototype/src/a4_ui.js:502
 msgid "Not used yet"
 msgstr ""
 
-#: prototype/src/a4_ui.js:502
+#: prototype/src/a4_ui.js:503
 msgid "No photos in this selection. Add some under “Photos”."
 msgstr ""
 
-#: prototype/src/a4_ui.js:503
+#: prototype/src/a4_ui.js:504
 msgid "Tap a photo, then tap the frame. Or long-press and drag it onto the frame."
 msgstr ""
 
-#: prototype/src/a4_ui.js:503
+#: prototype/src/a4_ui.js:504
 msgid "Drag a photo into a frame, or click it and then click the frame."
 msgstr ""
 
-#: prototype/src/a4_ui.js:503
+#: prototype/src/a4_ui.js:504
 msgid "A photo from another month will be moved to {month}."
 msgstr ""
 
-#: prototype/src/a4_ui.js:515
+#: prototype/src/a4_ui.js:516
 msgid "Classic"
 msgstr ""
 
-#: prototype/src/a4_ui.js:515
+#: prototype/src/a4_ui.js:516
 msgid "Modern"
 msgstr ""
 
-#: prototype/src/a4_ui.js:515
+#: prototype/src/a4_ui.js:516
 msgid "Calm"
 msgstr ""
 
-#: prototype/src/a4_ui.js:522
+#: prototype/src/a4_ui.js:523
 msgid "Details"
 msgstr ""
 
-#: prototype/src/a4_ui.js:523
+#: prototype/src/a4_ui.js:524
 msgid "Month name"
 msgstr ""
 
-#: prototype/src/a4_ui.js:523
+#: prototype/src/a4_ui.js:524
 msgid "Capitals"
 msgstr ""
 
-#: prototype/src/a4_ui.js:523
+#: prototype/src/a4_ui.js:524
 msgid "With number"
 msgstr ""
 
-#: prototype/src/a4_ui.js:524
+#: prototype/src/a4_ui.js:525
 msgid "Weekdays"
 msgstr ""
 
-#: prototype/src/a4_ui.js:524 prototype/src/a4_ui.js:545
+#: prototype/src/a4_ui.js:525 prototype/src/a4_ui.js:546
 msgid "Off"
 msgstr ""
 
-#: prototype/src/a4_ui.js:525
+#: prototype/src/a4_ui.js:526
 msgid "Separate weeks"
 msgstr ""
 
-#: prototype/src/a4_ui.js:525
+#: prototype/src/a4_ui.js:526
 msgid "Space"
 msgstr ""
 
-#: prototype/src/a4_ui.js:525
+#: prototype/src/a4_ui.js:526
 msgid "Line"
 msgstr ""
 
-#: prototype/src/a4_ui.js:525
+#: prototype/src/a4_ui.js:526
 msgid "No"
 msgstr ""
 
-#: prototype/src/a4_ui.js:526
+#: prototype/src/a4_ui.js:527
 msgid "Day numbers"
 msgstr ""
 
-#: prototype/src/a4_ui.js:527
+#: prototype/src/a4_ui.js:528
 msgid "Strip width"
 msgstr ""
 
-#: prototype/src/a4_ui.js:527
+#: prototype/src/a4_ui.js:528
 msgid "Fitted"
 msgstr ""
 
-#: prototype/src/a4_ui.js:527
+#: prototype/src/a4_ui.js:528
 msgid "Full page width"
 msgstr ""
 
-#: prototype/src/a4_ui.js:529
+#: prototype/src/a4_ui.js:530
 msgid "Applies to all months. The app takes care of spacing, minimum sizes and equal-width figures, so it always looks tidy."
 msgstr ""
 
-#: prototype/src/a4_ui.js:535
+#: prototype/src/a4_ui.js:536
 msgid "Calendar grid for the {month} view"
 msgstr ""
 
-#: prototype/src/a4_ui.js:535
+#: prototype/src/a4_ui.js:536
 msgid "Top"
 msgstr ""
 
-#: prototype/src/a4_ui.js:535
+#: prototype/src/a4_ui.js:536
 msgid "Bottom"
 msgstr ""
 
-#: prototype/src/a4_ui.js:536
+#: prototype/src/a4_ui.js:537
 msgid "Top and bottom together form one month view and share one calendar grid."
 msgstr ""
 
-#: prototype/src/a4_ui.js:537
+#: prototype/src/a4_ui.js:538
 msgid "This page has no calendar grid because it is on the lower page."
 msgstr ""
 
-#: prototype/src/a4_ui.js:537
+#: prototype/src/a4_ui.js:538
 msgid "This page has no calendar grid because it is on the upper page."
 msgstr ""
 
-#: prototype/src/a4_ui.js:539
+#: prototype/src/a4_ui.js:540
 msgid "Birthdays in {month}"
 msgstr ""
 
-#: prototype/src/a4_ui.js:541
+#: prototype/src/a4_ui.js:542
 msgid "Add"
 msgstr ""
 
-#: prototype/src/a4_ui.js:542
+#: prototype/src/a4_ui.js:543
 msgid "All birthdays and display options …"
 msgstr ""
 
-#: prototype/src/a4_ui.js:543
+#: prototype/src/a4_ui.js:544
 msgid "Find a spot automatically"
 msgstr ""
 
-#: prototype/src/a4_ui.js:543
+#: prototype/src/a4_ui.js:544
 msgid "Looks for a calm area in the photo, like sky, meadow or water, and picks a matching text color. You can change everything by hand afterwards."
 msgstr ""
 
-#: prototype/src/a4_ui.js:544
+#: prototype/src/a4_ui.js:545
 msgid "For this page"
 msgstr ""
 
-#: prototype/src/a4_ui.js:545
+#: prototype/src/a4_ui.js:546
 msgid "Calendar grid on this page"
 msgstr ""
 
-#: prototype/src/a4_ui.js:550 prototype/src/a4_ui.js:566
-#: prototype/src/a4_ui.js:595
+#: prototype/src/a4_ui.js:551 prototype/src/a4_ui.js:567
+#: prototype/src/a4_ui.js:596
 msgid "Text color"
 msgstr ""
 
-#: prototype/src/a4_ui.js:551 prototype/src/a4_ui.js:567
+#: prototype/src/a4_ui.js:552 prototype/src/a4_ui.js:568
 msgid "Backdrop"
 msgstr ""
 
-#: prototype/src/a4_ui.js:551 prototype/src/a4_ui.js:567
+#: prototype/src/a4_ui.js:552 prototype/src/a4_ui.js:568
 msgid "None"
 msgstr ""
 
-#: prototype/src/a4_ui.js:551 prototype/src/a4_ui.js:567
+#: prototype/src/a4_ui.js:552 prototype/src/a4_ui.js:568
 msgid "Paper"
 msgstr ""
 
-#: prototype/src/a4_ui.js:552 prototype/src/a4_ui.js:568
+#: prototype/src/a4_ui.js:553 prototype/src/a4_ui.js:569
 msgid "Backdrop opacity"
 msgstr ""
 
-#: prototype/src/a4_ui.js:554
+#: prototype/src/a4_ui.js:555
 msgid "Position"
 msgstr ""
 
-#: prototype/src/a4_ui.js:555
+#: prototype/src/a4_ui.js:556
 msgid "Moved on this page."
 msgstr ""
 
-#: prototype/src/a4_ui.js:555
+#: prototype/src/a4_ui.js:556
 msgid "At the default position."
 msgstr ""
 
-#: prototype/src/a4_ui.js:555
+#: prototype/src/a4_ui.js:556
 msgid "Drag it on the image to move it."
 msgstr ""
 
-#: prototype/src/a4_ui.js:556
+#: prototype/src/a4_ui.js:557
 msgid "Reset position"
 msgstr ""
 
-#: prototype/src/a4_ui.js:557
+#: prototype/src/a4_ui.js:558
 msgid "Set as default for all pages"
 msgstr ""
 
-#: prototype/src/a4_ui.js:558
+#: prototype/src/a4_ui.js:559
 msgid "Apply these settings to all months"
 msgstr ""
 
-#: prototype/src/a4_ui.js:563
+#: prototype/src/a4_ui.js:564
 msgid "Subtitle"
 msgstr ""
 
-#: prototype/src/a4_ui.js:569
+#: prototype/src/a4_ui.js:570
 msgid "Drag the title to where you want it on the image."
 msgstr ""
 
-#: prototype/src/a4_ui.js:579
+#: prototype/src/a4_ui.js:580
 msgid "Caption {n}"
 msgstr ""
 
-#: prototype/src/a4_ui.js:579
+#: prototype/src/a4_ui.js:580
 msgid "Caption (optional)"
 msgstr ""
 
-#: prototype/src/a4_ui.js:580
+#: prototype/src/a4_ui.js:581
 msgid "Number earlier"
 msgstr ""
 
-#: prototype/src/a4_ui.js:580
+#: prototype/src/a4_ui.js:581
 msgid "Number later"
 msgstr ""
 
-#: prototype/src/a4_ui.js:593
+#: prototype/src/a4_ui.js:594
 msgid "Index type"
 msgstr ""
 
-#: prototype/src/a4_ui.js:593
+#: prototype/src/a4_ui.js:594
 msgid "Photos and texts"
 msgstr ""
 
-#: prototype/src/a4_ui.js:593
+#: prototype/src/a4_ui.js:594
 msgid "Free text"
 msgstr ""
 
-#: prototype/src/a4_ui.js:594
+#: prototype/src/a4_ui.js:595
 msgid "Heading"
 msgstr ""
 
-#: prototype/src/a4_ui.js:596
+#: prototype/src/a4_ui.js:597
 msgid "Automatic"
 msgstr ""
 
-#: prototype/src/a4_ui.js:597
+#: prototype/src/a4_ui.js:598
 msgid "Applies to all index pages."
 msgstr ""
 
-#: prototype/src/a4_ui.js:597
+#: prototype/src/a4_ui.js:598
 msgid "Automatic: dark on a light background, light on a dark one."
 msgstr ""
 
-#: prototype/src/a4_ui.js:598
+#: prototype/src/a4_ui.js:599
 msgid "The fonts apply to the whole calendar."
 msgstr ""
 
-#: prototype/src/a4_ui.js:601
+#: prototype/src/a4_ui.js:602
 msgid "Margin to the page edge"
 msgstr ""
 
-#: prototype/src/a4_ui.js:602
+#: prototype/src/a4_ui.js:603
 msgid "The top keeps {mm} mm clear so nothing runs into the binding holes."
 msgstr ""
 
-#: prototype/src/a4_ui.js:603
+#: prototype/src/a4_ui.js:604
 msgid "Text"
 msgstr ""
 
-#: prototype/src/a4_ui.js:603
+#: prototype/src/a4_ui.js:604
 msgid "Write freely here.&#10;&#10;A blank line starts a new paragraph.&#10;## at the start of a line makes a subheading."
 msgstr ""
 
-#: prototype/src/a4_ui.js:604
+#: prototype/src/a4_ui.js:605
 msgid "The text flows into columns and, if needed, onto more index pages."
 msgstr ""
 
-#: prototype/src/a4_ui.js:608
+#: prototype/src/a4_ui.js:609
 msgid "Fitted: {pct} % of the base size, text {pt} pt."
 msgstr ""
 
-#: prototype/src/a4_ui.js:609
+#: prototype/src/a4_ui.js:610
 msgid "Does not fit on {fit} pages, not even with 6 pt text. At least {n} are needed; less text, more columns or thumbnails above the text help."
 msgstr ""
 
-#: prototype/src/a4_ui.js:611
+#: prototype/src/a4_ui.js:612
 msgid "Back"
 msgstr ""
 
-#: prototype/src/a4_ui.js:611
+#: prototype/src/a4_ui.js:612
 msgid "Front"
 msgstr ""
 
-#: prototype/src/a4_ui.js:612
+#: prototype/src/a4_ui.js:613
 msgid "Two photos per month"
 msgstr ""
 
-#: prototype/src/a4_ui.js:614
+#: prototype/src/a4_ui.js:615
 msgid "What follows the month in the photo index. “A” gives “January A” without a comma; an empty field leaves just the month."
 msgstr ""
 
-#: prototype/src/a4_ui.js:620
+#: prototype/src/a4_ui.js:621
 msgid "Order by position"
 msgstr ""
 
-#: prototype/src/a4_ui.js:621
+#: prototype/src/a4_ui.js:622
 msgid "Text for page {page}"
 msgstr ""
 
-#: prototype/src/a4_ui.js:621
+#: prototype/src/a4_ui.js:622
 msgid "Text for the page (optional)"
 msgstr ""
 
-#: prototype/src/a4_ui.js:624
+#: prototype/src/a4_ui.js:625
 msgid "Texts"
 msgstr ""
 
-#: prototype/src/a4_ui.js:625
+#: prototype/src/a4_ui.js:626
 msgid "Text for the page"
 msgstr ""
 
-#: prototype/src/a4_ui.js:625
+#: prototype/src/a4_ui.js:626
 msgid "Captions"
 msgstr ""
 
-#: prototype/src/a4_ui.js:626
+#: prototype/src/a4_ui.js:627
 msgid "Numbers on photos with a caption"
 msgstr ""
 
-#: prototype/src/a4_ui.js:626
+#: prototype/src/a4_ui.js:627
 msgid "Page thumbnails"
 msgstr ""
 
-#: prototype/src/a4_ui.js:627
+#: prototype/src/a4_ui.js:628
 msgid "Any combination works: only a text for the page, only captions, a caption for just one of the photos, or both. Empty fields do not appear."
 msgstr ""
 
-#: prototype/src/a4_ui.js:629
+#: prototype/src/a4_ui.js:630
 msgid "Arrangement"
 msgstr ""
 
-#: prototype/src/a4_ui.js:630
+#: prototype/src/a4_ui.js:631
 msgid "Columns"
 msgstr ""
 
-#: prototype/src/a4_ui.js:631
+#: prototype/src/a4_ui.js:632
 msgid "Thumbnail"
 msgstr ""
 
-#: prototype/src/a4_ui.js:631
+#: prototype/src/a4_ui.js:632
 msgid "Left of the text"
 msgstr ""
 
-#: prototype/src/a4_ui.js:631
+#: prototype/src/a4_ui.js:632
 msgid "Above the text"
 msgstr ""
 
-#: prototype/src/a4_ui.js:632
+#: prototype/src/a4_ui.js:633
 msgid "Thumbnail size"
 msgstr ""
 
-#: prototype/src/a4_ui.js:633
+#: prototype/src/a4_ui.js:634
 msgid "Text size"
 msgstr ""
 
-#: prototype/src/a4_ui.js:634
+#: prototype/src/a4_ui.js:635
 msgid "Space between entries"
 msgstr ""
 
-#: prototype/src/a4_ui.js:636
+#: prototype/src/a4_ui.js:637
 msgid "Pages for the index"
 msgstr ""
 
-#: prototype/src/a4_ui.js:636
+#: prototype/src/a4_ui.js:637
 msgid "As needed"
 msgstr ""
 
-#: prototype/src/a4_ui.js:652
+#: prototype/src/a4_ui.js:653
 msgid "{page}: gap between two frames is {d} mm instead of {gap} mm"
 msgstr ""
 
-#: prototype/src/a4_ui.js:652
+#: prototype/src/a4_ui.js:653
 msgid "{page}: gaps between frames differ (up to {d} mm instead of {gap} mm)"
 msgstr ""
 
-#: prototype/src/a4_ui.js:652 prototype/src/a4_ui.js:676
+#: prototype/src/a4_ui.js:653 prototype/src/a4_ui.js:677
 #: prototype/src/b4_adjust.js:437
 msgid "Match"
 msgstr ""
 
-#: prototype/src/a4_ui.js:656
+#: prototype/src/a4_ui.js:657
 msgid "{page}: photo “{name}” is missing from the project folder (moved or deleted?)"
 msgstr ""
 
-#: prototype/src/a4_ui.js:659
+#: prototype/src/a4_ui.js:660
 msgid "{page}: a photo does not fill its frame (background shows)"
 msgstr ""
 
-#: prototype/src/a4_ui.js:660
+#: prototype/src/a4_ui.js:661
 msgid "{page}: photo at only {dpi} dpi will look blurry"
 msgstr ""
 
-#: prototype/src/a4_ui.js:661
+#: prototype/src/a4_ui.js:662
 msgid "{page}: photo at {dpi} dpi is borderline"
 msgstr ""
 
-#: prototype/src/a4_ui.js:668
+#: prototype/src/a4_ui.js:669
 msgid "{page}: The calendar grid covers a face"
 msgstr ""
 
-#: prototype/src/a4_ui.js:668
+#: prototype/src/a4_ui.js:669
 msgid "{page}: The title covers a face"
 msgstr ""
 
-#: prototype/src/a4_ui.js:668
+#: prototype/src/a4_ui.js:669
 msgid "Place again"
 msgstr ""
 
-#: prototype/src/a4_ui.js:669
+#: prototype/src/a4_ui.js:670
 msgid "{page}: calendar grid is hard to read on the paper (text matches the background)"
 msgstr ""
 
-#: prototype/src/a4_ui.js:669
+#: prototype/src/a4_ui.js:670
 msgid "{page}: title is hard to read on the paper (text matches the background)"
 msgstr ""
 
-#: prototype/src/a4_ui.js:670
+#: prototype/src/a4_ui.js:671
 msgid "{page}: calendar grid reaches into the binding"
 msgstr ""
 
-#: prototype/src/a4_ui.js:670
+#: prototype/src/a4_ui.js:671
 msgid "{page}: title reaches into the binding"
 msgstr ""
 
-#: prototype/src/a4_ui.js:671
+#: prototype/src/a4_ui.js:672
 msgid "{page}: calendar grid is very close to the trim"
 msgstr ""
 
-#: prototype/src/a4_ui.js:671
+#: prototype/src/a4_ui.js:672
 msgid "{page}: title is very close to the trim"
 msgstr ""
 
-#: prototype/src/a4_ui.js:676
+#: prototype/src/a4_ui.js:677
 msgid "{page} is noticeably darker than the other months"
 msgstr ""
 
-#: prototype/src/a4_ui.js:676
+#: prototype/src/a4_ui.js:677
 msgid "{page} is noticeably brighter than the other months"
 msgstr ""
 
-#: prototype/src/a4_ui.js:686
+#: prototype/src/a4_ui.js:687
 msgid "The photo index does not fit on {fit} pages; it will have {n}."
 msgstr ""
 
-#: prototype/src/a4_ui.js:687
+#: prototype/src/a4_ui.js:688
 msgid "Photo index: no text yet"
 msgstr ""
 
-#: prototype/src/a4_ui.js:693
+#: prototype/src/a4_ui.js:694
 msgid "{pages}: photo “{name}” doesn’t belong to any month"
 msgstr ""
 
-#: prototype/src/a4_ui.js:693
+#: prototype/src/a4_ui.js:694
 msgid "{pages}: photo “{name}” belongs to {month}"
 msgstr ""
 
-#: prototype/src/a4_ui.js:694
+#: prototype/src/a4_ui.js:695
 msgid "Photo “{name}” is used more than once: {pages}"
 msgstr ""
 
-#: prototype/src/a4_ui.js:696
+#: prototype/src/a4_ui.js:697
 msgid "Binding holes and hanger use typical values. Enter the measurements from your print shop’s spec sheet."
 msgstr ""
 
-#: prototype/src/a4_ui.js:698
+#: prototype/src/a4_ui.js:699
 msgid "Bleed {b} mm, the print profile requires {p} mm"
 msgstr ""
 
-#: prototype/src/a4_ui.js:698
+#: prototype/src/a4_ui.js:699
 msgid "Adjust"
 msgstr ""
 
-#: prototype/src/a4_ui.js:699
+#: prototype/src/a4_ui.js:700
 msgid "Bleed only {b} mm, 3 mm is usual"
 msgstr ""
 
-#: prototype/src/a4_ui.js:717
+#: prototype/src/a4_ui.js:718
 msgid "Check"
 msgstr ""
 
-#: prototype/src/a4_ui.js:717
+#: prototype/src/a4_ui.js:718
 msgid "{errors}, {notes}."
 msgstr ""
 
-#: prototype/src/a4_ui.js:717
+#: prototype/src/a4_ui.js:718
 msgid "No errors, {notes}."
 msgstr ""
 
-#: prototype/src/a4_ui.js:717
+#: prototype/src/a4_ui.js:718
 msgid "No problems found."
 msgstr ""
 
-#: prototype/src/a4_ui.js:717
+#: prototype/src/a4_ui.js:718
 msgid "This check doesn’t replace the print shop’s requirements."
 msgstr ""
 
-#: prototype/src/a4_ui.js:718
+#: prototype/src/a4_ui.js:719
 msgid "Fill all empty frames"
 msgstr ""
 
-#: prototype/src/a4_ui.js:719
+#: prototype/src/a4_ui.js:720
 msgid "All frames filled, resolution sufficient, no duplicate photos."
 msgstr ""
 
-#: prototype/src/a4_ui.js:720
+#: prototype/src/a4_ui.js:721
 msgid "… and {n} more"
 msgstr ""
 
-#: prototype/src/a4_ui.js:722
+#: prototype/src/a4_ui.js:723
 msgid "Draft PDF"
 msgstr ""
 
-#: prototype/src/a4_ui.js:722
+#: prototype/src/a4_ui.js:723
 msgid "One file with all pages in print order. For viewing and test prints; for the print shop, use the Print PDF above."
 msgstr ""
 
-#: prototype/src/a4_ui.js:722
+#: prototype/src/a4_ui.js:723
 msgid "One file with all pages in print order. For viewing and test prints, not yet checked against a print shop’s requirements."
 msgstr ""
 
-#: prototype/src/a4_ui.js:723
+#: prototype/src/a4_ui.js:724
 msgid "{sheets} sheets, {pages} pages, {w} × {h} cm, double-sided."
 msgstr ""
 
-#: prototype/src/a4_ui.js:723
+#: prototype/src/a4_ui.js:724
 msgid "{sheets} sheets, {pages} pages, {w} × {h} cm."
 msgstr ""
 
-#: prototype/src/a4_ui.js:724
+#: prototype/src/a4_ui.js:725
 msgid "Quality"
 msgstr ""
 
-#: prototype/src/a4_ui.js:725
+#: prototype/src/a4_ui.js:726
 msgid "For printing (300 dpi)"
 msgstr ""
 
-#: prototype/src/a4_ui.js:725
+#: prototype/src/a4_ui.js:726
 msgid "Smaller file (200 dpi)"
 msgstr ""
 
-#: prototype/src/a4_ui.js:725
+#: prototype/src/a4_ui.js:726
 msgid "Quick preview (100 dpi)"
 msgstr ""
 
-#: prototype/src/a4_ui.js:726
+#: prototype/src/a4_ui.js:727
 msgid "Technical details for the print shop"
 msgstr ""
 
-#: prototype/src/a4_ui.js:727
+#: prototype/src/a4_ui.js:728
 msgid "Trim size"
 msgstr ""
 
-#: prototype/src/a4_ui.js:727
+#: prototype/src/a4_ui.js:728
 msgid "With bleed"
 msgstr ""
 
-#: prototype/src/a4_ui.js:727
+#: prototype/src/a4_ui.js:728
 msgid "{w} × {h} mm ({b} mm margin that is trimmed off)"
 msgstr ""
 
-#: prototype/src/a4_ui.js:728
+#: prototype/src/a4_ui.js:729
 msgid "Colors"
 msgstr ""
 
-#: prototype/src/a4_ui.js:728
+#: prototype/src/a4_ui.js:729
 msgid "CMYK, simple conversion without an ICC profile"
 msgstr ""
 
-#: prototype/src/a4_ui.js:728
+#: prototype/src/a4_ui.js:729
 msgid "{fonts}, embedded, text as vectors"
 msgstr ""
 
-#: prototype/src/a4_ui.js:729
+#: prototype/src/a4_ui.js:730
 msgid "Transparency"
 msgstr ""
 
-#: prototype/src/a4_ui.js:729
+#: prototype/src/a4_ui.js:730
 msgid "none (backdrops are flattened)"
 msgstr ""
 
-#: prototype/src/a4_ui.js:729
+#: prototype/src/a4_ui.js:730
 msgid "Still missing"
 msgstr ""
 
-#: prototype/src/a4_ui.js:729
+#: prototype/src/a4_ui.js:730
 msgid "ICC output profile, PDF/X, print shop profile"
 msgstr ""
 
-#: prototype/src/a4_ui.js:730
+#: prototype/src/a4_ui.js:731
 msgid "JPEG quality"
 msgstr ""
 
-#: prototype/src/a4_ui.js:731
+#: prototype/src/a4_ui.js:732
 msgid "Very high"
 msgstr ""
 
-#: prototype/src/a4_ui.js:731
+#: prototype/src/a4_ui.js:732
 msgid "High"
 msgstr ""
 
-#: prototype/src/a4_ui.js:731
+#: prototype/src/a4_ui.js:732
 msgid "Medium"
 msgstr ""
 
-#: prototype/src/a4_ui.js:732
+#: prototype/src/a4_ui.js:733
 msgid "Crop marks"
 msgstr ""
 
-#: prototype/src/a4_ui.js:732
+#: prototype/src/a4_ui.js:733
 msgid "Only if the print shop asks for them."
 msgstr ""
 
-#: prototype/src/a4_ui.js:734
+#: prototype/src/a4_ui.js:735
 msgid "Create draft PDF"
 msgstr ""
 
-#: prototype/src/a4_ui.js:736
+#: prototype/src/a4_ui.js:737
 msgid "Colors are converted to CMYK without an ICC profile; black becomes pure K."
 msgstr ""
 
-#: prototype/src/a4_ui.js:736
+#: prototype/src/a4_ui.js:737
 msgid "Only the Print PDF is color-accurate."
 msgstr ""
 
-#: prototype/src/a4_ui.js:736
+#: prototype/src/a4_ui.js:737
 msgid "Color accuracy needs the print shop’s profile: start CalenDear with the local service (see README) to get the Print PDF as PDF/X-1a here."
 msgstr ""
 
-#: prototype/src/a4_ui.js:739
+#: prototype/src/a4_ui.js:740
 msgid "Light table"
 msgstr ""
 
-#: prototype/src/a4_ui.js:739
+#: prototype/src/a4_ui.js:740
 msgid "The print sheets in print order, front and back side by side."
 msgstr ""
 
-#: prototype/src/a4_ui.js:739
+#: prototype/src/a4_ui.js:740
 msgid "How the calendar looks when hung up, with binding holes and hanger."
 msgstr ""
 
-#: prototype/src/a4_ui.js:739 prototype/src/a7_export.js:186
+#: prototype/src/a4_ui.js:740 prototype/src/a7_export.js:186
 #: prototype/src/b2_print.js:114
 msgid "View on the wall"
 msgstr ""
 
-#: prototype/src/a4_ui.js:740
+#: prototype/src/a4_ui.js:741
 msgid "Month views"
 msgstr ""
 
-#: prototype/src/a4_ui.js:740
+#: prototype/src/a4_ui.js:741
 msgid "Print sheets"
 msgstr ""
 
-#: prototype/src/a4_ui.js:752
+#: prototype/src/a4_ui.js:753
 msgid "{month}, photos A and B"
 msgstr ""
 
-#: prototype/src/a4_ui.js:754
+#: prototype/src/a4_ui.js:755
 msgid "{page} (printed too)"
 msgstr ""
 
-#: prototype/src/a4_ui.js:765
+#: prototype/src/a4_ui.js:766
 msgid "Sheet {n}: {pages}"
 msgstr ""
 
-#: prototype/src/a4_ui.js:765
+#: prototype/src/a4_ui.js:766
 msgid "p. {n} {page}"
 msgstr ""
 
-#: prototype/src/a4_ui.js:394
+#: prototype/src/a4_ui.js:395
 msgctxt "photo in frame"
 msgid "Reset"
 msgstr ""
 
-#: prototype/src/a4_ui.js:523
+#: prototype/src/a4_ui.js:524
 msgctxt "font weight"
 msgid "Light"
 msgstr ""
 
-#: prototype/src/a4_ui.js:173
+#: prototype/src/a4_ui.js:174
 msgid "{n} photo"
 msgid_plural "{n} photos"
 msgstr[0] ""
 msgstr[1] ""
 
-#: prototype/src/a4_ui.js:186 prototype/src/b1_service.js:690
+#: prototype/src/a4_ui.js:187 prototype/src/b1_service.js:690
 msgid "Restore {n} set-aside photo"
 msgid_plural "Restore {n} set-aside photos"
 msgstr[0] ""
 msgstr[1] ""
 
-#: prototype/src/a4_ui.js:190
+#: prototype/src/a4_ui.js:191
 msgid "{n} file"
 msgid_plural "{n} files"
 msgstr[0] ""
 msgstr[1] ""
 
-#: prototype/src/a4_ui.js:333
+#: prototype/src/a4_ui.js:334
 msgid "{n} series of near-identical photos"
 msgid_plural "{n} series of near-identical photos"
 msgstr[0] ""
 msgstr[1] ""
 
-#: prototype/src/a4_ui.js:458
+#: prototype/src/a4_ui.js:459
 msgid "{n} frame has been changed by hand. If you change the gap, CalenDear asks whether it should follow; it does not take on the outer margin."
 msgid_plural "{n} frames have been changed by hand. If you change the gap, CalenDear asks whether they should follow; they do not take on the outer margin."
 msgstr[0] ""
 msgstr[1] ""
 
-#: prototype/src/a4_ui.js:607
+#: prototype/src/a4_ui.js:608
 msgid "The index now has {n} page. With a fixed number of pages, CalenDear adjusts thumbnails, text and spacing so the index fills exactly that."
 msgid_plural "The index now has {n} pages. With a fixed number of pages, CalenDear adjusts thumbnails, text and spacing so the index fills exactly that."
 msgstr[0] ""
 msgstr[1] ""
 
-#: prototype/src/a4_ui.js:654
+#: prototype/src/a4_ui.js:655
 msgid "{page}: {n} empty frame (prints white)"
 msgid_plural "{page}: {n} empty frames (print white)"
 msgstr[0] ""
 msgstr[1] ""
 
-#: prototype/src/a4_ui.js:665
+#: prototype/src/a4_ui.js:666
 msgid "{page}: {n} face is cut off at the edge"
 msgid_plural "{page}: {n} faces are cut off at the edge"
 msgstr[0] ""
 msgstr[1] ""
 
-#: prototype/src/a4_ui.js:684
+#: prototype/src/a4_ui.js:685
 msgid "Photo index: {n} page without any text"
 msgid_plural "Photo index: {n} pages without any text"
 msgstr[0] ""
 msgstr[1] ""
 
-#: prototype/src/a4_ui.js:714
+#: prototype/src/a4_ui.js:715
 msgid "{n} error"
 msgid_plural "{n} errors"
 msgstr[0] ""
 msgstr[1] ""
 
-#: prototype/src/a4_ui.js:714
+#: prototype/src/a4_ui.js:715
 msgid "{n} note"
 msgid_plural "{n} notes"
 msgstr[0] ""
@@ -3306,11 +3310,11 @@ msgstr ""
 msgid "Welcome back. Picking up at {page}."
 msgstr ""
 
-#: prototype/src/a7_export.js:318
+#: prototype/src/a7_export.js:325
 msgid "No new birthdays found in the file."
 msgstr ""
 
-#: prototype/src/a7_export.js:318
+#: prototype/src/a7_export.js:325
 msgid "{n} birthday added."
 msgid_plural "{n} birthdays added."
 msgstr[0] ""

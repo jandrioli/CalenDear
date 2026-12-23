@@ -299,7 +299,7 @@ async function init() {
   window.addEventListener('resize', () => { if (ui.view === 'design') { renderFrameBar(); renderEditor(); } });
 }
 
-// Import birthdays from contacts (vCard) or calendar files (iCalendar)
+// Import birthdays from contacts (vCard), calendar files (iCalendar) or plain text (one event per line)
 function importContacts(text) {
   const found = [], un = text.replace(/\r?\n[ \t]/g, '');
   for (const card of un.split(/BEGIN:VCARD/i).slice(1)) {
@@ -310,6 +310,13 @@ function importContacts(text) {
   for (const ev of un.split(/BEGIN:VEVENT/i).slice(1)) {
     const sum = (/^SUMMARY[^:]*:(.+)$/im.exec(ev) || [])[1], dt = (/^DTSTART[^:]*:(\d{4})(\d{2})(\d{2})/im.exec(ev) || []);
     if (sum && dt[2] && /RRULE:FREQ=YEARLY/i.test(ev)) found.push({ name: birthdayName(sum), y: '', m: +dt[2], d: +dt[3] });
+  }
+  // Plain text: one event per line as "DD/MM Description" (blank lines and lines starting with # are skipped)
+  for (const line of text.split(/\r?\n/)) {
+    const m = /^\s*(\d{1,2})\s*\/\s*(\d{1,2})\s+(.+?)\s*$/.exec(line);
+    if (!m) continue;
+    const d = +m[1], mo = +m[2];
+    if (mo >= 1 && mo <= 12 && d >= 1 && d <= daysIn(2000, mo - 1)) found.push({ name: m[3], y: '', m: mo, d });
   }
   const have = new Set((S.doc.birthdays || []).map(b => b.name + '|' + b.d + '|' + b.m));
   const add = found.filter(b => !have.has(b.name + '|' + b.d + '|' + b.m));

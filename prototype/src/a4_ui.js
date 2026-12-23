@@ -128,7 +128,8 @@ function renderProject() {
           <select aria-label="${_t('Month')}" data-bd="${b.id}" data-f="m">${MONTHS.map((mn, i) => `<option value="${i + 1}" ${+b.m === i + 1 ? 'selected' : ''}>${mn}</option>`).join('')}</select>
           <input type="number" aria-label="${_t('Year of birth (optional)')}" placeholder="${_t('Year')}" min="1900" max="2100" value="${esc(b.y || '')}" data-bd="${b.id}" data-f="y">
           <button class="icon-btn" data-act="delbd" data-v="${b.id}" aria-label="${_t('Remove birthday of {name}', { name: esc(b.name || _t('unnamed')) })}">×</button></div>`).join('') || `<p class="empty-note">${_t('No birthdays yet.')}</p>`}</div>
-        <div class="row"><button class="btn small" data-act="addbd">${_t('Add birthday')}</button><button class="btn small" data-act="vcf">${_t('Import from contacts (.vcf)')}</button></div>
+        <div class="row"><button class="btn small" data-act="addbd">${_t('Add birthday')}</button><button class="btn small" data-act="vcf">${_t('Import birthdays (.vcf, .ics, .txt)')}</button></div>
+        <p class="hint">${_t('A plain text file has one event per line: DD/MM Description (for example 24/12 Christmas).')}</p>
         <div class="field"><span class="lbl">${_t('In the calendar grid')}</span>${seg([['dot', _t('Dot')], ['names', _t('With names')], ['off', _t('Hide')]], d.cal.bd || 'dot', 'bdmode')}</div>
         ${d.cal.bd === 'names' ? `<label class="check sub"><input type="checkbox" id="bddot" data-bind="doc.cal.bdDot" ${d.cal.bdDot !== false ? 'checked' : ''}><span>${_t('Also a dot at the day number')}</span></label>` : ''}
         <label class="check"><input type="checkbox" id="ixbd" data-bind="doc.indexBirthdays" ${d.indexBirthdays !== false ? 'checked' : ''}><span>${_t('List in the photo index')}<span class="hint">${_t('With age, if a year of birth is given.')}</span></span></label>

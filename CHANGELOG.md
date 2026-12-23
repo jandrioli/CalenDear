@@ -4,6 +4,10 @@ All notable changes to CalenDear (a fork of Lichtjahr; entries up to 1.6.3 use t
 
 ## [Unreleased]
 
+### Added
+- Birthdays and other yearly events can be imported from a plain text file (`.txt`), one event per line as
+  `DD/MM Description` (for example `24/12 Christmas`). Blank lines and lines starting with `#` are skipped.
+
 ### Changed
 - Renamed from Lichtjahr to CalenDear, everywhere: the Python package and command are now `calendear`, a project
   folder holds `calendear.json` and `.calendear/`, the service keeps its data in `calendear` folders, the start

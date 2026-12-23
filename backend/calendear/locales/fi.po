@@ -9,630 +9,630 @@ msgstr ""
 
 #: backend/calendear/api.py:121
 msgid "Unknown host name. Please open it via http://localhost."
-msgstr ""
+msgstr "Tuntematon isäntänimi. Avaa se osoitteen http://localhost kautta."
 
 #: backend/calendear/api.py:127
 msgid "Request from another website refused."
-msgstr ""
+msgstr "Toisesta verkkosivustosta tullut pyyntö hylättiin."
 
 #: backend/calendear/api.py:132
 msgid "Access key missing or wrong."
-msgstr ""
+msgstr "Käyttöavain puuttuu tai on väärä."
 
 #: backend/calendear/api.py:169
 msgid "File not found: {path}"
-msgstr ""
+msgstr "Tiedostoa ei löydy: {path}"
 
 #: backend/calendear/api.py:173
 msgid "Storage error: {error}"
-msgstr ""
+msgstr "Tallennusvirhe: {error}"
 
 #: backend/calendear/api.py:177
 msgid "Invalid data: {error}"
-msgstr ""
+msgstr "Virheelliset tiedot: {error}"
 
 #: backend/calendear/api.py:187
 msgid "If-Match must be a revision."
-msgstr ""
+msgstr "If-Match-otsikon arvon on oltava revisio."
 
 #: backend/calendear/api.py:202 backend/calendear/api.py:781
 msgid "Unknown project. Please add it via “Open project”."
-msgstr ""
+msgstr "Tuntematon projekti. Lisää se kohdasta ”Avaa projekti”."
 
 #: backend/calendear/api.py:214
 msgid "Storage type {kind} is not supported yet."
-msgstr ""
+msgstr "Tallennustyyppiä {kind} ei vielä tueta."
 
 #: backend/calendear/api.py:228
 msgid "Please enter a folder or a WebDAV address."
-msgstr ""
+msgstr "Anna kansio tai WebDAV-osoite."
 
 #: backend/calendear/api.py:249 backend/calendear/cli.py:255
 msgid "Family Calendar"
-msgstr ""
+msgstr "Perhekalenteri"
 
 #: backend/calendear/api.py:301
 msgid "Session missing."
-msgstr ""
+msgstr "Istunto puuttuu."
 
 #: backend/calendear/api.py:389 backend/calendear/printing.py:445
 msgid "Unknown PDF/X standard."
-msgstr ""
+msgstr "Tuntematon PDF/X-standardi."
 
 #: backend/calendear/api.py:406 backend/calendear/api.py:410
 #: backend/calendear/api.py:415
 msgid "File not found."
-msgstr ""
+msgstr "Tiedostoa ei löydy."
 
 #: backend/calendear/api.py:437
 msgid "The file is too large for an ICC profile."
-msgstr ""
+msgstr "Tiedosto on liian suuri ICC-profiiliksi."
 
 #: backend/calendear/api.py:449
 msgid "CMYK values must be four numbers between 0 and 1."
-msgstr ""
+msgstr "CMYK-arvojen on oltava neljä lukua välillä 0–1."
 
 #: backend/calendear/api.py:462
 msgid "“{family}” is not on Google Fonts."
-msgstr ""
+msgstr "”{family}” ei ole Google Fontsissa."
 
 #: backend/calendear/api.py:474 backend/calendear/fonts.py:275
 msgid "Unknown font file."
-msgstr ""
+msgstr "Tuntematon fonttitiedosto."
 
 #: backend/calendear/api.py:500
 msgid "Own font"
-msgstr ""
+msgstr "Oma fontti"
 
 #: backend/calendear/api.py:501
 msgid "own file"
-msgstr ""
+msgstr "oma tiedosto"
 
 #: backend/calendear/api.py:503
 msgid "Please choose a Google font or upload a font file."
-msgstr ""
+msgstr "Valitse Google-fontti tai lataa fonttitiedosto."
 
 #: backend/calendear/api.py:511
 msgid "The font file is missing from the project folder."
-msgstr ""
+msgstr "Fonttitiedosto puuttuu projektikansiosta."
 
 #: backend/calendear/api.py:533 backend/calendear/project.py:301
 #: backend/calendear/project.py:330
 msgid "Photo not found."
-msgstr ""
+msgstr "Kuvaa ei löydy."
 
 #: backend/calendear/api.py:545 backend/calendear/api.py:638
 #: backend/calendear/api.py:666 backend/calendear/api.py:703
 #: backend/calendear/api.py:710 backend/calendear/api.py:723
 msgid "The file is missing from the project folder."
-msgstr ""
+msgstr "Tiedosto puuttuu projektikansiosta."
 
 #: backend/calendear/api.py:547
 msgid "The photo “{name}” can’t be read."
-msgstr ""
+msgstr "Kuvaa ”{name}” ei voi lukea."
 
 #: backend/calendear/api.py:594
 msgid "OpenCV is missing in the service, so faces can’t be recognized."
-msgstr ""
+msgstr "OpenCV puuttuu palvelusta, joten kasvoja ei voi tunnistaa."
 
 #: backend/calendear/api.py:599
 msgid "The recognition model couldn’t be loaded: {error}"
-msgstr ""
+msgstr "Tunnistusmallia ei voitu ladata: {error}"
 
 #: backend/calendear/api.py:735
 msgid "Month must be between 0 (January) and 11 (December)."
-msgstr ""
+msgstr "Kuukauden on oltava välillä 0 (tammikuu) ja 11 (joulukuu)."
 
 #: backend/calendear/api.py:747
 msgid "The Immich connection can only be changed on the computer running the service."
-msgstr ""
+msgstr "Immich-yhteyttä voi muuttaa vain sillä tietokoneella, jolla palvelu on käynnissä."
 
 #: backend/calendear/api.py:764
 msgid "This Immich item is not a photo that can be imported."
-msgstr ""
+msgstr "Tämä Immich-kohde ei ole kuva, jonka voi tuoda."
 
 #: backend/calendear/cli.py:183
 msgid "{path}: {error}  Create a new project with “calendear init {path}”."
-msgstr ""
+msgstr "{path}: {error} Luo uusi projekti komennolla ”calendear init {path}”."
 
 #: backend/calendear/cli.py:187
 msgid "Project: {title} {year} ({location})"
-msgstr ""
+msgstr "Projekti: {title} {year} ({location})"
 
 #: backend/calendear/cli.py:195
 msgid "CalenDear {version} is still running in another window. Please quit it there and start again."
-msgstr ""
+msgstr "CalenDear {version} on yhä käynnissä toisessa ikkunassa. Lopeta se siellä ja käynnistä uudelleen."
 
 #: backend/calendear/cli.py:202
 msgid "CalenDear {version} is already running: {url}"
-msgstr ""
+msgstr "CalenDear {version} on jo käynnissä: {url}"
 
 #: backend/calendear/cli.py:213
 msgid "The address {host} can't be used on this computer: {error}"
-msgstr ""
+msgstr "Osoitetta {host} ei voi käyttää tällä tietokoneella: {error}"
 
 #: backend/calendear/cli.py:216
 msgid "Port {port} is in use and no free port was found nearby. Choose another one with --port."
-msgstr ""
+msgstr "Portti {port} on käytössä eikä läheltä löytynyt vapaata porttia. Valitse toinen --port-valinnalla."
 
 #: backend/calendear/cli.py:219
 msgid "Port {old} is in use, CalenDear uses {new}."
-msgstr ""
+msgstr "Portti {old} on käytössä, CalenDear käyttää porttia {new}."
 
 #: backend/calendear/cli.py:223
 msgid "Note: the service is reachable on the network ({host}). Access only with the key."
-msgstr ""
+msgstr "Huomautus: palvelu on tavoitettavissa verkossa ({host}). Pääsy vain avaimella."
 
 #: backend/calendear/cli.py:229
 msgid "CalenDear {version} is running: {url}"
-msgstr ""
+msgstr "CalenDear {version} on käynnissä: {url}"
 
 #: backend/calendear/cli.py:231
 msgid "Open this address (including the key) on your phone; it only works on your home network."
-msgstr ""
+msgstr "Avaa tämä osoite (avain mukaan lukien) puhelimessa; se toimii vain kotiverkossa."
 
 #: backend/calendear/cli.py:232
 msgid "API documentation: {url}"
-msgstr ""
+msgstr "API-dokumentaatio: {url}"
 
 #: backend/calendear/cli.py:233
 msgid "Keep this window open while you work on the calendar. To quit, press Ctrl+C or close the window."
-msgstr ""
+msgstr "Pidä tämä ikkuna auki, kun työstät kalenteria. Lopeta painamalla Ctrl+C tai sulje ikkuna."
 
 #: backend/calendear/cli.py:259
 msgid "Project “{title}” for {year} created in {root}"
-msgstr ""
+msgstr "Projekti ”{title}” vuodelle {year} luotu kansioon {root}"
 
 #: backend/calendear/cli.py:260
 msgid "Put photos into the month folders under {photos}/ or add them later in the app."
-msgstr ""
+msgstr "Laita kuvat kuukausikansioihin hakemistoon {photos}/ tai lisää ne myöhemmin sovelluksessa."
 
 #: backend/calendear/cli.py:281
 msgid "Local service for the family photo calendar."
-msgstr ""
+msgstr "Perhekuvakalenterin paikallinen palvelu."
 
 #: backend/calendear/cli.py:283
 msgid "Where the project list and drafts are kept (default depends on the operating system, see README)"
-msgstr ""
+msgstr "Minne projektiluettelo ja luonnokset tallennetaan (oletus riippuu käyttöjärjestelmästä, katso README)"
 
 #: backend/calendear/cli.py:284
 msgid "Where thumbnails are kept (default depends on the operating system)"
-msgstr ""
+msgstr "Minne pikkukuvat tallennetaan (oletus riippuu käyttöjärjestelmästä)"
 
 #: backend/calendear/cli.py:287
 msgid "Start the service (default: reachable from this computer only)"
-msgstr ""
+msgstr "Käynnistä palvelu (oletus: tavoitettavissa vain tältä tietokoneelta)"
 
 #: backend/calendear/cli.py:288
 msgid "Project folder to open right away"
-msgstr ""
+msgstr "Heti avattava projektikansio"
 
 #: backend/calendear/cli.py:289
 msgid "Bind address; 0.0.0.0 for access from your home network"
-msgstr ""
+msgstr "Sidontaosoite; 0.0.0.0 kotiverkosta käyttämiseen"
 
 #: backend/calendear/cli.py:291
 msgid "Access key; generated automatically for network access"
-msgstr ""
+msgstr "Käyttöavain; luodaan automaattisesti verkkokäyttöä varten"
 
 #: backend/calendear/cli.py:292
 msgid "Folder with the app (default: inside the package or prototype/dist)"
-msgstr ""
+msgstr "Kansio, jossa sovellus on (oletus: paketin sisällä tai prototype/dist)"
 
 #: backend/calendear/cli.py:293
 msgid "Don’t open the browser automatically"
-msgstr ""
+msgstr "Älä avaa selainta automaattisesti"
 
 #: backend/calendear/cli.py:296
 msgid "Create a new project in a folder"
-msgstr ""
+msgstr "Luo uusi projekti kansioon"
 
 #: backend/calendear/cli.py:298
 msgid "Calendar year (default: next year)"
-msgstr ""
+msgstr "Kalenterivuosi (oletus: ensi vuosi)"
 
 #: backend/calendear/cli.py:299
 msgid "Year the photos are from (default: calendar year − 1)"
-msgstr ""
+msgstr "Vuosi, jolta kuvat ovat (oletus: kalenterivuosi − 1)"
 
 #: backend/calendear/cli.py:300
 msgid "Title (default: “Family Calendar”)"
-msgstr ""
+msgstr "Otsikko (oletus: ”Perhekalenteri”)"
 
 #: backend/calendear/cli.py:301
 msgid "Calendar language (default: system language)"
-msgstr ""
+msgstr "Kalenterin kieli (oletus: järjestelmän kieli)"
 
 #: backend/calendear/faces.py:132
 msgid "The downloaded model is damaged (checksum mismatch). Please try again."
-msgstr ""
+msgstr "Ladattu malli on vioittunut (tarkistussumma ei täsmää). Yritä uudelleen."
 
 #: backend/calendear/fonts.py:71
 msgid "The Google Fonts directory can’t be reached right now: {error}"
-msgstr ""
+msgstr "Google Fonts -hakemistoon ei juuri nyt saada yhteyttä: {error}"
 
 #: backend/calendear/fonts.py:122 backend/calendear/fonts.py:139
 msgid "Google Fonts can’t be reached right now: {error}"
-msgstr ""
+msgstr "Google Fontsiin ei juuri nyt saada yhteyttä: {error}"
 
 #: backend/calendear/fonts.py:130
 msgid "“{family}” has no regular weight on Google Fonts."
-msgstr ""
+msgstr "Fontilla ”{family}” ei ole normaalipainoa Google Fontsissa."
 
 #: backend/calendear/fonts.py:190
 msgid "The font file is too large."
-msgstr ""
+msgstr "Fonttitiedosto on liian suuri."
 
 #: backend/calendear/fonts.py:194 backend/calendear/fonts.py:205
 msgid "Not a readable font file (TrueType, OpenType or WOFF expected)."
-msgstr ""
+msgstr "Ei luettava fonttitiedosto (odotetaan TrueType-, OpenType- tai WOFF-tiedostoa)."
 
 #: backend/calendear/fonts.py:196
 msgid "The license of this font does not allow embedding it in a PDF."
-msgstr ""
+msgstr "Tämän fontin lisenssi ei salli sen upottamista PDF-tiedostoon."
 
 #: backend/calendear/fonts.py:210
 msgid "This font has no Latin letters."
-msgstr ""
+msgstr "Tässä fontissa ei ole latinalaisia kirjaimia."
 
 #: backend/calendear/immich.py:28
 msgid "Please enter the HTTPS address of the Immich instance without a path."
-msgstr ""
+msgstr "Anna Immich-instanssin HTTPS-osoite ilman polkua."
 
 #: backend/calendear/immich.py:44
 msgid "Please enter the matching API key for this Immich address."
-msgstr ""
+msgstr "Anna tälle Immich-osoitteelle sopiva API-avain."
 
 #: backend/calendear/immich.py:47
 msgid "The Immich API key contains invalid characters."
-msgstr ""
+msgstr "Immich-API-avain sisältää virheellisiä merkkejä."
 
 #: backend/calendear/immich.py:51
 msgid "The Immich connection could not be saved."
-msgstr ""
+msgstr "Immich-yhteyttä ei voitu tallentaa."
 
 #: backend/calendear/immich.py:58
 msgid "Please set up the connection under Project → Immich connection."
-msgstr ""
+msgstr "Määritä yhteys kohdassa Projekti → Immich-yhteys."
 
 #: backend/calendear/immich.py:67 backend/calendear/immich.py:113
 msgid "Immich reports HTTP {status}."
-msgstr ""
+msgstr "Immich ilmoittaa HTTP {status}."
 
 #: backend/calendear/immich.py:69
 msgid "Immich cannot be reached or gives an invalid answer."
-msgstr ""
+msgstr "Immichiin ei saada yhteyttä tai se antaa virheellisen vastauksen."
 
 #: backend/calendear/immich.py:76
 msgid "Invalid answer from Immich."
-msgstr ""
+msgstr "Virheellinen vastaus Immichiltä."
 
 #: backend/calendear/immich.py:92
 msgid "Immich returned an incomplete album list."
-msgstr ""
+msgstr "Immich palautti puutteellisen albumiluettelon."
 
 #: backend/calendear/immich.py:109
 msgid "The Immich original is larger than 100 MiB."
-msgstr ""
+msgstr "Immichin alkuperäinen kuva on yli 100 MiB."
 
 #: backend/calendear/immich.py:115
 msgid "The Immich original could not be downloaded."
-msgstr ""
+msgstr "Immichin alkuperäistä kuvaa ei voitu ladata."
 
 #: backend/calendear/lock.py:37
 msgid "Locked by {holder} on {device}"
-msgstr ""
+msgstr "Lukittu: {holder}, laite {device}"
 
 #: backend/calendear/lock.py:134 backend/calendear/lock.py:221
 #: backend/calendear/lock.py:232
 msgid "The lock no longer belongs to this session."
-msgstr ""
+msgstr "Lukitus ei enää kuulu tähän istuntoon."
 
 #: backend/calendear/lock.py:143 backend/calendear/lock.py:239
 #: backend/calendear/lock.py:261
 msgid "The lock was changed in the meantime."
-msgstr ""
+msgstr "Lukitusta on muutettu sillä välin."
 
 #: backend/calendear/lock.py:159
 msgid "Acquire the editing lock before making changes."
-msgstr ""
+msgstr "Hanki muokkauslukitus ennen muutosten tekemistä."
 
 #: backend/calendear/lock.py:235
 msgid "There is no request."
-msgstr ""
+msgstr "Pyyntöä ei ole."
 
 #: backend/calendear/lock.py:248
 msgid "Request editing first."
-msgstr ""
+msgstr "Pyydä muokkausoikeus ensin."
 
 #: backend/calendear/lock.py:252
 msgid "Please wait a little longer for an answer."
-msgstr ""
+msgstr "Odota vastausta vielä hetki."
 
 #: backend/calendear/printing.py:86
 msgid "Coated paper · FOGRA39"
-msgstr ""
+msgstr "Päällystetty paperi · FOGRA39"
 
 #: backend/calendear/printing.py:89
 msgid "Common standard for photo calendars on glossy or matte paper. If your print shop asks for PSO Coated v3 (FOGRA51), add that profile as a custom print profile; we’re not allowed to bundle it."
-msgstr ""
+msgstr "Yleinen standardi valokuvakalentereille kiiltävälle tai mattapintaiselle paperille. Jos painotalosi pyytää PSO Coated v3 -profiilia (FOGRA51), lisää se omana tulostusprofiilina; emme saa jakaa sitä mukana."
 
 #: backend/calendear/printing.py:90
 msgid "Uncoated paper · FOGRA47"
-msgstr ""
+msgstr "Päällystämätön paperi · FOGRA47"
 
 #: backend/calendear/printing.py:93
 msgid "For natural paper, which renders colors a little softer and more matte."
-msgstr ""
+msgstr "Luonnonpaperille, joka toistaa värit hieman pehmeämmin ja mattaisemmin."
 
 #: backend/calendear/printing.py:124
 msgid "Unknown print profile."
-msgstr ""
+msgstr "Tuntematon tulostusprofiili."
 
 #: backend/calendear/printing.py:126
 msgid "The ICC file {icc} for “{name}” is missing."
-msgstr ""
+msgstr "ICC-tiedosto {icc} profiilille ”{name}” puuttuu."
 
 #: backend/calendear/printing.py:138
 msgid "Custom profile"
-msgstr ""
+msgstr "Oma profiili"
 
 #: backend/calendear/printing.py:152
 msgid "Bundled profiles can’t be deleted."
-msgstr ""
+msgstr "Mukana tulevia profiileja ei voi poistaa."
 
 #: backend/calendear/printing.py:164
 msgid "Not a valid ICC file: {error}"
-msgstr ""
+msgstr "Ei kelvollinen ICC-tiedosto: {error}"
 
 #: backend/calendear/printing.py:167
 msgid "The profile describes {space}; a CMYK print profile is needed."
-msgstr ""
+msgstr "Profiili kuvaa väriavaruuden {space}; tarvitaan CMYK-tulostusprofiili."
 
 #: backend/calendear/printing.py:169
 msgid "This is not an output profile for printing."
-msgstr ""
+msgstr "Tämä ei ole tulostukseen tarkoitettu tulostusprofiili."
 
 #: backend/calendear/printing.py:215
 msgid "Unexpected JPEG structure."
-msgstr ""
+msgstr "Odottamaton JPEG-rakenne."
 
 #: backend/calendear/printing.py:447
 msgid "The profile is ICC version 4. Choose PDF/X-4 for it; PDF/X-1a needs a version 2 profile."
-msgstr ""
+msgstr "Profiili on ICC-versiota 4. Valitse sille PDF/X-4; PDF/X-1a vaatii version 2 profiilin."
 
 #: backend/calendear/printing.py:451
 msgid "The PDF from the app can’t be read: {error}"
-msgstr ""
+msgstr "Sovelluksen PDF-tiedostoa ei voi lukea: {error}"
 
 #: backend/calendear/printing.py:548
 msgid "1 photo with a wide color space ({names}) converted straight from the original"
-msgstr ""
+msgstr "1 kuva, jolla on laaja väriavaruus ({names}), muunnettu suoraan alkuperäisestä"
 
 #: backend/calendear/printing.py:549
 msgid "{n} photos with a wide color space ({names}) converted straight from the original"
-msgstr ""
+msgstr "{n} kuvaa, joilla on laaja väriavaruus ({names}), muunnettu suoraan alkuperäisestä"
 
 #: backend/calendear/printing.py:553
 msgid "Adapted for print: midtones {mid}% lighter, shadows opened up, sharpened"
-msgstr ""
+msgstr "Tulostukseen sovitettu: keskisävyjä vaalennettu {mid}%, varjoja avattu, terävöitetty"
 
 #: backend/calendear/printing.py:586
 msgid "PDF/X identification is missing."
-msgstr ""
+msgstr "PDF/X-tunniste puuttuu."
 
 #: backend/calendear/printing.py:598
 msgid "XMP metadata missing or incomplete ({missing})."
-msgstr ""
+msgstr "XMP-metatiedot puuttuvat tai ovat puutteelliset ({missing})."
 
 #: backend/calendear/printing.py:600
 msgid "Trapping information (Trapped) is missing."
-msgstr ""
+msgstr "Ansoitustieto (Trapped) puuttuu."
 
 #: backend/calendear/printing.py:602
 msgid "Title is missing."
-msgstr ""
+msgstr "Otsikko puuttuu."
 
 #: backend/calendear/printing.py:604
 msgid "PDF version {version}; {std} allows at most {max}."
-msgstr ""
+msgstr "PDF-versio {version}; {std} sallii enintään version {max}."
 
 #: backend/calendear/printing.py:606
 msgid "The PDF is encrypted."
-msgstr ""
+msgstr "PDF on salattu."
 
 #: backend/calendear/printing.py:608
 msgid "Document ID is missing."
-msgstr ""
+msgstr "Asiakirjan tunniste puuttuu."
 
 #: backend/calendear/printing.py:611
 msgid "Output condition (OutputIntent with ICC profile) is missing."
-msgstr ""
+msgstr "Tulostusehto (OutputIntent ja ICC-profiili) puuttuu."
 
 #: backend/calendear/printing.py:616
 msgid "The embedded profile is ICC version {version}; PDF/X-1a only allows version 2."
-msgstr ""
+msgstr "Upotettu profiili on ICC-versiota {version}; PDF/X-1a sallii vain version 2."
 
 #: backend/calendear/printing.py:623
 msgid "Trim size (TrimBox) is missing."
-msgstr ""
+msgstr "Leikkauskoko (TrimBox) puuttuu."
 
 #: backend/calendear/printing.py:631
 msgid "The bleed box extends beyond the media box."
-msgstr ""
+msgstr "Leikkivarauslaatikko ulottuu medialaatikon ulkopuolelle."
 
 #: backend/calendear/printing.py:635
 msgid "The page uses transparency."
-msgstr ""
+msgstr "Sivu käyttää läpinäkyvyyttä."
 
 #: backend/calendear/printing.py:641
 msgid "Transparency setting found."
-msgstr ""
+msgstr "Läpinäkyvyysasetus löytyi."
 
 #: backend/calendear/printing.py:648
 msgid "Font {font} is not embedded."
-msgstr ""
+msgstr "Fonttia {font} ei ole upotettu."
 
 #: backend/calendear/printing.py:655
 msgid "Image {name} is not CMYK ({cs})."
-msgstr ""
+msgstr "Kuva {name} ei ole CMYK ({cs})."
 
 #: backend/calendear/printing.py:657
 msgid "Image {name} has a transparency mask."
-msgstr ""
+msgstr "Kuvassa {name} on läpinäkyvyysmaski."
 
 #: backend/calendear/printing.py:673
 msgid "Color outside CMYK in the page content ({op})."
-msgstr ""
+msgstr "Sivun sisällössä on muuta kuin CMYK-väriä ({op})."
 
 #: backend/calendear/printing.py:684
 msgid "Photo with only {dpi} dpi will look blurry (good from {min} dpi)."
-msgstr ""
+msgstr "Kuva, jonka tarkkuus on vain {dpi} dpi, näyttää epätarkalta (hyvä {min} dpi:stä lähtien)."
 
 #: backend/calendear/printing.py:686
 msgid "Photo with {dpi} dpi (best from {good} dpi)."
-msgstr ""
+msgstr "Kuva, jonka tarkkuus on {dpi} dpi (parhaimmillaan {good} dpi:stä lähtien)."
 
 #: backend/calendear/printing.py:688
 msgid "Embedded inline image found."
-msgstr ""
+msgstr "Upotettu inline-kuva löytyi."
 
 #: backend/calendear/printing.py:690
 msgid "Bleed only {short} mm, {bleed} mm required."
-msgstr ""
+msgstr "Leikkivarausta vain {short} mm, vaaditaan {bleed} mm."
 
 #: backend/calendear/printing.py:694
 msgid "Total ink coverage up to {tac}%, {limit}% allowed."
-msgstr ""
+msgstr "Kokonaismustepeitto {tac}%, sallittu {limit}%."
 
 #: backend/calendear/printing.py:698
 msgid "{pdfx} with output condition {condition}"
-msgstr ""
+msgstr "{pdfx} tulostusehdolla {condition}"
 
 #: backend/calendear/printing.py:700
 msgid "All colors in CMYK, photos converted with the color profile ({intent})"
-msgstr ""
+msgstr "Kaikki värit CMYK-tilassa, kuvat muunnettu väriprofiililla ({intent})"
 
 #: backend/calendear/printing.py:700
 msgid "perceptual"
-msgstr ""
+msgstr "havainnollinen"
 
 #: backend/calendear/printing.py:700
 msgid "relative colorimetric"
-msgstr ""
+msgstr "suhteellinen kolorimetrinen"
 
 #: backend/calendear/printing.py:701
 msgid "Total ink coverage at most {tac}% (limit {limit}%)"
-msgstr ""
+msgstr "Kokonaismustepeitto enintään {tac}% (raja {limit}%)"
 
 #: backend/calendear/printing.py:702
 msgid "Bleed of at least {bleed} mm on all sides"
-msgstr ""
+msgstr "Leikkivarausta vähintään {bleed} mm joka sivulla"
 
 #: backend/calendear/printing.py:703
 msgid "Fonts fully embedded"
-msgstr ""
+msgstr "Fontit kokonaan upotettu"
 
 #: backend/calendear/printing.py:705
 msgid "Transparency (allowed in PDF/X-4)"
-msgstr ""
+msgstr "Läpinäkyvyys (sallittu PDF/X-4:ssa)"
 
 #: backend/calendear/printing.py:705
 msgid "No transparency"
-msgstr ""
+msgstr "Ei läpinäkyvyyttä"
 
 #: backend/calendear/printing.py:709
 msgid "Lowest image resolution {dpi} dpi"
-msgstr ""
+msgstr "Pienin kuvatarkkuus {dpi} dpi"
 
 #: backend/calendear/project.py:51
 msgid "The project was changed in the meantime (revision {revision})."
-msgstr ""
+msgstr "Projektia on muutettu sillä välin (revisio {revision})."
 
 #: backend/calendear/project.py:105
 msgid "This folder already contains a CalenDear project."
-msgstr ""
+msgstr "Tämä kansio sisältää jo CalenDear-projektin."
 
 #: backend/calendear/project.py:117
 msgid "There is no CalenDear project here (calendear.json is missing)."
-msgstr ""
+msgstr "Täällä ei ole CalenDear-projektia (calendear.json puuttuu)."
 
 #: backend/calendear/project.py:127
 msgid "calendear.json is damaged: {error}"
-msgstr ""
+msgstr "calendear.json on vioittunut: {error}"
 
 #: backend/calendear/project.py:129
 msgid "The project was created with a newer version of CalenDear."
-msgstr ""
+msgstr "Projekti on luotu uudemmalla CalenDear-versiolla."
 
 #: backend/calendear/project.py:133
 msgid "calendear.json is invalid: {error}"
-msgstr ""
+msgstr "calendear.json ei ole kelvollinen: {error}"
 
 #: backend/calendear/project.py:246
 msgid "{name}: not a supported image format (JPEG, PNG, WebP, TIFF, GIF)."
-msgstr ""
+msgstr "{name}: ei tuettu kuvamuoto (JPEG, PNG, WebP, TIFF, GIF)."
 
 #: backend/calendear/project.py:247
 msgid "For HEIC, install the extension: pip install 'calendear[heic]'"
-msgstr ""
+msgstr "Asenna HEIC-tuki laajennuksella: pip install 'calendear[heic]'"
 
 #: backend/calendear/project.py:366
 msgid "Move completed: {src} → {dst}"
-msgstr ""
+msgstr "Siirto valmis: {src} → {dst}"
 
 #: backend/calendear/project.py:369
 msgid "Move not carried out, the file is still in {src}"
-msgstr ""
+msgstr "Siirtoa ei tehty, tiedosto on yhä kansiossa {src}"
 
 #: backend/calendear/project.py:372
 msgid "Unclear state, please check: {src} / {dst}"
-msgstr ""
+msgstr "Tila epäselvä, tarkista: {src} / {dst}"
 
 #: backend/calendear/project.py:392
 msgid "Invalid format: {error}"
-msgstr ""
+msgstr "Virheellinen muoto: {error}"
 
 #: backend/calendear/project.py:408
 msgid "Export: PDF files only."
-msgstr ""
+msgstr "Vienti: vain PDF-tiedostot."
 
 #: backend/calendear/storage/local.py:62 backend/calendear/storage/webdav.py:98
 msgid "Path outside the project folder: {path}"
-msgstr ""
+msgstr "Polku projektikansion ulkopuolella: {path}"
 
 #: backend/calendear/storage/local.py:209
 msgid "{path} no longer exists"
-msgstr ""
+msgstr "{path} ei ole enää olemassa"
 
 #: backend/calendear/storage/local.py:211
 #: backend/calendear/storage/local.py:221
 msgid "{path} was changed in the meantime"
-msgstr ""
+msgstr "{path} on muutettu sillä välin"
 
 #: backend/calendear/storage/webdav.py:65
 msgid "The WebDAV address must start with https://."
-msgstr ""
+msgstr "WebDAV-osoitteen on alettava https://."
 
 #: backend/calendear/storage/webdav.py:68
 msgid "Please use an https:// address; http:// only works on your own network."
-msgstr ""
+msgstr "Käytä https://-osoitetta; http:// toimii vain omassa verkossa."
 
 #: backend/calendear/storage/webdav.py:125
 #: backend/calendear/storage/webdav.py:251
 #: backend/calendear/storage/webdav.py:339
 msgid "The WebDAV server can’t be reached: {error}"
-msgstr ""
+msgstr "WebDAV-palvelimeen ei saada yhteyttä: {error}"
 
 #: backend/calendear/storage/webdav.py:129
 msgid "Nextcloud is holding a lock on {path} right now (WebDAV 423). Usually another program is writing the file at the same time, such as the Nextcloud sync client, or an interrupted upload left a lock behind. Nextcloud releases it by itself after a while; please try again shortly."
-msgstr ""
+msgstr "Nextcloud pitää parhaillaan lukitusta polulle {path} (WebDAV 423). Yleensä toinen ohjelma kirjoittaa tiedostoa samaan aikaan, esimerkiksi Nextcloud-synkronointisovellus, tai keskeytynyt lataus jätti lukituksen. Nextcloud vapauttaa sen itsestään hetken kuluttua; yritä pian uudelleen."
 
 #: backend/calendear/storage/webdav.py:132
 #: backend/calendear/storage/webdav.py:244
 #: backend/calendear/storage/webdav.py:344
 msgid "The WebDAV server rejected the login. Check user name and app password."
-msgstr ""
+msgstr "WebDAV-palvelin hylkäsi kirjautumisen. Tarkista käyttäjätunnus ja sovellussalasana."
 
 #: backend/calendear/storage/webdav.py:144
 #: backend/calendear/storage/webdav.py:198
@@ -648,9 +648,9 @@ msgstr ""
 #: backend/calendear/storage/webdav.py:332
 #: backend/calendear/storage/webdav.py:352
 msgid "WebDAV error {status} at {path}"
-msgstr ""
+msgstr "WebDAV-virhe {status} polulla {path}"
 
 #: backend/calendear/storage/webdav.py:349
 #: backend/calendear/storage/webdav.py:354
 msgid "There is no WebDAV folder at this address ({status})."
-msgstr ""
+msgstr "Tässä osoitteessa ei ole WebDAV-kansiota ({status})."

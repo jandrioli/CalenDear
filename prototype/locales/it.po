@@ -9,37 +9,37 @@ msgstr ""
 
 #: prototype/src/body.html:3
 msgid "Steps"
-msgstr ""
+msgstr "Passaggi"
 
 #: prototype/src/body.html:4 prototype/src/a4_ui.js:146
 msgid "Project"
-msgstr ""
+msgstr "Progetto"
 
 #: prototype/src/body.html:5 prototype/src/a4_ui.js:414
 #: prototype/src/a4_ui.js:415 prototype/src/b1_service.js:394
 msgid "Photos"
-msgstr ""
+msgstr "Foto"
 
 #: prototype/src/body.html:6 prototype/src/a4_ui.js:522
 #: prototype/src/b1_service.js:394
 msgid "Design"
-msgstr ""
+msgstr "Design"
 
 #: prototype/src/body.html:10
 msgid "Flip through the finished calendar hanging on a wall"
-msgstr ""
+msgstr "Sfoglia il calendario finito appeso al muro"
 
 #: prototype/src/body.html:10 prototype/src/a4_ui.js:258
 msgid "On the wall"
-msgstr ""
+msgstr "Al muro"
 
 #: prototype/src/body.html:12 prototype/src/a4_ui.js:40
 msgid "Compact view"
-msgstr ""
+msgstr "Vista compatta"
 
 #: prototype/src/body.html:12 prototype/src/a4_ui.js:43
 msgid "Compact view: smaller bars and spacing, more room for the page"
-msgstr ""
+msgstr "Vista compatta: barre e spazi più piccoli, più spazio per la pagina"
 
 #: prototype/src/body.html:14 prototype/src/a5_actions.js:534
 #: prototype/src/a5_actions.js:537 prototype/src/a5_actions.js:538
@@ -49,1598 +49,1598 @@ msgstr ""
 #: prototype/src/b4_adjust.js:445 prototype/src/b5_series.js:116
 #: prototype/src/b9_lightbox.js:63
 msgid "Undo"
-msgstr ""
+msgstr "Annulla"
 
 #: prototype/src/body.html:14
 msgid "Undo (Ctrl+Z)"
-msgstr ""
+msgstr "Annulla (Ctrl+Z)"
 
 #: prototype/src/body.html:15 prototype/src/body.html:15
 msgid "Redo"
-msgstr ""
+msgstr "Ripristina"
 
 #: prototype/src/body.html:19
 msgid "Sample project."
-msgstr ""
+msgstr "Progetto di esempio."
 
 #: prototype/src/body.html:19
 msgid "The pictures are drawn placeholders. Try layouts, move photos and the calendar grid around, or load your own photos right away."
-msgstr ""
+msgstr "Le immagini sono segnaposto disegnati. Prova i layout, sposta le foto e la griglia del calendario, oppure carica subito le tue foto."
 
 #: prototype/src/body.html:20
 msgid "Load your own photos"
-msgstr ""
+msgstr "Carica le tue foto"
 
 #: prototype/src/body.html:21 prototype/src/a4_ui.js:133
 msgid "Hide"
-msgstr ""
+msgstr "Nascondi"
 
 #: prototype/src/a1_core.js:22 prototype/src/a1_core.js:24
 #: prototype/src/a1_core.js:25
 msgid "Square"
-msgstr ""
+msgstr "Quadrato"
 
 #: prototype/src/a1_core.js:22
 msgid "29.7 × 29.7 cm"
-msgstr ""
+msgstr "29.7 × 29.7 cm"
 
 #: prototype/src/a1_core.js:23
 msgid "A3 landscape"
-msgstr ""
+msgstr "A3 orizzontale"
 
 #: prototype/src/a1_core.js:23
 msgid "42 × 29.7 cm"
-msgstr ""
+msgstr "42 × 29.7 cm"
 
 #: prototype/src/a1_core.js:24
 msgid "30 × 30 cm"
-msgstr ""
+msgstr "30 × 30 cm"
 
 #: prototype/src/a1_core.js:25
 msgid "21 × 21 cm"
-msgstr ""
+msgstr "21 × 21 cm"
 
 #: prototype/src/a1_core.js:26
 msgid "A4 landscape"
-msgstr ""
+msgstr "A4 orizzontale"
 
 #: prototype/src/a1_core.js:26
 msgid "29.7 × 21 cm"
-msgstr ""
+msgstr "29.7 × 21 cm"
 
 #: prototype/src/a1_core.js:27
 msgid "A3 portrait"
-msgstr ""
+msgstr "A3 verticale"
 
 #: prototype/src/a1_core.js:27
 msgid "29.7 × 42 cm"
-msgstr ""
+msgstr "29.7 × 42 cm"
 
 #: prototype/src/a1_core.js:28
 msgid "Custom"
-msgstr ""
+msgstr "Personalizzato"
 
 #: prototype/src/a1_core.js:28
 msgid "Any size"
-msgstr ""
+msgstr "Qualsiasi formato"
 
 #: prototype/src/a1_core.js:33
 msgid "White"
-msgstr ""
+msgstr "Bianco"
 
 #: prototype/src/a1_core.js:34
 msgid "Black"
-msgstr ""
+msgstr "Nero"
 
 #: prototype/src/a1_core.js:35
 msgid "Gray"
-msgstr ""
+msgstr "Grigio"
 
 #: prototype/src/a1_core.js:36 prototype/src/a4_ui.js:119
 #: prototype/src/a4_ui.js:554
 msgid "Red"
-msgstr ""
+msgstr "Rosso"
 
 #: prototype/src/a1_core.js:37
 msgid "Navy"
-msgstr ""
+msgstr "Blu notte"
 
 #: prototype/src/a1_core.js:38
 msgid "Forest green"
-msgstr ""
+msgstr "Verde bosco"
 
 #: prototype/src/a1_core.js:39
 msgid "Ochre"
-msgstr ""
+msgstr "Ocra"
 
 #: prototype/src/a1_core.js:40
 msgid "Sand"
-msgstr ""
+msgstr "Sabbia"
 
 #: prototype/src/a1_core.js:41 prototype/src/b2_print.js:76
 msgid "Rich black"
-msgstr ""
+msgstr "Nero ricco"
 
 #: prototype/src/a1_core.js:48
 msgid "No public holidays"
-msgstr ""
+msgstr "Nessuna festività pubblica"
 
 #: prototype/src/a1_core.js:48
 msgid "Nationwide only"
-msgstr ""
+msgstr "Solo nazionali"
 
 #: prototype/src/a1_core.js:48
 msgid "Baden-Württemberg"
-msgstr ""
+msgstr "Baden-Württemberg"
 
 #: prototype/src/a1_core.js:48
 msgid "Bavaria"
-msgstr ""
+msgstr "Baviera"
 
 #: prototype/src/a1_core.js:48
 msgid "Berlin"
-msgstr ""
+msgstr "Berlino"
 
 #: prototype/src/a1_core.js:49
 msgid "Brandenburg"
-msgstr ""
+msgstr "Brandeburgo"
 
 #: prototype/src/a1_core.js:49
 msgid "Bremen"
-msgstr ""
+msgstr "Brema"
 
 #: prototype/src/a1_core.js:49
 msgid "Hamburg"
-msgstr ""
+msgstr "Amburgo"
 
 #: prototype/src/a1_core.js:49
 msgid "Hesse"
-msgstr ""
+msgstr "Assia"
 
 #: prototype/src/a1_core.js:49
 msgid "Mecklenburg-Western Pomerania"
-msgstr ""
+msgstr "Meclemburgo-Pomerania Anteriore"
 
 #: prototype/src/a1_core.js:50
 msgid "Lower Saxony"
-msgstr ""
+msgstr "Bassa Sassonia"
 
 #: prototype/src/a1_core.js:50
 msgid "North Rhine-Westphalia"
-msgstr ""
+msgstr "Renania Settentrionale-Vestfalia"
 
 #: prototype/src/a1_core.js:50
 msgid "Rhineland-Palatinate"
-msgstr ""
+msgstr "Renania-Palatinato"
 
 #: prototype/src/a1_core.js:50
 msgid "Saarland"
-msgstr ""
+msgstr "Saarland"
 
 #: prototype/src/a1_core.js:50
 msgid "Saxony"
-msgstr ""
+msgstr "Sassonia"
 
 #: prototype/src/a1_core.js:51
 msgid "Saxony-Anhalt"
-msgstr ""
+msgstr "Sassonia-Anhalt"
 
 #: prototype/src/a1_core.js:51
 msgid "Schleswig-Holstein"
-msgstr ""
+msgstr "Schleswig-Holstein"
 
 #: prototype/src/a1_core.js:51
 msgid "Thuringia"
-msgstr ""
+msgstr "Turingia"
 
 #: prototype/src/a1_core.js:71
 msgid "New Year's Day"
-msgstr ""
+msgstr "Capodanno"
 
 #: prototype/src/a1_core.js:72
 msgid "Epiphany"
-msgstr ""
+msgstr "Epifania"
 
 #: prototype/src/a1_core.js:73
 msgid "International Women's Day"
-msgstr ""
+msgstr "Giornata internazionale della donna"
 
 #: prototype/src/a1_core.js:74
 msgid "Good Friday"
-msgstr ""
+msgstr "Venerdì Santo"
 
 #: prototype/src/a1_core.js:75
 msgid "Easter Monday"
-msgstr ""
+msgstr "Lunedì dell’Angelo"
 
 #: prototype/src/a1_core.js:76
 msgid "Labor Day"
-msgstr ""
+msgstr "Festa dei lavoratori"
 
 #: prototype/src/a1_core.js:77 prototype/src/schoolholidays.js:7
 msgid "Ascension Day"
-msgstr ""
+msgstr "Ascensione"
 
 #: prototype/src/a1_core.js:78
 msgid "Whit Monday"
-msgstr ""
+msgstr "Lunedì di Pentecoste"
 
 #: prototype/src/a1_core.js:79
 msgid "Corpus Christi"
-msgstr ""
+msgstr "Corpus Domini"
 
 #: prototype/src/a1_core.js:80
 msgid "Assumption Day"
-msgstr ""
+msgstr "Ferragosto"
 
 #: prototype/src/a1_core.js:81
 msgid "World Children's Day"
-msgstr ""
+msgstr "Giornata mondiale dell’infanzia"
 
 #: prototype/src/a1_core.js:82
 msgid "German Unity Day"
-msgstr ""
+msgstr "Giorno dell’unità tedesca"
 
 #: prototype/src/a1_core.js:83 prototype/src/schoolholidays.js:7
 msgid "Reformation Day"
-msgstr ""
+msgstr "Giorno della Riforma"
 
 #: prototype/src/a1_core.js:84
 msgid "All Saints' Day"
-msgstr ""
+msgstr "Ognissanti"
 
 #: prototype/src/a1_core.js:85 prototype/src/schoolholidays.js:7
 msgid "Day of Repentance and Prayer"
-msgstr ""
+msgstr "Giorno del pentimento e della preghiera"
 
 #: prototype/src/a1_core.js:86
 msgid "Christmas Day"
-msgstr ""
+msgstr "Natale"
 
 #: prototype/src/a1_core.js:87
 msgid "Boxing Day"
-msgstr ""
+msgstr "Santo Stefano"
 
 #: prototype/src/a1_core.js:97
 msgid "Full page"
-msgstr ""
+msgstr "Pagina intera"
 
 #: prototype/src/a1_core.js:98
 msgid "Photo + strip below"
-msgstr ""
+msgstr "Foto + striscia sotto"
 
 #: prototype/src/a1_core.js:99
 msgid "Photo + column right"
-msgstr ""
+msgstr "Foto + colonna a destra"
 
 #: prototype/src/a1_core.js:100
 msgid "Two side by side"
-msgstr ""
+msgstr "Due affiancate"
 
 #: prototype/src/a1_core.js:101
 msgid "Two stacked"
-msgstr ""
+msgstr "Due impilate"
 
 #: prototype/src/a1_core.js:102
 msgid "One third, two thirds"
-msgstr ""
+msgstr "Un terzo, due terzi"
 
 #: prototype/src/a1_core.js:103
 msgid "Large left, two right"
-msgstr ""
+msgstr "Grande a sinistra, due a destra"
 
 #: prototype/src/a1_core.js:104
 msgid "Two left, large right"
-msgstr ""
+msgstr "Due a sinistra, grande a destra"
 
 #: prototype/src/a1_core.js:105
 msgid "Large top, two below"
-msgstr ""
+msgstr "Grande in alto, due sotto"
 
 #: prototype/src/a1_core.js:106
 msgid "Three columns"
-msgstr ""
+msgstr "Tre colonne"
 
 #: prototype/src/a1_core.js:107
 msgid "Large top, three below"
-msgstr ""
+msgstr "Grande in alto, tre sotto"
 
 #: prototype/src/a1_core.js:108
 msgid "Grid of four"
-msgstr ""
+msgstr "Griglia di quattro"
 
 #: prototype/src/a1_core.js:110
 msgid "Large top, four below"
-msgstr ""
+msgstr "Grande in alto, quattro sotto"
 
 #: prototype/src/a1_core.js:111
 msgid "Large left, four right"
-msgstr ""
+msgstr "Grande a sinistra, quattro a destra"
 
 #: prototype/src/a1_core.js:112
 msgid "Mosaic of six"
-msgstr ""
+msgstr "Mosaico di sei"
 
 #: prototype/src/a1_core.js:113
 msgid "Grid of six"
-msgstr ""
+msgstr "Griglia di sei"
 
 #: prototype/src/a1_core.js:114
 msgid "Grid of eight"
-msgstr ""
+msgstr "Griglia di otto"
 
 #: prototype/src/a1_core.js:115
 msgid "Grid of nine"
-msgstr ""
+msgstr "Griglia di nove"
 
 #: prototype/src/a1_core.js:116
 msgid "Grid of twelve"
-msgstr ""
+msgstr "Griglia di dodici"
 
 #: prototype/src/a1_core.js:117
 msgid "Full page + inset"
-msgstr ""
+msgstr "Pagina intera + riquadro"
 
 #: prototype/src/a1_core.js:118
 msgid "Two + inset"
-msgstr ""
+msgstr "Due + riquadro"
 
 #: prototype/src/a1_core.js:119
 msgid "Stacked + inset"
-msgstr ""
+msgstr "Impilate + riquadro"
 
 #: prototype/src/a1_core.js:120
 msgid "Blank page"
-msgstr ""
+msgstr "Pagina vuota"
 
 #: prototype/src/a1_core.js:141
 msgid "The year in photos"
-msgstr ""
+msgstr "L’anno in foto"
 
 #: prototype/src/a1_core.js:232
 msgid "Photo index {n}"
-msgstr ""
+msgstr "Indice delle foto {n}"
 
 #: prototype/src/a1_core.js:232 prototype/src/a3_render.js:628
 #: prototype/src/a3_render.js:633
 msgid "Photo index"
-msgstr ""
+msgstr "Indice delle foto"
 
 #: prototype/src/a1_core.js:233
 msgid "Back of photo index {n}"
-msgstr ""
+msgstr "Retro dell’indice delle foto {n}"
 
 #: prototype/src/a1_core.js:233
 msgid "Back of photo index"
-msgstr ""
+msgstr "Retro dell’indice delle foto"
 
 #: prototype/src/a1_core.js:236
 msgid "Cover"
-msgstr ""
+msgstr "Copertina"
 
 #: prototype/src/a1_core.js:237 prototype/src/a4_ui.js:82
 msgid "Free sheet"
-msgstr ""
+msgstr "Foglio libero"
 
 #: prototype/src/a1_core.js:238
 msgid "{m}, bottom"
-msgstr ""
+msgstr "{m}, in basso"
 
 #: prototype/src/a1_core.js:239
 msgid "{m}, top"
-msgstr ""
+msgstr "{m}, in alto"
 
 #: prototype/src/a1_core.js:240
 msgid "{m}, extra photo"
-msgstr ""
+msgstr "{m}, foto extra"
 
 #: prototype/src/a1_core.js:243
 msgid "Back of {page}"
-msgstr ""
+msgstr "Retro di {page}"
 
 #: prototype/src/a1_core.js:251 prototype/src/a8_wall.js:15
 msgid "Photo A"
-msgstr ""
+msgstr "Foto A"
 
 #: prototype/src/a1_core.js:251 prototype/src/a8_wall.js:17
 msgid "Photo B"
-msgstr ""
+msgstr "Foto B"
 
 #: prototype/src/a1_core.js:254
 msgid "{m}, photo B"
-msgstr ""
+msgstr "{m}, foto B"
 
 #: prototype/src/a1_core.js:254
 msgid "{m}, photo A"
-msgstr ""
+msgstr "{m}, foto A"
 
 #: prototype/src/a1_core.js:259
 msgid "Index {n}"
-msgstr ""
+msgstr "Indice {n}"
 
 #: prototype/src/a1_core.js:260
 msgid "Index back"
-msgstr ""
+msgstr "Retro indice"
 
 #: prototype/src/a1_core.js:263 prototype/src/a4_ui.js:413
 #: prototype/src/a4_ui.js:563 prototype/src/b1_service.js:726
 msgid "Title"
-msgstr ""
+msgstr "Titolo"
 
 #: prototype/src/a1_core.js:264
 msgid "Free"
-msgstr ""
+msgstr "Libero"
 
 #: prototype/src/a1_core.js:270
 msgid "{page} back"
-msgstr ""
+msgstr "Retro {page}"
 
 #: prototype/src/a1_core.js:301 prototype/src/b1_service.js:726
 #: prototype/src/b1_service.js:767
 msgid "Family Calendar"
-msgstr ""
+msgstr "Calendario di famiglia"
 
 #: prototype/src/a1_core.js:369
 msgid "Undone: {page}"
-msgstr ""
+msgstr "Annullato: {page}"
 
 #: prototype/src/a1_core.js:369
 msgid "Redone: {page}"
-msgstr ""
+msgstr "Ripristinato: {page}"
 
 #: prototype/src/a1_core.js:370
 msgid "Undone: photos"
-msgstr ""
+msgstr "Annullato: foto"
 
 #: prototype/src/a1_core.js:370
 msgid "Redone: photos"
-msgstr ""
+msgstr "Ripristinato: foto"
 
 #: prototype/src/a1_core.js:371
 msgid "Undone: settings"
-msgstr ""
+msgstr "Annullato: impostazioni"
 
 #: prototype/src/a1_core.js:371
 msgid "Redone: settings"
-msgstr ""
+msgstr "Ripristinato: impostazioni"
 
 #: prototype/src/a1_core.js:413 prototype/src/b1_service.js:425
 #: prototype/src/b1_service.js:443
 msgid "Unsaved …"
-msgstr ""
+msgstr "Non salvato …"
 
 #: prototype/src/a1_core.js:419
 msgid "Saved in browser"
-msgstr ""
+msgstr "Salvato nel browser"
 
 #: prototype/src/a1_core.js:419
 msgid "Can't save"
-msgstr ""
+msgstr "Impossibile salvare"
 
 #: prototype/src/a1_core.js:259
 msgctxt "abbreviation"
 msgid "Index"
-msgstr ""
+msgstr "Indice"
 
 #: prototype/src/a2_photos.js:96
 msgid "No image files found."
-msgstr ""
+msgstr "Nessun file immagine trovato."
 
 #: prototype/src/a2_photos.js:97
 msgid "View only: you can add photos once the project is free."
-msgstr ""
+msgstr "Solo visualizzazione: puoi aggiungere foto quando il progetto è libero."
 
 #: prototype/src/a2_photos.js:102
 msgid "Importing photos"
-msgstr ""
+msgstr "Importazione foto"
 
 #: prototype/src/a2_photos.js:102 prototype/src/a2_photos.js:107
 #: prototype/src/a2_photos.js:293 prototype/src/a5_actions.js:532
 #: prototype/src/b6_people.js:17
 msgid "{n} of {total}"
-msgstr ""
+msgstr "{n} di {total}"
 
 #: prototype/src/a2_photos.js:121 prototype/src/a4_ui.js:195
 msgid "Design calendar automatically"
-msgstr ""
+msgstr "Progetta il calendario automaticamente"
 
 #: prototype/src/a2_photos.js:130 prototype/src/a4_ui.js:200
 msgid "unknown"
-msgstr ""
+msgstr "sconosciuto"
 
 #: prototype/src/a2_photos.js:131
 msgid "folder name"
-msgstr ""
+msgstr "nome della cartella"
 
 #: prototype/src/a2_photos.js:132
 msgid "date taken (EXIF)"
-msgstr ""
+msgstr "data di scatto (EXIF)"
 
 #: prototype/src/a2_photos.js:133
 msgid "file name"
-msgstr ""
+msgstr "nome del file"
 
 #: prototype/src/a2_photos.js:259
 msgid "Snowy walk at the edge of the woods"
-msgstr ""
+msgstr "Passeggiata nella neve ai margini del bosco"
 
 #: prototype/src/a2_photos.js:259
 msgid "Sledding on Church Hill"
-msgstr ""
+msgstr "Slittino sulla collina della chiesa"
 
 #: prototype/src/a2_photos.js:259
 msgid "Winter forest"
-msgstr ""
+msgstr "Bosco d’inverno"
 
 #: prototype/src/a2_photos.js:259
 msgid "Morning frost"
-msgstr ""
+msgstr "Brina del mattino"
 
 #: prototype/src/a2_photos.js:260
 msgid "Carnival at Grandma and Grandpa's"
-msgstr ""
+msgstr "Carnevale dai nonni"
 
 #: prototype/src/a2_photos.js:260
 msgid "Icy morning"
-msgstr ""
+msgstr "Mattina ghiacciata"
 
 #: prototype/src/a2_photos.js:260
 msgid "Tracks in the snow"
-msgstr ""
+msgstr "Impronte nella neve"
 
 #: prototype/src/a2_photos.js:261
 msgid "First crocuses"
-msgstr ""
+msgstr "I primi crochi"
 
 #: prototype/src/a2_photos.js:261
 msgid "Spring meadow"
-msgstr ""
+msgstr "Prato di primavera"
 
 #: prototype/src/a2_photos.js:261
 msgid "Bike ride to the mill"
-msgstr ""
+msgstr "Gita in bici al mulino"
 
 #: prototype/src/a2_photos.js:261
 msgid "Cherry blossoms in the garden"
-msgstr ""
+msgstr "Ciliegi in fiore in giardino"
 
 #: prototype/src/a2_photos.js:262
 msgid "Easter in the garden"
-msgstr ""
+msgstr "Pasqua in giardino"
 
 #: prototype/src/a2_photos.js:262
 msgid "April showers"
-msgstr ""
+msgstr "Piogge d’aprile"
 
 #: prototype/src/a2_photos.js:262
 msgid "Easter bonfire"
-msgstr ""
+msgstr "Falò di Pasqua"
 
 #: prototype/src/a2_photos.js:263
 msgid "May hike"
-msgstr ""
+msgstr "Escursione di maggio"
 
 #: prototype/src/a2_photos.js:263
 msgid "Dandelion meadow"
-msgstr ""
+msgstr "Prato di soffioni"
 
 #: prototype/src/a2_photos.js:263
 msgid "Picnic by the stream"
-msgstr ""
+msgstr "Picnic vicino al ruscello"
 
 #: prototype/src/a2_photos.js:263
 msgid "Birthday outdoors"
-msgstr ""
+msgstr "Compleanno all’aperto"
 
 #: prototype/src/a2_photos.js:264
 msgid "At the lake"
-msgstr ""
+msgstr "Al lago"
 
 #: prototype/src/a2_photos.js:264
 msgid "Summer evening on the patio"
-msgstr ""
+msgstr "Serata d’estate in terrazza"
 
 #: prototype/src/a2_photos.js:264
 msgid "Camping"
-msgstr ""
+msgstr "Campeggio"
 
 #: prototype/src/a2_photos.js:265
 msgid "Baltic Sea"
-msgstr ""
+msgstr "Mar Baltico"
 
 #: prototype/src/a2_photos.js:265
 msgid "Sandcastle"
-msgstr ""
+msgstr "Castello di sabbia"
 
 #: prototype/src/a2_photos.js:265
 msgid "Evening sun on the beach"
-msgstr ""
+msgstr "Sole della sera sulla spiaggia"
 
 #: prototype/src/a2_photos.js:265
 msgid "Lighthouse"
-msgstr ""
+msgstr "Faro"
 
 #: prototype/src/a2_photos.js:266
 msgid "Mountain hut"
-msgstr ""
+msgstr "Baita di montagna"
 
 #: prototype/src/a2_photos.js:266
 msgid "On top of the world"
-msgstr ""
+msgstr "In cima al mondo"
 
 #: prototype/src/a2_photos.js:266
 msgid "Hay harvest"
-msgstr ""
+msgstr "Raccolta del fieno"
 
 #: prototype/src/a2_photos.js:267
 msgid "First day of school"
-msgstr ""
+msgstr "Primo giorno di scuola"
 
 #: prototype/src/a2_photos.js:267
 msgid "Late summer"
-msgstr ""
+msgstr "Fine estate"
 
 #: prototype/src/a2_photos.js:267
 msgid "Apple picking"
-msgstr ""
+msgstr "Raccolta delle mele"
 
 #: prototype/src/a2_photos.js:267
 msgid "New wine"
-msgstr ""
+msgstr "Vino novello"
 
 #: prototype/src/a2_photos.js:268
 msgid "Autumn forest"
-msgstr ""
+msgstr "Bosco d’autunno"
 
 #: prototype/src/a2_photos.js:268
 msgid "Flying kites"
-msgstr ""
+msgstr "Aquiloni in volo"
 
 #: prototype/src/a2_photos.js:268
 msgid "Collecting chestnuts"
-msgstr ""
+msgstr "Raccolta delle castagne"
 
 #: prototype/src/a2_photos.js:269
 msgid "Foggy morning"
-msgstr ""
+msgstr "Mattina nebbiosa"
 
 #: prototype/src/a2_photos.js:269
 msgid "Lantern parade"
-msgstr ""
+msgstr "Sfilata delle lanterne"
 
 #: prototype/src/a2_photos.js:269
 msgid "November light"
-msgstr ""
+msgstr "Luce di novembre"
 
 #: prototype/src/a2_photos.js:270
 msgid "Baking cookies"
-msgstr ""
+msgstr "Preparare i biscotti"
 
 #: prototype/src/a2_photos.js:270
 msgid "First snow"
-msgstr ""
+msgstr "Prima neve"
 
 #: prototype/src/a2_photos.js:270
 msgid "Christmas walk"
-msgstr ""
+msgstr "Passeggiata di Natale"
 
 #: prototype/src/a2_photos.js:270
 msgid "Opening presents"
-msgstr ""
+msgstr "Apertura dei regali"
 
 #: prototype/src/a2_photos.js:274
 msgid "Preparing sample project"
-msgstr ""
+msgstr "Preparazione del progetto di esempio"
 
 #: prototype/src/a2_photos.js:274
 msgid "Drawing pictures …"
-msgstr ""
+msgstr "Disegno delle immagini …"
 
 #: prototype/src/a2_photos.js:291 prototype/src/a2_photos.js:291
 msgid "Sample"
-msgstr ""
+msgstr "Esempio"
 
 #: prototype/src/a2_photos.js:114
 msgid "{n} photo imported."
 msgid_plural "{n} photos imported."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{n} foto importata."
+msgstr[1] "{n} foto importate."
 
 #: prototype/src/a2_photos.js:115
 msgid "{n} was already there."
 msgid_plural "{n} were already there."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{n} era già presente."
+msgstr[1] "{n} erano già presenti."
 
 #: prototype/src/a2_photos.js:118
 msgid "{n} file couldn’t be opened, see details above."
 msgid_plural "{n} files couldn’t be opened, see details above."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Non è stato possibile aprire {n} file, vedi i dettagli sopra."
+msgstr[1] "Non è stato possibile aprire {n} file, vedi i dettagli sopra."
 
 #: prototype/src/a3_render.js:88 prototype/src/a3_render.js:108
 #: prototype/src/a3_render.js:109 prototype/src/a4_ui.js:541
 msgid "{d} {name}"
-msgstr ""
+msgstr "{d} {name}"
 
 #: prototype/src/a3_render.js:88
 msgid "{a}–{b} {name}"
-msgstr ""
+msgstr "{a}–{b} {name}"
 
 #: prototype/src/a3_render.js:207
 msgid "Wk {n}"
-msgstr ""
+msgstr "Sett. {n}"
 
 #: prototype/src/a3_render.js:264 prototype/src/a3_render.js:297
 msgid "Wk"
-msgstr ""
+msgstr "Sett."
 
 #: prototype/src/a3_render.js:416
 msgid "{month} {d}: {name} (turns {age})"
-msgstr ""
+msgstr "{month} {d}: {name} (compie {age})"
 
 #: prototype/src/a3_render.js:416
 msgid "{month} {d}: {name}"
-msgstr ""
+msgstr "{month} {d}: {name}"
 
 #: prototype/src/a3_render.js:537 prototype/src/a3_render.js:568
 #: prototype/src/a4_ui.js:124
 msgid "Birthdays"
-msgstr ""
+msgstr "Compleanni"
 
 #: prototype/src/a3_render.js:591
 msgid "School holidays: {name} ({url}), {license}, as of {date}, no guarantee."
-msgstr ""
+msgstr "Vacanze scolastiche: {name} ({url}), {license}, aggiornate al {date}, senza garanzia."
 
 #: prototype/src/a3_render.js:629 prototype/src/a7_export.js:170
 #: prototype/src/b2_print.js:123
 msgid "Family Calendar {year}"
-msgstr ""
+msgstr "Calendario di famiglia {year}"
 
 #: prototype/src/a3_render.js:632
 msgid "No text yet. Write it on the right under “Photo index”."
-msgstr ""
+msgstr "Ancora nessun testo. Scrivilo a destra sotto «Indice delle foto»."
 
 #: prototype/src/a3_render.js:632 prototype/src/a4_ui.js:639
 msgid "No photos on the pages yet."
-msgstr ""
+msgstr "Ancora nessuna foto nelle pagine."
 
 #: prototype/src/a3_render.js:633
 msgid "{title} (continued)"
-msgstr ""
+msgstr "{title} (continua)"
 
 #: prototype/src/a3_render.js:768
 msgid "Drag a photo here"
-msgstr ""
+msgstr "Trascina qui una foto"
 
 #: prototype/src/a3_render.js:808
 msgid "Face cut off at the edge"
-msgstr ""
+msgstr "Viso tagliato sul bordo"
 
 #: prototype/src/a4_ui.js:40
 msgid "Normal view"
-msgstr ""
+msgstr "Vista normale"
 
 #: prototype/src/a4_ui.js:43
 msgid "Normal view: larger bars and spacing"
-msgstr ""
+msgstr "Vista normale: barre e spazi più grandi"
 
 #: prototype/src/a4_ui.js:67
 msgid "Rich black for “{profile}”: {cmyk} ({total} % ink coverage), the darkest neutral black the print profile allows. Text stays plain black."
-msgstr ""
+msgstr "Nero ricco per «{profile}»: {cmyk} ({total} % di copertura inchiostro), il nero neutro più scuro consentito dal profilo di stampa. Il testo resta nero pieno."
 
 #: prototype/src/a4_ui.js:68
 msgid "Rich black {cmyk}. With the local service and a print profile, CalenDear uses the darkest neutral black the print shop’s profile allows."
-msgstr ""
+msgstr "Nero ricco {cmyk}. Con il servizio locale e un profilo di stampa, CalenDear usa il nero neutro più scuro consentito dal profilo della tipografia."
 
 #: prototype/src/a4_ui.js:82
 msgid "{month}, another photo"
-msgstr ""
+msgstr "{month}, un’altra foto"
 
 #: prototype/src/a4_ui.js:86 prototype/src/a4_ui.js:550
 #: prototype/src/a4_ui.js:566
 msgid "Size"
-msgstr ""
+msgstr "Formato"
 
 #: prototype/src/a4_ui.js:86
 msgid "Trim size after cutting. You can change it later; the pages adapt."
-msgstr ""
+msgstr "Formato di rifilo dopo il taglio. Puoi cambiarlo in seguito; le pagine si adattano."
 
 #: prototype/src/a4_ui.js:91
 msgid "Width mm"
-msgstr ""
+msgstr "Larghezza mm"
 
 #: prototype/src/a4_ui.js:91
 msgid "Height mm"
-msgstr ""
+msgstr "Altezza mm"
 
 #: prototype/src/a4_ui.js:93
 msgid "Sheets"
-msgstr ""
+msgstr "Fogli"
 
 #: prototype/src/a4_ui.js:93
 msgid "{sheets} sheets, {pages} printed pages."
-msgstr ""
+msgstr "{sheets} fogli, {pages} pagine stampate."
 
 #: prototype/src/a4_ui.js:94 prototype/src/b1_service.js:727
 msgid "Calendar year"
-msgstr ""
+msgstr "Anno del calendario"
 
 #: prototype/src/a4_ui.js:95
 msgid "Printing"
-msgstr ""
+msgstr "Stampa"
 
 #: prototype/src/a4_ui.js:95
 msgid "Single-sided"
-msgstr ""
+msgstr "Fronte singolo"
 
 #: prototype/src/a4_ui.js:95
 msgid "Double-sided"
-msgstr ""
+msgstr "Fronte e retro"
 
 #: prototype/src/a4_ui.js:96
 msgid "Use the backs for"
-msgstr ""
+msgstr "Usa i retri per"
 
 #: prototype/src/a4_ui.js:96 prototype/src/a4_ui.js:262
 msgid "Opened"
-msgstr ""
+msgstr "Aperto"
 
 #: prototype/src/a4_ui.js:96
 msgid "Second photo"
-msgstr ""
+msgstr "Seconda foto"
 
 #: prototype/src/a4_ui.js:96
 msgid "Free photo pages"
-msgstr ""
+msgstr "Pagine foto libere"
 
 #: prototype/src/a4_ui.js:97
 msgid "When hung up, the back of the previous sheet is on top and the month page below. One calendar grid for both; the binding is in the middle. This needs the cover, whose back is the upper half of January."
-msgstr ""
+msgstr "Appeso, il retro del foglio precedente è in alto e la pagina del mese in basso. Una sola griglia del calendario per entrambi; la rilegatura è in mezzo. Serve la copertina, il cui retro è la metà superiore di gennaio."
 
 #: prototype/src/a4_ui.js:97
 msgid "Front and back show two photos of the same month, both with a calendar grid. When hanging it up, you pick the nicer one."
-msgstr ""
+msgstr "Fronte e retro mostrano due foto dello stesso mese, entrambe con la griglia del calendario. Quando lo appendi, scegli quella più bella."
 
 #: prototype/src/a4_ui.js:97
 msgid "The backs are extra photo pages without a calendar grid."
-msgstr ""
+msgstr "I retri sono pagine foto extra senza griglia del calendario."
 
 #: prototype/src/a4_ui.js:98
 msgid "Backs upside down in the PDF (rotated 180°)"
-msgstr ""
+msgstr "Retri capovolti nel PDF (ruotati di 180°)"
 
 #: prototype/src/a4_ui.js:98
 msgid "Depends on how the print shop turns the sheets. Only turn this on if their spec sheet says so."
-msgstr ""
+msgstr "Dipende da come la tipografia gira i fogli. Attivalo solo se lo dice la loro scheda tecnica."
 
 #: prototype/src/a4_ui.js:99
 msgid "Separate cover"
-msgstr ""
+msgstr "Copertina separata"
 
 #: prototype/src/a4_ui.js:99
 msgid "Before January, with a title instead of a calendar grid."
-msgstr ""
+msgstr "Prima di gennaio, con un titolo invece della griglia del calendario."
 
 #: prototype/src/a4_ui.js:100
 msgid "Photo index at the end"
-msgstr ""
+msgstr "Indice delle foto in fondo"
 
 #: prototype/src/a4_ui.js:100
 msgid "Describes the photos, as a list or free text."
-msgstr ""
+msgstr "Descrive le foto, come elenco o testo libero."
 
 #: prototype/src/a4_ui.js:101
 msgid "Additional sheets"
-msgstr ""
+msgstr "Fogli aggiuntivi"
 
 #: prototype/src/a4_ui.js:101
 msgid "after {page}"
-msgstr ""
+msgstr "dopo {page}"
 
 #: prototype/src/a4_ui.js:101 prototype/src/a4_ui.js:210
 #: prototype/src/a5_actions.js:478 prototype/src/a5_actions.js:566
 #: prototype/src/b2_print.js:188
 msgid "Remove"
-msgstr ""
+msgstr "Rimuovi"
 
 #: prototype/src/a4_ui.js:102
 msgid "Add more sheets, such as a second photo for a month, under Design in the “Layout” tab."
-msgstr ""
+msgstr "Aggiungi altri fogli, ad esempio una seconda foto per un mese, in Design nella scheda «Layout»."
 
 #: prototype/src/a4_ui.js:104
 msgid "Photos and spacing"
-msgstr ""
+msgstr "Foto e spazi"
 
 #: prototype/src/a4_ui.js:104
 msgid "Applies to all pages."
-msgstr ""
+msgstr "Si applica a tutte le pagine."
 
 #: prototype/src/a4_ui.js:105
 msgid "Gap between photos"
-msgstr ""
+msgstr "Spazio tra le foto"
 
 #: prototype/src/a4_ui.js:106
 msgid "Outer margin (0 = full bleed)"
-msgstr ""
+msgstr "Margine esterno (0 = a sangue)"
 
 #: prototype/src/a4_ui.js:107
 msgid "Border around inset photos"
-msgstr ""
+msgstr "Bordo intorno alle foto in riquadro"
 
 #: prototype/src/a4_ui.js:108
 msgid "Paper / background"
-msgstr ""
+msgstr "Carta / sfondo"
 
 #: prototype/src/a4_ui.js:110 prototype/src/a4_ui.js:729
 msgid "Font"
-msgstr ""
+msgstr "Carattere"
 
 #: prototype/src/a4_ui.js:110
 msgid "Applies to the whole calendar: Google Fonts or your own fonts."
-msgstr ""
+msgstr "Si applica a tutto il calendario: Google Fonts o i tuoi caratteri."
 
 #: prototype/src/a4_ui.js:113
 msgid "Calendar grid"
-msgstr ""
+msgstr "Griglia del calendario"
 
 #: prototype/src/a4_ui.js:113
 msgid "Default for all months. Each page can differ."
-msgstr ""
+msgstr "Predefinita per tutti i mesi. Ogni pagina può essere diversa."
 
 #: prototype/src/a4_ui.js:114
 msgid "Style"
-msgstr ""
+msgstr "Stile"
 
 #: prototype/src/a4_ui.js:114 prototype/src/a4_ui.js:546
 msgid "Strip"
-msgstr ""
+msgstr "Striscia"
 
 #: prototype/src/a4_ui.js:114 prototype/src/a4_ui.js:546
 msgid "Column"
-msgstr ""
+msgstr "Colonna"
 
 #: prototype/src/a4_ui.js:114 prototype/src/a4_ui.js:546
 msgid "Grid"
-msgstr ""
+msgstr "Griglia"
 
 #: prototype/src/a4_ui.js:114 prototype/src/a4_ui.js:546
 msgid "Double grid"
-msgstr ""
+msgstr "Doppia griglia"
 
 #: prototype/src/a4_ui.js:115
 msgid "Calendar language"
-msgstr ""
+msgstr "Lingua del calendario"
 
 #: prototype/src/a4_ui.js:116
 msgid "Month names, weekdays, public holidays and photo index in the printed calendar."
-msgstr ""
+msgstr "Nomi dei mesi, giorni della settimana, festività e indice delle foto nel calendario stampato."
 
 #: prototype/src/a4_ui.js:117
 msgid "Public holidays (Germany)"
-msgstr ""
+msgstr "Festività pubbliche (Germania)"
 
 #: prototype/src/a4_ui.js:118
 msgid "Show holiday names"
-msgstr ""
+msgstr "Mostra i nomi delle festività"
 
 #: prototype/src/a4_ui.js:119 prototype/src/a4_ui.js:554
 msgid "Sundays and holidays"
-msgstr ""
+msgstr "Domeniche e festività"
 
 #: prototype/src/a4_ui.js:119 prototype/src/a4_ui.js:516
 #: prototype/src/a4_ui.js:524 prototype/src/a4_ui.js:527
 #: prototype/src/a4_ui.js:554
 msgid "Bold"
-msgstr ""
+msgstr "Grassetto"
 
 #: prototype/src/a4_ui.js:119 prototype/src/a4_ui.js:527
 #: prototype/src/a4_ui.js:554
 msgid "Regular"
-msgstr ""
+msgstr "Normale"
 
 #: prototype/src/a4_ui.js:120
 msgid "Mark school holidays"
-msgstr ""
+msgstr "Evidenzia le vacanze scolastiche"
 
 #: prototype/src/a4_ui.js:120
 msgid "A fine line under the school holidays. Data: {source} ({license}), as of {date}, 2025–2028. Double-check with the state’s ministry of education before printing."
-msgstr ""
+msgstr "Una linea sottile sotto le vacanze scolastiche. Dati: {source} ({license}), aggiornati al {date}, 2025–2028. Verifica il ministero dell’istruzione del Land prima di stampare."
 
 #: prototype/src/a4_ui.js:120
 msgid "Choose a German state above first."
-msgstr ""
+msgstr "Scegli prima un Land tedesco qui sopra."
 
 #: prototype/src/a4_ui.js:121
 msgid "Name the school holidays"
-msgstr ""
+msgstr "Scrivi il nome delle vacanze scolastiche"
 
 #: prototype/src/a4_ui.js:121
 msgid "Otherwise the holiday days are only underlined."
-msgstr ""
+msgstr "Altrimenti i giorni di vacanza sono solo sottolineati."
 
 #: prototype/src/a4_ui.js:122
 msgid "Week numbers"
-msgstr ""
+msgstr "Numeri di settimana"
 
 #: prototype/src/a4_ui.js:124
 msgid "Shown subtly in the calendar grid and with names in the photo index."
-msgstr ""
+msgstr "Mostrati in modo discreto nella griglia del calendario e con il nome nell’indice delle foto."
 
 #: prototype/src/a4_ui.js:126 prototype/src/a4_ui.js:126
 #: prototype/src/a4_ui.js:542 prototype/src/a4_ui.js:542
 #: prototype/src/b2_print.js:145 prototype/src/b6_people.js:99
 #: prototype/src/b6_people.js:99
 msgid "Name"
-msgstr ""
+msgstr "Nome"
 
 #: prototype/src/a4_ui.js:127 prototype/src/a4_ui.js:127
 #: prototype/src/a4_ui.js:542 prototype/src/a4_ui.js:542
 msgid "Day"
-msgstr ""
+msgstr "Giorno"
 
 #: prototype/src/a4_ui.js:128
 msgid "Month"
-msgstr ""
+msgstr "Mese"
 
 #: prototype/src/a4_ui.js:129
 msgid "Year of birth (optional)"
-msgstr ""
+msgstr "Anno di nascita (facoltativo)"
 
 #: prototype/src/a4_ui.js:129
 msgid "Year"
-msgstr ""
+msgstr "Anno"
 
 #: prototype/src/a4_ui.js:130
 msgid "Remove birthday of {name}"
-msgstr ""
+msgstr "Rimuovi il compleanno di {name}"
 
 #: prototype/src/a4_ui.js:130
 msgid "unnamed"
-msgstr ""
+msgstr "senza nome"
 
 #: prototype/src/a4_ui.js:130
 msgid "No birthdays yet."
-msgstr ""
+msgstr "Ancora nessun compleanno."
 
 #: prototype/src/a4_ui.js:131
 msgid "Add birthday"
-msgstr ""
+msgstr "Aggiungi compleanno"
 
 #: prototype/src/a4_ui.js:131
 msgid "Import birthdays (.vcf, .ics, .txt)"
-msgstr ""
+msgstr "Importa compleanni (.vcf, .ics, .txt)"
 
 #: prototype/src/a4_ui.js:132
 msgid "A plain text file has one event per line: DD/MM Description (for example 24/12 Christmas)."
-msgstr ""
+msgstr "Un file di testo ha un evento per riga: GG/MM Descrizione (per esempio 24/12 Natale)."
 
 #: prototype/src/a4_ui.js:133
 msgid "In the calendar grid"
-msgstr ""
+msgstr "Nella griglia del calendario"
 
 #: prototype/src/a4_ui.js:133
 msgid "Dot"
-msgstr ""
+msgstr "Puntino"
 
 #: prototype/src/a4_ui.js:133
 msgid "With names"
-msgstr ""
+msgstr "Con i nomi"
 
 #: prototype/src/a4_ui.js:134
 msgid "Also a dot at the day number"
-msgstr ""
+msgstr "Anche un puntino sul numero del giorno"
 
 #: prototype/src/a4_ui.js:135
 msgid "List in the photo index"
-msgstr ""
+msgstr "Elenco nell’indice delle foto"
 
 #: prototype/src/a4_ui.js:135
 msgid "With age, if a year of birth is given."
-msgstr ""
+msgstr "Con l’età, se è indicato l’anno di nascita."
 
 #: prototype/src/a4_ui.js:137
 msgid "Binding and bleed"
-msgstr ""
+msgstr "Rilegatura e abbondanza"
 
 #: prototype/src/a4_ui.js:137
 msgid "Only shown on screen, not printed. The defaults are general guidelines, not taken from a print shop’s spec sheet."
-msgstr ""
+msgstr "Mostrati solo a schermo, non stampati. I valori predefiniti sono indicazioni generali, non presi dalla scheda tecnica di una tipografia."
 
 #: prototype/src/a4_ui.js:138
 msgid "Binding at the top"
-msgstr ""
+msgstr "Rilegatura in alto"
 
 #: prototype/src/a4_ui.js:139
 msgid "Wire-O 3:1, typical values"
-msgstr ""
+msgstr "Wire-O 3:1, valori tipici"
 
 #: prototype/src/a4_ui.js:139
 msgid "Wire-O 2:1, typical values"
-msgstr ""
+msgstr "Wire-O 2:1, valori tipici"
 
 #: prototype/src/a4_ui.js:139
 msgid "Spiral, typical values"
-msgstr ""
+msgstr "Spirale, valori tipici"
 
 #: prototype/src/a4_ui.js:139
 msgid "Custom values from the spec sheet"
-msgstr ""
+msgstr "Valori personalizzati dalla scheda tecnica"
 
 #: prototype/src/a4_ui.js:139
 msgid "No binding holes"
-msgstr ""
+msgstr "Nessun foro di rilegatura"
 
 #: prototype/src/a4_ui.js:140
 msgid "Hole pitch mm"
-msgstr ""
+msgstr "Passo dei fori mm"
 
 #: prototype/src/a4_ui.js:140
 msgid "Hole width mm"
-msgstr ""
+msgstr "Larghezza del foro mm"
 
 #: prototype/src/a4_ui.js:140
 msgid "Hole height mm"
-msgstr ""
+msgstr "Altezza del foro mm"
 
 #: prototype/src/a4_ui.js:140
 msgid "Hole center from edge mm"
-msgstr ""
+msgstr "Centro del foro dal bordo mm"
 
 #: prototype/src/a4_ui.js:141
 msgid "Half-round cutout for the hanger"
-msgstr ""
+msgstr "Intaglio semicircolare per l’appendino"
 
 #: prototype/src/a4_ui.js:142
 msgid "Cutout width"
-msgstr ""
+msgstr "Larghezza dell’intaglio"
 
 #: prototype/src/a4_ui.js:142
 msgid "Cutout depth"
-msgstr ""
+msgstr "Profondità dell’intaglio"
 
 #: prototype/src/a4_ui.js:143 prototype/src/a4_ui.js:259
 #: prototype/src/b2_print.js:77
 msgid "Bleed"
-msgstr ""
+msgstr "Abbondanza"
 
 #: prototype/src/a4_ui.js:144
 msgid "Most print shops require 3 mm bleed. Photos at the edge extend into the bleed."
-msgstr ""
+msgstr "La maggior parte delle tipografie richiede 3 mm di abbondanza. Le foto sul bordo si estendono nell’abbondanza."
 
 #: prototype/src/a4_ui.js:146
 msgid "Everything is stored only in this browser. With the local service, you work in a project folder with month folders instead (see README)."
-msgstr ""
+msgstr "Tutto è salvato solo in questo browser. Con il servizio locale, lavori invece in una cartella di progetto con cartelle per mese (vedi README)."
 
 #: prototype/src/a4_ui.js:147
 msgid "Reload sample project"
-msgstr ""
+msgstr "Ricarica progetto di esempio"
 
 #: prototype/src/a4_ui.js:147
 msgid "Start an empty project"
-msgstr ""
+msgstr "Inizia un progetto vuoto"
 
 #: prototype/src/a4_ui.js:149 prototype/src/i18n.js:131
 #: prototype/src/i18n.js:131
 msgid "Language"
-msgstr ""
+msgstr "Lingua"
 
 #: prototype/src/a4_ui.js:149
 msgid "Language of the app, remembered in this browser. The language of the printed calendar is set under “Calendar grid”."
-msgstr ""
+msgstr "Lingua dell'app, ricordata in questo browser. La lingua del calendario stampato si imposta in «Griglia del calendario»."
 
 #: prototype/src/a4_ui.js:153
 msgid "Preview"
-msgstr ""
+msgstr "Anteprima"
 
 #: prototype/src/a4_ui.js:155
 msgid "Continue to Design"
-msgstr ""
+msgstr "Continua a Design"
 
 #: prototype/src/a4_ui.js:166
 msgid "The file is missing from the project folder"
-msgstr ""
+msgstr "Il file manca dalla cartella del progetto"
 
 #: prototype/src/a4_ui.js:166
 msgid "missing"
-msgstr ""
+msgstr "mancante"
 
 #: prototype/src/a4_ui.js:166
 msgid "Low resolution"
-msgstr ""
+msgstr "Bassa risoluzione"
 
 #: prototype/src/a4_ui.js:166
 msgid "small"
-msgstr ""
+msgstr "piccola"
 
 #: prototype/src/a4_ui.js:176
 msgid "Not assigned to a month yet"
-msgstr ""
+msgstr "Non ancora assegnata a un mese"
 
 #: prototype/src/a4_ui.js:176
 msgid "{n} used"
-msgstr ""
+msgstr "{n} usate"
 
 #: prototype/src/a4_ui.js:176
 msgid "Sort {photos} by capture date"
-msgstr ""
+msgstr "Ordina {photos} per data di scatto"
 
 #: prototype/src/a4_ui.js:177
 msgid "Drag photos here"
-msgstr ""
+msgstr "Trascina qui le foto"
 
 #: prototype/src/a4_ui.js:183
 msgid "Add photos"
-msgstr ""
+msgstr "Aggiungi foto"
 
 #: prototype/src/a4_ui.js:184
 msgid "Add folder"
-msgstr ""
+msgstr "Aggiungi cartella"
 
 #: prototype/src/a4_ui.js:185
 msgid "Remove sample photos"
-msgstr ""
+msgstr "Rimuovi foto di esempio"
 
 #: prototype/src/a4_ui.js:186 prototype/src/b1_service.js:592
 msgid "Import Immich album"
-msgstr ""
+msgstr "Importa album Immich"
 
 #: prototype/src/a4_ui.js:187
 msgid "Pick up new, moved and missing files in the month folders"
-msgstr ""
+msgstr "Rileva file nuovi, spostati e mancanti nelle cartelle dei mesi"
 
 #: prototype/src/a4_ui.js:187 prototype/src/b1_service.js:693
 msgid "Sync folders"
-msgstr ""
+msgstr "Sincronizza cartelle"
 
 #: prototype/src/a4_ui.js:189
 msgid "{photos} · {n} without a month"
-msgstr ""
+msgstr "{photos} · {n} senza mese"
 
 #: prototype/src/a4_ui.js:191
 msgid "Could not open {files}"
-msgstr ""
+msgstr "Impossibile aprire {files}"
 
 #: prototype/src/a4_ui.js:193
 msgid "For HEIC photos, the local service needs its extension: pip install \"calendear[heic]\"."
-msgstr ""
+msgstr "Per le foto HEIC, il servizio locale ha bisogno della sua estensione: pip install \"calendear[heic]\"."
 
 #: prototype/src/a4_ui.js:193
 msgid "This browser can’t read HEIC photos from an iPhone. With the local service they work directly, usually in Safari too; otherwise go to Settings → Camera → Formats on the iPhone and choose “Most Compatible”, or share the photos as JPEG."
-msgstr ""
+msgstr "Questo browser non può leggere le foto HEIC da un iPhone. Con il servizio locale funzionano direttamente, di solito anche in Safari; altrimenti vai su Impostazioni → Fotocamera → Formati sull'iPhone e scegli «Massima compatibilità», oppure condividi le foto come JPEG."
 
 #: prototype/src/a4_ui.js:193
 msgid "Other files are probably damaged or not photos."
-msgstr ""
+msgstr "Gli altri file sono probabilmente danneggiati o non sono foto."
 
 #: prototype/src/a4_ui.js:194 prototype/src/b1_service.js:320
 msgid "Got it"
-msgstr ""
+msgstr "Capito"
 
 #: prototype/src/a4_ui.js:195
 msgid "Put photos on the pages"
-msgstr ""
+msgstr "Metti le foto sulle pagine"
 
 #: prototype/src/a4_ui.js:195
 msgid "The app picks a layout for empty pages, fills in photos from their month and places the calendar grids in calm spots. Everything stays editable afterwards."
-msgstr ""
+msgstr "L'app sceglie un layout per le pagine vuote, inserisce le foto del loro mese e posiziona le griglie del calendario in punti tranquilli. Tutto resta modificabile in seguito."
 
 #: prototype/src/a4_ui.js:196
 msgid "Only photos with {name}"
-msgstr ""
+msgstr "Solo foto con {name}"
 
 #: prototype/src/a4_ui.js:196
 msgid "Show all photos"
-msgstr ""
+msgstr "Mostra tutte le foto"
 
 #: prototype/src/a4_ui.js:197
 msgid "Drag photos or whole folders here; they are copied into the project’s month folders."
-msgstr ""
+msgstr "Trascina qui foto o intere cartelle; vengono copiate nelle cartelle dei mesi del progetto."
 
 #: prototype/src/a4_ui.js:197
 msgid "Drag photos or whole folders here."
-msgstr ""
+msgstr "Trascina qui foto o intere cartelle."
 
 #: prototype/src/a4_ui.js:197
 msgid "The month is read from the <b>folder name</b> (e.g. “03 March” or “2026-03”), the <b>capture date</b> or the <b>file name</b> (e.g. IMG_20260314)."
-msgstr ""
+msgstr "Il mese si legge dal <b>nome della cartella</b> (per esempio «03 March» o «2026-03»), dalla <b>data di scatto</b> o dal <b>nome del file</b> (per esempio IMG_20260314)."
 
 #: prototype/src/a4_ui.js:197
 msgid "You can also put files directly into the month folders and then sync."
-msgstr ""
+msgstr "Puoi anche mettere i file direttamente nelle cartelle dei mesi e poi sincronizzare."
 
 #: prototype/src/a4_ui.js:200
 msgid "File"
-msgstr ""
+msgstr "File"
 
 #: prototype/src/a4_ui.js:200
 msgid "Taken"
-msgstr ""
+msgstr "Scattata"
 
 #: prototype/src/a4_ui.js:201
 msgid "Month from"
-msgstr ""
+msgstr "Mese da"
 
 #: prototype/src/a4_ui.js:201
 msgid "Resolution"
-msgstr ""
+msgstr "Risoluzione"
 
 #: prototype/src/a4_ui.js:202
 msgid "Largest print"
-msgstr ""
+msgstr "Stampa massima"
 
 #: prototype/src/a4_ui.js:202
 msgid "{w} × {h} cm at 300 dpi"
-msgstr ""
+msgstr "{w} × {h} cm a 300 dpi"
 
 #: prototype/src/a4_ui.js:203 prototype/src/a4_ui.js:397
 msgid "Caption for the photo index"
-msgstr ""
+msgstr "Didascalia per l'indice delle foto"
 
 #: prototype/src/a4_ui.js:203
 msgid "e.g. Sledding on the hill"
-msgstr ""
+msgstr "per esempio Slittando in collina"
 
 #: prototype/src/a4_ui.js:207
 msgid "{n} selected"
-msgstr ""
+msgstr "{n} selezionate"
 
 #: prototype/src/a4_ui.js:208
 msgid "Move to"
-msgstr ""
+msgstr "Sposta in"
 
 #: prototype/src/a4_ui.js:208
 msgid "Move to …"
-msgstr ""
+msgstr "Sposta in …"
 
 #: prototype/src/a4_ui.js:208 prototype/src/b5_series.js:98
 msgid "No month"
-msgstr ""
+msgstr "Nessun mese"
 
 #: prototype/src/a4_ui.js:209 prototype/src/b9_lightbox.js:46
 msgid "★ Favorite"
-msgstr ""
+msgstr "★ Preferita"
 
 #: prototype/src/a4_ui.js:210
 msgid "Really remove?"
-msgstr ""
+msgstr "Rimuovere davvero?"
 
 #: prototype/src/a4_ui.js:211 prototype/src/a4_ui.js:322
 #: prototype/src/b6_people.js:102
 msgid "Done"
-msgstr ""
+msgstr "Fatto"
 
 #: prototype/src/a4_ui.js:217
 msgid "Pages"
-msgstr ""
+msgstr "Pagine"
 
 #: prototype/src/a4_ui.js:231
 msgid "Empty frames"
-msgstr ""
+msgstr "Riquadri vuoti"
 
 #: prototype/src/a4_ui.js:253
 msgid "Previous page"
-msgstr ""
+msgstr "Pagina precedente"
 
 #: prototype/src/a4_ui.js:254
 msgid "Next page"
-msgstr ""
+msgstr "Pagina successiva"
 
 #: prototype/src/a4_ui.js:255
 msgid "Zoom out"
-msgstr ""
+msgstr "Riduci zoom"
 
 #: prototype/src/a4_ui.js:255
 msgid "Fit to window"
-msgstr ""
+msgstr "Adatta alla finestra"
 
 #: prototype/src/a4_ui.js:255
 msgid "Zoom in"
-msgstr ""
+msgstr "Aumenta zoom"
 
 #: prototype/src/a4_ui.js:256
 msgid "Fill empty pages with layouts and photos from their month, place calendar grids in calm spots"
-msgstr ""
+msgstr "Riempi le pagine vuote con layout e foto del loro mese, posiziona le griglie del calendario in punti tranquilli"
 
 #: prototype/src/a4_ui.js:256
 msgid "Auto design"
-msgstr ""
+msgstr "Design automatico"
 
 #: prototype/src/a4_ui.js:257 prototype/src/a4_ui.js:257
 msgid "Roll a new variant for this page"
-msgstr ""
+msgstr "Genera una nuova variante per questa pagina"
 
 #: prototype/src/a4_ui.js:260
 msgid "Binding"
-msgstr ""
+msgstr "Rilegatura"
 
 #: prototype/src/a4_ui.js:261
 msgid "Guides"
-msgstr ""
+msgstr "Guide"
 
 #: prototype/src/a4_ui.js:263 prototype/src/a8_wall.js:33
 msgid "Show colors the way they will look printed with the print profile (soft proof)"
-msgstr ""
+msgstr "Mostra i colori come appariranno stampati con il profilo di stampa (prova a schermo)"
 
 #: prototype/src/a4_ui.js:263 prototype/src/a8_wall.js:33
 msgid "Print preview"
-msgstr ""
+msgstr "Anteprima di stampa"
 
 #: prototype/src/a4_ui.js:287
 msgid "{d} dpi · too low"
-msgstr ""
+msgstr "{d} dpi · troppo bassa"
 
 #: prototype/src/a4_ui.js:287
 msgid "{d} dpi · borderline"
-msgstr ""
+msgstr "{d} dpi · al limite"
 
 #: prototype/src/a4_ui.js:290
 msgid "Brightness"
-msgstr ""
+msgstr "Luminosità"
 
 #: prototype/src/a4_ui.js:290
 msgid "Contrast"
-msgstr ""
+msgstr "Contrasto"
 
 #: prototype/src/a4_ui.js:290
 msgid "Warmth"
-msgstr ""
+msgstr "Calore"
 
 #: prototype/src/a4_ui.js:290
 msgid "Color"
-msgstr ""
+msgstr "Colore"
 
 #: prototype/src/a4_ui.js:291
 msgid "Highlights"
-msgstr ""
+msgstr "Luci"
 
 #: prototype/src/a4_ui.js:291
 msgid "Shadows"
-msgstr ""
+msgstr "Ombre"
 
 #: prototype/src/a4_ui.js:291
 msgid "Tint"
-msgstr ""
+msgstr "Tinta"
 
 #: prototype/src/a4_ui.js:291
 msgid "Clarity"
-msgstr ""
+msgstr "Chiarezza"
 
 #: prototype/src/a4_ui.js:291
 msgid "Texture"
-msgstr ""
+msgstr "Texture"
 
 #: prototype/src/a4_ui.js:293
 msgid "Fix backlight"
-msgstr ""
+msgstr "Correggi controluce"
 
 #: prototype/src/a4_ui.js:293 prototype/src/b4_adjust.js:348
 msgid "Reduce noise"
-msgstr ""
+msgstr "Riduci rumore"
 
 #: prototype/src/a4_ui.js:302
 msgid "No look"
-msgstr ""
+msgstr "Nessun look"
 
 #: prototype/src/a4_ui.js:302
 msgid "Vivid"
-msgstr ""
+msgstr "Vivace"
 
 #: prototype/src/a4_ui.js:302
 msgid "Warm"
-msgstr ""
+msgstr "Caldo"
 
 #: prototype/src/a4_ui.js:302
 msgid "Soft"
-msgstr ""
+msgstr "Morbido"
 
 #: prototype/src/a4_ui.js:302
 msgid "Film"
-msgstr ""
+msgstr "Pellicola"
 
 #: prototype/src/a4_ui.js:302
 msgid "Black & white"
-msgstr ""
+msgstr "Bianco e nero"
 
 #: prototype/src/a4_ui.js:302
 msgid "B&W strong"
-msgstr ""
+msgstr "B&N forte"
 
 #: prototype/src/a4_ui.js:314 prototype/src/a4_ui.js:388
 msgid "Enhance photo"
-msgstr ""
+msgstr "Migliora foto"
 
 #: prototype/src/a4_ui.js:315
 msgid "Exposure, white balance, contrast, color, backlight and noise automatically, with priority for faces"
-msgstr ""
+msgstr "Esposizione, bilanciamento del bianco, contrasto, colore, controluce e rumore in automatico, con priorità ai volti"
 
 #: prototype/src/a4_ui.js:315
 msgid "Exposure, white balance, contrast and color automatically, with priority for faces"
-msgstr ""
+msgstr "Esposizione, bilanciamento del bianco, contrasto e colore in automatico, con priorità ai volti"
 
 #: prototype/src/a4_ui.js:315 prototype/src/a4_ui.js:631
 msgid "Auto"
-msgstr ""
+msgstr "Auto"
 
 #: prototype/src/a4_ui.js:316
 msgid "Strength"
-msgstr ""
+msgstr "Intensità"
 
 #: prototype/src/a4_ui.js:317
 msgid "All photos automatically"
-msgstr ""
+msgstr "Tutte le foto in automatico"
 
 #: prototype/src/a4_ui.js:318
 msgid "Match months"
-msgstr ""
+msgstr "Uniforma i mesi"
 
 #: prototype/src/a4_ui.js:319
 msgid "Press and hold to see the original"
-msgstr ""
+msgstr "Tieni premuto per vedere l'originale"
 
 #: prototype/src/a4_ui.js:319
 msgid "Original"
-msgstr ""
+msgstr "Originale"
 
 #: prototype/src/a4_ui.js:321
 msgid "Reset"
-msgstr ""
+msgstr "Reimposta"
 
 #: prototype/src/a4_ui.js:323
 msgid "Looks"
-msgstr ""
+msgstr "Look"
 
 #: prototype/src/a4_ui.js:324
 msgid "Look strength"
-msgstr ""
+msgstr "Intensità look"
 
 #: prototype/src/a4_ui.js:326
 msgid "Fewer sliders"
-msgstr ""
+msgstr "Meno cursori"
 
 #: prototype/src/a4_ui.js:326
 msgid "Highlights, shadows, backlight …"
-msgstr ""
+msgstr "Luci, ombre, controluce …"
 
 #: prototype/src/a4_ui.js:326
 msgid "Highlights, shadows, tint …"
-msgstr ""
+msgstr "Luci, ombre, tinta …"
 
 #: prototype/src/a4_ui.js:335
 msgid "CalenDear suggests the best photo of each series; the other {n} can be set aside with one click."
-msgstr ""
+msgstr "CalenDear suggerisce la foto migliore di ogni serie; le altre {n} si possono mettere da parte con un clic."
 
 #: prototype/src/a4_ui.js:336
 msgid "Compare"
-msgstr ""
+msgstr "Confronta"
 
 #: prototype/src/a4_ui.js:342
 msgid "W"
-msgstr ""
+msgstr "L"
 
 #: prototype/src/a4_ui.js:342
 msgid "Width in mm"
-msgstr ""
+msgstr "Larghezza in mm"
 
 #: prototype/src/a4_ui.js:342
 msgid "H"
-msgstr ""
+msgstr "A"
 
 #: prototype/src/a4_ui.js:342
 msgid "Height in mm"
-msgstr ""
+msgstr "Altezza in mm"
 
 #: prototype/src/a4_ui.js:342
 msgid "Distance from the left edge in mm"
-msgstr ""
+msgstr "Distanza dal bordo sinistro in mm"
 
 #: prototype/src/a4_ui.js:342
 msgid "Distance from the top edge in mm"
-msgstr ""
+msgstr "Distanza dal bordo superiore in mm"
 
 #: prototype/src/a4_ui.js:376
 msgid "Tap the frame to swap with."
-msgstr ""
+msgstr "Tocca il riquadro con cui vuoi scambiare."
 
 #: prototype/src/a4_ui.js:376 prototype/src/a5_actions.js:276
 #: prototype/src/a5_actions.js:385 prototype/src/a5_actions.js:403
@@ -1654,3202 +1654,3202 @@ msgstr ""
 #: prototype/src/b2_print.js:202 prototype/src/b4_adjust.js:439
 #: prototype/src/b5_series.js:99 prototype/src/b8_fonts.js:275
 msgid "Cancel"
-msgstr ""
+msgstr "Annulla"
 
 #: prototype/src/a4_ui.js:378
 msgid "The index is created automatically from all pages. Captions on the right under “Index”, photos behind it under “Background”."
-msgstr ""
+msgstr "L'indice viene creato automaticamente da tutte le pagine. Le didascalie a destra in «Indice», le foto dietro in «Sfondo»."
 
 #: prototype/src/a4_ui.js:378
 msgid "Photo selected: tap a frame to place it."
-msgstr ""
+msgstr "Foto selezionata: tocca un riquadro per posizionarla."
 
 #: prototype/src/a4_ui.js:378
 msgid "Tap a frame to select it. Double-tap to edit the crop. Long-press and drag to move a selected frame or swap photos. Double-tap an empty spot to add a frame there."
-msgstr ""
+msgstr "Tocca un riquadro per selezionarlo. Doppio tocco per modificare il ritaglio. Tieni premuto e trascina per spostare un riquadro selezionato o scambiare le foto. Doppio tocco su un punto vuoto per aggiungere un riquadro."
 
 #: prototype/src/a4_ui.js:378
 msgid "Drag a photo into a frame. Click a frame to select it, then drag it or resize it by its corners and edges. Double-click to edit the crop. Drag a photo onto another frame to swap the two. New frame: double-click an empty spot, or drag with Ctrl (Mac: ⌘)."
-msgstr ""
+msgstr "Trascina una foto in un riquadro. Fai clic su un riquadro per selezionarlo, poi trascinalo o ridimensionalo dagli angoli e dai bordi. Doppio clic per modificare il ritaglio. Trascina una foto su un altro riquadro per scambiare le due. Nuovo riquadro: doppio clic su un punto vuoto, oppure trascina con Ctrl (Mac: ⌘)."
 
 #: prototype/src/a4_ui.js:387
 msgid "Done cropping"
-msgstr ""
+msgstr "Fine ritaglio"
 
 #: prototype/src/a4_ui.js:387
 msgid "Edit crop"
-msgstr ""
+msgstr "Modifica ritaglio"
 
 #: prototype/src/a4_ui.js:388
 msgid "Photo enhanced ✓"
-msgstr ""
+msgstr "Foto migliorata ✓"
 
 #: prototype/src/a4_ui.js:390 prototype/src/a4_ui.js:390
 #: prototype/src/a4_ui.js:390
 msgid "Zoom"
-msgstr ""
+msgstr "Zoom"
 
 #: prototype/src/a4_ui.js:391
 msgid "Rotate"
-msgstr ""
+msgstr "Ruota"
 
 #: prototype/src/a4_ui.js:391 prototype/src/a4_ui.js:391
 msgid "Rotate photo"
-msgstr ""
+msgstr "Ruota foto"
 
 #: prototype/src/a4_ui.js:392
 msgid "Rotate 90°"
-msgstr ""
+msgstr "Ruota di 90°"
 
 #: prototype/src/a4_ui.js:393 prototype/src/a4_ui.js:655
 msgid "Fill"
-msgstr ""
+msgstr "Riempi"
 
 #: prototype/src/a4_ui.js:393
 msgid "Show whole"
-msgstr ""
+msgstr "Mostra intera"
 
 #: prototype/src/a4_ui.js:394
 msgid "Hold while zooming and moving"
-msgstr ""
+msgstr "Blocca durante zoom e spostamento"
 
 #: prototype/src/a4_ui.js:394
 msgid "Always show the whole photo"
-msgstr ""
+msgstr "Mostra sempre la foto intera"
 
 #: prototype/src/a4_ui.js:394
 msgid "Always fill the frame"
-msgstr ""
+msgstr "Riempi sempre il riquadro"
 
 #: prototype/src/a4_ui.js:396
 msgid "Drag the photo, pinch to zoom."
-msgstr ""
+msgstr "Trascina la foto, pizzica per lo zoom."
 
 #: prototype/src/a4_ui.js:396
 msgid "Drag the photo, scroll to zoom. Esc to finish."
-msgstr ""
+msgstr "Trascina la foto, scorri per lo zoom. Esc per terminare."
 
 #: prototype/src/a4_ui.js:398 prototype/src/a5_actions.js:896
 msgid "Swap"
-msgstr ""
+msgstr "Scambia"
 
 #: prototype/src/a4_ui.js:399
 msgid "Remove photo"
-msgstr ""
+msgstr "Rimuovi foto"
 
 #: prototype/src/a4_ui.js:400
 msgid "Empty frame: tap a photo in the list below to place it here."
-msgstr ""
+msgstr "Riquadro vuoto: tocca una foto nell'elenco sotto per metterla qui."
 
 #: prototype/src/a4_ui.js:400
 msgid "Empty frame: drag in a photo from the list on the right, or click one."
-msgstr ""
+msgstr "Riquadro vuoto: trascina una foto dall'elenco a destra o fai clic su una."
 
 #: prototype/src/a4_ui.js:401 prototype/src/b1_service.js:592
 msgid "Place Immich photo"
-msgstr ""
+msgstr "Posiziona foto Immich"
 
 #: prototype/src/a4_ui.js:402
 msgid "template"
-msgstr ""
+msgstr "modello"
 
 #: prototype/src/a4_ui.js:403
 msgid "Split into two frames side by side"
-msgstr ""
+msgstr "Dividi in due riquadri affiancati"
 
 #: prototype/src/a4_ui.js:403
 msgid "Split ◫"
-msgstr ""
+msgstr "Dividi ◫"
 
 #: prototype/src/a4_ui.js:403
 msgid "Split into two frames on top of each other"
-msgstr ""
+msgstr "Dividi in due riquadri uno sopra l'altro"
 
 #: prototype/src/a4_ui.js:403
 msgid "Split ⊟"
-msgstr ""
+msgstr "Dividi ⊟"
 
 #: prototype/src/a4_ui.js:404
 msgid "Duplicate"
-msgstr ""
+msgstr "Duplica"
 
 #: prototype/src/a4_ui.js:405 prototype/src/a4_ui.js:405
 msgid "Bring forward"
-msgstr ""
+msgstr "Porta avanti"
 
 #: prototype/src/a4_ui.js:405 prototype/src/a4_ui.js:405
 msgid "Send backward"
-msgstr ""
+msgstr "Porta indietro"
 
 #: prototype/src/a4_ui.js:406
 msgid "Border"
-msgstr ""
+msgstr "Bordo"
 
 #: prototype/src/a4_ui.js:406 prototype/src/a4_ui.js:406
 msgid "Border around the frame"
-msgstr ""
+msgstr "Bordo attorno al riquadro"
 
 #: prototype/src/a4_ui.js:407
 msgid "only shows when the frame lies on top of another"
-msgstr ""
+msgstr "si vede solo quando il riquadro sta sopra un altro"
 
 #: prototype/src/a4_ui.js:408
 msgid "Delete frame"
-msgstr ""
+msgstr "Elimina riquadro"
 
 #: prototype/src/a4_ui.js:413
 msgid "Index"
-msgstr ""
+msgstr "Indice"
 
 #: prototype/src/a4_ui.js:413 prototype/src/b1_service.js:685
 msgid "Calendar"
-msgstr ""
+msgstr "Calendario"
 
 #: prototype/src/a4_ui.js:414
 msgid "Background"
-msgstr ""
+msgstr "Sfondo"
 
 #: prototype/src/a4_ui.js:415
 msgid "Layout"
-msgstr ""
+msgstr "Layout"
 
 #: prototype/src/a4_ui.js:438
 msgid "Own month ({month})"
-msgstr ""
+msgstr "Mese proprio ({month})"
 
 #: prototype/src/a4_ui.js:438 prototype/src/a4_ui.js:444
 #: prototype/src/a4_ui.js:502
 msgid "Favorites"
-msgstr ""
+msgstr "Preferite"
 
 #: prototype/src/a4_ui.js:439
 msgid "This page automatically"
-msgstr ""
+msgstr "Questa pagina in automatico"
 
 #: prototype/src/a4_ui.js:440 prototype/src/a4_ui.js:500
 msgid "Photos from"
-msgstr ""
+msgstr "Foto da"
 
 #: prototype/src/a4_ui.js:444 prototype/src/a4_ui.js:502
 msgid "All photos"
-msgstr ""
+msgstr "Tutte le foto"
 
 #: prototype/src/a4_ui.js:445
 msgid "🎲 New variant"
-msgstr ""
+msgstr "🎲 Nuova variante"
 
 #: prototype/src/a4_ui.js:446
 msgid "Every roll: another layout, other photos, the calendar grid in a calm spot. Favorites come up more often; Undo brings back the previous variant. In brackets: free photos."
-msgstr ""
+msgstr "Ogni lancio: un altro layout, altre foto, la griglia del calendario in un punto tranquillo. Le preferite compaiono più spesso; Annulla riporta la variante precedente. Tra parentesi: foto libere."
 
 #: prototype/src/a4_ui.js:452
 msgid "Your layouts"
-msgstr ""
+msgstr "I tuoi layout"
 
 #: prototype/src/a4_ui.js:453 prototype/src/a4_ui.js:545
 msgid "For all months"
-msgstr ""
+msgstr "Per tutti i mesi"
 
 #: prototype/src/a4_ui.js:453 prototype/src/a5_actions.js:394
 msgid "Rename"
-msgstr ""
+msgstr "Rinomina"
 
 #: prototype/src/a4_ui.js:453 prototype/src/a5_actions.js:403
 msgid "Delete"
-msgstr ""
+msgstr "Elimina"
 
 #: prototype/src/a4_ui.js:454
 msgid "Page layout"
-msgstr ""
+msgstr "Layout della pagina"
 
 #: prototype/src/a4_ui.js:455
 msgid "The template is the starting point. Afterwards, frames can be freely moved, resized, overlapped, duplicated and deleted; a deleted frame leaves no gap, its neighbours grow into the space. When you switch layouts, the photos keep their order."
-msgstr ""
+msgstr "Il modello è il punto di partenza. Dopo, i riquadri si possono spostare, ridimensionare, sovrapporre, duplicare ed eliminare liberamente; un riquadro eliminato non lascia spazi vuoti, i vicini si allargano nello spazio. Quando cambi layout, le foto mantengono l'ordine."
 
 #: prototype/src/a4_ui.js:456
 msgid "Add frame"
-msgstr ""
+msgstr "Aggiungi riquadro"
 
 #: prototype/src/a4_ui.js:456
 msgid "Reset frames to template"
-msgstr ""
+msgstr "Ripristina riquadri dal modello"
 
 #: prototype/src/a4_ui.js:457 prototype/src/a5_actions.js:366
 msgid "Save as your own layout"
-msgstr ""
+msgstr "Salva come layout personale"
 
 #: prototype/src/a4_ui.js:458
 msgid "Your own layout: arrange the frames on this page – split, move, resize, delete – and save. It is then available on every page."
-msgstr ""
+msgstr "Il tuo layout: disponi i riquadri in questa pagina – dividi, sposta, ridimensiona, elimina – e salva. Poi sarà disponibile in ogni pagina."
 
 #: prototype/src/a4_ui.js:460
 msgid "Gap between photos (all pages)"
-msgstr ""
+msgstr "Spazio tra le foto (tutte le pagine)"
 
 #: prototype/src/a4_ui.js:461
 msgid "Custom gap for this page only"
-msgstr ""
+msgstr "Spazio personalizzato solo per questa pagina"
 
 #: prototype/src/a4_ui.js:462 prototype/src/a4_ui.js:462
 msgid "Gap on this page"
-msgstr ""
+msgstr "Spazio in questa pagina"
 
 #: prototype/src/a4_ui.js:463
 msgid "Outer margin (all pages)"
-msgstr ""
+msgstr "Margine esterno (tutte le pagine)"
 
 #: prototype/src/a4_ui.js:464 prototype/src/a4_ui.js:477
 msgid "Fill empty frames"
-msgstr ""
+msgstr "Riempi riquadri vuoti"
 
 #: prototype/src/a4_ui.js:464 prototype/src/a4_ui.js:477
 msgid "Clear page"
-msgstr ""
+msgstr "Svuota pagina"
 
 #: prototype/src/a4_ui.js:471
 msgid "Index background"
-msgstr ""
+msgstr "Sfondo dell'indice"
 
 #: prototype/src/a4_ui.js:471
 msgid "No photos"
-msgstr ""
+msgstr "Nessuna foto"
 
 #: prototype/src/a4_ui.js:472
 msgid "Photos lie behind the text of the index. The layout applies to all index pages; you choose the photos per page."
-msgstr ""
+msgstr "Le foto stanno dietro al testo dell'indice. Il layout vale per tutte le pagine dell'indice; le foto le scegli per ogni pagina."
 
 #: prototype/src/a4_ui.js:473
 msgid "Behind the text"
-msgstr ""
+msgstr "Dietro al testo"
 
 #: prototype/src/a4_ui.js:473 prototype/src/a4_ui.js:552
 #: prototype/src/a4_ui.js:568
 msgid "Light"
-msgstr ""
+msgstr "Chiaro"
 
 #: prototype/src/a4_ui.js:473 prototype/src/a4_ui.js:552
 #: prototype/src/a4_ui.js:568
 msgid "Dark"
-msgstr ""
+msgstr "Scuro"
 
 #: prototype/src/a4_ui.js:473
 msgid "Nothing"
-msgstr ""
+msgstr "Niente"
 
 #: prototype/src/a4_ui.js:474
 msgid "Veil over the page"
-msgstr ""
+msgstr "Velo sulla pagina"
 
 #: prototype/src/a4_ui.js:474
 msgid "Box behind the text"
-msgstr ""
+msgstr "Casella dietro il testo"
 
 #: prototype/src/a4_ui.js:475
 msgid "Veil strength"
-msgstr ""
+msgstr "Intensità del velo"
 
 #: prototype/src/a4_ui.js:476
 msgid "Light veil with dark text."
-msgstr ""
+msgstr "Velo chiaro con testo scuro."
 
 #: prototype/src/a4_ui.js:476
 msgid "Dark veil with light text."
-msgstr ""
+msgstr "Velo scuro con testo chiaro."
 
 #: prototype/src/a4_ui.js:476
 msgid "Below 50 % the text may be hard to read."
-msgstr ""
+msgstr "Sotto il 50 % il testo può essere difficile da leggere."
 
 #: prototype/src/a4_ui.js:476
 msgid "Without a veil the text may be hard to read on busy photos."
-msgstr ""
+msgstr "Senza velo il testo può essere difficile da leggere su foto confuse."
 
 #: prototype/src/a4_ui.js:483
 msgid "Sheet"
-msgstr ""
+msgstr "Foglio"
 
 #: prototype/src/a4_ui.js:484
 msgid "Another photo for {month}"
-msgstr ""
+msgstr "Un'altra foto per {month}"
 
 #: prototype/src/a4_ui.js:485
 msgid "Free sheet after this"
-msgstr ""
+msgstr "Foglio libero dopo questo"
 
 #: prototype/src/a4_ui.js:486
 msgid "Remove this sheet"
-msgstr ""
+msgstr "Rimuovi questo foglio"
 
 #: prototype/src/a4_ui.js:487
 msgid "Move or swap {month} …"
-msgstr ""
+msgstr "Sposta o scambia {month} …"
 
 #: prototype/src/a4_ui.js:488
 msgid "Or long-press it in the page strip and drag it onto another month."
-msgstr ""
+msgstr "Oppure tienilo premuto nella striscia delle pagine e trascinalo su un altro mese."
 
 #: prototype/src/a4_ui.js:488
 msgid "Or drag it onto another month in the page strip."
-msgstr ""
+msgstr "Oppure trascinalo su un altro mese nella striscia delle pagine."
 
 #: prototype/src/a4_ui.js:489
 msgid "Another photo is an extra sheet with the same calendar grid, so you can pick the nicer one when hanging it up."
-msgstr ""
+msgstr "Un'altra foto è un foglio in più con la stessa griglia del calendario, così quando lo appendi puoi scegliere quella più bella."
 
 #: prototype/src/a4_ui.js:502
 msgid "Not used yet"
-msgstr ""
+msgstr "Non ancora usato"
 
 #: prototype/src/a4_ui.js:503
 msgid "No photos in this selection. Add some under “Photos”."
-msgstr ""
+msgstr "Nessuna foto in questa selezione. Aggiungine in «Foto»."
 
 #: prototype/src/a4_ui.js:504
 msgid "Tap a photo, then tap the frame. Or long-press and drag it onto the frame."
-msgstr ""
+msgstr "Tocca una foto, poi tocca il riquadro. Oppure tieni premuto e trascinala sul riquadro."
 
 #: prototype/src/a4_ui.js:504
 msgid "Drag a photo into a frame, or click it and then click the frame."
-msgstr ""
+msgstr "Trascina una foto in un riquadro, oppure fai clic su di essa e poi sul riquadro."
 
 #: prototype/src/a4_ui.js:504
 msgid "A photo from another month will be moved to {month}."
-msgstr ""
+msgstr "Una foto di un altro mese verrà spostata in {month}."
 
 #: prototype/src/a4_ui.js:516
 msgid "Classic"
-msgstr ""
+msgstr "Classico"
 
 #: prototype/src/a4_ui.js:516
 msgid "Modern"
-msgstr ""
+msgstr "Moderno"
 
 #: prototype/src/a4_ui.js:516
 msgid "Calm"
-msgstr ""
+msgstr "Tranquillo"
 
 #: prototype/src/a4_ui.js:523
 msgid "Details"
-msgstr ""
+msgstr "Dettagli"
 
 #: prototype/src/a4_ui.js:524
 msgid "Month name"
-msgstr ""
+msgstr "Nome del mese"
 
 #: prototype/src/a4_ui.js:524
 msgid "Capitals"
-msgstr ""
+msgstr "Maiuscolo"
 
 #: prototype/src/a4_ui.js:524
 msgid "With number"
-msgstr ""
+msgstr "Con numero"
 
 #: prototype/src/a4_ui.js:525
 msgid "Weekdays"
-msgstr ""
+msgstr "Giorni della settimana"
 
 #: prototype/src/a4_ui.js:525 prototype/src/a4_ui.js:546
 msgid "Off"
-msgstr ""
+msgstr "Off"
 
 #: prototype/src/a4_ui.js:526
 msgid "Separate weeks"
-msgstr ""
+msgstr "Separa le settimane"
 
 #: prototype/src/a4_ui.js:526
 msgid "Space"
-msgstr ""
+msgstr "Spazio"
 
 #: prototype/src/a4_ui.js:526
 msgid "Line"
-msgstr ""
+msgstr "Linea"
 
 #: prototype/src/a4_ui.js:526
 msgid "No"
-msgstr ""
+msgstr "No"
 
 #: prototype/src/a4_ui.js:527
 msgid "Day numbers"
-msgstr ""
+msgstr "Numeri dei giorni"
 
 #: prototype/src/a4_ui.js:528
 msgid "Strip width"
-msgstr ""
+msgstr "Larghezza striscia"
 
 #: prototype/src/a4_ui.js:528
 msgid "Fitted"
-msgstr ""
+msgstr "Adattata"
 
 #: prototype/src/a4_ui.js:528
 msgid "Full page width"
-msgstr ""
+msgstr "Tutta la larghezza pagina"
 
 #: prototype/src/a4_ui.js:530
 msgid "Applies to all months. The app takes care of spacing, minimum sizes and equal-width figures, so it always looks tidy."
-msgstr ""
+msgstr "Vale per tutti i mesi. L'app si occupa di spaziature, dimensioni minime e cifre di pari larghezza, così il risultato è sempre ordinato."
 
 #: prototype/src/a4_ui.js:536
 msgid "Calendar grid for the {month} view"
-msgstr ""
+msgstr "Griglia del calendario per la vista {month}"
 
 #: prototype/src/a4_ui.js:536
 msgid "Top"
-msgstr ""
+msgstr "Alto"
 
 #: prototype/src/a4_ui.js:536
 msgid "Bottom"
-msgstr ""
+msgstr "Basso"
 
 #: prototype/src/a4_ui.js:537
 msgid "Top and bottom together form one month view and share one calendar grid."
-msgstr ""
+msgstr "Alto e basso insieme formano una vista del mese e condividono una griglia del calendario."
 
 #: prototype/src/a4_ui.js:538
 msgid "This page has no calendar grid because it is on the lower page."
-msgstr ""
+msgstr "Questa pagina non ha la griglia del calendario perché si trova sulla pagina inferiore."
 
 #: prototype/src/a4_ui.js:538
 msgid "This page has no calendar grid because it is on the upper page."
-msgstr ""
+msgstr "Questa pagina non ha la griglia del calendario perché si trova sulla pagina superiore."
 
 #: prototype/src/a4_ui.js:540
 msgid "Birthdays in {month}"
-msgstr ""
+msgstr "Compleanni in {month}"
 
 #: prototype/src/a4_ui.js:542
 msgid "Add"
-msgstr ""
+msgstr "Aggiungi"
 
 #: prototype/src/a4_ui.js:543
 msgid "All birthdays and display options …"
-msgstr ""
+msgstr "Tutti i compleanni e le opzioni di visualizzazione …"
 
 #: prototype/src/a4_ui.js:544
 msgid "Find a spot automatically"
-msgstr ""
+msgstr "Trova un punto in automatico"
 
 #: prototype/src/a4_ui.js:544
 msgid "Looks for a calm area in the photo, like sky, meadow or water, and picks a matching text color. You can change everything by hand afterwards."
-msgstr ""
+msgstr "Cerca un'area tranquilla nella foto, come cielo, prato o acqua, e sceglie un colore di testo adatto. Dopo puoi cambiare tutto a mano."
 
 #: prototype/src/a4_ui.js:545
 msgid "For this page"
-msgstr ""
+msgstr "Per questa pagina"
 
 #: prototype/src/a4_ui.js:546
 msgid "Calendar grid on this page"
-msgstr ""
+msgstr "Griglia del calendario in questa pagina"
 
 #: prototype/src/a4_ui.js:551 prototype/src/a4_ui.js:567
 #: prototype/src/a4_ui.js:596
 msgid "Text color"
-msgstr ""
+msgstr "Colore del testo"
 
 #: prototype/src/a4_ui.js:552 prototype/src/a4_ui.js:568
 msgid "Backdrop"
-msgstr ""
+msgstr "Area dietro"
 
 #: prototype/src/a4_ui.js:552 prototype/src/a4_ui.js:568
 msgid "None"
-msgstr ""
+msgstr "Nessuno"
 
 #: prototype/src/a4_ui.js:552 prototype/src/a4_ui.js:568
 msgid "Paper"
-msgstr ""
+msgstr "Carta"
 
 #: prototype/src/a4_ui.js:553 prototype/src/a4_ui.js:569
 msgid "Backdrop opacity"
-msgstr ""
+msgstr "Opacità dell'area dietro"
 
 #: prototype/src/a4_ui.js:555
 msgid "Position"
-msgstr ""
+msgstr "Posizione"
 
 #: prototype/src/a4_ui.js:556
 msgid "Moved on this page."
-msgstr ""
+msgstr "Spostata in questa pagina."
 
 #: prototype/src/a4_ui.js:556
 msgid "At the default position."
-msgstr ""
+msgstr "Nella posizione predefinita."
 
 #: prototype/src/a4_ui.js:556
 msgid "Drag it on the image to move it."
-msgstr ""
+msgstr "Trascinala sull'immagine per spostarla."
 
 #: prototype/src/a4_ui.js:557
 msgid "Reset position"
-msgstr ""
+msgstr "Reimposta posizione"
 
 #: prototype/src/a4_ui.js:558
 msgid "Set as default for all pages"
-msgstr ""
+msgstr "Imposta come predefinita per tutte le pagine"
 
 #: prototype/src/a4_ui.js:559
 msgid "Apply these settings to all months"
-msgstr ""
+msgstr "Applica queste impostazioni a tutti i mesi"
 
 #: prototype/src/a4_ui.js:564
 msgid "Subtitle"
-msgstr ""
+msgstr "Sottotitolo"
 
 #: prototype/src/a4_ui.js:570
 msgid "Drag the title to where you want it on the image."
-msgstr ""
+msgstr "Trascina il titolo dove vuoi sull'immagine."
 
 #: prototype/src/a4_ui.js:580
 msgid "Caption {n}"
-msgstr ""
+msgstr "Didascalia {n}"
 
 #: prototype/src/a4_ui.js:580
 msgid "Caption (optional)"
-msgstr ""
+msgstr "Didascalia (facoltativa)"
 
 #: prototype/src/a4_ui.js:581
 msgid "Number earlier"
-msgstr ""
+msgstr "Numero prima"
 
 #: prototype/src/a4_ui.js:581
 msgid "Number later"
-msgstr ""
+msgstr "Numero dopo"
 
 #: prototype/src/a4_ui.js:594
 msgid "Index type"
-msgstr ""
+msgstr "Tipo di indice"
 
 #: prototype/src/a4_ui.js:594
 msgid "Photos and texts"
-msgstr ""
+msgstr "Foto e testi"
 
 #: prototype/src/a4_ui.js:594
 msgid "Free text"
-msgstr ""
+msgstr "Testo libero"
 
 #: prototype/src/a4_ui.js:595
 msgid "Heading"
-msgstr ""
+msgstr "Titolo"
 
 #: prototype/src/a4_ui.js:597
 msgid "Automatic"
-msgstr ""
+msgstr "Automatico"
 
 #: prototype/src/a4_ui.js:598
 msgid "Applies to all index pages."
-msgstr ""
+msgstr "Vale per tutte le pagine dell'indice."
 
 #: prototype/src/a4_ui.js:598
 msgid "Automatic: dark on a light background, light on a dark one."
-msgstr ""
+msgstr "Automatico: scuro su sfondo chiaro, chiaro su sfondo scuro."
 
 #: prototype/src/a4_ui.js:599
 msgid "The fonts apply to the whole calendar."
-msgstr ""
+msgstr "I caratteri valgono per tutto il calendario."
 
 #: prototype/src/a4_ui.js:602
 msgid "Margin to the page edge"
-msgstr ""
+msgstr "Margine fino al bordo della pagina"
 
 #: prototype/src/a4_ui.js:603
 msgid "The top keeps {mm} mm clear so nothing runs into the binding holes."
-msgstr ""
+msgstr "In alto restano liberi {mm} mm, così nulla finisce nei fori della rilegatura."
 
 #: prototype/src/a4_ui.js:604
 msgid "Text"
-msgstr ""
+msgstr "Testo"
 
 #: prototype/src/a4_ui.js:604
 msgid "Write freely here.&#10;&#10;A blank line starts a new paragraph.&#10;## at the start of a line makes a subheading."
-msgstr ""
+msgstr "Scrivi liberamente qui.&#10;&#10;Una riga vuota inizia un nuovo paragrafo.&#10;## all'inizio di una riga crea un sottotitolo."
 
 #: prototype/src/a4_ui.js:605
 msgid "The text flows into columns and, if needed, onto more index pages."
-msgstr ""
+msgstr "Il testo scorre in colonne e, se serve, in più pagine dell'indice."
 
 #: prototype/src/a4_ui.js:609
 msgid "Fitted: {pct} % of the base size, text {pt} pt."
-msgstr ""
+msgstr "Adattato: {pct} % della dimensione base, testo {pt} pt."
 
 #: prototype/src/a4_ui.js:610
 msgid "Does not fit on {fit} pages, not even with 6 pt text. At least {n} are needed; less text, more columns or thumbnails above the text help."
-msgstr ""
+msgstr "Non entra in {fit} pagine, nemmeno con testo da 6 pt. Ne servono almeno {n}; aiutano meno testo, più colonne o miniature sopra il testo."
 
 #: prototype/src/a4_ui.js:612
 msgid "Back"
-msgstr ""
+msgstr "Retro"
 
 #: prototype/src/a4_ui.js:612
 msgid "Front"
-msgstr ""
+msgstr "Fronte"
 
 #: prototype/src/a4_ui.js:613
 msgid "Two photos per month"
-msgstr ""
+msgstr "Due foto per mese"
 
 #: prototype/src/a4_ui.js:615
 msgid "What follows the month in the photo index. “A” gives “January A” without a comma; an empty field leaves just the month."
-msgstr ""
+msgstr "Cosa segue il mese nell'indice delle foto. «A» dà «Gennaio A» senza virgola; un campo vuoto lascia solo il mese."
 
 #: prototype/src/a4_ui.js:621
 msgid "Order by position"
-msgstr ""
+msgstr "Ordina per posizione"
 
 #: prototype/src/a4_ui.js:622
 msgid "Text for page {page}"
-msgstr ""
+msgstr "Testo per la pagina {page}"
 
 #: prototype/src/a4_ui.js:622
 msgid "Text for the page (optional)"
-msgstr ""
+msgstr "Testo per la pagina (facoltativo)"
 
 #: prototype/src/a4_ui.js:625
 msgid "Texts"
-msgstr ""
+msgstr "Testi"
 
 #: prototype/src/a4_ui.js:626
 msgid "Text for the page"
-msgstr ""
+msgstr "Testo per la pagina"
 
 #: prototype/src/a4_ui.js:626
 msgid "Captions"
-msgstr ""
+msgstr "Didascalie"
 
 #: prototype/src/a4_ui.js:627
 msgid "Numbers on photos with a caption"
-msgstr ""
+msgstr "Numeri sulle foto con didascalia"
 
 #: prototype/src/a4_ui.js:627
 msgid "Page thumbnails"
-msgstr ""
+msgstr "Miniature delle pagine"
 
 #: prototype/src/a4_ui.js:628
 msgid "Any combination works: only a text for the page, only captions, a caption for just one of the photos, or both. Empty fields do not appear."
-msgstr ""
+msgstr "Qualsiasi combinazione funziona: solo un testo per la pagina, solo didascalie, una didascalia per una sola delle foto, o entrambi. I campi vuoti non compaiono."
 
 #: prototype/src/a4_ui.js:630
 msgid "Arrangement"
-msgstr ""
+msgstr "Disposizione"
 
 #: prototype/src/a4_ui.js:631
 msgid "Columns"
-msgstr ""
+msgstr "Colonne"
 
 #: prototype/src/a4_ui.js:632
 msgid "Thumbnail"
-msgstr ""
+msgstr "Miniatura"
 
 #: prototype/src/a4_ui.js:632
 msgid "Left of the text"
-msgstr ""
+msgstr "A sinistra del testo"
 
 #: prototype/src/a4_ui.js:632
 msgid "Above the text"
-msgstr ""
+msgstr "Sopra il testo"
 
 #: prototype/src/a4_ui.js:633
 msgid "Thumbnail size"
-msgstr ""
+msgstr "Dimensione miniature"
 
 #: prototype/src/a4_ui.js:634
 msgid "Text size"
-msgstr ""
+msgstr "Dimensione testo"
 
 #: prototype/src/a4_ui.js:635
 msgid "Space between entries"
-msgstr ""
+msgstr "Spazio tra le voci"
 
 #: prototype/src/a4_ui.js:637
 msgid "Pages for the index"
-msgstr ""
+msgstr "Pagine per l'indice"
 
 #: prototype/src/a4_ui.js:637
 msgid "As needed"
-msgstr ""
+msgstr "Secondo necessità"
 
 #: prototype/src/a4_ui.js:653
 msgid "{page}: gap between two frames is {d} mm instead of {gap} mm"
-msgstr ""
+msgstr "{page}: lo spazio tra due riquadri è {d} mm invece di {gap} mm"
 
 #: prototype/src/a4_ui.js:653
 msgid "{page}: gaps between frames differ (up to {d} mm instead of {gap} mm)"
-msgstr ""
+msgstr "{page}: gli spazi tra i riquadri sono diversi (fino a {d} mm invece di {gap} mm)"
 
 #: prototype/src/a4_ui.js:653 prototype/src/a4_ui.js:677
 #: prototype/src/b4_adjust.js:437
 msgid "Match"
-msgstr ""
+msgstr "Abbina"
 
 #: prototype/src/a4_ui.js:657
 msgid "{page}: photo “{name}” is missing from the project folder (moved or deleted?)"
-msgstr ""
+msgstr "{page}: la foto «{name}» manca dalla cartella del progetto (spostata o eliminata?)"
 
 #: prototype/src/a4_ui.js:660
 msgid "{page}: a photo does not fill its frame (background shows)"
-msgstr ""
+msgstr "{page}: una foto non riempie il suo riquadro (si vede lo sfondo)"
 
 #: prototype/src/a4_ui.js:661
 msgid "{page}: photo at only {dpi} dpi will look blurry"
-msgstr ""
+msgstr "{page}: la foto a soli {dpi} dpi verrà sfocata"
 
 #: prototype/src/a4_ui.js:662
 msgid "{page}: photo at {dpi} dpi is borderline"
-msgstr ""
+msgstr "{page}: la foto a {dpi} dpi è al limite"
 
 #: prototype/src/a4_ui.js:669
 msgid "{page}: The calendar grid covers a face"
-msgstr ""
+msgstr "{page}: la griglia del calendario copre un volto"
 
 #: prototype/src/a4_ui.js:669
 msgid "{page}: The title covers a face"
-msgstr ""
+msgstr "{page}: il titolo copre un volto"
 
 #: prototype/src/a4_ui.js:669
 msgid "Place again"
-msgstr ""
+msgstr "Riposiziona"
 
 #: prototype/src/a4_ui.js:670
 msgid "{page}: calendar grid is hard to read on the paper (text matches the background)"
-msgstr ""
+msgstr "{page}: la griglia del calendario è poco leggibile sulla carta (testo uguale allo sfondo)"
 
 #: prototype/src/a4_ui.js:670
 msgid "{page}: title is hard to read on the paper (text matches the background)"
-msgstr ""
+msgstr "{page}: il titolo è poco leggibile sulla carta (testo uguale allo sfondo)"
 
 #: prototype/src/a4_ui.js:671
 msgid "{page}: calendar grid reaches into the binding"
-msgstr ""
+msgstr "{page}: la griglia del calendario entra nella rilegatura"
 
 #: prototype/src/a4_ui.js:671
 msgid "{page}: title reaches into the binding"
-msgstr ""
+msgstr "{page}: il titolo entra nella rilegatura"
 
 #: prototype/src/a4_ui.js:672
 msgid "{page}: calendar grid is very close to the trim"
-msgstr ""
+msgstr "{page}: la griglia del calendario è molto vicina al taglio"
 
 #: prototype/src/a4_ui.js:672
 msgid "{page}: title is very close to the trim"
-msgstr ""
+msgstr "{page}: il titolo è molto vicino al taglio"
 
 #: prototype/src/a4_ui.js:677
 msgid "{page} is noticeably darker than the other months"
-msgstr ""
+msgstr "{page} è visibilmente più scura degli altri mesi"
 
 #: prototype/src/a4_ui.js:677
 msgid "{page} is noticeably brighter than the other months"
-msgstr ""
+msgstr "{page} è visibilmente più chiara degli altri mesi"
 
 #: prototype/src/a4_ui.js:687
 msgid "The photo index does not fit on {fit} pages; it will have {n}."
-msgstr ""
+msgstr "L'indice delle foto non entra in {fit} pagine; ne avrà {n}."
 
 #: prototype/src/a4_ui.js:688
 msgid "Photo index: no text yet"
-msgstr ""
+msgstr "Indice delle foto: ancora nessun testo"
 
 #: prototype/src/a4_ui.js:694
 msgid "{pages}: photo “{name}” doesn’t belong to any month"
-msgstr ""
+msgstr "{pages}: la foto “{name}” non appartiene a nessun mese"
 
 #: prototype/src/a4_ui.js:694
 msgid "{pages}: photo “{name}” belongs to {month}"
-msgstr ""
+msgstr "{pages}: la foto “{name}” appartiene a {month}"
 
 #: prototype/src/a4_ui.js:695
 msgid "Photo “{name}” is used more than once: {pages}"
-msgstr ""
+msgstr "La foto “{name}” è usata più di una volta: {pages}"
 
 #: prototype/src/a4_ui.js:697
 msgid "Binding holes and hanger use typical values. Enter the measurements from your print shop’s spec sheet."
-msgstr ""
+msgstr "I fori di rilegatura e l'appendino usano valori tipici. Inserisci le misure dalla scheda tecnica della tua tipografia."
 
 #: prototype/src/a4_ui.js:699
 msgid "Bleed {b} mm, the print profile requires {p} mm"
-msgstr ""
+msgstr "Abbondanza {b} mm, il profilo di stampa richiede {p} mm"
 
 #: prototype/src/a4_ui.js:699
 msgid "Adjust"
-msgstr ""
+msgstr "Regola"
 
 #: prototype/src/a4_ui.js:700
 msgid "Bleed only {b} mm, 3 mm is usual"
-msgstr ""
+msgstr "Abbondanza solo {b} mm, di solito sono 3 mm"
 
 #: prototype/src/a4_ui.js:718
 msgid "Check"
-msgstr ""
+msgstr "Controlla"
 
 #: prototype/src/a4_ui.js:718
 msgid "{errors}, {notes}."
-msgstr ""
+msgstr "{errors}, {notes}."
 
 #: prototype/src/a4_ui.js:718
 msgid "No errors, {notes}."
-msgstr ""
+msgstr "Nessun errore, {notes}."
 
 #: prototype/src/a4_ui.js:718
 msgid "No problems found."
-msgstr ""
+msgstr "Nessun problema trovato."
 
 #: prototype/src/a4_ui.js:718
 msgid "This check doesn’t replace the print shop’s requirements."
-msgstr ""
+msgstr "Questo controllo non sostituisce i requisiti della tipografia."
 
 #: prototype/src/a4_ui.js:719
 msgid "Fill all empty frames"
-msgstr ""
+msgstr "Riempi tutti i riquadri vuoti"
 
 #: prototype/src/a4_ui.js:720
 msgid "All frames filled, resolution sufficient, no duplicate photos."
-msgstr ""
+msgstr "Tutti i riquadri pieni, risoluzione sufficiente, nessuna foto duplicata."
 
 #: prototype/src/a4_ui.js:721
 msgid "… and {n} more"
-msgstr ""
+msgstr "… e altri {n}"
 
 #: prototype/src/a4_ui.js:723
 msgid "Draft PDF"
-msgstr ""
+msgstr "PDF bozza"
 
 #: prototype/src/a4_ui.js:723
 msgid "One file with all pages in print order. For viewing and test prints; for the print shop, use the Print PDF above."
-msgstr ""
+msgstr "Un file con tutte le pagine in ordine di stampa. Per visualizzazione e stampe di prova; per la tipografia usa il PDF di stampa qui sopra."
 
 #: prototype/src/a4_ui.js:723
 msgid "One file with all pages in print order. For viewing and test prints, not yet checked against a print shop’s requirements."
-msgstr ""
+msgstr "Un file con tutte le pagine in ordine di stampa. Per visualizzazione e stampe di prova, non ancora verificato rispetto ai requisiti della tipografia."
 
 #: prototype/src/a4_ui.js:724
 msgid "{sheets} sheets, {pages} pages, {w} × {h} cm, double-sided."
-msgstr ""
+msgstr "{sheets} fogli, {pages} pagine, {w} × {h} cm, fronte e retro."
 
 #: prototype/src/a4_ui.js:724
 msgid "{sheets} sheets, {pages} pages, {w} × {h} cm."
-msgstr ""
+msgstr "{sheets} fogli, {pages} pagine, {w} × {h} cm."
 
 #: prototype/src/a4_ui.js:725
 msgid "Quality"
-msgstr ""
+msgstr "Qualità"
 
 #: prototype/src/a4_ui.js:726
 msgid "For printing (300 dpi)"
-msgstr ""
+msgstr "Per la stampa (300 dpi)"
 
 #: prototype/src/a4_ui.js:726
 msgid "Smaller file (200 dpi)"
-msgstr ""
+msgstr "File più piccolo (200 dpi)"
 
 #: prototype/src/a4_ui.js:726
 msgid "Quick preview (100 dpi)"
-msgstr ""
+msgstr "Anteprima rapida (100 dpi)"
 
 #: prototype/src/a4_ui.js:727
 msgid "Technical details for the print shop"
-msgstr ""
+msgstr "Dettagli tecnici per la tipografia"
 
 #: prototype/src/a4_ui.js:728
 msgid "Trim size"
-msgstr ""
+msgstr "Formato di taglio"
 
 #: prototype/src/a4_ui.js:728
 msgid "With bleed"
-msgstr ""
+msgstr "Con abbondanza"
 
 #: prototype/src/a4_ui.js:728
 msgid "{w} × {h} mm ({b} mm margin that is trimmed off)"
-msgstr ""
+msgstr "{w} × {h} mm (margine di {b} mm che viene tagliato)"
 
 #: prototype/src/a4_ui.js:729
 msgid "Colors"
-msgstr ""
+msgstr "Colori"
 
 #: prototype/src/a4_ui.js:729
 msgid "CMYK, simple conversion without an ICC profile"
-msgstr ""
+msgstr "CMYK, conversione semplice senza profilo ICC"
 
 #: prototype/src/a4_ui.js:729
 msgid "{fonts}, embedded, text as vectors"
-msgstr ""
+msgstr "{fonts}, incorporati, testo come vettori"
 
 #: prototype/src/a4_ui.js:730
 msgid "Transparency"
-msgstr ""
+msgstr "Trasparenza"
 
 #: prototype/src/a4_ui.js:730
 msgid "none (backdrops are flattened)"
-msgstr ""
+msgstr "nessuna (gli sfondi sono appiattiti)"
 
 #: prototype/src/a4_ui.js:730
 msgid "Still missing"
-msgstr ""
+msgstr "Ancora mancante"
 
 #: prototype/src/a4_ui.js:730
 msgid "ICC output profile, PDF/X, print shop profile"
-msgstr ""
+msgstr "Profilo di output ICC, PDF/X, profilo della tipografia"
 
 #: prototype/src/a4_ui.js:731
 msgid "JPEG quality"
-msgstr ""
+msgstr "Qualità JPEG"
 
 #: prototype/src/a4_ui.js:732
 msgid "Very high"
-msgstr ""
+msgstr "Molto alta"
 
 #: prototype/src/a4_ui.js:732
 msgid "High"
-msgstr ""
+msgstr "Alta"
 
 #: prototype/src/a4_ui.js:732
 msgid "Medium"
-msgstr ""
+msgstr "Media"
 
 #: prototype/src/a4_ui.js:733
 msgid "Crop marks"
-msgstr ""
+msgstr "Segni di taglio"
 
 #: prototype/src/a4_ui.js:733
 msgid "Only if the print shop asks for them."
-msgstr ""
+msgstr "Solo se la tipografia li richiede."
 
 #: prototype/src/a4_ui.js:735
 msgid "Create draft PDF"
-msgstr ""
+msgstr "Crea PDF bozza"
 
 #: prototype/src/a4_ui.js:737
 msgid "Colors are converted to CMYK without an ICC profile; black becomes pure K."
-msgstr ""
+msgstr "I colori sono convertiti in CMYK senza profilo ICC; il nero diventa K puro."
 
 #: prototype/src/a4_ui.js:737
 msgid "Only the Print PDF is color-accurate."
-msgstr ""
+msgstr "Solo il PDF di stampa riproduce i colori con precisione."
 
 #: prototype/src/a4_ui.js:737
 msgid "Color accuracy needs the print shop’s profile: start CalenDear with the local service (see README) to get the Print PDF as PDF/X-1a here."
-msgstr ""
+msgstr "La precisione dei colori richiede il profilo della tipografia: avvia CalenDear con il servizio locale (vedi README) per ottenere qui il PDF di stampa come PDF/X-1a."
 
 #: prototype/src/a4_ui.js:740
 msgid "Light table"
-msgstr ""
+msgstr "Tavolo luminoso"
 
 #: prototype/src/a4_ui.js:740
 msgid "The print sheets in print order, front and back side by side."
-msgstr ""
+msgstr "I fogli di stampa in ordine di stampa, fronte e retro affiancati."
 
 #: prototype/src/a4_ui.js:740
 msgid "How the calendar looks when hung up, with binding holes and hanger."
-msgstr ""
+msgstr "Come appare il calendario appeso, con fori di rilegatura e appendino."
 
 #: prototype/src/a4_ui.js:740 prototype/src/a7_export.js:186
 #: prototype/src/b2_print.js:114
 msgid "View on the wall"
-msgstr ""
+msgstr "Vista al muro"
 
 #: prototype/src/a4_ui.js:741
 msgid "Month views"
-msgstr ""
+msgstr "Viste dei mesi"
 
 #: prototype/src/a4_ui.js:741
 msgid "Print sheets"
-msgstr ""
+msgstr "Fogli di stampa"
 
 #: prototype/src/a4_ui.js:753
 msgid "{month}, photos A and B"
-msgstr ""
+msgstr "{month}, foto A e B"
 
 #: prototype/src/a4_ui.js:755
 msgid "{page} (printed too)"
-msgstr ""
+msgstr "{page} (stampata anche)"
 
 #: prototype/src/a4_ui.js:766
 msgid "Sheet {n}: {pages}"
-msgstr ""
+msgstr "Foglio {n}: {pages}"
 
 #: prototype/src/a4_ui.js:766
 msgid "p. {n} {page}"
-msgstr ""
+msgstr "p. {n} {page}"
 
 #: prototype/src/a4_ui.js:395
 msgctxt "photo in frame"
 msgid "Reset"
-msgstr ""
+msgstr "Reimposta"
 
 #: prototype/src/a4_ui.js:524
 msgctxt "font weight"
 msgid "Light"
-msgstr ""
+msgstr "Leggero"
 
 #: prototype/src/a4_ui.js:174
 msgid "{n} photo"
 msgid_plural "{n} photos"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{n} foto"
+msgstr[1] "{n} foto"
 
 #: prototype/src/a4_ui.js:187 prototype/src/b1_service.js:693
 msgid "Restore {n} set-aside photo"
 msgid_plural "Restore {n} set-aside photos"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Ripristina {n} foto messa da parte"
+msgstr[1] "Ripristina {n} foto messe da parte"
 
 #: prototype/src/a4_ui.js:191
 msgid "{n} file"
 msgid_plural "{n} files"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{n} file"
+msgstr[1] "{n} file"
 
 #: prototype/src/a4_ui.js:334
 msgid "{n} series of near-identical photos"
 msgid_plural "{n} series of near-identical photos"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{n} serie di foto quasi identiche"
+msgstr[1] "{n} serie di foto quasi identiche"
 
 #: prototype/src/a4_ui.js:459
 msgid "{n} frame has been changed by hand. If you change the gap, CalenDear asks whether it should follow; it does not take on the outer margin."
 msgid_plural "{n} frames have been changed by hand. If you change the gap, CalenDear asks whether they should follow; they do not take on the outer margin."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{n} riquadro è stato modificato a mano. Se cambi lo spazio, CalenDear chiede se deve seguire; non assume il margine esterno."
+msgstr[1] "{n} riquadri sono stati modificati a mano. Se cambi lo spazio, CalenDear chiede se devono seguire; non assumono il margine esterno."
 
 #: prototype/src/a4_ui.js:608
 msgid "The index now has {n} page. With a fixed number of pages, CalenDear adjusts thumbnails, text and spacing so the index fills exactly that."
 msgid_plural "The index now has {n} pages. With a fixed number of pages, CalenDear adjusts thumbnails, text and spacing so the index fills exactly that."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "L'indice ora ha {n} pagina. Con un numero fisso di pagine, CalenDear regola miniature, testo e spaziatura in modo che l'indice riempia esattamente quel numero."
+msgstr[1] "L'indice ora ha {n} pagine. Con un numero fisso di pagine, CalenDear regola miniature, testo e spaziatura in modo che l'indice riempia esattamente quel numero."
 
 #: prototype/src/a4_ui.js:655
 msgid "{page}: {n} empty frame (prints white)"
 msgid_plural "{page}: {n} empty frames (print white)"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{page}: {n} riquadro vuoto (stampa in bianco)"
+msgstr[1] "{page}: {n} riquadri vuoti (stampano in bianco)"
 
 #: prototype/src/a4_ui.js:666
 msgid "{page}: {n} face is cut off at the edge"
 msgid_plural "{page}: {n} faces are cut off at the edge"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{page}: {n} volto è tagliato sul bordo"
+msgstr[1] "{page}: {n} volti sono tagliati sul bordo"
 
 #: prototype/src/a4_ui.js:685
 msgid "Photo index: {n} page without any text"
 msgid_plural "Photo index: {n} pages without any text"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Indice delle foto: {n} pagina senza testo"
+msgstr[1] "Indice delle foto: {n} pagine senza testo"
 
 #: prototype/src/a4_ui.js:715
 msgid "{n} error"
 msgid_plural "{n} errors"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{n} errore"
+msgstr[1] "{n} errori"
 
 #: prototype/src/a4_ui.js:715
 msgid "{n} note"
 msgid_plural "{n} notes"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{n} nota"
+msgstr[1] "{n} note"
 
 #: prototype/src/a5_actions.js:104
 msgid "Also frames with the previous gap ({old} mm)"
-msgstr ""
+msgstr "Anche i riquadri con lo spazio precedente ({old} mm)"
 
 #: prototype/src/a5_actions.js:104
 msgid "Also insets with the previous border ({old} mm)"
-msgstr ""
+msgstr "Anche gli inserti con il bordo precedente ({old} mm)"
 
 #: prototype/src/a5_actions.js:105
 msgid "All gaps between frames"
-msgstr ""
+msgstr "Tutti gli spazi tra i riquadri"
 
 #: prototype/src/a5_actions.js:105
 msgid "All insets"
-msgstr ""
+msgstr "Tutti gli inserti"
 
 #: prototype/src/a5_actions.js:106
 msgid "Template frames only"
-msgstr ""
+msgstr "Solo i riquadri del modello"
 
 #: prototype/src/a5_actions.js:106
 msgid "Only insets without their own border"
-msgstr ""
+msgstr "Solo gli inserti senza bordo proprio"
 
 #: prototype/src/a5_actions.js:108
 msgid "Gap {old} → {new} mm"
-msgstr ""
+msgstr "Spazio {old} → {new} mm"
 
 #: prototype/src/a5_actions.js:108
 msgid "Border {old} → {new} mm"
-msgstr ""
+msgstr "Bordo {old} → {new} mm"
 
 #: prototype/src/a5_actions.js:109
 msgid "Freely placed frames (moved, split, set by numbers) do not follow the gap by themselves: {same} of {all} frames have the previous gap. How far should the change go?"
-msgstr ""
+msgstr "I riquadri posizionati liberamente (spostati, divisi, impostati con numeri) non seguono lo spazio da soli: {same} di {all} riquadri hanno lo spazio precedente. Fino a dove deve arrivare la modifica?"
 
 #: prototype/src/a5_actions.js:110
 msgid "{same} of {all} insets have their own border with the previous value. How far should the change go?"
-msgstr ""
+msgstr "{same} di {all} inserti ha un bordo proprio con il valore precedente. Fino a dove deve arrivare la modifica?"
 
 #: prototype/src/a5_actions.js:238
 msgid "The neighboring frame would become too small."
-msgstr ""
+msgstr "Il riquadro vicino diventerebbe troppo piccolo."
 
 #: prototype/src/a5_actions.js:274
 msgid "Switch to {format}?"
-msgstr ""
+msgstr "Passare a {format}?"
 
 #: prototype/src/a5_actions.js:275
 msgid "Frames and the calendar grid adapt to the new format, and crops are kept as far as possible. Please look through the pages afterwards. You can undo this at any time."
-msgstr ""
+msgstr "Riquadri e griglia del calendario si adattano al nuovo formato e i ritagli vengono mantenuti il più possibile. Controlla poi le pagine. Puoi annullare in qualsiasi momento."
 
 #: prototype/src/a5_actions.js:276
 msgid "Switch format"
-msgstr ""
+msgstr "Cambia formato"
 
 #: prototype/src/a5_actions.js:338
 msgid "Frames are back to the layout’s defaults."
-msgstr ""
+msgstr "I riquadri sono tornati alle impostazioni predefinite del layout."
 
 #: prototype/src/a5_actions.js:351
 msgid "Added an empty copy of the frame."
-msgstr ""
+msgstr "Aggiunta una copia vuota del riquadro."
 
 #: prototype/src/a5_actions.js:358
 msgid "The frame is too small to split."
-msgstr ""
+msgstr "Il riquadro è troppo piccolo per essere diviso."
 
 #: prototype/src/a5_actions.js:365
 msgid "There are no frames on this page."
-msgstr ""
+msgstr "Non ci sono riquadri in questa pagina."
 
 #: prototype/src/a5_actions.js:366 prototype/src/a5_actions.js:394
 msgid "Layout name"
-msgstr ""
+msgstr "Nome del layout"
 
 #: prototype/src/a5_actions.js:366 prototype/src/b1_service.js:565
 msgid "Save"
-msgstr ""
+msgstr "Salva"
 
 #: prototype/src/a5_actions.js:367
 msgid "The frames on this page become a template. It then appears in the layout choice on every page, and also works with other formats and gaps."
-msgstr ""
+msgstr "I riquadri di questa pagina diventano un modello. Poi appare nella scelta del layout in ogni pagina e funziona anche con altri formati e spazi."
 
 #: prototype/src/a5_actions.js:368
 msgid "My layout {n}"
-msgstr ""
+msgstr "Il mio layout {n}"
 
 #: prototype/src/a5_actions.js:377
 msgid "Layout “{name}” saved. It is now available on every page."
-msgstr ""
+msgstr "Layout “{name}” salvato. Ora è disponibile in ogni pagina."
 
 #: prototype/src/a5_actions.js:383
 msgid "Use “{name}” for all months?"
-msgstr ""
+msgstr "Usare “{name}” per tutti i mesi?"
 
 #: prototype/src/a5_actions.js:384
 msgid "{n} more month pages get this layout. Photos keep their order, empty frames are filled with unused photos of the month. You can undo this."
-msgstr ""
+msgstr "Altre {n} pagine dei mesi ricevono questo layout. Le foto mantengono l'ordine, i riquadri vuoti vengono riempiti con foto non usate del mese. Puoi annullare."
 
 #: prototype/src/a5_actions.js:385 prototype/src/b1_service.js:329
 #: prototype/src/b4_adjust.js:439 prototype/src/b8_fonts.js:275
 msgid "Apply"
-msgstr ""
+msgstr "Applica"
 
 #: prototype/src/a5_actions.js:390
 msgid "“{name}” now applies to {n} more pages."
-msgstr ""
+msgstr "“{name}” ora si applica ad altre {n} pagine."
 
 #: prototype/src/a5_actions.js:390
 msgid "{n} photos have no frame in the new layout. Switch back to get them back."
-msgstr ""
+msgstr "{n} foto non hanno un riquadro nel nuovo layout. Torna al layout precedente per riaverle."
 
 #: prototype/src/a5_actions.js:390
 msgid "1 photo has no frame in the new layout. Switch back to get it back."
-msgstr ""
+msgstr "1 foto non ha un riquadro nel nuovo layout. Torna al layout precedente per riaverla."
 
 #: prototype/src/a5_actions.js:394
 msgid "Rename layout"
-msgstr ""
+msgstr "Rinomina layout"
 
 #: prototype/src/a5_actions.js:401
 msgid "Delete layout “{name}”?"
-msgstr ""
+msgstr "Eliminare il layout “{name}”?"
 
 #: prototype/src/a5_actions.js:402
 msgid "It disappears from the choice. The {n} pages that use it keep their frames."
-msgstr ""
+msgstr "Sparisce dalla scelta. Le {n} pagine che lo usano mantengono i loro riquadri."
 
 #: prototype/src/a5_actions.js:402
 msgid "It disappears from the choice. This page keeps its frames."
-msgstr ""
+msgstr "Sparisce dalla scelta. Questa pagina mantiene i suoi riquadri."
 
 #: prototype/src/a5_actions.js:426
 msgid "No suitable unused photos for this month."
-msgstr ""
+msgstr "Nessuna foto non usata adatta a questo mese."
 
 #: prototype/src/a5_actions.js:442
 msgid "Set as default position. Pages with their own position stay as they are."
-msgstr ""
+msgstr "Imposta come posizione predefinita. Le pagine con una posizione propria restano come sono."
 
 #: prototype/src/a5_actions.js:449
 msgid "Applied to all months."
-msgstr ""
+msgstr "Applicato a tutti i mesi."
 
 #: prototype/src/a5_actions.js:465
 msgid "Sample removed. Use “Design calendar automatically” to put your photos on the pages."
-msgstr ""
+msgstr "Esempio rimosso. Usa “Progetta il calendario automaticamente” per mettere le tue foto sulle pagine."
 
 #: prototype/src/a5_actions.js:465
 msgid "Sample removed. Now add your own photos."
-msgstr ""
+msgstr "Esempio rimosso. Ora aggiungi le tue foto."
 
 #: prototype/src/a5_actions.js:472
 msgid "It is on calendar pages ({pages}) and will be taken out there."
-msgstr ""
+msgstr "È su pagine del calendario ({pages}) e verrà tolta da lì."
 
 #: prototype/src/a5_actions.js:473
 msgid "{n} of them are on calendar pages ({pages}) and will be taken out there."
-msgstr ""
+msgstr "{n} di esse sono su pagine del calendario ({pages}) e verranno tolte da lì."
 
 #: prototype/src/a5_actions.js:474
 msgid "1 of them is on calendar pages ({pages}) and will be taken out there."
-msgstr ""
+msgstr "1 di esse è su pagine del calendario ({pages}) e verrà tolta da lì."
 
 #: prototype/src/a5_actions.js:475
 msgid "The files on your computer stay untouched and can be brought back under “Photos”."
-msgstr ""
+msgstr "I file sul tuo computer restano intatti e si possono riportare in “Foto”."
 
 #: prototype/src/a5_actions.js:475
 msgid "The files on your computer stay untouched. You can undo this."
-msgstr ""
+msgstr "I file sul tuo computer restano intatti. Puoi annullare."
 
 #: prototype/src/a5_actions.js:487
 msgid "Start an empty project?"
-msgstr ""
+msgstr "Iniziare un progetto vuoto?"
 
 #: prototype/src/a5_actions.js:487
 msgid "All pages, photos and settings of this project will be deleted from the browser. This can’t be undone. Your photo files on your computer stay untouched."
-msgstr ""
+msgstr "Tutte le pagine, le foto e le impostazioni di questo progetto verranno eliminate dal browser. L'operazione non si può annullare. I file delle foto sul tuo computer restano intatti."
 
 #: prototype/src/a5_actions.js:488
 msgid "Delete everything and start over"
-msgstr ""
+msgstr "Elimina tutto e ricomincia"
 
 #: prototype/src/a5_actions.js:496
 msgid "Affected: {pages}. Empty frames stay white in the PDF, and photos that are too small will look blurry."
-msgstr ""
+msgstr "Interessate: {pages}. I riquadri vuoti restano bianchi nel PDF e le foto troppo piccole appariranno sfocate."
 
 #: prototype/src/a5_actions.js:497 prototype/src/b2_print.js:202
 msgid "Go to {page}"
-msgstr ""
+msgstr "Vai a {page}"
 
 #: prototype/src/a5_actions.js:497
 msgid "Export as draft anyway"
-msgstr ""
+msgstr "Esporta comunque come bozza"
 
 #: prototype/src/a5_actions.js:508
 msgid "The photo can’t be analyzed right now."
-msgstr ""
+msgstr "Al momento non è possibile analizzare la foto."
 
 #: prototype/src/a5_actions.js:519
 msgid "Loading the recognition model"
-msgstr ""
+msgstr "Caricamento del modello di riconoscimento"
 
 #: prototype/src/a5_actions.js:519
 msgid "One-time 10 MB from the OpenCV model zoo"
-msgstr ""
+msgstr "10 MB una sola volta dal model zoo di OpenCV"
 
 #: prototype/src/a5_actions.js:522
 msgid "Comparing faces …"
-msgstr ""
+msgstr "Confronto dei volti …"
 
 #: prototype/src/a5_actions.js:524
 msgid "Nobody appears in more than one photo."
-msgstr ""
+msgstr "Nessuna persona appare in più di una foto."
 
 #: prototype/src/a5_actions.js:529
 msgid "Enhancing photos"
-msgstr ""
+msgstr "Miglioramento delle foto"
 
 #: prototype/src/a5_actions.js:529 prototype/src/a5_actions.js:936
 #: prototype/src/b3_faces.js:16
 msgid "Looking for faces …"
-msgstr ""
+msgstr "Ricerca dei volti …"
 
 #: prototype/src/a5_actions.js:557
 msgid "Added an extra photo sheet for {month}."
-msgstr ""
+msgstr "Aggiunto un foglio foto extra per {month}."
 
 #: prototype/src/a5_actions.js:557
 msgid "Added a free sheet."
-msgstr ""
+msgstr "Aggiunto un foglio libero."
 
 #: prototype/src/a5_actions.js:564
 msgid "Remove sheet?"
-msgstr ""
+msgstr "Rimuovere il foglio?"
 
 #: prototype/src/a5_actions.js:597
 msgid "Please enter a name and a day."
-msgstr ""
+msgstr "Inserisci un nome e un giorno."
 
 #: prototype/src/a5_actions.js:599
 msgid "Added birthday for {name}."
-msgstr ""
+msgstr "Aggiunto il compleanno di {name}."
 
 #: prototype/src/a5_actions.js:603
 msgid "There are no unused photos left for {page}."
-msgstr ""
+msgstr "Non ci sono più foto non usate per {page}."
 
 #: prototype/src/a5_actions.js:608
 msgid "Evened out the gaps on {page}."
-msgstr ""
+msgstr "Spazi uniformati in {page}."
 
 #: prototype/src/a5_actions.js:608
 msgid "Nothing on {page} could be evened out without making a frame too small."
-msgstr ""
+msgstr "In {page} non si è potuto uniformare nulla senza rendere un riquadro troppo piccolo."
 
 #: prototype/src/a5_actions.js:725
 msgid "copy"
-msgstr ""
+msgstr "copia"
 
 #: prototype/src/a5_actions.js:734 prototype/src/a5_actions.js:744
 #: prototype/src/a5_actions.js:760 prototype/src/a5_actions.js:819
 #: prototype/src/a5_actions.js:860
 msgid "set by hand"
-msgstr ""
+msgstr "impostato a mano"
 
 #: prototype/src/a5_actions.js:736
 msgid "Moved photo to {to}."
-msgstr ""
+msgstr "Foto spostata in {to}."
 
 #: prototype/src/a5_actions.js:736
 msgid "Moved photo from {from} to {to}."
-msgstr ""
+msgstr "Foto spostata da {from} a {to}."
 
 #: prototype/src/a5_actions.js:740
 msgid "Photo already in use"
-msgstr ""
+msgstr "Foto già in uso"
 
 #: prototype/src/a5_actions.js:741
 msgid "This photo has no month and is on: {pages}. Each photo belongs to exactly one month."
-msgstr ""
+msgstr "Questa foto non ha un mese ed è su: {pages}. Ogni foto appartiene a un solo mese."
 
 #: prototype/src/a5_actions.js:742
 msgid "This photo belongs to {from} and is on: {pages}. Each photo belongs to exactly one month."
-msgstr ""
+msgstr "Questa foto appartiene a {from} ed è su: {pages}. Ogni foto appartiene a un solo mese."
 
 #: prototype/src/a5_actions.js:743
 msgid "Move to {month}, remove it there"
-msgstr ""
+msgstr "Sposta in {month}, rimuovila lì"
 
 #: prototype/src/a5_actions.js:743
 msgid "Make a copy for {month}"
-msgstr ""
+msgstr "Crea una copia per {month}"
 
 #: prototype/src/a5_actions.js:754
 msgid "{n} photos are already on pages"
-msgstr ""
+msgstr "{n} foto sono già sulle pagine"
 
 #: prototype/src/a5_actions.js:754
 msgid "1 photo is already on pages"
-msgstr ""
+msgstr "1 foto è già sulle pagine"
 
 #: prototype/src/a5_actions.js:755
 msgid "Affected: {pages}. Moving them takes them out of their frames there."
-msgstr ""
+msgstr "Interessate: {pages}. Spostandole vengono tolte dai loro riquadri lì."
 
 #: prototype/src/a5_actions.js:755
 msgid "Affected: {pages}. Moving it takes it out of its frame there."
-msgstr ""
+msgstr "Interessata: {pages}. Spostandola viene tolta dal suo riquadro lì."
 
 #: prototype/src/a5_actions.js:756
 msgid "Move and remove there"
-msgstr ""
+msgstr "Sposta e rimuovi lì"
 
 #: prototype/src/a5_actions.js:762
 msgid "“No month”"
-msgstr ""
+msgstr "“Nessun mese”"
 
 #: prototype/src/a5_actions.js:792
 msgid "No free photos in the chosen source. Pick another one next to the dice."
-msgstr ""
+msgstr "Nessuna foto libera nella sorgente scelta. Scegline un'altra accanto al dado."
 
 #: prototype/src/a5_actions.js:871 prototype/src/a5_actions.js:872
 msgid "{a} and {b} swapped."
-msgstr ""
+msgstr "{a} e {b} scambiati."
 
 #: prototype/src/a5_actions.js:872
 msgid "{a} is now in {b}; {range} move one month {dir}."
-msgstr ""
+msgstr "{a} ora è in {b}; {range} si spostano di un mese {dir}."
 
 #: prototype/src/a5_actions.js:872 prototype/src/a5_actions.js:895
 msgid "later"
-msgstr ""
+msgstr "in avanti"
 
 #: prototype/src/a5_actions.js:872 prototype/src/a5_actions.js:895
 msgid "earlier"
-msgstr ""
+msgstr "indietro"
 
 #: prototype/src/a5_actions.js:877
 msgid "{a} to {b}"
-msgstr ""
+msgstr "{a} in {b}"
 
 #: prototype/src/a5_actions.js:883
 msgid "Move {month}"
-msgstr ""
+msgstr "Sposta {month}"
 
 #: prototype/src/a5_actions.js:884
 msgid "New place"
-msgstr ""
+msgstr "Nuova posizione"
 
 #: prototype/src/a5_actions.js:885
 msgid "Move: the months in between shift along"
-msgstr ""
+msgstr "Sposta: i mesi in mezzo scorrono di conseguenza"
 
 #: prototype/src/a5_actions.js:886
 msgid "Swap: only these two months change places"
-msgstr ""
+msgstr "Scambia: solo questi due mesi si scambiano di posto"
 
 #: prototype/src/a5_actions.js:888
 msgid "The design, extra motifs and the photos of the month move along, with the local service also into the matching month folder. You can undo this."
-msgstr ""
+msgstr "Il design, i motivi extra e le foto del mese si spostano con il mese, con il servizio locale anche nella cartella del mese corrispondente. Puoi annullare."
 
 #: prototype/src/a5_actions.js:889 prototype/src/a5_actions.js:896
 msgid "Move"
-msgstr ""
+msgstr "Sposta"
 
 #: prototype/src/a5_actions.js:894
 msgid "{a} and {b} change places."
-msgstr ""
+msgstr "{a} e {b} si scambiano di posto."
 
 #: prototype/src/a5_actions.js:895
 msgid "{a} moves to {b}; {range} move one month {dir}."
-msgstr ""
+msgstr "{a} si sposta in {b}; {range} si spostano di un mese {dir}."
 
 #: prototype/src/a5_actions.js:934
 msgid "Add photos first, then the app designs your calendar."
-msgstr ""
+msgstr "Prima aggiungi le foto, poi l'app progetta il tuo calendario."
 
 #: prototype/src/a5_actions.js:936 prototype/src/a5_actions.js:953
 msgid "Designing your calendar"
-msgstr ""
+msgstr "Progettazione del tuo calendario"
 
 #: prototype/src/a5_actions.js:952
 msgid "All frames are already filled, or there are no unused photos left."
-msgstr ""
+msgstr "Tutti i riquadri sono già pieni, oppure non ci sono più foto non usate."
 
 #: prototype/src/a5_actions.js:953
 msgid "Calendar grids are looking for calm spots …"
-msgstr ""
+msgstr "Le griglie del calendario cercano zone tranquille …"
 
 #: prototype/src/a5_actions.js:275
 msgid "There is {n} photo on the pages."
 msgid_plural "There are {n} photos on the pages."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "C'è {n} foto sulle pagine."
+msgstr[1] "Ci sono {n} foto sulle pagine."
 
 #: prototype/src/a5_actions.js:299
 msgid "Added {n} unused photo from this month."
 msgid_plural "Added {n} unused photos from this month."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Aggiunta {n} foto non usata di questo mese."
+msgstr[1] "Aggiunte {n} foto non usate di questo mese."
 
 #: prototype/src/a5_actions.js:300
 msgid "{n} photo has no frame in the new layout. Switch back to get it back."
 msgid_plural "{n} photos have no frame in the new layout. Switch back to get them back."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{n} foto non ha un riquadro nel nuovo layout. Torna al layout precedente per riaverla."
+msgstr[1] "{n} foto non hanno un riquadro nel nuovo layout. Torna al layout precedente per riaverle."
 
 #: prototype/src/a5_actions.js:426
 msgid "Added {n} photo."
 msgid_plural "Added {n} photos."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Aggiunta {n} foto."
+msgstr[1] "Aggiunte {n} foto."
 
 #: prototype/src/a5_actions.js:476
 msgid "Remove {n} photo from the project?"
 msgid_plural "Remove {n} photos from the project?"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Rimuovere {n} foto dal progetto?"
+msgstr[1] "Rimuovere {n} foto dal progetto?"
 
 #: prototype/src/a5_actions.js:495
 msgid "{n} problem before export"
 msgid_plural "{n} problems before export"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{n} problema prima dell'esportazione"
+msgstr[1] "{n} problemi prima dell'esportazione"
 
 #: prototype/src/a5_actions.js:534
 msgid "{n} photo enhanced automatically. Each one can be fine-tuned individually."
 msgid_plural "{n} photos enhanced automatically. Each one can be fine-tuned individually."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{n} foto migliorata automaticamente. Ognuna può essere regolata singolarmente."
+msgstr[1] "{n} foto migliorate automaticamente. Ognuna può essere regolata singolarmente."
 
 #: prototype/src/a5_actions.js:537
 msgid "{n} photo brightened. Fine-tune it under “Enhance photo”."
 msgid_plural "{n} photos brightened. Fine-tune them under “Enhance photo”."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{n} foto schiarita. Regolala in “Migliora foto”."
+msgstr[1] "{n} foto schiarite. Regolale in “Migliora foto”."
 
 #: prototype/src/a5_actions.js:538
 msgid "Noise is reduced in {n} photo."
 msgid_plural "Noise is reduced in {n} photos."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Rumore ridotto in {n} foto."
+msgstr[1] "Rumore ridotto in {n} foto."
 
 #: prototype/src/a5_actions.js:565
 msgid "There is {n} photo on this sheet. It stays in your photo pool. You can undo this."
 msgid_plural "There are {n} photos on this sheet. They stay in your photo pool. You can undo this."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "C'è {n} foto su questo foglio. Resta nel tuo archivio foto. Puoi annullare."
+msgstr[1] "Ci sono {n} foto su questo foglio. Restano nel tuo archivio foto. Puoi annullare."
 
 #: prototype/src/a5_actions.js:603
 msgid "Added {n} photo to {page}."
 msgid_plural "Added {n} photos to {page}."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Aggiunta {n} foto a {page}."
+msgstr[1] "Aggiunte {n} foto a {page}."
 
 #: prototype/src/a5_actions.js:763
 msgid "Moved {n} photo to {to}."
 msgid_plural "Moved {n} photos to {to}."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Spostata {n} foto in {to}."
+msgstr[1] "Spostate {n} foto in {to}."
 
 #: prototype/src/a5_actions.js:960
 msgid "Placed {n} photo on the pages ({pages} newly designed) and moved the calendar grids to calm spots."
 msgid_plural "Placed {n} photos on the pages ({pages} newly designed) and moved the calendar grids to calm spots."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Posizionata {n} foto sulle pagine ({pages} progettate da zero) e spostate le griglie del calendario in zone tranquille."
+msgstr[1] "Posizionate {n} foto sulle pagine ({pages} progettate da zero) e spostate le griglie del calendario in zone tranquille."
 
 #: prototype/src/a5_actions.js:962
 msgid "Placed {n} photo on the pages and moved the calendar grids to calm spots."
 msgid_plural "Placed {n} photos on the pages and moved the calendar grids to calm spots."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Posizionata {n} foto sulle pagine e spostate le griglie del calendario in zone tranquille."
+msgstr[1] "Posizionate {n} foto sulle pagine e spostate le griglie del calendario in zone tranquille."
 
 #: prototype/src/a6_editor.js:214
 msgid "There is no free space for a new frame here."
-msgstr ""
+msgstr "Qui non c'è spazio libero per un nuovo riquadro."
 
 #: prototype/src/a6_editor.js:214
 msgid "There is no free space here. Drag with Ctrl (Mac: ⌘) to add a frame on top of others."
-msgstr ""
+msgstr "Qui non c'è spazio libero. Trascina con Ctrl (Mac: ⌘) per aggiungere un riquadro sopra gli altri."
 
 #: prototype/src/a6_editor.js:385
 msgid "Too small for a frame."
-msgstr ""
+msgstr "Troppo piccolo per un riquadro."
 
 #: prototype/src/a6_editor.js:522
 msgid "Swap photos"
-msgstr ""
+msgstr "Scambia foto"
 
 #: prototype/src/a6_editor.js:522
 msgid "Replaces photo"
-msgstr ""
+msgstr "Sostituisce la foto"
 
 #: prototype/src/a6_editor.js:522
 msgid "Place here"
-msgstr ""
+msgstr "Metti qui"
 
 #: prototype/src/a6_editor.js:603
 msgid "Now tap a frame."
-msgstr ""
+msgstr "Ora tocca un riquadro."
 
 #: prototype/src/a7_export.js:112
 msgid "Creating Print PDF"
-msgstr ""
+msgstr "Creazione del PDF di stampa"
 
 #: prototype/src/a7_export.js:112
 msgid "Creating Draft PDF"
-msgstr ""
+msgstr "Creazione del PDF bozza"
 
 #: prototype/src/a7_export.js:112
 msgid "Preparing …"
-msgstr ""
+msgstr "Preparazione …"
 
 #: prototype/src/a7_export.js:142
 msgid "Page {n} of {total} · {page} · Converting image"
-msgstr ""
+msgstr "Pagina {n} di {total} · {page} · Conversione immagine"
 
 #: prototype/src/a7_export.js:169
 msgid "Family-Calendar-{year}-Print.pdf"
-msgstr ""
+msgstr "Family-Calendar-{year}-Print.pdf"
 
 #: prototype/src/a7_export.js:169
 msgid "Family-Calendar-{year}-Draft.pdf"
-msgstr ""
+msgstr "Family-Calendar-{year}-Draft.pdf"
 
 #: prototype/src/a7_export.js:173
 msgid "Saving to the project folder …"
-msgstr ""
+msgstr "Salvataggio nella cartella del progetto …"
 
 #: prototype/src/a7_export.js:179
 msgid "The PDF could not be created: {error}"
-msgstr ""
+msgstr "Non è stato possibile creare il PDF: {error}"
 
 #: prototype/src/a7_export.js:184
 msgid "In the project folder: {path}"
-msgstr ""
+msgstr "Nella cartella del progetto: {path}"
 
 #: prototype/src/a7_export.js:185
 msgid "Done! Your {year} calendar is ready."
-msgstr ""
+msgstr "Fatto! Il tuo calendario {year} è pronto."
 
 #: prototype/src/a7_export.js:186
 msgid "Also download"
-msgstr ""
+msgstr "Scarica anche"
 
 #: prototype/src/a7_export.js:186
 msgid "Save again"
-msgstr ""
+msgstr "Salva di nuovo"
 
 #: prototype/src/a7_export.js:209
 msgid "PDF saved."
-msgstr ""
+msgstr "PDF salvato."
 
 #: prototype/src/a7_export.js:212
 msgid "Save canceled. “Save again” opens the dialog again."
-msgstr ""
+msgstr "Salvataggio annullato. “Salva di nuovo” riapre la finestra."
 
 #: prototype/src/a7_export.js:213
 msgid "Please wait a moment and save again."
-msgstr ""
+msgstr "Attendi un momento e salva di nuovo."
 
 #: prototype/src/a7_export.js:295
 msgid "Welcome back. Picking up at {page}."
-msgstr ""
+msgstr "Bentornato. Riprendi da {page}."
 
 #: prototype/src/a7_export.js:327
 msgid "No new birthdays found in the file."
-msgstr ""
+msgstr "Nessun nuovo compleanno trovato nel file."
 
 #: prototype/src/a7_export.js:327
 msgid "{n} birthday added."
 msgid_plural "{n} birthdays added."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{n} compleanno aggiunto."
+msgstr[1] "{n} compleanni aggiunti."
 
 #: prototype/src/a8_wall.js:15
 msgid "{month} {year}, extra photo"
-msgstr ""
+msgstr "{month} {year}, foto extra"
 
 #: prototype/src/a8_wall.js:30
 msgid "Calendar on the wall"
-msgstr ""
+msgstr "Calendario al muro"
 
 #: prototype/src/a8_wall.js:32 prototype/src/b9_lightbox.js:15
 msgid "Close"
-msgstr ""
+msgstr "Chiudi"
 
 #: prototype/src/a8_wall.js:36
 msgid "Previous month"
-msgstr ""
+msgstr "Mese precedente"
 
 #: prototype/src/a8_wall.js:38
 msgid "Next month"
-msgstr ""
+msgstr "Mese successivo"
 
 #: prototype/src/a8_wall.js:40
 msgid "Swipe or tap the sheet to turn the page"
-msgstr ""
+msgstr "Scorri o tocca il foglio per girare pagina"
 
 #: prototype/src/a8_wall.js:40
 msgid "Click the sheet, swipe or use the arrow keys to turn the page · Esc closes"
-msgstr ""
+msgstr "Clicca il foglio, scorri o usa i tasti freccia per girare pagina · Esc chiude"
 
 #: prototype/src/a9_place.js:94
 msgid "at the top left"
-msgstr ""
+msgstr "in alto a sinistra"
 
 #: prototype/src/a9_place.js:94
 msgid "at the top"
-msgstr ""
+msgstr "in alto"
 
 #: prototype/src/a9_place.js:94
 msgid "at the top right"
-msgstr ""
+msgstr "in alto a destra"
 
 #: prototype/src/a9_place.js:95
 msgid "on the left"
-msgstr ""
+msgstr "a sinistra"
 
 #: prototype/src/a9_place.js:95
 msgid "in the middle"
-msgstr ""
+msgstr "al centro"
 
 #: prototype/src/a9_place.js:95
 msgid "on the right"
-msgstr ""
+msgstr "a destra"
 
 #: prototype/src/a9_place.js:96
 msgid "at the bottom left"
-msgstr ""
+msgstr "in basso a sinistra"
 
 #: prototype/src/a9_place.js:96
 msgid "at the bottom"
-msgstr ""
+msgstr "in basso"
 
 #: prototype/src/a9_place.js:96
 msgid "at the bottom right"
-msgstr ""
+msgstr "in basso a destra"
 
 #: prototype/src/a9_place.js:102
 msgid "There’s no suitable spot on this page (calendar grid is off or too large)."
-msgstr ""
+msgstr "Non c'è una posizione adatta in questa pagina (la griglia del calendario è spenta o troppo grande)."
 
 #: prototype/src/a9_place.js:108
 msgid "Found a calm spot {where}, with dark text on a backdrop. You can undo this."
-msgstr ""
+msgstr "Trovata una zona tranquilla {where}, con testo scuro su sfondo. Puoi annullare."
 
 #: prototype/src/a9_place.js:108
 msgid "Found a calm spot {where}, with light text on a backdrop. You can undo this."
-msgstr ""
+msgstr "Trovata una zona tranquilla {where}, con testo chiaro su sfondo. Puoi annullare."
 
 #: prototype/src/a9_place.js:109
 msgid "Found a calm spot {where}, with dark text. You can undo this."
-msgstr ""
+msgstr "Trovata una zona tranquilla {where}, con testo scuro. Puoi annullare."
 
 #: prototype/src/a9_place.js:109
 msgid "Found a calm spot {where}, with light text. You can undo this."
-msgstr ""
+msgstr "Trovata una zona tranquilla {where}, con testo chiaro. Puoi annullare."
 
 #: prototype/src/a9_place.js:114
 msgid "{page}: Calendar grid placed again."
-msgstr ""
+msgstr "{page}: griglia del calendario riposizionata."
 
 #: prototype/src/a9_place.js:118
 msgid "Placing calendar grids"
-msgstr ""
+msgstr "Posizionamento delle griglie del calendario"
 
 #: prototype/src/a9_place.js:125
 msgid "Moved {n} calendar grid to a calm spot in the photo. You can still adjust each page by hand."
 msgid_plural "Moved {n} calendar grids to calm spots in the photos. You can still adjust each page by hand."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Spostata {n} griglia del calendario in una zona tranquilla della foto. Puoi comunque regolare ogni pagina a mano."
+msgstr[1] "Spostate {n} griglie del calendario in zone tranquille delle foto. Puoi comunque regolare ogni pagina a mano."
 
 #: prototype/src/b1_service.js:33
 msgid "The service reported error {status}."
-msgstr ""
+msgstr "Il servizio ha segnalato l'errore {status}."
 
 #: prototype/src/b1_service.js:57
 msgid "device"
-msgstr ""
+msgstr "dispositivo"
 
 #: prototype/src/b1_service.js:59
 msgid "{browser} on {device}"
-msgstr ""
+msgstr "{browser} su {device}"
 
 #: prototype/src/b1_service.js:63 prototype/src/b1_service.js:64
 msgid "{n} s ago"
-msgstr ""
+msgstr "{n} s fa"
 
 #: prototype/src/b1_service.js:63 prototype/src/b1_service.js:64
 msgid "{n} min ago"
-msgstr ""
+msgstr "{n} min fa"
 
 #: prototype/src/b1_service.js:63 prototype/src/b1_service.js:64
 msgid "{n} h ago"
-msgstr ""
+msgstr "{n} h fa"
 
 #: prototype/src/b1_service.js:77
 msgid "Folder “No month”"
-msgstr ""
+msgstr "Cartella “Nessun mese”"
 
 #: prototype/src/b1_service.js:77
 msgid "Month folder"
-msgstr ""
+msgstr "Cartella del mese"
 
 #: prototype/src/b1_service.js:106
 msgid "The access key is missing or wrong. Please open the full address from the terminal, the one that contains “?token=…”."
-msgstr ""
+msgstr "La chiave di accesso manca o è sbagliata. Apri l'indirizzo completo dal terminale, quello che contiene “?token=…”. "
 
 #: prototype/src/b1_service.js:140 prototype/src/b1_service.js:245
 #: prototype/src/b1_service.js:316 prototype/src/b1_service.js:530
 msgid "View only"
-msgstr ""
+msgstr "Solo visualizzazione"
 
 #: prototype/src/b1_service.js:140 prototype/src/b1_service.js:215
 #: prototype/src/b1_service.js:443 prototype/src/b1_service.js:512
 msgid "Saved in the project folder"
-msgstr ""
+msgstr "Salvato nella cartella del progetto"
 
 #: prototype/src/b1_service.js:141
 msgid "Cleaned up an interrupted file move: {notes}"
-msgstr ""
+msgstr "Sistemato uno spostamento di file interrotto: {notes}"
 
 #: prototype/src/b1_service.js:194
 msgid "Nextcloud is briefly locked, trying again shortly …"
-msgstr ""
+msgstr "Nextcloud è temporaneamente bloccato, nuovo tentativo tra poco …"
 
 #: prototype/src/b1_service.js:194 prototype/src/b1_service.js:308
 msgid "Service unreachable"
-msgstr ""
+msgstr "Servizio non raggiungibile"
 
 #: prototype/src/b1_service.js:201
 msgid "{name} handed editing over to you. You can work now."
-msgstr ""
+msgstr "{name} ti ha ceduto la modifica. Ora puoi lavorare."
 
 #: prototype/src/b1_service.js:201
 msgid "The project is free now. You can keep working."
-msgstr ""
+msgstr "Il progetto è libero ora. Puoi continuare a lavorare."
 
 #: prototype/src/b1_service.js:228
 msgid "{name} would like to edit"
-msgstr ""
+msgstr "{name} vorrebbe modificare"
 
 #: prototype/src/b1_service.js:228
 msgid "Someone"
-msgstr ""
+msgstr "Qualcuno"
 
 #: prototype/src/b1_service.js:229
 msgid "Handing over saves your work; after that you can only view until you get editing back."
-msgstr ""
+msgstr "Cedendo il turno viene salvato il tuo lavoro; dopo puoi solo visualizzare finché non riavrai la modifica."
 
 #: prototype/src/b1_service.js:230
 msgid "Hand over"
-msgstr ""
+msgstr "Cedi"
 
 #: prototype/src/b1_service.js:230
 msgid "5 more minutes"
-msgstr ""
+msgstr "Altri 5 minuti"
 
 #: prototype/src/b1_service.js:230
 msgid "Decline"
-msgstr ""
+msgstr "Rifiuta"
 
 #: prototype/src/b1_service.js:246
 msgid "You were away: editing has been handed over to {name}."
-msgstr ""
+msgstr "Eri assente: la modifica è stata ceduta a {name}."
 
 #: prototype/src/b1_service.js:246
 msgid "Editing handed over to {name}."
-msgstr ""
+msgstr "Modifica ceduta a {name}."
 
 #: prototype/src/b1_service.js:247
 msgid "Handing over failed: {error}"
-msgstr ""
+msgstr "Cessione non riuscita: {error}"
 
 #: prototype/src/b1_service.js:275 prototype/src/b1_service.js:661
 msgid "The other person"
-msgstr ""
+msgstr "L'altra persona"
 
 #: prototype/src/b1_service.js:276
 msgid "Take over without consent?"
-msgstr ""
+msgstr "Subentrare senza consenso?"
 
 #: prototype/src/b1_service.js:277
 msgid "{name} has not answered. If you take over, unsaved changes there will not reach the project; they are kept there and offered the next time it is opened. Only do this if the other window really is unreachable."
-msgstr ""
+msgstr "{name} non ha risposto. Se subentri, le modifiche non salvate lì non arriveranno al progetto; restano lì e verranno offerte la prossima volta che si apre. Fallo solo se l'altra finestra è davvero irraggiungibile."
 
 #: prototype/src/b1_service.js:278
 msgid "Take over anyway"
-msgstr ""
+msgstr "Subentra comunque"
 
 #: prototype/src/b1_service.js:280
 msgid "You are now editing the project."
-msgstr ""
+msgstr "Ora stai modificando il progetto."
 
 #: prototype/src/b1_service.js:286
 msgid "What is your name?"
-msgstr ""
+msgstr "Come ti chiami?"
 
 #: prototype/src/b1_service.js:286
 msgid "So the other person sees who wants to edit. Stays saved in this browser."
-msgstr ""
+msgstr "Così l'altra persona vede chi vuole modificare. Resta salvato in questo browser."
 
 #: prototype/src/b1_service.js:287 prototype/src/b1_service.js:691
 msgid "Your name"
-msgstr ""
+msgstr "Il tuo nome"
 
 #: prototype/src/b1_service.js:288
 msgid "Continue"
-msgstr ""
+msgstr "Continua"
 
 #: prototype/src/b1_service.js:317
 msgid "Being edited elsewhere"
-msgstr ""
+msgstr "In modifica altrove"
 
 #: prototype/src/b1_service.js:318
 msgid "Another window ({holder}) is now editing the project. Your latest changes are backed up on this computer and will be offered the next time you open it."
-msgstr ""
+msgstr "Un'altra finestra ({holder}) sta ora modificando il progetto. Le tue ultime modifiche sono salvate su questo computer e ti verranno offerte la prossima volta che lo apri."
 
 #: prototype/src/b1_service.js:319
 msgid "Another window is now editing the project. Your latest changes are backed up on this computer and will be offered the next time you open it."
-msgstr ""
+msgstr "Un'altra finestra sta ora modificando il progetto. Le tue ultime modifiche sono salvate su questo computer e ti verranno offerte la prossima volta che lo apri."
 
 #: prototype/src/b1_service.js:327
 msgid "Backed-up changes found"
-msgstr ""
+msgstr "Trovate modifiche salvate"
 
 #: prototype/src/b1_service.js:328
 msgid "There are changes from {when} that could no longer be saved to the project (it was being edited elsewhere in the meantime). Applying them replaces the current design."
-msgstr ""
+msgstr "Ci sono modifiche del {when} che non è stato possibile salvare nel progetto (nel frattempo veniva modificato altrove). Applicandole si sostituisce il design attuale."
 
 #: prototype/src/b1_service.js:329
 msgid "Discard"
-msgstr ""
+msgstr "Scarta"
 
 #: prototype/src/b1_service.js:335
 msgid "Backed-up changes applied."
-msgstr ""
+msgstr "Modifiche salvate applicate."
 
 #: prototype/src/b1_service.js:374
 msgid "Someone else"
-msgstr ""
+msgstr "Qualcun altro"
 
 #: prototype/src/b1_service.js:375
 msgid "View only: your request is pending, {name} is being asked."
-msgstr ""
+msgstr "Solo visualizzazione: la tua richiesta è in attesa, è stato chiesto a {name}."
 
 #: prototype/src/b1_service.js:376
 msgid "View only: {name} is editing right now. You can make changes once editing is yours."
-msgstr ""
+msgstr "Solo visualizzazione: {name} sta modificando in questo momento. Potrai fare modifiche quando la modifica sarà tua."
 
 #: prototype/src/b1_service.js:377 prototype/src/b1_service.js:670
 msgid "Ask again"
-msgstr ""
+msgstr "Chiedi di nuovo"
 
 #: prototype/src/b1_service.js:377 prototype/src/b1_service.js:670
 msgid "Request editing"
-msgstr ""
+msgstr "Richiedi modifica"
 
 #: prototype/src/b1_service.js:421
 msgid "View only – not saved"
-msgstr ""
+msgstr "Solo visualizzazione – non salvato"
 
 #: prototype/src/b1_service.js:422
 msgid "View only: changes aren’t saved while the project is being edited elsewhere."
-msgstr ""
+msgstr "Solo visualizzazione: le modifiche non vengono salvate mentre il progetto è in modifica altrove."
 
 #: prototype/src/b1_service.js:449
 msgid "Service unreachable – will retry"
-msgstr ""
+msgstr "Servizio non raggiungibile – nuovo tentativo"
 
 #: prototype/src/b1_service.js:451
 msgid "Saving failed"
-msgstr ""
+msgstr "Salvataggio non riuscito"
 
 #: prototype/src/b1_service.js:451
 msgid "Saving failed: {error}"
-msgstr ""
+msgstr "Salvataggio non riuscito: {error}"
 
 #: prototype/src/b1_service.js:451
 msgid "Try again"
-msgstr ""
+msgstr "Riprova"
 
 #: prototype/src/b1_service.js:467
 msgid "Couldn’t create the copy: {error}"
-msgstr ""
+msgstr "Impossibile creare la copia: {error}"
 
 #: prototype/src/b1_service.js:477
 msgid "Couldn’t move “{name}”: {error}"
-msgstr ""
+msgstr "Impossibile spostare «{name}»: {error}"
 
 #: prototype/src/b1_service.js:488
 msgid "View only: you can sync once the project is free."
-msgstr ""
+msgstr "Solo visualizzazione: puoi sincronizzare quando il progetto è libero."
 
 #: prototype/src/b1_service.js:492
 msgid "Syncing folders …"
-msgstr ""
+msgstr "Sincronizzazione delle cartelle …"
 
 #: prototype/src/b1_service.js:514
 msgid "new photo"
-msgstr ""
+msgstr "nuova foto"
 
 #: prototype/src/b1_service.js:514
 msgid "new photos"
-msgstr ""
+msgstr "nuove foto"
 
 #: prototype/src/b1_service.js:516
 msgid "{n} re-sorted"
-msgstr ""
+msgstr "{n} riordinate"
 
 #: prototype/src/b1_service.js:517
 msgid "{n} changed"
-msgstr ""
+msgstr "{n} modificate"
 
 #: prototype/src/b1_service.js:518
 msgid "{n} missing"
-msgstr ""
+msgstr "{n} mancanti"
 
 #: prototype/src/b1_service.js:519
 msgid "Project folder: {changes}."
-msgstr ""
+msgstr "Cartella del progetto: {changes}."
 
 #: prototype/src/b1_service.js:519 prototype/src/b6_people.js:89
 msgid "View"
-msgstr ""
+msgstr "Visualizza"
 
 #: prototype/src/b1_service.js:520
 msgid "All up to date: the month folders and the project match."
-msgstr ""
+msgstr "Tutto aggiornato: le cartelle dei mesi e il progetto corrispondono."
 
 #: prototype/src/b1_service.js:523
 msgid "Sync failed"
-msgstr ""
+msgstr "Sincronizzazione non riuscita"
 
 #: prototype/src/b1_service.js:523
 msgid "Sync failed: {error}"
-msgstr ""
+msgstr "Sincronizzazione non riuscita: {error}"
 
 #: prototype/src/b1_service.js:555
 msgid "The Immich connection can only be changed on the computer running the service."
-msgstr ""
+msgstr "La connessione Immich si può modificare solo sul computer che esegue il servizio."
 
 #: prototype/src/b1_service.js:560 prototype/src/b1_service.js:690
 msgid "Immich connection"
-msgstr ""
+msgstr "Connessione Immich"
 
 #: prototype/src/b1_service.js:561
 msgid "Applies to all calendars of this CalenDear installation."
-msgstr ""
+msgstr "Si applica a tutti i calendari di questa installazione di CalenDear."
 
 #: prototype/src/b1_service.js:562
 msgid "Immich address"
-msgstr ""
+msgstr "Indirizzo Immich"
 
 #: prototype/src/b1_service.js:563
 msgid "Immich API key"
-msgstr ""
+msgstr "Chiave API Immich"
 
 #: prototype/src/b1_service.js:563
 msgid "Leave empty to keep the current key if the address is unchanged."
-msgstr ""
+msgstr "Lascia vuoto per mantenere la chiave attuale se l’indirizzo non cambia."
 
 #: prototype/src/b1_service.js:575
 msgid "Immich connection saved."
-msgstr ""
+msgstr "Connessione Immich salvata."
 
 #: prototype/src/b1_service.js:591
 msgid "Please set up the connection under Project → Immich connection."
-msgstr ""
+msgstr "Imposta la connessione in Progetto → Connessione Immich."
 
 #: prototype/src/b1_service.js:592
 msgid "Paste the link to the Immich album"
-msgstr ""
+msgstr "Incolla il link dell’album Immich"
 
 #: prototype/src/b1_service.js:592
 msgid "Paste the link to the Immich photo"
-msgstr ""
+msgstr "Incolla il link della foto Immich"
 
 #: prototype/src/b1_service.js:593
 msgid "The photos go into the month they were taken in."
-msgstr ""
+msgstr "Le foto vanno nel mese in cui sono state scattate."
 
 #: prototype/src/b1_service.js:593
 msgid "Open the photo in Immich and paste the link from the address bar here."
-msgstr ""
+msgstr "Apri la foto in Immich e incolla qui il link dalla barra degli indirizzi."
 
 #: prototype/src/b1_service.js:593
 msgid "Import"
-msgstr ""
+msgstr "Importa"
 
 #: prototype/src/b1_service.js:597
 msgid "Please paste the link to the album on your Immich instance."
-msgstr ""
+msgstr "Incolla il link dell’album nella tua istanza Immich."
 
 #: prototype/src/b1_service.js:598
 msgid "Please open the single photo on your Immich instance and paste its link."
-msgstr ""
+msgstr "Apri la singola foto nella tua istanza Immich e incolla il suo link."
 
 #: prototype/src/b1_service.js:601
 msgid "Importing Immich photos"
-msgstr ""
+msgstr "Importazione delle foto da Immich"
 
 #: prototype/src/b1_service.js:604
 msgid "The active project has changed."
-msgstr ""
+msgstr "Il progetto attivo è cambiato."
 
 #: prototype/src/b1_service.js:609
 msgid "The Immich album contains no photos that can be imported."
-msgstr ""
+msgstr "L’album Immich non contiene foto importabili."
 
 #: prototype/src/b1_service.js:616
 msgid "The photo could not be opened."
-msgstr ""
+msgstr "Non è stato possibile aprire la foto."
 
 #: prototype/src/b1_service.js:634
 msgid "Imported: {n} · Already there: {duplicates} · Failed: {failed}"
-msgstr ""
+msgstr "Importate: {n} · Già presenti: {duplicates} · Non riuscite: {failed}"
 
 #: prototype/src/b1_service.js:649
 msgid "Set-aside photos are back."
-msgstr ""
+msgstr "Le foto messe da parte sono di nuovo qui."
 
 #: prototype/src/b1_service.js:662
 msgid "Last change: {what}, {ago}."
-msgstr ""
+msgstr "Ultima modifica: {what}, {ago}."
 
 #: prototype/src/b1_service.js:663
 msgid "You see changes live; as soon as it’s free, you can continue here."
-msgstr ""
+msgstr "Vedi le modifiche in diretta; appena il progetto è libero, puoi continuare qui."
 
 #: prototype/src/b1_service.js:664
 msgid "{name} will hand over in {n} minutes."
-msgstr ""
+msgstr "{name} cederà il turno tra {n} minuti."
 
 #: prototype/src/b1_service.js:665
 msgid "{name} wants to keep working."
-msgstr ""
+msgstr "{name} vuole continuare a lavorare."
 
 #: prototype/src/b1_service.js:666
 msgid "Requested – asking {name} …"
-msgstr ""
+msgstr "Richiesta inviata – in attesa di {name} …"
 
 #: prototype/src/b1_service.js:668
 msgid "View only."
-msgstr ""
+msgstr "Solo visualizzazione."
 
 #: prototype/src/b1_service.js:668
 msgid "{holder} is editing the project in another window (last active {ago})."
-msgstr ""
+msgstr "{holder} sta modificando il progetto in un’altra finestra (ultimo accesso {ago})."
 
 #: prototype/src/b1_service.js:668
 msgid "The project is being edited elsewhere right now."
-msgstr ""
+msgstr "Il progetto è in modifica altrove in questo momento."
 
 #: prototype/src/b1_service.js:671
 msgid "Take over anyway …"
-msgstr ""
+msgstr "Subentra comunque …"
 
 #: prototype/src/b1_service.js:672
 msgid "Check now"
-msgstr ""
+msgstr "Controlla ora"
 
 #: prototype/src/b1_service.js:683
 msgid "<b>View only</b>, the project is open elsewhere."
-msgstr ""
+msgstr "<b>Solo visualizzazione</b>: il progetto è aperto altrove."
 
 #: prototype/src/b1_service.js:683
 msgid "You’re editing the project ({device}). Other windows can only view it in the meantime."
-msgstr ""
+msgstr "Stai modificando il progetto ({device}). Le altre finestre possono solo visualizzarlo nel frattempo."
 
 #: prototype/src/b1_service.js:685
 msgid "Project folder"
-msgstr ""
+msgstr "Cartella del progetto"
 
 #: prototype/src/b1_service.js:687
 msgid "Photos live in {first} through {last}. Syncing picks up new files in these folders; the design is stored in {json}, and PDFs go to {export}."
-msgstr ""
+msgstr "Le foto si trovano in {first} fino a {last}. La sincronizzazione rileva i nuovi file in queste cartelle; il design è salvato in {json} e i PDF vanno in {export}."
 
 #: prototype/src/b1_service.js:692
 msgid "When working together, shows who is editing or asking."
-msgstr ""
+msgstr "Nel lavoro condiviso, mostra chi sta modificando o chiedendo."
 
 #: prototype/src/b1_service.js:693
 msgid "Other project …"
-msgstr ""
+msgstr "Altro progetto …"
 
 #: prototype/src/b1_service.js:702
 msgid "No access"
-msgstr ""
+msgstr "Nessun accesso"
 
 #: prototype/src/b1_service.js:715
 msgid "Choose a project"
-msgstr ""
+msgstr "Scegli un progetto"
 
 #: prototype/src/b1_service.js:718
 msgid "Which calendar?"
-msgstr ""
+msgstr "Quale calendario?"
 
 #: prototype/src/b1_service.js:718
 msgid "Your first calendar"
-msgstr ""
+msgstr "Il tuo primo calendario"
 
 #: prototype/src/b1_service.js:719
 msgid "A project is a folder on this computer or in your Nextcloud, with one subfolder per month. Drop photos in there whenever you like."
-msgstr ""
+msgstr "Un progetto è una cartella su questo computer o nel tuo Nextcloud, con una sottocartella per ogni mese. Aggiungi foto quando vuoi."
 
 #: prototype/src/b1_service.js:720
 msgid "Recent"
-msgstr ""
+msgstr "Recenti"
 
 #: prototype/src/b1_service.js:720
 msgid "Create new"
-msgstr ""
+msgstr "Crea nuovo"
 
 #: prototype/src/b1_service.js:720
 msgid "Open existing"
-msgstr ""
+msgstr "Apri esistente"
 
 #: prototype/src/b1_service.js:723
 msgid "This computer"
-msgstr ""
+msgstr "Questo computer"
 
 #: prototype/src/b1_service.js:723
 msgid "Nextcloud / WebDAV"
-msgstr ""
+msgstr "Nextcloud / WebDAV"
 
 #: prototype/src/b1_service.js:725
 msgid "Folder"
-msgstr ""
+msgstr "Cartella"
 
 #: prototype/src/b1_service.js:725 prototype/src/b1_service.js:730
 msgid "~/Pictures/Calendar-{year}"
-msgstr ""
+msgstr "~/Immagini/Calendario-{year}"
 
 #: prototype/src/b1_service.js:725
 msgid "Created if it doesn’t exist yet. {tilde} is your home folder."
-msgstr ""
+msgstr "Viene creata se non esiste ancora. {tilde} è la tua cartella home."
 
 #: prototype/src/b1_service.js:728
 msgid "Create project"
-msgstr ""
+msgstr "Crea progetto"
 
 #: prototype/src/b1_service.js:730
 msgid "Folder containing {file}"
-msgstr ""
+msgstr "Cartella contenente {file}"
 
 #: prototype/src/b1_service.js:730
 msgid "Also works for a folder you share via Syncthing or a network drive."
-msgstr ""
+msgstr "Funziona anche per una cartella condivisa con Syncthing o un’unità di rete."
 
 #: prototype/src/b1_service.js:731
 msgid "Open"
-msgstr ""
+msgstr "Apri"
 
 #: prototype/src/b1_service.js:732
 msgid "Try it in the browser without a project folder"
-msgstr ""
+msgstr "Provalo nel browser senza cartella di progetto"
 
 #: prototype/src/b1_service.js:771
 msgid "This folder already had a calendar. It is open now; nothing new was created."
-msgstr ""
+msgstr "Questa cartella conteneva già un calendario. Ora è aperto; non è stato creato nulla di nuovo."
 
 #: prototype/src/b1_service.js:784
 msgid "https://cloud.example.org/remote.php/dav/files/NAME/Calendar-{year}"
-msgstr ""
+msgstr "https://cloud.example.org/remote.php/dav/files/NAME/Calendar-{year}"
 
 #: prototype/src/b1_service.js:785
 msgid "WebDAV address of the project folder"
-msgstr ""
+msgstr "Indirizzo WebDAV della cartella del progetto"
 
 #: prototype/src/b1_service.js:786
 msgid "For a shared folder use your own WebDAV address (Files → Settings, bottom left) and append the name the folder has in your files. The share needs edit permission."
-msgstr ""
+msgstr "Per una cartella condivisa usa il tuo indirizzo WebDAV (File → Impostazioni, in basso a sinistra) e aggiungi il nome che la cartella ha nei tuoi file. La condivisione deve avere il permesso di modifica."
 
 #: prototype/src/b1_service.js:786
 msgid "In Nextcloud, the WebDAV address is under Files → Settings (bottom left). Add the folder name at the end; a new folder is created if needed."
-msgstr ""
+msgstr "In Nextcloud, l’indirizzo WebDAV si trova in File → Impostazioni (in basso a sinistra). Aggiungi il nome della cartella alla fine; se serve, viene creata una nuova cartella."
 
 #: prototype/src/b1_service.js:787
 msgid "User name"
-msgstr ""
+msgstr "Nome utente"
 
 #: prototype/src/b1_service.js:788
 msgid "App password"
-msgstr ""
+msgstr "Password dell’app"
 
 #: prototype/src/b1_service.js:789
 msgid "Create an app password in Nextcloud under Settings → Security; you can revoke it at any time. The service stores it only on this computer, never in the project or the browser."
-msgstr ""
+msgstr "Crea una password per l’app in Nextcloud in Impostazioni → Sicurezza; puoi revocarla in qualsiasi momento. Il servizio la memorizza solo su questo computer, mai nel progetto o nel browser."
 
 #: prototype/src/b1_service.js:835
 msgid "Capture date"
-msgstr ""
+msgstr "Data di scatto"
 
 #: prototype/src/b1_service.js:684
 msgid "<b>{n} photo is missing</b> from the folder."
 msgid_plural "<b>{n} photos are missing</b> from the folder."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "<b>{n} foto manca</b> dalla cartella."
+msgstr[1] "<b>{n} foto mancano</b> dalla cartella."
 
 #: prototype/src/b1_service.js:837
 msgid "Sorted {n} photo by capture date; the file moves into its month folder."
 msgid_plural "Sorted {n} photos by capture date; the files move into the month folders."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{n} foto ordinata per data di scatto; il file viene spostato nella cartella del mese."
+msgstr[1] "{n} foto ordinate per data di scatto; i file vengono spostati nelle cartelle dei mesi."
 
 #: prototype/src/b2_print.js:30
 msgid "Print preview: {profile}"
-msgstr ""
+msgstr "Anteprima di stampa: {profile}"
 
 #: prototype/src/b2_print.js:30
 msgid "paper white"
-msgstr ""
+msgstr "bianco della carta"
 
 #: prototype/src/b2_print.js:54
 msgid "Print preview on: photos and colors as they will look printed with “{profile}”."
-msgstr ""
+msgstr "Anteprima di stampa attiva: foto e colori come appariranno stampati con «{profile}»."
 
 #: prototype/src/b2_print.js:57
 msgid "Perceptual"
-msgstr ""
+msgstr "Percettivo"
 
 #: prototype/src/b2_print.js:57
 msgid "Relative colorimetric with black point compensation"
-msgstr ""
+msgstr "Colorimetrico relativo con compensazione del punto nero"
 
 #: prototype/src/b2_print.js:60 prototype/src/b2_print.js:63
 msgid "Print PDF"
-msgstr ""
+msgstr "PDF di stampa"
 
 #: prototype/src/b2_print.js:60
 msgid "Loading print profiles …"
-msgstr ""
+msgstr "Caricamento dei profili di stampa …"
 
 #: prototype/src/b2_print.js:63
 msgid "For the print shop: photos converted to CMYK with its color profile, checked as PDF/X and saved in {folder}."
-msgstr ""
+msgstr "Per la tipografia: foto convertite in CMYK con il suo profilo colore, verificate come PDF/X e salvate in {folder}."
 
 #: prototype/src/b2_print.js:65
 msgid "For this, CalenDear needs your print shop’s ICC color profile. You’ll usually find it on their website under “print data” or “color profiles”; it’s often called {pso} (FOGRA51) or {iso} (FOGRA39)."
-msgstr ""
+msgstr "Per questo, CalenDear ha bisogno del profilo colore ICC della tua tipografia. Di solito lo trovi sul loro sito web sotto «dati di stampa» o «profili colore»; spesso si chiama {pso} (FOGRA51) o {iso} (FOGRA39)."
 
 #: prototype/src/b2_print.js:66
 msgid "Add ICC profile"
-msgstr ""
+msgstr "Aggiungi profilo ICC"
 
 #: prototype/src/b2_print.js:69
 msgid "Print profile"
-msgstr ""
+msgstr "Profilo di stampa"
 
 #: prototype/src/b2_print.js:71
 msgid "Add your own ICC profile …"
-msgstr ""
+msgstr "Aggiungi il tuo profilo ICC …"
 
 #: prototype/src/b2_print.js:73
 msgid "Printing condition"
-msgstr ""
+msgstr "Condizione di stampa"
 
 #: prototype/src/b2_print.js:74 prototype/src/b2_print.js:148
 msgid "Conversion"
-msgstr ""
+msgstr "Conversione"
 
 #: prototype/src/b2_print.js:75
 msgid "Ink coverage"
-msgstr ""
+msgstr "Copertura inchiostro"
 
 #: prototype/src/b2_print.js:75
 msgid "max. {tac}%"
-msgstr ""
+msgstr "max. {tac}%"
 
 #: prototype/src/b2_print.js:76
 msgid "L* {l} instead of {k} with plain black"
-msgstr ""
+msgstr "L* {l} invece di {k} con il solo nero"
 
 #: prototype/src/b2_print.js:77
 msgid "(currently set: {bleed} mm)"
-msgstr ""
+msgstr "(impostato attualmente: {bleed} mm)"
 
 #: prototype/src/b2_print.js:80
 msgid "Standard"
-msgstr ""
+msgstr "Standard"
 
 #: prototype/src/b2_print.js:83
 msgid "The profile is ICC version 4, which needs PDF/X-4."
-msgstr ""
+msgstr "Il profilo è ICC versione 4, che richiede PDF/X-4."
 
 #: prototype/src/b2_print.js:83
 msgid "Newer standard with XMP metadata; also takes ICC version 4 profiles. Best to ask first whether your print shop accepts it."
-msgstr ""
+msgstr "Standard più recente con metadati XMP; accetta anche profili ICC versione 4. Meglio chiedere prima se la tua tipografia lo accetta."
 
 #: prototype/src/b2_print.js:83
 msgid "Accepted by almost every print shop."
-msgstr ""
+msgstr "Accettato da quasi tutte le tipografie."
 
 #: prototype/src/b2_print.js:84
 msgid "For print"
-msgstr ""
+msgstr "Per la stampa"
 
 #: prototype/src/b2_print.js:85
 msgid "Adapt photos to paper and print"
-msgstr ""
+msgstr "Adatta le foto a carta e stampa"
 
 #: prototype/src/b2_print.js:86
 msgid "Check on screen"
-msgstr ""
+msgstr "Controllo a schermo"
 
 #: prototype/src/b2_print.js:87
 msgid "Print preview (soft proof)"
-msgstr ""
+msgstr "Anteprima di stampa (prova a schermo)"
 
 #: prototype/src/b2_print.js:87
 msgid "The editor, light table and wall show photos and colors the way they will look printed with this profile."
-msgstr ""
+msgstr "L’editor, il piano luminoso e il muro mostrano foto e colori come appariranno stampati con questo profilo."
 
 #: prototype/src/b2_print.js:88
 msgid "Simulate paper white"
-msgstr ""
+msgstr "Simula il bianco della carta"
 
 #: prototype/src/b2_print.js:88
 msgid "White takes on the tone of the paper and contrast gets slightly flatter, as on the printed sheet."
-msgstr ""
+msgstr "Il bianco assume il tono della carta e il contrasto diventa leggermente più piatto, come sul foglio stampato."
 
 #: prototype/src/b2_print.js:89
 msgid "Mark colors outside the printable range"
-msgstr ""
+msgstr "Segna i colori fuori dall’intervallo stampabile"
 
 #: prototype/src/b2_print.js:89
 msgid "Gray hatching marks areas that will look noticeably different in print, such as vivid blue or neon colors."
-msgstr ""
+msgstr "Un tratteggio grigio segna le zone che in stampa appariranno sensibilmente diverse, come il blu vivo o i colori al neon."
 
 #: prototype/src/b2_print.js:91
 msgid "Create Print PDF"
-msgstr ""
+msgstr "Crea PDF di stampa"
 
 #: prototype/src/b2_print.js:91
 msgid "Remove profile"
-msgstr ""
+msgstr "Rimuovi profilo"
 
 #: prototype/src/b2_print.js:100
 msgid "Paper doesn’t glow like a screen. So midtones get a little lighter, shadows are opened up and the photos are sharpened for print, matched to the profile. The print preview shows the result; better switch off any automatic image correction at the print shop then."
-msgstr ""
+msgstr "La carta non brilla come uno schermo. Perciò i mezzitoni diventano un po’ più chiari, le ombre vengono schiarite e le foto vengono nitidizzate per la stampa, in base al profilo. L’anteprima di stampa mostra il risultato; meglio disattivare allora eventuali correzioni automatiche dell’immagine presso la tipografia."
 
 #: prototype/src/b2_print.js:101
 msgid "For this profile: midtones {mid}% lighter."
-msgstr ""
+msgstr "Per questo profilo: mezzitoni più chiari del {mid}%."
 
 #: prototype/src/b2_print.js:109
 msgid "Check passed: {pdfx}"
-msgstr ""
+msgstr "Controllo superato: {pdfx}"
 
 #: prototype/src/b2_print.js:109
 msgid "Check failed"
-msgstr ""
+msgstr "Controllo non riuscito"
 
 #: prototype/src/b2_print.js:112
 msgid "Page {n}: {text}"
-msgstr ""
+msgstr "Pagina {n}: {text}"
 
 #: prototype/src/b2_print.js:113
 msgid "Please double-check the format, page count and binding against your print shop’s requirements."
-msgstr ""
+msgstr "Ricontrolla formato, numero di pagine e rilegatura rispetto ai requisiti della tua tipografia."
 
 #: prototype/src/b2_print.js:114
 msgid "Download"
-msgstr ""
+msgstr "Scarica"
 
 #: prototype/src/b2_print.js:120
 msgid "Converting colors with the profile and checking …"
-msgstr ""
+msgstr "Conversione dei colori con il profilo e verifica …"
 
 #: prototype/src/b2_print.js:131
 msgid "Print PDF ready, check passed: {path}"
-msgstr ""
+msgstr "PDF di stampa pronto, controllo superato: {path}"
 
 #: prototype/src/b2_print.js:131
 msgid "Print PDF created, but the check report still lists problems."
-msgstr ""
+msgstr "PDF di stampa creato, ma il rapporto di controllo segnala ancora problemi."
 
 #: prototype/src/b2_print.js:135
 msgid "Print PDF failed: {error}"
-msgstr ""
+msgstr "Creazione del PDF di stampa non riuscita: {error}"
 
 #: prototype/src/b2_print.js:143
 msgid "Create print profile"
-msgstr ""
+msgstr "Crea profilo di stampa"
 
 #: prototype/src/b2_print.js:144
 msgid "From {file}. You’ll find the values on your print shop’s data sheet; if in doubt, the defaults usually fit."
-msgstr ""
+msgstr "Da {file}. Trovi i valori nella scheda tecnica della tua tipografia; in caso di dubbio, i valori predefiniti di solito vanno bene."
 
 #: prototype/src/b2_print.js:145
 msgid "(optional)"
-msgstr ""
+msgstr "(facoltativo)"
 
 #: prototype/src/b2_print.js:145
 msgid "e.g. print shop, paper – otherwise taken from the profile"
-msgstr ""
+msgstr "es. tipografia, carta – altrimenti preso dal profilo"
 
 #: prototype/src/b2_print.js:146
 msgid "Max. ink coverage %"
-msgstr ""
+msgstr "Copertura inchiostro max. %"
 
 #: prototype/src/b2_print.js:147
 msgid "Bleed mm"
-msgstr ""
+msgstr "Abbondanza mm"
 
 #: prototype/src/b2_print.js:148
 msgid "Perceptual (usual for photos)"
-msgstr ""
+msgstr "Percettivo (di solito per le foto)"
 
 #: prototype/src/b2_print.js:148
 msgid "Relative colorimetric"
-msgstr ""
+msgstr "Colorimetrico relativo"
 
 #: prototype/src/b2_print.js:149
 msgid "Create"
-msgstr ""
+msgstr "Crea"
 
 #: prototype/src/b2_print.js:169
 msgid "Print profile “{name}” created ({condition})."
-msgstr ""
+msgstr "Profilo di stampa «{name}» creato ({condition})."
 
 #: prototype/src/b2_print.js:170
 msgid "Profile not added: {error}"
-msgstr ""
+msgstr "Profilo non aggiunto: {error}"
 
 #: prototype/src/b2_print.js:188
 msgid "Remove print profile “{name}”?"
-msgstr ""
+msgstr "Rimuovere il profilo di stampa «{name}»?"
 
 #: prototype/src/b2_print.js:188
 msgid "The ICC file will be removed from CalenDear. The project and any PDFs you created stay untouched."
-msgstr ""
+msgstr "Il file ICC verrà rimosso da CalenDear. Il progetto e gli eventuali PDF creati restano invariati."
 
 #: prototype/src/b2_print.js:194
 msgid "Bleed set to {mm} mm."
-msgstr ""
+msgstr "Abbondanza impostata su {mm} mm."
 
 #: prototype/src/b2_print.js:196
 msgid "View only: you can export once the project is free."
-msgstr ""
+msgstr "Solo visualizzazione: puoi esportare quando il progetto è libero."
 
 #: prototype/src/b2_print.js:202
 msgid "Create anyway"
-msgstr ""
+msgstr "Crea comunque"
 
 #: prototype/src/b2_print.js:110
 msgid "{n} page"
 msgid_plural "{n} pages"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{n} pagina"
+msgstr[1] "{n} pagine"
 
 #: prototype/src/b2_print.js:112
 msgid "{n} detail"
 msgid_plural "{n} details"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{n} dettaglio"
+msgstr[1] "{n} dettagli"
 
 #: prototype/src/b2_print.js:200
 msgid "{n} problem before printing"
 msgid_plural "{n} problems before printing"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{n} problema prima della stampa"
+msgstr[1] "{n} problemi prima della stampa"
 
 #: prototype/src/b4_adjust.js:347
 msgid "Brighten"
-msgstr ""
+msgstr "Schiarisci"
 
 #: prototype/src/b4_adjust.js:424
 msgid "Comparing months"
-msgstr ""
+msgstr "Confronto dei mesi"
 
 #: prototype/src/b4_adjust.js:429
 msgid "This needs photos on at least two month pages."
-msgstr ""
+msgstr "Servono foto in almeno due pagine di mesi."
 
 #: prototype/src/b4_adjust.js:434
 msgid "Match all months"
-msgstr ""
+msgstr "Abbina tutti i mesi"
 
 #: prototype/src/b4_adjust.js:435
 msgid "Exposure and color mood of the months are brought closer together. The seasons stay recognizable, and the calendar looks all of a piece."
-msgstr ""
+msgstr "Esposizione e atmosfera cromatica dei mesi vengono avvicinate. Le stagioni restano riconoscibili e il calendario appare omogeneo."
 
 #: prototype/src/b4_adjust.js:438
 msgid "Before"
-msgstr ""
+msgstr "Prima"
 
 #: prototype/src/b4_adjust.js:445
 msgid "Months matched. Each photo can still be fine-tuned individually."
-msgstr ""
+msgstr "Mesi abbinati. Ogni foto può comunque essere ritoccata singolarmente."
 
 #: prototype/src/b4_adjust.js:347
 msgid "{n} photo is backlit: the subject is too dark"
 msgid_plural "{n} photos are backlit: the subject is too dark"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{n} foto è in controluce: il soggetto è troppo scuro"
+msgstr[1] "{n} foto sono in controluce: il soggetto è troppo scuro"
 
 #: prototype/src/b4_adjust.js:348
 msgid "{n} photo is very noisy"
 msgid_plural "{n} photos are very noisy"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{n} foto è molto rumorosa"
+msgstr[1] "{n} foto sono molto rumorose"
 
 #: prototype/src/b5_series.js:89
 msgid "Looking for similar photos"
-msgstr ""
+msgstr "Ricerca di foto simili"
 
 #: prototype/src/b5_series.js:91
 msgid "No series of near-identical photos found."
-msgstr ""
+msgstr "Nessuna serie di foto quasi identiche trovata."
 
 #: prototype/src/b5_series.js:96
 msgid "Similar photos"
-msgstr ""
+msgstr "Foto simili"
 
 #: prototype/src/b5_series.js:97
 msgid "CalenDear suggests the sharpest, well-exposed photo of each. Tap to choose which ones stay."
-msgstr ""
+msgstr "CalenDear suggerisce la foto più nitida e ben esposta di ciascuna serie. Tocca per scegliere quali tenere."
 
 #: prototype/src/b5_series.js:98
 msgid "Suggested"
-msgstr ""
+msgstr "Suggerita"
 
 #: prototype/src/b5_series.js:99
 msgid "Set the rest aside ({n})"
-msgstr ""
+msgstr "Metti da parte il resto ({n})"
 
 #: prototype/src/b5_series.js:97
 msgid "{n} series of near-identical photos."
 msgid_plural "{n} series of near-identical photos."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{n} serie di foto quasi identiche."
+msgstr[1] "{n} serie di foto quasi identiche."
 
 #: prototype/src/b5_series.js:116
 msgid "{n} photo set aside. You can undo this."
 msgid_plural "{n} photos set aside. You can undo this."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{n} foto messa da parte. Puoi annullare questa operazione."
+msgstr[1] "{n} foto messe da parte. Puoi annullare questa operazione."
 
 #: prototype/src/b6_people.js:82
 msgid "Who appears how often in the photos?"
-msgstr ""
+msgstr "Chi compare e quanto spesso nelle foto?"
 
 #: prototype/src/b6_people.js:83
 msgid "CalenDear can recognize faces and count who appears how often – entirely on this computer, nothing leaves it. This needs a one-time download of the recognition model (10 MB)."
-msgstr ""
+msgstr "CalenDear può riconoscere i volti e contare chi compare e quanto spesso – interamente su questo computer, nulla esce da qui. Serve un download una tantum del modello di riconoscimento (10 MB)."
 
 #: prototype/src/b6_people.js:84
 msgid "Download and count"
-msgstr ""
+msgstr "Scarica e conta"
 
 #: prototype/src/b6_people.js:84
 msgid "Not now"
-msgstr ""
+msgstr "Non ora"
 
 #: prototype/src/b6_people.js:88
 msgid "Everyone is in the calendar."
-msgstr ""
+msgstr "Ci sono già tutti nel calendario."
 
 #: prototype/src/b6_people.js:95
 msgid "Who appears how often in the photos"
-msgstr ""
+msgstr "Chi compare e quanto spesso nelle foto"
 
 #: prototype/src/b6_people.js:96
 msgid "Counted on this computer; only the names are stored in the project. Anyone missing from the calendar is listed first."
-msgstr ""
+msgstr "Contato su questo computer; nel progetto vengono salvati solo i nomi. Chi manca dal calendario è elencato per primo."
 
 #: prototype/src/b6_people.js:100 prototype/src/b9_lightbox.js:43
 msgid "not in the calendar yet"
-msgstr ""
+msgstr "non ancora nel calendario"
 
 #: prototype/src/b6_people.js:101
 msgid "Show photos"
-msgstr ""
+msgstr "Mostra foto"
 
 #: prototype/src/b6_people.js:108
 msgid "this person"
-msgstr ""
+msgstr "questa persona"
 
 #: prototype/src/b6_people.js:117
 msgid "{name} isn’t in the calendar yet (in {n} photos)"
-msgstr ""
+msgstr "{name} non è ancora nel calendario (in {n} foto)"
 
 #: prototype/src/b6_people.js:87
 msgid "{n} person appears in several photos"
 msgid_plural "{n} people appear in several photos"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{n} persona compare in più foto"
+msgstr[1] "{n} persone compaiono in più foto"
 
 #: prototype/src/b6_people.js:88
 msgid "{n} of them isn’t in the calendar yet."
 msgid_plural "{n} of them aren’t in the calendar yet."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{n} di loro non è ancora nel calendario."
+msgstr[1] "{n} di loro non sono ancora nel calendario."
 
 #: prototype/src/b6_people.js:100
 msgid "in {n} photo"
 msgid_plural "in {n} photos"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "in {n} foto"
+msgstr[1] "in {n} foto"
 
 #: prototype/src/b6_people.js:100
 msgid "{n}× in the calendar"
 msgid_plural "{n}× in the calendar"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{n}× nel calendario"
+msgstr[1] "{n}× nel calendario"
 
 #: prototype/src/b7_loupe.js:17
 msgid "Print loupe: tap a photo or slide your finger over it."
-msgstr ""
+msgstr "Lente di stampa: tocca una foto o scorri il dito sopra."
 
 #: prototype/src/b7_loupe.js:17
 msgid "Print loupe: move the mouse over a photo. Esc closes it."
-msgstr ""
+msgstr "Lente di stampa: sposta il mouse su una foto. Esc la chiude."
 
 #: prototype/src/b7_loupe.js:20
 msgid "Shows a spot as it will be printed: print resolution, sharpness, noise"
-msgstr ""
+msgstr "Mostra un punto come verrà stampato: risoluzione di stampa, nitidezza, rumore"
 
 #: prototype/src/b7_loupe.js:20 prototype/src/b7_loupe.js:29
 msgid "Print loupe"
-msgstr ""
+msgstr "Lente di stampa"
 
 #: prototype/src/b7_loupe.js:38
 msgid "Paper size"
-msgstr ""
+msgstr "Formato carta"
 
 #: prototype/src/b7_loupe.js:39
 msgid "Close print loupe"
-msgstr ""
+msgstr "Chiudi lente di stampa"
 
 #: prototype/src/b7_loupe.js:87
 msgid "{dpi} dpi · shows {w} × {h} mm"
-msgstr ""
+msgstr "{dpi} dpi · mostra {w} × {h} mm"
 
 #: prototype/src/b8_fonts.js:100
 msgid "This file has PostScript outlines (OpenType/CFF). Without the local service only TrueType files (.ttf) work; with the service it is converted."
-msgstr ""
+msgstr "Questo file ha contorni PostScript (OpenType/CFF). Senza il servizio locale funzionano solo file TrueType (.ttf); con il servizio viene convertito."
 
 #: prototype/src/b8_fonts.js:101
 msgid "Web fonts (WOFF) don’t work without the local service. Please use the TTF file."
-msgstr ""
+msgstr "I web font (WOFF) non funzionano senza il servizio locale. Usa il file TTF."
 
 #: prototype/src/b8_fonts.js:102
 msgid "The license of this font does not allow embedding it in a PDF."
-msgstr ""
+msgstr "La licenza di questo font non ne consente l’incorporamento in un PDF."
 
 #: prototype/src/b8_fonts.js:103
 msgid "Not a readable font file (TrueType, OpenType or WOFF expected)."
-msgstr ""
+msgstr "File font non leggibile (atteso TrueType, OpenType o WOFF)."
 
 #: prototype/src/b8_fonts.js:112
 msgid "The font file is missing from the project folder."
-msgstr ""
+msgstr "Il file del font manca dalla cartella del progetto."
 
 #: prototype/src/b8_fonts.js:116
 msgid "The font file is missing in this browser."
-msgstr ""
+msgstr "Il file del font manca in questo browser."
 
 #: prototype/src/b8_fonts.js:138
 msgid "Font “{family}” could not be loaded, using Jost instead: {error}"
-msgstr ""
+msgstr "Impossibile caricare il font «{family}», uso Jost: {error}"
 
 #: prototype/src/b8_fonts.js:191
 msgid "The Google Fonts directory cannot be reached right now. Please check your internet connection."
-msgstr ""
+msgstr "La directory di Google Fonts non è raggiungibile in questo momento. Controlla la connessione a internet."
 
 #: prototype/src/b8_fonts.js:202
 msgid "The font “{family}” could not be loaded. Please check your internet connection."
-msgstr ""
+msgstr "Impossibile caricare il font «{family}». Controlla la connessione a internet."
 
 #: prototype/src/b8_fonts.js:210
 msgid "“{family}” is not (or no longer) available on Google Fonts."
-msgstr ""
+msgstr "«{family}» non è (più) disponibile su Google Fonts."
 
 #: prototype/src/b8_fonts.js:264
 msgid "All"
-msgstr ""
+msgstr "Tutti"
 
 #: prototype/src/b8_fonts.js:264
 msgid "Serif"
-msgstr ""
+msgstr "Con grazie"
 
 #: prototype/src/b8_fonts.js:264
 msgid "Sans serif"
-msgstr ""
+msgstr "Senza grazie"
 
 #: prototype/src/b8_fonts.js:264
 msgid "Display"
-msgstr ""
+msgstr "Display"
 
 #: prototype/src/b8_fonts.js:264
 msgid "Handwriting"
-msgstr ""
+msgstr "Scrittura a mano"
 
 #: prototype/src/b8_fonts.js:264
 msgid "Monospace"
-msgstr ""
+msgstr "Monospazio"
 
 #: prototype/src/b8_fonts.js:267
 msgid "In the project"
-msgstr ""
+msgstr "Nel progetto"
 
 #: prototype/src/b8_fonts.js:267
 msgid "Own file"
-msgstr ""
+msgstr "File proprio"
 
 #: prototype/src/b8_fonts.js:268
 msgid "Font for headings"
-msgstr ""
+msgstr "Font per i titoli"
 
 #: prototype/src/b8_fonts.js:268
 msgid "Font for calendar grid and texts"
-msgstr ""
+msgstr "Font per griglia del calendario e testi"
 
 #: prototype/src/b8_fonts.js:269
 msgid "Titles, month names and headings in the index."
-msgstr ""
+msgstr "Titoli, nomi dei mesi e intestazioni nell’indice."
 
 #: prototype/src/b8_fonts.js:269
 msgid "Day numbers, weekdays, holidays, captions."
-msgstr ""
+msgstr "Numeri dei giorni, giorni della settimana, festività, didascalie."
 
 #: prototype/src/b8_fonts.js:280
 msgid "Loading font …"
-msgstr ""
+msgstr "Caricamento del font …"
 
 #: prototype/src/b8_fonts.js:282
 msgid "Choose a font: the preview shows it on this page right away."
-msgstr ""
+msgstr "Scegli un font: l’anteprima lo mostra subito su questa pagina."
 
 #: prototype/src/b8_fonts.js:284
 msgid "no bold weight"
-msgstr ""
+msgstr "nessun peso grassetto"
 
 #: prototype/src/b8_fonts.js:285
 msgid "Missing characters: {chars}"
-msgstr ""
+msgstr "Caratteri mancanti: {chars}"
 
 #: prototype/src/b8_fonts.js:290
 msgid "included"
-msgstr ""
+msgstr "incluso"
 
 #: prototype/src/b8_fonts.js:290
 msgid "own file"
-msgstr ""
+msgstr "file proprio"
 
 #: prototype/src/b8_fonts.js:292
 msgid "Fonts in the project live in the project folder, so everyone working on the calendar has them."
-msgstr ""
+msgstr "I font nel progetto si trovano nella cartella del progetto, così chiunque lavori al calendario li ha."
 
 #: prototype/src/b8_fonts.js:295 prototype/src/b8_fonts.js:295
 msgid "Search fonts"
-msgstr ""
+msgstr "Cerca font"
 
 #: prototype/src/b8_fonts.js:297
 msgid "Loading the directory …"
-msgstr ""
+msgstr "Caricamento dell’elenco …"
 
 #: prototype/src/b8_fonts.js:298
 msgid "Free fonts from Google Fonts (mostly SIL Open Font License). The service only downloads the font you pick; it goes into the project when you apply it."
-msgstr ""
+msgstr "Font gratuiti da Google Fonts (per lo più SIL Open Font License). Il servizio scarica solo il font che scegli; entra nel progetto quando lo applichi."
 
 #: prototype/src/b8_fonts.js:299
 msgid "Free fonts from Google Fonts (mostly SIL Open Font License), loaded via Fontsource. Only the font you pick is downloaded, and it stays in this browser. Western European characters are included; for characters such as Š or Ž, use the local service."
-msgstr ""
+msgstr "Font gratuiti da Google Fonts (per lo più SIL Open Font License), caricati tramite Fontsource. Viene scaricato solo il font che scegli e resta in questo browser. I caratteri dell’Europa occidentale sono inclusi; per caratteri come Š o Ž usa il servizio locale."
 
 #: prototype/src/b8_fonts.js:301
 msgid "Font file"
-msgstr ""
+msgstr "File del font"
 
 #: prototype/src/b8_fonts.js:302
 msgid "TTF, OTF or WOFF. One file for the regular weight, optionally a second for bold; variable fonts provide both. Only fonts whose license allows embedding."
-msgstr ""
+msgstr "TTF, OTF o WOFF. Un file per il peso normale, facoltativamente un secondo per il grassetto; i font variabili forniscono entrambi. Solo font la cui licenza consente l’incorporamento."
 
 #: prototype/src/b8_fonts.js:302
 msgid "TrueType file (.ttf). One file for the regular weight, optionally a second for bold. Only fonts whose license allows embedding."
-msgstr ""
+msgstr "File TrueType (.ttf). Un file per il peso normale, facoltativamente un secondo per il grassetto. Solo font la cui licenza consente l’incorporamento."
 
 #: prototype/src/b8_fonts.js:312
 msgid "{n} more – narrow the search."
-msgstr ""
+msgstr "Altri {n} – restringi la ricerca."
 
 #: prototype/src/b8_fonts.js:312
 msgid "No font found."
-msgstr ""
+msgstr "Nessun font trovato."
 
 #: prototype/src/b8_fonts.js:379
 msgid "Font for {slot}: {family}"
-msgstr ""
+msgstr "Font per {slot}: {family}"
 
 #: prototype/src/b8_fonts.js:379 prototype/src/b8_fonts.js:382
 msgid "Headings"
-msgstr ""
+msgstr "Titoli"
 
 #: prototype/src/b8_fonts.js:379 prototype/src/b8_fonts.js:382
 msgid "Calendar grid and texts"
-msgstr ""
+msgstr "Griglia del calendario e testi"
 
 #: prototype/src/b8_fonts.js:383
 msgid "Change …"
-msgstr ""
+msgstr "Cambia …"
 
 #: prototype/src/b8_fonts.js:388
 msgid "Matching pairs"
-msgstr ""
+msgstr "Coppie abbinate"
 
 #: prototype/src/b8_fonts.js:391
 msgid "Heading · text. One click loads both fonts and uses them throughout the calendar."
-msgstr ""
+msgstr "Titoli · testo. Un clic carica entrambi i font e li usa in tutto il calendario."
 
 #: prototype/src/b8_fonts.js:393
 msgid "Loading fonts"
-msgstr ""
+msgstr "Caricamento dei font"
 
 #: prototype/src/b8_fonts.js:399
 msgid "Fonts: {head} for headings, {text} for the calendar grid and texts."
-msgstr ""
+msgstr "Font: {head} per i titoli, {text} per griglia del calendario e testi."
 
 #: prototype/src/b8_fonts.js:399
 msgid "Back to Jost for everything."
-msgstr ""
+msgstr "Torna a Jost per tutto."
 
 #: prototype/src/b9_lightbox.js:7
 msgid "View large (space bar)"
-msgstr ""
+msgstr "Visualizza grande (barra spaziatrice)"
 
 #: prototype/src/b9_lightbox.js:14
 msgid "View photo large"
-msgstr ""
+msgstr "Visualizza foto grande"
 
 #: prototype/src/b9_lightbox.js:16
 msgid "Previous photo"
-msgstr ""
+msgstr "Foto precedente"
 
 #: prototype/src/b9_lightbox.js:18
 msgid "Next photo"
-msgstr ""
+msgstr "Foto successiva"
 
 #: prototype/src/b9_lightbox.js:42
 msgid "no month"
-msgstr ""
+msgstr "nessun mese"
 
 #: prototype/src/b9_lightbox.js:43
 msgid "on {pages}"
-msgstr ""
+msgstr "su {pages}"
 
 #: prototype/src/b9_lightbox.js:46
 msgid "Key F"
-msgstr ""
+msgstr "Tasto F"
 
 #: prototype/src/b9_lightbox.js:46
 msgid "☆ Favorite"
-msgstr ""
+msgstr "☆ Preferita"
 
 #: prototype/src/b9_lightbox.js:47
 msgid "Key X"
-msgstr ""
+msgstr "Tasto X"
 
 #: prototype/src/b9_lightbox.js:47
 msgid "Set aside"
-msgstr ""
+msgstr "Metti da parte"
 
 #: prototype/src/b9_lightbox.js:59
 msgid "The photo is in the calendar; take it out there first."
-msgstr ""
+msgstr "La foto è nel calendario; prima toglila da lì."
 
 #: prototype/src/b9_lightbox.js:63
 msgid "“{name}” set aside."
-msgstr ""
+msgstr "«{name}» messa da parte."
 
 #: prototype/src/i18n.js:95
 msgctxt "month"
 msgid "January"
-msgstr ""
+msgstr "gennaio"
 
 #: prototype/src/i18n.js:95
 msgctxt "month"
 msgid "February"
-msgstr ""
+msgstr "febbraio"
 
 #: prototype/src/i18n.js:95
 msgctxt "month"
 msgid "March"
-msgstr ""
+msgstr "marzo"
 
 #: prototype/src/i18n.js:95
 msgctxt "month"
 msgid "April"
-msgstr ""
+msgstr "aprile"
 
 #: prototype/src/i18n.js:96
 msgctxt "month"
 msgid "May"
-msgstr ""
+msgstr "maggio"
 
 #: prototype/src/i18n.js:96
 msgctxt "month"
 msgid "June"
-msgstr ""
+msgstr "giugno"
 
 #: prototype/src/i18n.js:96
 msgctxt "month"
 msgid "July"
-msgstr ""
+msgstr "luglio"
 
 #: prototype/src/i18n.js:96
 msgctxt "month"
 msgid "August"
-msgstr ""
+msgstr "agosto"
 
 #: prototype/src/i18n.js:97
 msgctxt "month"
 msgid "September"
-msgstr ""
+msgstr "settembre"
 
 #: prototype/src/i18n.js:97
 msgctxt "month"
 msgid "October"
-msgstr ""
+msgstr "ottobre"
 
 #: prototype/src/i18n.js:97
 msgctxt "month"
 msgid "November"
-msgstr ""
+msgstr "novembre"
 
 #: prototype/src/i18n.js:97
 msgctxt "month"
 msgid "December"
-msgstr ""
+msgstr "dicembre"
 
 #: prototype/src/i18n.js:101
 msgctxt "month abbreviation"
 msgid "Jan"
-msgstr ""
+msgstr "gen."
 
 #: prototype/src/i18n.js:101
 msgctxt "month abbreviation"
 msgid "Feb"
-msgstr ""
+msgstr "feb."
 
 #: prototype/src/i18n.js:101
 msgctxt "month abbreviation"
 msgid "Mar"
-msgstr ""
+msgstr "mar."
 
 #: prototype/src/i18n.js:102
 msgctxt "month abbreviation"
 msgid "Apr"
-msgstr ""
+msgstr "apr."
 
 #: prototype/src/i18n.js:102
 msgctxt "month abbreviation"
 msgid "May"
-msgstr ""
+msgstr "mag."
 
 #: prototype/src/i18n.js:102
 msgctxt "month abbreviation"
 msgid "Jun"
-msgstr ""
+msgstr "giu."
 
 #: prototype/src/i18n.js:103
 msgctxt "month abbreviation"
 msgid "Jul"
-msgstr ""
+msgstr "lug."
 
 #: prototype/src/i18n.js:103
 msgctxt "month abbreviation"
 msgid "Aug"
-msgstr ""
+msgstr "ago."
 
 #: prototype/src/i18n.js:103
 msgctxt "month abbreviation"
 msgid "Sep"
-msgstr ""
+msgstr "set."
 
 #: prototype/src/i18n.js:104
 msgctxt "month abbreviation"
 msgid "Oct"
-msgstr ""
+msgstr "ott."
 
 #: prototype/src/i18n.js:104
 msgctxt "month abbreviation"
 msgid "Nov"
-msgstr ""
+msgstr "nov."
 
 #: prototype/src/i18n.js:104
 msgctxt "month abbreviation"
 msgid "Dec"
-msgstr ""
+msgstr "dic."
 
 #: prototype/src/i18n.js:109
 msgctxt "two-letter weekday"
 msgid "Su"
-msgstr ""
+msgstr "Do"
 
 #: prototype/src/i18n.js:109
 msgctxt "two-letter weekday"
 msgid "Mo"
-msgstr ""
+msgstr "Lu"
 
 #: prototype/src/i18n.js:109
 msgctxt "two-letter weekday"
 msgid "Tu"
-msgstr ""
+msgstr "Ma"
 
 #: prototype/src/i18n.js:110
 msgctxt "two-letter weekday"
 msgid "We"
-msgstr ""
+msgstr "Me"
 
 #: prototype/src/i18n.js:110
 msgctxt "two-letter weekday"
 msgid "Th"
-msgstr ""
+msgstr "Gi"
 
 #: prototype/src/i18n.js:110
 msgctxt "two-letter weekday"
 msgid "Fr"
-msgstr ""
+msgstr "Ve"
 
 #: prototype/src/i18n.js:111
 msgctxt "two-letter weekday"
 msgid "Sa"
-msgstr ""
+msgstr "Sa"
 
 #: prototype/src/schoolholidays.js:7
 msgid "Christmas break"
-msgstr ""
+msgstr "Vacanze di Natale"
 
 #: prototype/src/schoolholidays.js:7
 msgid "Winter break"
-msgstr ""
+msgstr "Vacanze invernali"
 
 #: prototype/src/schoolholidays.js:7
 msgid "Easter break"
-msgstr ""
+msgstr "Vacanze di Pasqua"
 
 #: prototype/src/schoolholidays.js:7
 msgid "Flexible day off"
-msgstr ""
+msgstr "Giorno libero flessibile"
 
 #: prototype/src/schoolholidays.js:7
 msgid "Whitsun break"
-msgstr ""
+msgstr "Vacanze di Pentecoste"
 
 #: prototype/src/schoolholidays.js:7
 msgid "Summer break"
-msgstr ""
+msgstr "Vacanze estive"
 
 #: prototype/src/schoolholidays.js:7
 msgid "Fall break"
-msgstr ""
+msgstr "Vacanze d’autunno"
 
 #: prototype/src/schoolholidays.js:7
 msgid "No school"
-msgstr ""
+msgstr "Niente scuola"
 
 #: prototype/src/schoolholidays.js:7
 msgid "Maundy Thursday"
-msgstr ""
+msgstr "Giovedì Santo"
 
 #: prototype/src/schoolholidays.js:7
 msgid "Spring break"
-msgstr ""
+msgstr "Vacanze di primavera"
 
 #: prototype/src/schoolholidays.js:7
 msgid "Mid-year break"
-msgstr ""
+msgstr "Pausa di metà anno"
 
 #: prototype/src/schoolholidays.js:7
 msgid "Church congress and day after May 1"
-msgstr ""
+msgstr "Congresso della Chiesa e giorno dopo il 1° maggio"
 
 #: prototype/src/schoolholidays.js:7
 msgid "Day after Ascension"
-msgstr ""
+msgstr "Giorno dopo l’Ascensione"
 
 #: prototype/src/schoolholidays.js:7
 msgid "Day before October 3"
-msgstr ""
+msgstr "Giorno prima del 3 ottobre"
 
 #: prototype/src/schoolholidays.js:7
 msgid "Bridge day"
-msgstr ""
+msgstr "Giorno ponte"
 
 #: prototype/src/schoolholidays.js:7
 msgid "Extra day off"
-msgstr ""
+msgstr "Giorno libero in più"
 
 #: prototype/src/schoolholidays.js:7
 msgid "Church congress"
-msgstr ""
+msgstr "Congresso della Chiesa"
 
 #: prototype/src/schoolholidays.js:7
 msgid "Day after May 1"
-msgstr ""
+msgstr "Giorno dopo il 1° maggio"
 
 #: prototype/src/schoolholidays.js:7
 msgid "Carnival break"
-msgstr ""
+msgstr "Vacanze di Carnevale"
 
 #: prototype/src/schoolholidays.js:7
 msgid "Day off"
-msgstr ""
+msgstr "Giorno libero"

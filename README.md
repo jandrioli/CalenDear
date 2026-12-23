@@ -168,7 +168,7 @@ the go – with swiping, tapping and pinch-to-zoom.
 Open the **[online version](https://jandrioli.github.io/CalenDear/app/)**. It starts with sample pictures.
 Your own photos stay in the browser (IndexedDB) and are never uploaded anywhere.
 
-It works just the same without internet: clone the repository and open `prototype/dist/index.html` in your browser.
+It works just the same without internet: clone the repository and open `prototype/dist/index.html` in your browser (it loads its language files from `prototype/dist/locales/`). The single file `prototype/dist/calendear.html` contains everything, including all languages.
 
 ### On your computer (recommended)
 
@@ -363,7 +363,7 @@ GitHub Pages), it works in the browser only, as before.
 | File | Contents |
 |---|---|
 | `src/style.css`, `src/body.html` | User interface |
-| `src/i18n.js`, `locales/*.po` | Language selection and the translations (gettext PO files) |
+| `src/i18n.js`, `locales/*.po` | Language selection and the translations (gettext PO files); the build writes one catalog file per language to `dist/locales/` |
 | `src/a1_core.js` | Formats, colors, holidays, templates, state, undo, saving |
 | `src/a2_photos.js` | Import, EXIF, month detection, sample pictures |
 | `src/a3_render.js` | Geometry in mm, calendar grid, photo index, SVG rendering, binding |
@@ -391,7 +391,7 @@ GitHub Pages), it works in the browser only, as before.
 ### Build and test it yourself
 
 ```sh
-prototype/build.sh                         # → prototype/dist/index.html
+prototype/build.sh                         # → prototype/dist/index.html (loads locales/*.js) and dist/calendear.html (single file)
 cd backend && pip install -e '.[dev]' && pytest
 ```
 

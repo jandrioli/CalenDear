@@ -23,8 +23,7 @@ cognitive walkthroughs predict human failure points far better when the agent ke
 rates per-step confusion.)
 
 ## Setup
-- Build the prototype (`prototype/build.sh`) and wrap `prototype/dist/calendear.html` in a minimal
-  `<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"></head><body>…</body></html>`.
+- Build the prototype (`prototype/build.sh`) and open `prototype/dist/calendear.html` (a complete single file with all languages inline), or `prototype/dist/index.html` with its `locales/` folder next to it.
 - Drive Chromium with Playwright (Node). Use `launchPersistentContext` to test reloads (IndexedDB),
   `page.waitForEvent('download')` for the PDF, CDP `Input.dispatchTouchEvent` for real touch gestures on the phone.
 - Prepare test photos: ~16 JPGs with EXIF dates across months, a portrait photo, a 400x300 photo, a photo without

@@ -12,6 +12,7 @@ mkdir -p "$OUT" backend/calendear/static
 
 prototype/build.sh
 cp prototype/dist/index.html backend/calendear/static/index.html
+cp -r prototype/dist/locales backend/calendear/static/locales
 # The copy is only for the package; remove it afterwards, else it hides prototype/dist in a development install
 cleanup() { rm -rf "$ROOT/backend/calendear/static" "$ROOT/backend/build"; }
 trap cleanup EXIT
@@ -22,7 +23,7 @@ WHEEL="$OUT/calendear-$VERSION-py3-none-any.whl"
 python3 - "$WHEEL" <<'PY'
 import sys, zipfile
 names = zipfile.ZipFile(sys.argv[1]).namelist()
-for need in ("calendear/static/index.html", "calendear/models/face_detection_yunet_2023mar.onnx", "calendear/icc/README.md", "calendear/locales/de.po"):
+for need in ("calendear/static/index.html", "calendear/static/locales/de.js", "calendear/models/face_detection_yunet_2023mar.onnx", "calendear/icc/README.md", "calendear/locales/de.po"):
     assert need in names, f"{need} missing from package"
 PY
 

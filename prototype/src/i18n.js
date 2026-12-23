@@ -4,9 +4,11 @@
    text with different meanings gets a context: _tp('font weight', 'Light'). _N('…') only marks a text for
    translation (tables, lists); it is translated where it is shown, with _t(value).
 
-   Translations are gettext PO files in prototype/locales/<lang>.po. build.sh turns them into I18N_DATA
-   (node tools/i18n.cjs js). A missing translation shows the English text and lands in I18N_MISSING
-   (checked by tools/i18n-check.cjs).
+   Translations are gettext PO files in prototype/locales/<lang>.po. build.sh turns them into JavaScript
+   (node tools/i18n.cjs js): in the single-file build all catalogs are inline in I18N_DATA; in the split
+   build every language is its own file in dist/locales/ (I18N_CATALOG_DIR), and the app loads only the UI
+   language and the calendar language (ensureCatalog). A missing translation shows the English text and
+   lands in I18N_MISSING (checked by tools/i18n-check.cjs).
 
    Two languages are told apart:
    - LANG: language of the app. From the browser's preferences, switchable; the browser remembers the choice.
@@ -15,6 +17,22 @@
 const SOURCE_LANG = 'en';
 const I18N_CATALOGS = typeof I18N_DATA !== 'undefined' ? I18N_DATA : {};
 const I18N_MISSING = new Set();
+const I18N_FAILED = new Set();
+const I18N_LOADING = {};
+// Catalogs: single-file build → all inline in I18N_DATA and I18N_CATALOG_DIR is null;
+// split build → I18N_CATALOG_DIR holds the catalog files (one per language), loaded on demand.
+const catalogReady = (lang) => lang === SOURCE_LANG || !!I18N_CATALOGS[lang] || I18N_FAILED.has(lang) || !I18N_AVAILABLE.includes(lang);
+function ensureCatalog(lang) {
+  if (catalogReady(lang) || !I18N_CATALOG_DIR) return Promise.resolve(lang);
+  if (!I18N_LOADING[lang]) I18N_LOADING[lang] = new Promise((resolve) => {
+    const s = document.createElement('script');
+    s.src = I18N_CATALOG_DIR + lang.replace('_', '-') + '.js';
+    s.onload = () => resolve(lang);
+    s.onerror = () => { I18N_FAILED.add(lang); s.remove(); resolve(lang); };
+    document.head.appendChild(s);
+  });
+  return I18N_LOADING[lang];
+}
 
 function langName(lang) {
   try {
@@ -22,7 +40,7 @@ function langName(lang) {
     return n.charAt(0).toLocaleUpperCase(lang) + n.slice(1);
   } catch (e) { return lang; }
 }
-const LANGS = Object.fromEntries([SOURCE_LANG, ...Object.keys(I18N_CATALOGS)].map(l => [l, langName(l)]));
+const LANGS = Object.fromEntries([SOURCE_LANG, ...I18N_AVAILABLE].map(l => [l, langName(l)]));
 
 // Best available language for a list of language tags such as ['fr-FR', 'en-US']
 function bestLang(tags) {
@@ -48,7 +66,7 @@ function translate(lang, s, vars, ctx) {
   if (lang !== SOURCE_LANG) {
     const c = I18N_CATALOGS[lang], key = ctx ? ctx + '\u0004' + s : s, m = c && c.msgs[key];
     if (m !== undefined) r = Array.isArray(m) ? m[0] : m;
-    else I18N_MISSING.add(key);
+    else if (c || I18N_FAILED.has(lang)) I18N_MISSING.add(key);
   }
   return fillVars(r, vars);
 }
@@ -57,7 +75,7 @@ function translateN(lang, s, plural, n, vars) {
   if (lang !== SOURCE_LANG) {
     const c = I18N_CATALOGS[lang], m = c && c.msgs[s];
     if (Array.isArray(m)) return fillVars(m[Math.min(c.plural(n), m.length - 1)], vars);
-    I18N_MISSING.add(s);
+    if (c || I18N_FAILED.has(lang)) I18N_MISSING.add(s);
   }
   return fillVars(n === 1 ? s : plural, vars);
 }
@@ -100,12 +118,14 @@ function applyStaticTexts(root = document) {
   for (const el of root.querySelectorAll('[data-i18n-title]')) el.title = _t(el.dataset.i18nTitle);
 }
 function setLang(lang) {
-  if (!LANGS[lang] || lang === LANG) return;
+  if (!LANGS[lang] || lang === LANG) return Promise.resolve();
   LANG = lang;
   try { localStorage.setItem('cd-lang', lang); } catch (e) { /* ignore */ }
   document.documentElement.lang = lang;
-  applyStaticTexts();
-  if (typeof renderAll === 'function') renderAll();
+  return ensureCatalog(lang).then(() => {
+    applyStaticTexts();
+    if (typeof renderAll === 'function') renderAll();
+  });
 }
 // Language selection; each language is named in its own language
 const langPicker = (cls = '') => `<select class="langsel ${cls}" data-act-change="lang" aria-label="${_t('Language')}" title="${_t('Language')}">${

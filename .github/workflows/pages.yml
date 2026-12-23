@@ -31,6 +31,7 @@ jobs:
           mkdir -p _site/app
           cp -r site/. _site/
           cp prototype/dist/index.html _site/app/index.html
+          cp -r prototype/dist/locales _site/app/locales
           cp -r docs/images _site/images
           touch _site/.nojekyll
       - uses: actions/configure-pages@v5

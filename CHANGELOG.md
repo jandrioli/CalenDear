@@ -9,6 +9,9 @@ All notable changes to CalenDear (a fork of Lichtjahr; entries up to 1.6.3 use t
   `DD/MM Description` (for example `24/12 Christmas`). Blank lines and lines starting with `#` are skipped.
 
 ### Changed
+- Translations: each language is its own file now (`prototype/dist/locales/<lang>.js`). The app loads only the UI
+  language and the calendar language, so adding languages does not make the page bigger for visitors.
+  `prototype/dist/calendear.html` stays a single file with all languages inline.
 - Renamed from Lichtjahr to CalenDear, everywhere: the Python package and command are now `calendear`, a project
   folder holds `calendear.json` and `.calendear/`, the service keeps its data in `calendear` folders, the start
   scripts are `calendear.sh`, `CalenDear.bat` and `CalenDear.command`, and the HTTP headers are

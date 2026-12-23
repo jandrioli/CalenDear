@@ -9,630 +9,630 @@ msgstr ""
 
 #: backend/calendear/api.py:121
 msgid "Unknown host name. Please open it via http://localhost."
-msgstr ""
+msgstr "Nom d’hôte inconnu. Veuillez l’ouvrir via http://localhost."
 
 #: backend/calendear/api.py:127
 msgid "Request from another website refused."
-msgstr ""
+msgstr "Requête provenant d’un autre site refusée."
 
 #: backend/calendear/api.py:132
 msgid "Access key missing or wrong."
-msgstr ""
+msgstr "Clé d’accès manquante ou incorrecte."
 
 #: backend/calendear/api.py:169
 msgid "File not found: {path}"
-msgstr ""
+msgstr "Fichier introuvable : {path}"
 
 #: backend/calendear/api.py:173
 msgid "Storage error: {error}"
-msgstr ""
+msgstr "Erreur de stockage : {error}"
 
 #: backend/calendear/api.py:177
 msgid "Invalid data: {error}"
-msgstr ""
+msgstr "Données invalides : {error}"
 
 #: backend/calendear/api.py:187
 msgid "If-Match must be a revision."
-msgstr ""
+msgstr "If-Match doit être une révision."
 
 #: backend/calendear/api.py:202 backend/calendear/api.py:781
 msgid "Unknown project. Please add it via “Open project”."
-msgstr ""
+msgstr "Projet inconnu. Veuillez l’ajouter via « Ouvrir un projet »."
 
 #: backend/calendear/api.py:214
 msgid "Storage type {kind} is not supported yet."
-msgstr ""
+msgstr "Le type de stockage {kind} n’est pas encore pris en charge."
 
 #: backend/calendear/api.py:228
 msgid "Please enter a folder or a WebDAV address."
-msgstr ""
+msgstr "Veuillez saisir un dossier ou une adresse WebDAV."
 
 #: backend/calendear/api.py:249 backend/calendear/cli.py:255
 msgid "Family Calendar"
-msgstr ""
+msgstr "Calendrier familial"
 
 #: backend/calendear/api.py:301
 msgid "Session missing."
-msgstr ""
+msgstr "Session manquante."
 
 #: backend/calendear/api.py:389 backend/calendear/printing.py:445
 msgid "Unknown PDF/X standard."
-msgstr ""
+msgstr "Norme PDF/X inconnue."
 
 #: backend/calendear/api.py:406 backend/calendear/api.py:410
 #: backend/calendear/api.py:415
 msgid "File not found."
-msgstr ""
+msgstr "Fichier introuvable."
 
 #: backend/calendear/api.py:437
 msgid "The file is too large for an ICC profile."
-msgstr ""
+msgstr "Le fichier est trop volumineux pour un profil ICC."
 
 #: backend/calendear/api.py:449
 msgid "CMYK values must be four numbers between 0 and 1."
-msgstr ""
+msgstr "Les valeurs CMJN doivent être quatre nombres compris entre 0 et 1."
 
 #: backend/calendear/api.py:462
 msgid "“{family}” is not on Google Fonts."
-msgstr ""
+msgstr "« {family} » ne figure pas sur Google Fonts."
 
 #: backend/calendear/api.py:474 backend/calendear/fonts.py:275
 msgid "Unknown font file."
-msgstr ""
+msgstr "Fichier de police inconnu."
 
 #: backend/calendear/api.py:500
 msgid "Own font"
-msgstr ""
+msgstr "Police personnelle"
 
 #: backend/calendear/api.py:501
 msgid "own file"
-msgstr ""
+msgstr "fichier personnel"
 
 #: backend/calendear/api.py:503
 msgid "Please choose a Google font or upload a font file."
-msgstr ""
+msgstr "Veuillez choisir une police Google ou téléverser un fichier de police."
 
 #: backend/calendear/api.py:511
 msgid "The font file is missing from the project folder."
-msgstr ""
+msgstr "Le fichier de police est absent du dossier du projet."
 
 #: backend/calendear/api.py:533 backend/calendear/project.py:301
 #: backend/calendear/project.py:330
 msgid "Photo not found."
-msgstr ""
+msgstr "Photo introuvable."
 
 #: backend/calendear/api.py:545 backend/calendear/api.py:638
 #: backend/calendear/api.py:666 backend/calendear/api.py:703
 #: backend/calendear/api.py:710 backend/calendear/api.py:723
 msgid "The file is missing from the project folder."
-msgstr ""
+msgstr "Le fichier est absent du dossier du projet."
 
 #: backend/calendear/api.py:547
 msgid "The photo “{name}” can’t be read."
-msgstr ""
+msgstr "La photo « {name} » ne peut pas être lue."
 
 #: backend/calendear/api.py:594
 msgid "OpenCV is missing in the service, so faces can’t be recognized."
-msgstr ""
+msgstr "OpenCV est absent du service : la reconnaissance des visages est impossible."
 
 #: backend/calendear/api.py:599
 msgid "The recognition model couldn’t be loaded: {error}"
-msgstr ""
+msgstr "Le modèle de reconnaissance n’a pas pu être chargé : {error}"
 
 #: backend/calendear/api.py:735
 msgid "Month must be between 0 (January) and 11 (December)."
-msgstr ""
+msgstr "Le mois doit être compris entre 0 (janvier) et 11 (décembre)."
 
 #: backend/calendear/api.py:747
 msgid "The Immich connection can only be changed on the computer running the service."
-msgstr ""
+msgstr "La connexion Immich ne peut être modifiée que sur l’ordinateur qui exécute le service."
 
 #: backend/calendear/api.py:764
 msgid "This Immich item is not a photo that can be imported."
-msgstr ""
+msgstr "Cet élément Immich n’est pas une photo importable."
 
 #: backend/calendear/cli.py:183
 msgid "{path}: {error}  Create a new project with “calendear init {path}”."
-msgstr ""
+msgstr "{path} : {error}  Créez un nouveau projet avec « calendear init {path} »."
 
 #: backend/calendear/cli.py:187
 msgid "Project: {title} {year} ({location})"
-msgstr ""
+msgstr "Projet : {title} {year} ({location})"
 
 #: backend/calendear/cli.py:195
 msgid "CalenDear {version} is still running in another window. Please quit it there and start again."
-msgstr ""
+msgstr "CalenDear {version} est encore en cours d’exécution dans une autre fenêtre. Veuillez le quitter là-bas et redémarrer."
 
 #: backend/calendear/cli.py:202
 msgid "CalenDear {version} is already running: {url}"
-msgstr ""
+msgstr "CalenDear {version} est déjà en cours d’exécution : {url}"
 
 #: backend/calendear/cli.py:213
 msgid "The address {host} can't be used on this computer: {error}"
-msgstr ""
+msgstr "L’adresse {host} ne peut pas être utilisée sur cet ordinateur : {error}"
 
 #: backend/calendear/cli.py:216
 msgid "Port {port} is in use and no free port was found nearby. Choose another one with --port."
-msgstr ""
+msgstr "Le port {port} est occupé et aucun port libre n’a été trouvé à proximité. Choisissez-en un autre avec --port."
 
 #: backend/calendear/cli.py:219
 msgid "Port {old} is in use, CalenDear uses {new}."
-msgstr ""
+msgstr "Le port {old} est occupé, CalenDear utilise {new}."
 
 #: backend/calendear/cli.py:223
 msgid "Note: the service is reachable on the network ({host}). Access only with the key."
-msgstr ""
+msgstr "Remarque : le service est accessible sur le réseau ({host}). Accès uniquement avec la clé."
 
 #: backend/calendear/cli.py:229
 msgid "CalenDear {version} is running: {url}"
-msgstr ""
+msgstr "CalenDear {version} est en cours d’exécution : {url}"
 
 #: backend/calendear/cli.py:231
 msgid "Open this address (including the key) on your phone; it only works on your home network."
-msgstr ""
+msgstr "Ouvrez cette adresse (avec la clé) sur votre téléphone ; elle ne fonctionne que sur votre réseau domestique."
 
 #: backend/calendear/cli.py:232
 msgid "API documentation: {url}"
-msgstr ""
+msgstr "Documentation de l’API : {url}"
 
 #: backend/calendear/cli.py:233
 msgid "Keep this window open while you work on the calendar. To quit, press Ctrl+C or close the window."
-msgstr ""
+msgstr "Laissez cette fenêtre ouverte pendant que vous travaillez sur le calendrier. Pour quitter, appuyez sur Ctrl+C ou fermez la fenêtre."
 
 #: backend/calendear/cli.py:259
 msgid "Project “{title}” for {year} created in {root}"
-msgstr ""
+msgstr "Projet « {title} » pour {year} créé dans {root}"
 
 #: backend/calendear/cli.py:260
 msgid "Put photos into the month folders under {photos}/ or add them later in the app."
-msgstr ""
+msgstr "Placez vos photos dans les dossiers des mois sous {photos}/ ou ajoutez-les plus tard dans l’application."
 
 #: backend/calendear/cli.py:281
 msgid "Local service for the family photo calendar."
-msgstr ""
+msgstr "Service local pour le calendrier photo familial."
 
 #: backend/calendear/cli.py:283
 msgid "Where the project list and drafts are kept (default depends on the operating system, see README)"
-msgstr ""
+msgstr "Emplacement de la liste des projets et des brouillons (par défaut selon le système d’exploitation, voir README)"
 
 #: backend/calendear/cli.py:284
 msgid "Where thumbnails are kept (default depends on the operating system)"
-msgstr ""
+msgstr "Emplacement des miniatures (par défaut selon le système d’exploitation)"
 
 #: backend/calendear/cli.py:287
 msgid "Start the service (default: reachable from this computer only)"
-msgstr ""
+msgstr "Démarrer le service (par défaut : accessible uniquement depuis cet ordinateur)"
 
 #: backend/calendear/cli.py:288
 msgid "Project folder to open right away"
-msgstr ""
+msgstr "Dossier de projet à ouvrir immédiatement"
 
 #: backend/calendear/cli.py:289
 msgid "Bind address; 0.0.0.0 for access from your home network"
-msgstr ""
+msgstr "Adresse d’écoute ; 0.0.0.0 pour un accès depuis votre réseau domestique"
 
 #: backend/calendear/cli.py:291
 msgid "Access key; generated automatically for network access"
-msgstr ""
+msgstr "Clé d’accès ; générée automatiquement pour l’accès réseau"
 
 #: backend/calendear/cli.py:292
 msgid "Folder with the app (default: inside the package or prototype/dist)"
-msgstr ""
+msgstr "Dossier contenant l’application (par défaut : dans le paquet ou prototype/dist)"
 
 #: backend/calendear/cli.py:293
 msgid "Don’t open the browser automatically"
-msgstr ""
+msgstr "Ne pas ouvrir le navigateur automatiquement"
 
 #: backend/calendear/cli.py:296
 msgid "Create a new project in a folder"
-msgstr ""
+msgstr "Créer un nouveau projet dans un dossier"
 
 #: backend/calendear/cli.py:298
 msgid "Calendar year (default: next year)"
-msgstr ""
+msgstr "Année du calendrier (par défaut : l’année prochaine)"
 
 #: backend/calendear/cli.py:299
 msgid "Year the photos are from (default: calendar year − 1)"
-msgstr ""
+msgstr "Année d’origine des photos (par défaut : année du calendrier − 1)"
 
 #: backend/calendear/cli.py:300
 msgid "Title (default: “Family Calendar”)"
-msgstr ""
+msgstr "Titre (par défaut : « Calendrier familial »)"
 
 #: backend/calendear/cli.py:301
 msgid "Calendar language (default: system language)"
-msgstr ""
+msgstr "Langue du calendrier (par défaut : langue du système)"
 
 #: backend/calendear/faces.py:132
 msgid "The downloaded model is damaged (checksum mismatch). Please try again."
-msgstr ""
+msgstr "Le modèle téléchargé est endommagé (somme de contrôle incorrecte). Veuillez réessayer."
 
 #: backend/calendear/fonts.py:71
 msgid "The Google Fonts directory can’t be reached right now: {error}"
-msgstr ""
+msgstr "Le répertoire Google Fonts est momentanément inaccessible : {error}"
 
 #: backend/calendear/fonts.py:122 backend/calendear/fonts.py:139
 msgid "Google Fonts can’t be reached right now: {error}"
-msgstr ""
+msgstr "Google Fonts est momentanément inaccessible : {error}"
 
 #: backend/calendear/fonts.py:130
 msgid "“{family}” has no regular weight on Google Fonts."
-msgstr ""
+msgstr "« {family} » n’a pas de graisse normale sur Google Fonts."
 
 #: backend/calendear/fonts.py:190
 msgid "The font file is too large."
-msgstr ""
+msgstr "Le fichier de police est trop volumineux."
 
 #: backend/calendear/fonts.py:194 backend/calendear/fonts.py:205
 msgid "Not a readable font file (TrueType, OpenType or WOFF expected)."
-msgstr ""
+msgstr "Fichier de police illisible (TrueType, OpenType ou WOFF attendu)."
 
 #: backend/calendear/fonts.py:196
 msgid "The license of this font does not allow embedding it in a PDF."
-msgstr ""
+msgstr "La licence de cette police n’autorise pas son intégration dans un PDF."
 
 #: backend/calendear/fonts.py:210
 msgid "This font has no Latin letters."
-msgstr ""
+msgstr "Cette police ne contient pas de lettres latines."
 
 #: backend/calendear/immich.py:28
 msgid "Please enter the HTTPS address of the Immich instance without a path."
-msgstr ""
+msgstr "Veuillez saisir l’adresse HTTPS de l’instance Immich, sans chemin."
 
 #: backend/calendear/immich.py:44
 msgid "Please enter the matching API key for this Immich address."
-msgstr ""
+msgstr "Veuillez saisir la clé API correspondant à cette adresse Immich."
 
 #: backend/calendear/immich.py:47
 msgid "The Immich API key contains invalid characters."
-msgstr ""
+msgstr "La clé API Immich contient des caractères invalides."
 
 #: backend/calendear/immich.py:51
 msgid "The Immich connection could not be saved."
-msgstr ""
+msgstr "La connexion Immich n’a pas pu être enregistrée."
 
 #: backend/calendear/immich.py:58
 msgid "Please set up the connection under Project → Immich connection."
-msgstr ""
+msgstr "Veuillez configurer la connexion sous Projet → Connexion Immich."
 
 #: backend/calendear/immich.py:67 backend/calendear/immich.py:113
 msgid "Immich reports HTTP {status}."
-msgstr ""
+msgstr "Immich renvoie HTTP {status}."
 
 #: backend/calendear/immich.py:69
 msgid "Immich cannot be reached or gives an invalid answer."
-msgstr ""
+msgstr "Impossible de joindre Immich ou réponse invalide."
 
 #: backend/calendear/immich.py:76
 msgid "Invalid answer from Immich."
-msgstr ""
+msgstr "Réponse invalide d’Immich."
 
 #: backend/calendear/immich.py:92
 msgid "Immich returned an incomplete album list."
-msgstr ""
+msgstr "Immich a renvoyé une liste d’albums incomplète."
 
 #: backend/calendear/immich.py:109
 msgid "The Immich original is larger than 100 MiB."
-msgstr ""
+msgstr "L’original Immich dépasse 100 MiB."
 
 #: backend/calendear/immich.py:115
 msgid "The Immich original could not be downloaded."
-msgstr ""
+msgstr "L’original Immich n’a pas pu être téléchargé."
 
 #: backend/calendear/lock.py:37
 msgid "Locked by {holder} on {device}"
-msgstr ""
+msgstr "Verrouillé par {holder} sur {device}"
 
 #: backend/calendear/lock.py:134 backend/calendear/lock.py:221
 #: backend/calendear/lock.py:232
 msgid "The lock no longer belongs to this session."
-msgstr ""
+msgstr "Le verrou n’appartient plus à cette session."
 
 #: backend/calendear/lock.py:143 backend/calendear/lock.py:239
 #: backend/calendear/lock.py:261
 msgid "The lock was changed in the meantime."
-msgstr ""
+msgstr "Le verrou a été modifié entre-temps."
 
 #: backend/calendear/lock.py:159
 msgid "Acquire the editing lock before making changes."
-msgstr ""
+msgstr "Acquérez le verrou d’édition avant d’apporter des modifications."
 
 #: backend/calendear/lock.py:235
 msgid "There is no request."
-msgstr ""
+msgstr "Il n’y a aucune demande."
 
 #: backend/calendear/lock.py:248
 msgid "Request editing first."
-msgstr ""
+msgstr "Demandez d’abord le droit d’éditer."
 
 #: backend/calendear/lock.py:252
 msgid "Please wait a little longer for an answer."
-msgstr ""
+msgstr "Veuillez patienter encore un peu pour une réponse."
 
 #: backend/calendear/printing.py:86
 msgid "Coated paper · FOGRA39"
-msgstr ""
+msgstr "Papier couché · FOGRA39"
 
 #: backend/calendear/printing.py:89
 msgid "Common standard for photo calendars on glossy or matte paper. If your print shop asks for PSO Coated v3 (FOGRA51), add that profile as a custom print profile; we’re not allowed to bundle it."
-msgstr ""
+msgstr "Norme courante pour les calendriers photo sur papier brillant ou mat. Si votre imprimeur demande PSO Coated v3 (FOGRA51), ajoutez ce profil comme profil d’impression personnalisé ; nous ne sommes pas autorisés à le fournir."
 
 #: backend/calendear/printing.py:90
 msgid "Uncoated paper · FOGRA47"
-msgstr ""
+msgstr "Papier non couché · FOGRA47"
 
 #: backend/calendear/printing.py:93
 msgid "For natural paper, which renders colors a little softer and more matte."
-msgstr ""
+msgstr "Pour le papier naturel, qui rend les couleurs un peu plus douces et plus mates."
 
 #: backend/calendear/printing.py:124
 msgid "Unknown print profile."
-msgstr ""
+msgstr "Profil d’impression inconnu."
 
 #: backend/calendear/printing.py:126
 msgid "The ICC file {icc} for “{name}” is missing."
-msgstr ""
+msgstr "Le fichier ICC {icc} de « {name} » est manquant."
 
 #: backend/calendear/printing.py:138
 msgid "Custom profile"
-msgstr ""
+msgstr "Profil personnalisé"
 
 #: backend/calendear/printing.py:152
 msgid "Bundled profiles can’t be deleted."
-msgstr ""
+msgstr "Les profils fournis ne peuvent pas être supprimés."
 
 #: backend/calendear/printing.py:164
 msgid "Not a valid ICC file: {error}"
-msgstr ""
+msgstr "Fichier ICC invalide : {error}"
 
 #: backend/calendear/printing.py:167
 msgid "The profile describes {space}; a CMYK print profile is needed."
-msgstr ""
+msgstr "Le profil décrit {space} ; un profil d’impression CMJN est nécessaire."
 
 #: backend/calendear/printing.py:169
 msgid "This is not an output profile for printing."
-msgstr ""
+msgstr "Ce n’est pas un profil de sortie pour l’impression."
 
 #: backend/calendear/printing.py:215
 msgid "Unexpected JPEG structure."
-msgstr ""
+msgstr "Structure JPEG inattendue."
 
 #: backend/calendear/printing.py:447
 msgid "The profile is ICC version 4. Choose PDF/X-4 for it; PDF/X-1a needs a version 2 profile."
-msgstr ""
+msgstr "Le profil est en version ICC 4. Choisissez PDF/X-4 pour l’utiliser ; PDF/X-1a exige un profil en version 2."
 
 #: backend/calendear/printing.py:451
 msgid "The PDF from the app can’t be read: {error}"
-msgstr ""
+msgstr "Le PDF de l’application ne peut pas être lu : {error}"
 
 #: backend/calendear/printing.py:548
 msgid "1 photo with a wide color space ({names}) converted straight from the original"
-msgstr ""
+msgstr "1 photo à espace colorimétrique étendu ({names}) convertie directement depuis l’original"
 
 #: backend/calendear/printing.py:549
 msgid "{n} photos with a wide color space ({names}) converted straight from the original"
-msgstr ""
+msgstr "{n} photos à espace colorimétrique étendu ({names}) converties directement depuis l’original"
 
 #: backend/calendear/printing.py:553
 msgid "Adapted for print: midtones {mid}% lighter, shadows opened up, sharpened"
-msgstr ""
+msgstr "Adapté pour l’impression : tons moyens éclaircis de {mid} %, ombres ouvertes, netteté renforcée"
 
 #: backend/calendear/printing.py:586
 msgid "PDF/X identification is missing."
-msgstr ""
+msgstr "L’identification PDF/X est manquante."
 
 #: backend/calendear/printing.py:598
 msgid "XMP metadata missing or incomplete ({missing})."
-msgstr ""
+msgstr "Métadonnées XMP manquantes ou incomplètes ({missing})."
 
 #: backend/calendear/printing.py:600
 msgid "Trapping information (Trapped) is missing."
-msgstr ""
+msgstr "Les informations de repérage (Trapped) sont manquantes."
 
 #: backend/calendear/printing.py:602
 msgid "Title is missing."
-msgstr ""
+msgstr "Le titre est manquant."
 
 #: backend/calendear/printing.py:604
 msgid "PDF version {version}; {std} allows at most {max}."
-msgstr ""
+msgstr "Version PDF {version} ; {std} autorise au maximum {max}."
 
 #: backend/calendear/printing.py:606
 msgid "The PDF is encrypted."
-msgstr ""
+msgstr "Le PDF est chiffré."
 
 #: backend/calendear/printing.py:608
 msgid "Document ID is missing."
-msgstr ""
+msgstr "L’identifiant du document est manquant."
 
 #: backend/calendear/printing.py:611
 msgid "Output condition (OutputIntent with ICC profile) is missing."
-msgstr ""
+msgstr "La condition de sortie (OutputIntent avec profil ICC) est manquante."
 
 #: backend/calendear/printing.py:616
 msgid "The embedded profile is ICC version {version}; PDF/X-1a only allows version 2."
-msgstr ""
+msgstr "Le profil intégré est en version ICC {version} ; PDF/X-1a n’autorise que la version 2."
 
 #: backend/calendear/printing.py:623
 msgid "Trim size (TrimBox) is missing."
-msgstr ""
+msgstr "Le format de coupe (TrimBox) est manquant."
 
 #: backend/calendear/printing.py:631
 msgid "The bleed box extends beyond the media box."
-msgstr ""
+msgstr "Le fond perdu dépasse le format de la page (MediaBox)."
 
 #: backend/calendear/printing.py:635
 msgid "The page uses transparency."
-msgstr ""
+msgstr "La page utilise de la transparence."
 
 #: backend/calendear/printing.py:641
 msgid "Transparency setting found."
-msgstr ""
+msgstr "Paramètre de transparence détecté."
 
 #: backend/calendear/printing.py:648
 msgid "Font {font} is not embedded."
-msgstr ""
+msgstr "La police {font} n’est pas intégrée."
 
 #: backend/calendear/printing.py:655
 msgid "Image {name} is not CMYK ({cs})."
-msgstr ""
+msgstr "L’image {name} n’est pas en CMJN ({cs})."
 
 #: backend/calendear/printing.py:657
 msgid "Image {name} has a transparency mask."
-msgstr ""
+msgstr "L’image {name} possède un masque de transparence."
 
 #: backend/calendear/printing.py:673
 msgid "Color outside CMYK in the page content ({op})."
-msgstr ""
+msgstr "Couleur hors CMJN dans le contenu de la page ({op})."
 
 #: backend/calendear/printing.py:684
 msgid "Photo with only {dpi} dpi will look blurry (good from {min} dpi)."
-msgstr ""
+msgstr "La photo à seulement {dpi} dpi paraîtra floue (bonne à partir de {min} dpi)."
 
 #: backend/calendear/printing.py:686
 msgid "Photo with {dpi} dpi (best from {good} dpi)."
-msgstr ""
+msgstr "Photo à {dpi} dpi (idéal à partir de {good} dpi)."
 
 #: backend/calendear/printing.py:688
 msgid "Embedded inline image found."
-msgstr ""
+msgstr "Image intégrée en ligne détectée."
 
 #: backend/calendear/printing.py:690
 msgid "Bleed only {short} mm, {bleed} mm required."
-msgstr ""
+msgstr "Fond perdu de seulement {short} mm, {bleed} mm requis."
 
 #: backend/calendear/printing.py:694
 msgid "Total ink coverage up to {tac}%, {limit}% allowed."
-msgstr ""
+msgstr "Couverture d’encre totale jusqu’à {tac} %, {limit} % autorisé."
 
 #: backend/calendear/printing.py:698
 msgid "{pdfx} with output condition {condition}"
-msgstr ""
+msgstr "{pdfx} avec condition de sortie {condition}"
 
 #: backend/calendear/printing.py:700
 msgid "All colors in CMYK, photos converted with the color profile ({intent})"
-msgstr ""
+msgstr "Toutes les couleurs en CMJN, photos converties avec le profil colorimétrique ({intent})"
 
 #: backend/calendear/printing.py:700
 msgid "perceptual"
-msgstr ""
+msgstr "perceptif"
 
 #: backend/calendear/printing.py:700
 msgid "relative colorimetric"
-msgstr ""
+msgstr "colorimétrique relatif"
 
 #: backend/calendear/printing.py:701
 msgid "Total ink coverage at most {tac}% (limit {limit}%)"
-msgstr ""
+msgstr "Couverture d’encre totale d’au plus {tac} % (limite {limit} %)"
 
 #: backend/calendear/printing.py:702
 msgid "Bleed of at least {bleed} mm on all sides"
-msgstr ""
+msgstr "Fond perdu d’au moins {bleed} mm sur tous les côtés"
 
 #: backend/calendear/printing.py:703
 msgid "Fonts fully embedded"
-msgstr ""
+msgstr "Polices entièrement intégrées"
 
 #: backend/calendear/printing.py:705
 msgid "Transparency (allowed in PDF/X-4)"
-msgstr ""
+msgstr "Transparence (autorisée en PDF/X-4)"
 
 #: backend/calendear/printing.py:705
 msgid "No transparency"
-msgstr ""
+msgstr "Sans transparence"
 
 #: backend/calendear/printing.py:709
 msgid "Lowest image resolution {dpi} dpi"
-msgstr ""
+msgstr "Résolution d’image la plus basse {dpi} dpi"
 
 #: backend/calendear/project.py:51
 msgid "The project was changed in the meantime (revision {revision})."
-msgstr ""
+msgstr "Le projet a été modifié entre-temps (révision {revision})."
 
 #: backend/calendear/project.py:105
 msgid "This folder already contains a CalenDear project."
-msgstr ""
+msgstr "Ce dossier contient déjà un projet CalenDear."
 
 #: backend/calendear/project.py:117
 msgid "There is no CalenDear project here (calendear.json is missing)."
-msgstr ""
+msgstr "Il n’y a pas de projet CalenDear ici (calendear.json est manquant)."
 
 #: backend/calendear/project.py:127
 msgid "calendear.json is damaged: {error}"
-msgstr ""
+msgstr "calendear.json est endommagé : {error}"
 
 #: backend/calendear/project.py:129
 msgid "The project was created with a newer version of CalenDear."
-msgstr ""
+msgstr "Le projet a été créé avec une version plus récente de CalenDear."
 
 #: backend/calendear/project.py:133
 msgid "calendear.json is invalid: {error}"
-msgstr ""
+msgstr "calendear.json est invalide : {error}"
 
 #: backend/calendear/project.py:246
 msgid "{name}: not a supported image format (JPEG, PNG, WebP, TIFF, GIF)."
-msgstr ""
+msgstr "{name} : format d’image non pris en charge (JPEG, PNG, WebP, TIFF, GIF)."
 
 #: backend/calendear/project.py:247
 msgid "For HEIC, install the extension: pip install 'calendear[heic]'"
-msgstr ""
+msgstr "Pour HEIC, installez l’extension : pip install 'calendear[heic]'"
 
 #: backend/calendear/project.py:366
 msgid "Move completed: {src} → {dst}"
-msgstr ""
+msgstr "Déplacement terminé : {src} → {dst}"
 
 #: backend/calendear/project.py:369
 msgid "Move not carried out, the file is still in {src}"
-msgstr ""
+msgstr "Déplacement non effectué, le fichier se trouve toujours dans {src}"
 
 #: backend/calendear/project.py:372
 msgid "Unclear state, please check: {src} / {dst}"
-msgstr ""
+msgstr "État incertain, veuillez vérifier : {src} / {dst}"
 
 #: backend/calendear/project.py:392
 msgid "Invalid format: {error}"
-msgstr ""
+msgstr "Format invalide : {error}"
 
 #: backend/calendear/project.py:408
 msgid "Export: PDF files only."
-msgstr ""
+msgstr "Export : fichiers PDF uniquement."
 
 #: backend/calendear/storage/local.py:62 backend/calendear/storage/webdav.py:98
 msgid "Path outside the project folder: {path}"
-msgstr ""
+msgstr "Chemin hors du dossier du projet : {path}"
 
 #: backend/calendear/storage/local.py:209
 msgid "{path} no longer exists"
-msgstr ""
+msgstr "{path} n’existe plus"
 
 #: backend/calendear/storage/local.py:211
 #: backend/calendear/storage/local.py:221
 msgid "{path} was changed in the meantime"
-msgstr ""
+msgstr "{path} a été modifié entre-temps"
 
 #: backend/calendear/storage/webdav.py:65
 msgid "The WebDAV address must start with https://."
-msgstr ""
+msgstr "L’adresse WebDAV doit commencer par https://."
 
 #: backend/calendear/storage/webdav.py:68
 msgid "Please use an https:// address; http:// only works on your own network."
-msgstr ""
+msgstr "Veuillez utiliser une adresse https:// ; http:// ne fonctionne que sur votre propre réseau."
 
 #: backend/calendear/storage/webdav.py:125
 #: backend/calendear/storage/webdav.py:251
 #: backend/calendear/storage/webdav.py:339
 msgid "The WebDAV server can’t be reached: {error}"
-msgstr ""
+msgstr "Impossible de joindre le serveur WebDAV : {error}"
 
 #: backend/calendear/storage/webdav.py:129
 msgid "Nextcloud is holding a lock on {path} right now (WebDAV 423). Usually another program is writing the file at the same time, such as the Nextcloud sync client, or an interrupted upload left a lock behind. Nextcloud releases it by itself after a while; please try again shortly."
-msgstr ""
+msgstr "Nextcloud détient actuellement un verrou sur {path} (WebDAV 423). En général, un autre programme écrit le fichier en même temps, par exemple le client de synchronisation Nextcloud, ou un envoi interrompu a laissé un verrou. Nextcloud le libère de lui-même après un moment ; veuillez réessayer dans quelques instants."
 
 #: backend/calendear/storage/webdav.py:132
 #: backend/calendear/storage/webdav.py:244
 #: backend/calendear/storage/webdav.py:344
 msgid "The WebDAV server rejected the login. Check user name and app password."
-msgstr ""
+msgstr "Le serveur WebDAV a refusé la connexion. Vérifiez le nom d’utilisateur et le mot de passe d’application."
 
 #: backend/calendear/storage/webdav.py:144
 #: backend/calendear/storage/webdav.py:198
@@ -648,9 +648,9 @@ msgstr ""
 #: backend/calendear/storage/webdav.py:332
 #: backend/calendear/storage/webdav.py:352
 msgid "WebDAV error {status} at {path}"
-msgstr ""
+msgstr "Erreur WebDAV {status} sur {path}"
 
 #: backend/calendear/storage/webdav.py:349
 #: backend/calendear/storage/webdav.py:354
 msgid "There is no WebDAV folder at this address ({status})."
-msgstr ""
+msgstr "Il n’y a pas de dossier WebDAV à cette adresse ({status})."

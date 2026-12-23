@@ -258,6 +258,7 @@ async function loadSaved() {
   return true;
 }
 async function init() {
+  await ensureCatalog(LANG);                      // split build: load the UI language before the first text
   applyFonts();                                   // Jost until the project fonts are loaded
   applyStaticTexts();
   $('#undo').innerHTML = ICON.undo; $('#redo').innerHTML = ICON.redo;
@@ -284,6 +285,7 @@ async function init() {
     if (svc === 'browser') SVC.on = false;
   }
   const had = SVC.on ? true : await loadSaved();
+  await ensureCatalog(calLang());                 // the printed calendar may use another language
   ensurePages();
   if (SVC.on) { try { const v = localStorage.getItem('cd-view'); if (v) ui.view = v; } catch (e) { /* ignore */ } if (!Object.keys(S.photos).length) ui.view = 'photos'; }
   else if (!had) { await setupDemo(); ui.view = 'design'; }

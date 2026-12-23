@@ -129,6 +129,7 @@ async function openProject(pid) {
     throw e;
   }
   applyManifest(man); SVC.stamp = man.stamp || null;
+  await ensureCatalog(calLang());
   loadPrinters().then(() => { if (ui.view === 'design' && document.body.dataset.view) renderStage(); });   // only after the first render
   FACES.map = {}; FACES.on = null; prefetchFaces();
   try { localStorage.setItem('cd-project', pid); } catch (e) { /* ignore */ }
@@ -210,6 +211,7 @@ async function becomeEditor(r, msg) {
   const man = await api(PP('/manifest'));
   applyManifest(man); SVC.stamp = man.stamp || null;
   SVC.readOnly = false; SVC.warnedRO = false;
+  await ensureCatalog(calLang());
   renderServiceBanner(); renderAll(); setSaveState(_t('Saved in the project folder'));
   toast(msg, 6000);
   serviceScan(false);
@@ -328,6 +330,7 @@ async function offerDraft(man) {
   if (r) {
     S.doc = withDefaults(d.editor.doc); S.pages = d.editor.pages || {}; migrateFill();
     if (!(d.editor.doc || {}).calLang) S.doc.calLang = 'de';
+    await ensureCatalog(calLang());
     for (const [id, m] of Object.entries(d.assets || {})) if (S.photos[id]) { if ('caption' in m) S.photos[id].caption = m.caption; if ('favorite' in m) S.photos[id].fav = m.favorite; }
     ensurePages(); commit(); renderAll(); toast(_t('Backed-up changes applied.'), 5000, { label: _t('Undo'), fn: undo });
   }
@@ -737,11 +740,10 @@ function projectPicker(list, error = '') {
       catch (e) { msg = e.message; el.classList.remove('working'); draw(); }
     };
     // Switch the language here and redraw; the general change handler (data-act-change) must not run again
-    el.addEventListener('change', (e) => {
+    el.addEventListener('change', async (e) => {
       if (e.target.dataset.actChange !== 'lang') return;
       e.stopPropagation();
-      try { setLang(e.target.value); } catch (err) { console.error(err); }
-      draw(); const s = el.querySelector('.langsel'); if (s) s.focus();
+      try { await setLang(e.target.value); draw(); const s = el.querySelector('.langsel'); if (s) s.focus(); } catch (err) { console.error(err); }
     });
     el.addEventListener('input', (e) => { const fm = e.target.closest('form'); if (fm && e.target.name && e.target.name !== 'password') vals[fm.dataset.form + ':' + e.target.name] = e.target.value; });
     el.addEventListener('click', (e) => {

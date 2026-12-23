@@ -6,7 +6,9 @@
 //   node tools/i18n.cjs check         fail if a template is out of date or a translation breaks a placeholder;
 //                                     report untranslated texts per language (--strict: fail on those, too)
 //   node tools/i18n.cjs init <lang>   start a new language, e.g. fr or pt_BR (both domains)
-//   node tools/i18n.cjs js            print the app's catalogs as JavaScript (used by prototype/build.sh)
+//   node tools/i18n.cjs js [lang]     print the app's catalogs as JavaScript (used by prototype/build.sh);
+//                                     with a language only that catalog
+//   node tools/i18n.cjs langs         print the list of available app languages as JavaScript
 //
 // Texts are found by their markers: _t, _tc, _tl, _N ('text'), _tp, _tcp, _tlp ('context', 'text'),
 // _tn, _tcn ('singular', 'plural', n); in Python _t, _N ("text") and _tn ("singular", "plural", n).
@@ -233,22 +235,31 @@ function init(lang) {
   }
   extract();
 }
-function js() {
-  const dom = DOMAINS.app, data = {};
-  let code = '';
-  for (const lang of langsOf(dom)) {
-    const po = readPo(path.join(ROOT, dom.dir, lang + '.po')), msgs = {};
-    for (const [k, e] of po.entries) {
-      if (e.fuzzy) continue;
-      if (e.msgid_plural !== undefined) { if (e.msgstrs && e.msgstrs.length && e.msgstrs.every(Boolean)) msgs[k] = e.msgstrs; } else if (e.msgstr) msgs[k] = e.msgstr;
-    }
-    const rule = ((headerField(po.header, 'Plural-Forms') || '').match(/plural\s*=\s*([^;]+)/) || [0, '(n != 1)'])[1].trim();
-    if (!/^[\sn\d()!=<>&|?:%+-]+$/.test(rule)) throw new Error(`${lang}.po: unexpected Plural-Forms expression ${rule}`);
-    const tag = lang.replace('_', '-');
-    data[tag] = msgs;
-    code += `I18N_DATA[${JSON.stringify(tag)}] = { plural: (n) => +(${rule}), msgs: ${JSON.stringify(msgs)} };\n`;
+function catalogCode(lang) {
+  const po = readPo(path.join(ROOT, DOMAINS.app.dir, lang + '.po')), msgs = {};
+  for (const [k, e] of po.entries) {
+    if (e.fuzzy) continue;
+    if (e.msgid_plural !== undefined) { if (e.msgstrs && e.msgstrs.length && e.msgstrs.every(Boolean)) msgs[k] = e.msgstrs; } else if (e.msgstr) msgs[k] = e.msgstr;
   }
+  const rule = ((headerField(po.header, 'Plural-Forms') || '').match(/plural\s*=\s*([^;]+)/) || [0, '(n != 1)'])[1].trim();
+  if (!/^[\sn\d()!=<>&|?:%+-]+$/.test(rule)) throw new Error(`${lang}.po: unexpected Plural-Forms expression ${rule}`);
+  const tag = lang.replace('_', '-');
+  return `I18N_DATA[${JSON.stringify(tag)}] = { plural: (n) => +(${rule}), msgs: ${JSON.stringify(msgs)} };\n`;
+}
+function js(lang) {
+  const langs = langsOf(DOMAINS.app);
+  if (lang) {
+    if (!langs.includes(lang)) throw new Error(`no catalog for ${lang}`);
+    process.stdout.write(catalogCode(lang));
+    return;
+  }
+  let code = '';
+  for (const l of langs) code += catalogCode(l);
   process.stdout.write('// Translations, generated from prototype/locales/*.po by tools/i18n.cjs\nconst I18N_DATA = {};\n' + code);
+}
+function langsJs() {
+  const tags = langsOf(DOMAINS.app).map(l => l.replace('_', '-'));
+  process.stdout.write(`const I18N_AVAILABLE = ${JSON.stringify(tags)};\n`);
 }
 
 if (require.main === module) {
@@ -256,6 +267,7 @@ if (require.main === module) {
   if (cmd === 'extract') extract();
   else if (cmd === 'check') check(arg === '--strict');
   else if (cmd === 'init') init(arg);
-  else if (cmd === 'js') js();
-  else { console.error('Usage: node tools/i18n.cjs extract | check [--strict] | init <lang> | js'); process.exit(2); }
+  else if (cmd === 'js') js(arg);
+  else if (cmd === 'langs') langsJs();
+  else { console.error('Usage: node tools/i18n.cjs extract | check [--strict] | init <lang> | js [lang] | langs'); process.exit(2); }
 } else module.exports = { DOMAINS, ROOT, readPo, writePo, key, nplurals };

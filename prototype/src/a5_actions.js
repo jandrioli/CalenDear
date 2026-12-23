@@ -123,6 +123,8 @@ function onBind(el, final) {
   const path = el.dataset.bind;
   let v = el.type === 'checkbox' ? el.checked : el.type === 'range' || el.type === 'number' || /dpi|quality/.test(path) ? parseFloat(el.value) : el.value;
   if (typeof v === 'number' && isNaN(v)) return;
+  // Split build: load the catalog of the newly chosen calendar language, then apply the change
+  if (path === 'doc.calLang' && !catalogReady(String(v))) { ensureCatalog(String(v)).then(() => { if (el.isConnected) onBind(el, final); }); return; }
   if (path === 'doc.w' || path === 'doc.h') { if (!final) return; v = clamp(v, 100, 600); scaleBoxes(path === 'doc.w' ? v / S.doc.w : 1, path === 'doc.h' ? v / S.doc.h : 1); }
   if (path === 'doc.year') { if (!final) return; v = clamp(Math.round(v), 2000, 2100); const cv = S.pages.cover; if (cv && cv.title && cv.title.sub === String(S.doc.year)) cv.title.sub = String(v); }
   // Gap and inset border: remember the start value, on release ask how far the change should reach

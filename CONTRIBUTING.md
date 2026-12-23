@@ -26,7 +26,7 @@ No framework, no npm, no bundler. A shell script assembles the files in `prototy
 HTML file:
 
 ```sh
-prototype/build.sh       # → prototype/dist/index.html and prototype/dist/calendear.html
+prototype/build.sh       # → prototype/dist/index.html (loads locales/*.js) and prototype/dist/calendear.html (single file)
 ```
 
 Then open `prototype/dist/index.html` in your browser. The built files are committed as well, so the app

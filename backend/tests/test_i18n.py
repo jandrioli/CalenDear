@@ -43,7 +43,9 @@ def test_german_is_complete_and_keeps_placeholders():
 
 
 def test_language_choice():
-    assert pick("de-DE,de;q=0.9,en;q=0.8") == "de" and pick("en-GB") == "en" and pick("fr-FR,de;q=0.5") == "de"
+    assert pick("de-DE,de;q=0.9,en;q=0.8") == "de" and pick("en-GB") == "en" and pick("fr-FR,de;q=0.5") == "fr"
+    assert pick("nl-NL,de;q=0.5") == "de"                          # Dutch has no catalog: German is the next choice
+    assert pick("pt_BR.UTF-8") == "pt-BR" and pick("es-MX") == "es"
     assert pick(None) == "en" and pick("de_DE.UTF-8") == "de" and pick("xx") == "en"
     set_lang("de")
     assert _t("Photo not found.") == "Foto nicht gefunden."

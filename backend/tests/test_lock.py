@@ -61,7 +61,7 @@ def test_concurrent_acquire_has_exactly_one_winner(tmp_path, round_):
         p.start()
     for p in procs:
         p.join(10)
-    winners = [w for w in (results.get() for _ in procs) if w]
+    winners = [w for w in (results.get(timeout=10) for _ in procs) if w]
     assert len(winners) == 1
 
 
@@ -85,7 +85,7 @@ def test_concurrent_takeover_of_expired_lock_has_one_winner(tmp_path):
         p.start()
     for p in procs:
         p.join(10)
-    assert len([w for w in (results.get() for _ in procs) if w]) == 1
+    assert len([w for w in (results.get(timeout=10) for _ in procs) if w]) == 1
 
 
 def _beat(root, sid, start, results):
@@ -104,13 +104,14 @@ def test_concurrent_heartbeats_of_one_session_never_lose_the_lock(tmp_path, roun
     "another window" – the lock still belongs to the same session."""
     root = str(tmp_path)
     ProjectLock(LocalStorage(root)).acquire("a", "Anna")
-    results, start = mp.Queue(), time.time() + 0.5
-    procs = [mp.Process(target=_beat, args=(root, "a", start, results)) for _ in range(6)]
+    ctx = mp.get_context(MP_START)                   # not "fork": the test process has threads
+    results, start = ctx.Queue(), time.time() + 0.5
+    procs = [ctx.Process(target=_beat, args=(root, "a", start, results)) for _ in range(6)]
     for p in procs:
         p.start()
     for p in procs:
         p.join(10)
-    got = [results.get(timeout=5) for _ in procs]
+    got = [results.get(timeout=10) for _ in procs]
     assert got == ["ok"] * len(procs), got
     assert ProjectLock(LocalStorage(root)).read()[0].session == "a"
 

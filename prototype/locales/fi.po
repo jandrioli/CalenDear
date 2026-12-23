@@ -9,37 +9,37 @@ msgstr ""
 
 #: prototype/src/body.html:3
 msgid "Steps"
-msgstr ""
+msgstr "Vaiheet"
 
 #: prototype/src/body.html:4 prototype/src/a4_ui.js:146
 msgid "Project"
-msgstr ""
+msgstr "Projekti"
 
 #: prototype/src/body.html:5 prototype/src/a4_ui.js:414
 #: prototype/src/a4_ui.js:415 prototype/src/b1_service.js:394
 msgid "Photos"
-msgstr ""
+msgstr "Kuvat"
 
 #: prototype/src/body.html:6 prototype/src/a4_ui.js:522
 #: prototype/src/b1_service.js:394
 msgid "Design"
-msgstr ""
+msgstr "Suunnittelu"
 
 #: prototype/src/body.html:10
 msgid "Flip through the finished calendar hanging on a wall"
-msgstr ""
+msgstr "Selaa valmista kalenteria seinällä"
 
 #: prototype/src/body.html:10 prototype/src/a4_ui.js:258
 msgid "On the wall"
-msgstr ""
+msgstr "Seinällä"
 
 #: prototype/src/body.html:12 prototype/src/a4_ui.js:40
 msgid "Compact view"
-msgstr ""
+msgstr "Tiivis näkymä"
 
 #: prototype/src/body.html:12 prototype/src/a4_ui.js:43
 msgid "Compact view: smaller bars and spacing, more room for the page"
-msgstr ""
+msgstr "Tiivis näkymä: pienemmät palkit ja välit, enemmän tilaa sivulle"
 
 #: prototype/src/body.html:14 prototype/src/a5_actions.js:534
 #: prototype/src/a5_actions.js:537 prototype/src/a5_actions.js:538
@@ -49,1598 +49,1598 @@ msgstr ""
 #: prototype/src/b4_adjust.js:445 prototype/src/b5_series.js:116
 #: prototype/src/b9_lightbox.js:63
 msgid "Undo"
-msgstr ""
+msgstr "Kumoa"
 
 #: prototype/src/body.html:14
 msgid "Undo (Ctrl+Z)"
-msgstr ""
+msgstr "Kumoa (Ctrl+Z)"
 
 #: prototype/src/body.html:15 prototype/src/body.html:15
 msgid "Redo"
-msgstr ""
+msgstr "Tee uudelleen"
 
 #: prototype/src/body.html:19
 msgid "Sample project."
-msgstr ""
+msgstr "Esimerkkiprojekti."
 
 #: prototype/src/body.html:19
 msgid "The pictures are drawn placeholders. Try layouts, move photos and the calendar grid around, or load your own photos right away."
-msgstr ""
+msgstr "Kuvat ovat piirrettyjä paikkamerkkejä. Kokeile asetteluja, siirrä kuvia ja kalenteriruudukkoa tai lataa omat kuvasi heti."
 
 #: prototype/src/body.html:20
 msgid "Load your own photos"
-msgstr ""
+msgstr "Lataa omat kuvasi"
 
 #: prototype/src/body.html:21 prototype/src/a4_ui.js:133
 msgid "Hide"
-msgstr ""
+msgstr "Piilota"
 
 #: prototype/src/a1_core.js:22 prototype/src/a1_core.js:24
 #: prototype/src/a1_core.js:25
 msgid "Square"
-msgstr ""
+msgstr "Neliö"
 
 #: prototype/src/a1_core.js:22
 msgid "29.7 × 29.7 cm"
-msgstr ""
+msgstr "29,7 × 29,7 cm"
 
 #: prototype/src/a1_core.js:23
 msgid "A3 landscape"
-msgstr ""
+msgstr "A3 vaakasuunta"
 
 #: prototype/src/a1_core.js:23
 msgid "42 × 29.7 cm"
-msgstr ""
+msgstr "42 × 29,7 cm"
 
 #: prototype/src/a1_core.js:24
 msgid "30 × 30 cm"
-msgstr ""
+msgstr "30 × 30 cm"
 
 #: prototype/src/a1_core.js:25
 msgid "21 × 21 cm"
-msgstr ""
+msgstr "21 × 21 cm"
 
 #: prototype/src/a1_core.js:26
 msgid "A4 landscape"
-msgstr ""
+msgstr "A4 vaakasuunta"
 
 #: prototype/src/a1_core.js:26
 msgid "29.7 × 21 cm"
-msgstr ""
+msgstr "29,7 × 21 cm"
 
 #: prototype/src/a1_core.js:27
 msgid "A3 portrait"
-msgstr ""
+msgstr "A3 pystysuunta"
 
 #: prototype/src/a1_core.js:27
 msgid "29.7 × 42 cm"
-msgstr ""
+msgstr "29,7 × 42 cm"
 
 #: prototype/src/a1_core.js:28
 msgid "Custom"
-msgstr ""
+msgstr "Mukautettu"
 
 #: prototype/src/a1_core.js:28
 msgid "Any size"
-msgstr ""
+msgstr "Mikä tahansa koko"
 
 #: prototype/src/a1_core.js:33
 msgid "White"
-msgstr ""
+msgstr "Valkoinen"
 
 #: prototype/src/a1_core.js:34
 msgid "Black"
-msgstr ""
+msgstr "Musta"
 
 #: prototype/src/a1_core.js:35
 msgid "Gray"
-msgstr ""
+msgstr "Harmaa"
 
 #: prototype/src/a1_core.js:36 prototype/src/a4_ui.js:119
 #: prototype/src/a4_ui.js:554
 msgid "Red"
-msgstr ""
+msgstr "Punainen"
 
 #: prototype/src/a1_core.js:37
 msgid "Navy"
-msgstr ""
+msgstr "Laivastonsininen"
 
 #: prototype/src/a1_core.js:38
 msgid "Forest green"
-msgstr ""
+msgstr "Metsänvihreä"
 
 #: prototype/src/a1_core.js:39
 msgid "Ochre"
-msgstr ""
+msgstr "Okra"
 
 #: prototype/src/a1_core.js:40
 msgid "Sand"
-msgstr ""
+msgstr "Hiekka"
 
 #: prototype/src/a1_core.js:41 prototype/src/b2_print.js:76
 msgid "Rich black"
-msgstr ""
+msgstr "Rikas musta"
 
 #: prototype/src/a1_core.js:48
 msgid "No public holidays"
-msgstr ""
+msgstr "Ei juhlapäiviä"
 
 #: prototype/src/a1_core.js:48
 msgid "Nationwide only"
-msgstr ""
+msgstr "Vain valtakunnalliset"
 
 #: prototype/src/a1_core.js:48
 msgid "Baden-Württemberg"
-msgstr ""
+msgstr "Baden-Württemberg"
 
 #: prototype/src/a1_core.js:48
 msgid "Bavaria"
-msgstr ""
+msgstr "Baijeri"
 
 #: prototype/src/a1_core.js:48
 msgid "Berlin"
-msgstr ""
+msgstr "Berliini"
 
 #: prototype/src/a1_core.js:49
 msgid "Brandenburg"
-msgstr ""
+msgstr "Brandenburg"
 
 #: prototype/src/a1_core.js:49
 msgid "Bremen"
-msgstr ""
+msgstr "Bremen"
 
 #: prototype/src/a1_core.js:49
 msgid "Hamburg"
-msgstr ""
+msgstr "Hampuri"
 
 #: prototype/src/a1_core.js:49
 msgid "Hesse"
-msgstr ""
+msgstr "Hessen"
 
 #: prototype/src/a1_core.js:49
 msgid "Mecklenburg-Western Pomerania"
-msgstr ""
+msgstr "Mecklenburg-Etu-Pommeri"
 
 #: prototype/src/a1_core.js:50
 msgid "Lower Saxony"
-msgstr ""
+msgstr "Ala-Saksi"
 
 #: prototype/src/a1_core.js:50
 msgid "North Rhine-Westphalia"
-msgstr ""
+msgstr "Nordrhein-Westfalen"
 
 #: prototype/src/a1_core.js:50
 msgid "Rhineland-Palatinate"
-msgstr ""
+msgstr "Rheinland-Pfalz"
 
 #: prototype/src/a1_core.js:50
 msgid "Saarland"
-msgstr ""
+msgstr "Saarland"
 
 #: prototype/src/a1_core.js:50
 msgid "Saxony"
-msgstr ""
+msgstr "Saksi"
 
 #: prototype/src/a1_core.js:51
 msgid "Saxony-Anhalt"
-msgstr ""
+msgstr "Saksi-Anhalt"
 
 #: prototype/src/a1_core.js:51
 msgid "Schleswig-Holstein"
-msgstr ""
+msgstr "Schleswig-Holstein"
 
 #: prototype/src/a1_core.js:51
 msgid "Thuringia"
-msgstr ""
+msgstr "Thüringen"
 
 #: prototype/src/a1_core.js:71
 msgid "New Year's Day"
-msgstr ""
+msgstr "Uudenvuodenpäivä"
 
 #: prototype/src/a1_core.js:72
 msgid "Epiphany"
-msgstr ""
+msgstr "Loppiainen"
 
 #: prototype/src/a1_core.js:73
 msgid "International Women's Day"
-msgstr ""
+msgstr "Kansainvälinen naistenpäivä"
 
 #: prototype/src/a1_core.js:74
 msgid "Good Friday"
-msgstr ""
+msgstr "Pitkäperjantai"
 
 #: prototype/src/a1_core.js:75
 msgid "Easter Monday"
-msgstr ""
+msgstr "Toinen pääsiäispäivä"
 
 #: prototype/src/a1_core.js:76
 msgid "Labor Day"
-msgstr ""
+msgstr "Vappu"
 
 #: prototype/src/a1_core.js:77 prototype/src/schoolholidays.js:7
 msgid "Ascension Day"
-msgstr ""
+msgstr "Helatorstai"
 
 #: prototype/src/a1_core.js:78
 msgid "Whit Monday"
-msgstr ""
+msgstr "Toinen helluntaipäivä"
 
 #: prototype/src/a1_core.js:79
 msgid "Corpus Christi"
-msgstr ""
+msgstr "Corpus Christi"
 
 #: prototype/src/a1_core.js:80
 msgid "Assumption Day"
-msgstr ""
+msgstr "Neitsyt Marian taivaaseenastumisen päivä"
 
 #: prototype/src/a1_core.js:81
 msgid "World Children's Day"
-msgstr ""
+msgstr "Maailman lastenpäivä"
 
 #: prototype/src/a1_core.js:82
 msgid "German Unity Day"
-msgstr ""
+msgstr "Saksan yhtenäisyyspäivä"
 
 #: prototype/src/a1_core.js:83 prototype/src/schoolholidays.js:7
 msgid "Reformation Day"
-msgstr ""
+msgstr "Uskonpuhdistuksen päivä"
 
 #: prototype/src/a1_core.js:84
 msgid "All Saints' Day"
-msgstr ""
+msgstr "Pyhäinpäivä"
 
 #: prototype/src/a1_core.js:85 prototype/src/schoolholidays.js:7
 msgid "Day of Repentance and Prayer"
-msgstr ""
+msgstr "Katumus- ja rukouspäivä"
 
 #: prototype/src/a1_core.js:86
 msgid "Christmas Day"
-msgstr ""
+msgstr "Joulupäivä"
 
 #: prototype/src/a1_core.js:87
 msgid "Boxing Day"
-msgstr ""
+msgstr "Tapaninpäivä"
 
 #: prototype/src/a1_core.js:97
 msgid "Full page"
-msgstr ""
+msgstr "Koko sivu"
 
 #: prototype/src/a1_core.js:98
 msgid "Photo + strip below"
-msgstr ""
+msgstr "Kuva + kaista alla"
 
 #: prototype/src/a1_core.js:99
 msgid "Photo + column right"
-msgstr ""
+msgstr "Kuva + sarake oikealla"
 
 #: prototype/src/a1_core.js:100
 msgid "Two side by side"
-msgstr ""
+msgstr "Kaksi vierekkäin"
 
 #: prototype/src/a1_core.js:101
 msgid "Two stacked"
-msgstr ""
+msgstr "Kaksi päällekkäin"
 
 #: prototype/src/a1_core.js:102
 msgid "One third, two thirds"
-msgstr ""
+msgstr "Yksi kolmannes, kaksi kolmannesta"
 
 #: prototype/src/a1_core.js:103
 msgid "Large left, two right"
-msgstr ""
+msgstr "Iso vasemmalla, kaksi oikealla"
 
 #: prototype/src/a1_core.js:104
 msgid "Two left, large right"
-msgstr ""
+msgstr "Kaksi vasemmalla, iso oikealla"
 
 #: prototype/src/a1_core.js:105
 msgid "Large top, two below"
-msgstr ""
+msgstr "Iso ylhäällä, kaksi alla"
 
 #: prototype/src/a1_core.js:106
 msgid "Three columns"
-msgstr ""
+msgstr "Kolme saraketta"
 
 #: prototype/src/a1_core.js:107
 msgid "Large top, three below"
-msgstr ""
+msgstr "Iso ylhäällä, kolme alla"
 
 #: prototype/src/a1_core.js:108
 msgid "Grid of four"
-msgstr ""
+msgstr "Neljän ruudukko"
 
 #: prototype/src/a1_core.js:110
 msgid "Large top, four below"
-msgstr ""
+msgstr "Iso ylhäällä, neljä alla"
 
 #: prototype/src/a1_core.js:111
 msgid "Large left, four right"
-msgstr ""
+msgstr "Iso vasemmalla, neljä oikealla"
 
 #: prototype/src/a1_core.js:112
 msgid "Mosaic of six"
-msgstr ""
+msgstr "Kuuden mosaiikki"
 
 #: prototype/src/a1_core.js:113
 msgid "Grid of six"
-msgstr ""
+msgstr "Kuuden ruudukko"
 
 #: prototype/src/a1_core.js:114
 msgid "Grid of eight"
-msgstr ""
+msgstr "Kahdeksan ruudukko"
 
 #: prototype/src/a1_core.js:115
 msgid "Grid of nine"
-msgstr ""
+msgstr "Yhdeksän ruudukko"
 
 #: prototype/src/a1_core.js:116
 msgid "Grid of twelve"
-msgstr ""
+msgstr "Kahdentoista ruudukko"
 
 #: prototype/src/a1_core.js:117
 msgid "Full page + inset"
-msgstr ""
+msgstr "Koko sivu + upotus"
 
 #: prototype/src/a1_core.js:118
 msgid "Two + inset"
-msgstr ""
+msgstr "Kaksi + upotus"
 
 #: prototype/src/a1_core.js:119
 msgid "Stacked + inset"
-msgstr ""
+msgstr "Päällekkäin + upotus"
 
 #: prototype/src/a1_core.js:120
 msgid "Blank page"
-msgstr ""
+msgstr "Tyhjä sivu"
 
 #: prototype/src/a1_core.js:141
 msgid "The year in photos"
-msgstr ""
+msgstr "Vuosi kuvina"
 
 #: prototype/src/a1_core.js:232
 msgid "Photo index {n}"
-msgstr ""
+msgstr "Kuvahakemisto {n}"
 
 #: prototype/src/a1_core.js:232 prototype/src/a3_render.js:628
 #: prototype/src/a3_render.js:633
 msgid "Photo index"
-msgstr ""
+msgstr "Kuvahakemisto"
 
 #: prototype/src/a1_core.js:233
 msgid "Back of photo index {n}"
-msgstr ""
+msgstr "Kuvahakemiston takapuoli {n}"
 
 #: prototype/src/a1_core.js:233
 msgid "Back of photo index"
-msgstr ""
+msgstr "Kuvahakemiston takapuoli"
 
 #: prototype/src/a1_core.js:236
 msgid "Cover"
-msgstr ""
+msgstr "Kansi"
 
 #: prototype/src/a1_core.js:237 prototype/src/a4_ui.js:82
 msgid "Free sheet"
-msgstr ""
+msgstr "Vapaa arkki"
 
 #: prototype/src/a1_core.js:238
 msgid "{m}, bottom"
-msgstr ""
+msgstr "{m}, alaosa"
 
 #: prototype/src/a1_core.js:239
 msgid "{m}, top"
-msgstr ""
+msgstr "{m}, yläosa"
 
 #: prototype/src/a1_core.js:240
 msgid "{m}, extra photo"
-msgstr ""
+msgstr "{m}, lisäkuva"
 
 #: prototype/src/a1_core.js:243
 msgid "Back of {page}"
-msgstr ""
+msgstr "{page} takapuoli"
 
 #: prototype/src/a1_core.js:251 prototype/src/a8_wall.js:15
 msgid "Photo A"
-msgstr ""
+msgstr "Kuva A"
 
 #: prototype/src/a1_core.js:251 prototype/src/a8_wall.js:17
 msgid "Photo B"
-msgstr ""
+msgstr "Kuva B"
 
 #: prototype/src/a1_core.js:254
 msgid "{m}, photo B"
-msgstr ""
+msgstr "{m}, kuva B"
 
 #: prototype/src/a1_core.js:254
 msgid "{m}, photo A"
-msgstr ""
+msgstr "{m}, kuva A"
 
 #: prototype/src/a1_core.js:259
 msgid "Index {n}"
-msgstr ""
+msgstr "Hakemisto {n}"
 
 #: prototype/src/a1_core.js:260
 msgid "Index back"
-msgstr ""
+msgstr "Hakemisto takapuoli"
 
 #: prototype/src/a1_core.js:263 prototype/src/a4_ui.js:413
 #: prototype/src/a4_ui.js:563 prototype/src/b1_service.js:726
 msgid "Title"
-msgstr ""
+msgstr "Otsikko"
 
 #: prototype/src/a1_core.js:264
 msgid "Free"
-msgstr ""
+msgstr "Vapaa"
 
 #: prototype/src/a1_core.js:270
 msgid "{page} back"
-msgstr ""
+msgstr "{page} takapuoli"
 
 #: prototype/src/a1_core.js:301 prototype/src/b1_service.js:726
 #: prototype/src/b1_service.js:767
 msgid "Family Calendar"
-msgstr ""
+msgstr "Perhekalenteri"
 
 #: prototype/src/a1_core.js:369
 msgid "Undone: {page}"
-msgstr ""
+msgstr "Kumottu: {page}"
 
 #: prototype/src/a1_core.js:369
 msgid "Redone: {page}"
-msgstr ""
+msgstr "Tehty uudelleen: {page}"
 
 #: prototype/src/a1_core.js:370
 msgid "Undone: photos"
-msgstr ""
+msgstr "Kumottu: kuvat"
 
 #: prototype/src/a1_core.js:370
 msgid "Redone: photos"
-msgstr ""
+msgstr "Tehty uudelleen: kuvat"
 
 #: prototype/src/a1_core.js:371
 msgid "Undone: settings"
-msgstr ""
+msgstr "Kumottu: asetukset"
 
 #: prototype/src/a1_core.js:371
 msgid "Redone: settings"
-msgstr ""
+msgstr "Tehty uudelleen: asetukset"
 
 #: prototype/src/a1_core.js:413 prototype/src/b1_service.js:425
 #: prototype/src/b1_service.js:443
 msgid "Unsaved …"
-msgstr ""
+msgstr "Tallentamaton …"
 
 #: prototype/src/a1_core.js:419
 msgid "Saved in browser"
-msgstr ""
+msgstr "Tallennettu selaimeen"
 
 #: prototype/src/a1_core.js:419
 msgid "Can't save"
-msgstr ""
+msgstr "Ei voi tallentaa"
 
 #: prototype/src/a1_core.js:259
 msgctxt "abbreviation"
 msgid "Index"
-msgstr ""
+msgstr "Hakem."
 
 #: prototype/src/a2_photos.js:96
 msgid "No image files found."
-msgstr ""
+msgstr "Kuvatiedostoja ei löytynyt."
 
 #: prototype/src/a2_photos.js:97
 msgid "View only: you can add photos once the project is free."
-msgstr ""
+msgstr "Vain katselu: voit lisätä kuvia, kun projekti on vapaa."
 
 #: prototype/src/a2_photos.js:102
 msgid "Importing photos"
-msgstr ""
+msgstr "Tuodaan kuvia"
 
 #: prototype/src/a2_photos.js:102 prototype/src/a2_photos.js:107
 #: prototype/src/a2_photos.js:293 prototype/src/a5_actions.js:532
 #: prototype/src/b6_people.js:17
 msgid "{n} of {total}"
-msgstr ""
+msgstr "{n}/{total}"
 
 #: prototype/src/a2_photos.js:121 prototype/src/a4_ui.js:195
 msgid "Design calendar automatically"
-msgstr ""
+msgstr "Suunnittele kalenteri automaattisesti"
 
 #: prototype/src/a2_photos.js:130 prototype/src/a4_ui.js:200
 msgid "unknown"
-msgstr ""
+msgstr "tuntematon"
 
 #: prototype/src/a2_photos.js:131
 msgid "folder name"
-msgstr ""
+msgstr "kansion nimi"
 
 #: prototype/src/a2_photos.js:132
 msgid "date taken (EXIF)"
-msgstr ""
+msgstr "kuvauspäivä (EXIF)"
 
 #: prototype/src/a2_photos.js:133
 msgid "file name"
-msgstr ""
+msgstr "tiedoston nimi"
 
 #: prototype/src/a2_photos.js:259
 msgid "Snowy walk at the edge of the woods"
-msgstr ""
+msgstr "Lumikävely metsän laidalla"
 
 #: prototype/src/a2_photos.js:259
 msgid "Sledding on Church Hill"
-msgstr ""
+msgstr "Kelkkailua Kirkkomäellä"
 
 #: prototype/src/a2_photos.js:259
 msgid "Winter forest"
-msgstr ""
+msgstr "Talvinen metsä"
 
 #: prototype/src/a2_photos.js:259
 msgid "Morning frost"
-msgstr ""
+msgstr "Aamuhuurre"
 
 #: prototype/src/a2_photos.js:260
 msgid "Carnival at Grandma and Grandpa's"
-msgstr ""
+msgstr "Karnevaalit mummon ja papan luona"
 
 #: prototype/src/a2_photos.js:260
 msgid "Icy morning"
-msgstr ""
+msgstr "Jäinen aamu"
 
 #: prototype/src/a2_photos.js:260
 msgid "Tracks in the snow"
-msgstr ""
+msgstr "Jäljet lumessa"
 
 #: prototype/src/a2_photos.js:261
 msgid "First crocuses"
-msgstr ""
+msgstr "Ensimmäiset krookukset"
 
 #: prototype/src/a2_photos.js:261
 msgid "Spring meadow"
-msgstr ""
+msgstr "Kevätniitty"
 
 #: prototype/src/a2_photos.js:261
 msgid "Bike ride to the mill"
-msgstr ""
+msgstr "Pyöräretki myllylle"
 
 #: prototype/src/a2_photos.js:261
 msgid "Cherry blossoms in the garden"
-msgstr ""
+msgstr "Kirsikankukkia puutarhassa"
 
 #: prototype/src/a2_photos.js:262
 msgid "Easter in the garden"
-msgstr ""
+msgstr "Pääsiäinen puutarhassa"
 
 #: prototype/src/a2_photos.js:262
 msgid "April showers"
-msgstr ""
+msgstr "Huhtikuun sateet"
 
 #: prototype/src/a2_photos.js:262
 msgid "Easter bonfire"
-msgstr ""
+msgstr "Pääsiäiskokko"
 
 #: prototype/src/a2_photos.js:263
 msgid "May hike"
-msgstr ""
+msgstr "Toukokävely"
 
 #: prototype/src/a2_photos.js:263
 msgid "Dandelion meadow"
-msgstr ""
+msgstr "Voikukkaniitty"
 
 #: prototype/src/a2_photos.js:263
 msgid "Picnic by the stream"
-msgstr ""
+msgstr "Piknik purolla"
 
 #: prototype/src/a2_photos.js:263
 msgid "Birthday outdoors"
-msgstr ""
+msgstr "Syntymäpäivä ulkona"
 
 #: prototype/src/a2_photos.js:264
 msgid "At the lake"
-msgstr ""
+msgstr "Järvellä"
 
 #: prototype/src/a2_photos.js:264
 msgid "Summer evening on the patio"
-msgstr ""
+msgstr "Kesäilta terassilla"
 
 #: prototype/src/a2_photos.js:264
 msgid "Camping"
-msgstr ""
+msgstr "Telttailu"
 
 #: prototype/src/a2_photos.js:265
 msgid "Baltic Sea"
-msgstr ""
+msgstr "Itämeri"
 
 #: prototype/src/a2_photos.js:265
 msgid "Sandcastle"
-msgstr ""
+msgstr "Hiekkalinna"
 
 #: prototype/src/a2_photos.js:265
 msgid "Evening sun on the beach"
-msgstr ""
+msgstr "Ilta-aurinko rannalla"
 
 #: prototype/src/a2_photos.js:265
 msgid "Lighthouse"
-msgstr ""
+msgstr "Majakka"
 
 #: prototype/src/a2_photos.js:266
 msgid "Mountain hut"
-msgstr ""
+msgstr "Tunturimaja"
 
 #: prototype/src/a2_photos.js:266
 msgid "On top of the world"
-msgstr ""
+msgstr "Maailman huipulla"
 
 #: prototype/src/a2_photos.js:266
 msgid "Hay harvest"
-msgstr ""
+msgstr "Heinänkorjuu"
 
 #: prototype/src/a2_photos.js:267
 msgid "First day of school"
-msgstr ""
+msgstr "Ensimmäinen koulupäivä"
 
 #: prototype/src/a2_photos.js:267
 msgid "Late summer"
-msgstr ""
+msgstr "Loppukesä"
 
 #: prototype/src/a2_photos.js:267
 msgid "Apple picking"
-msgstr ""
+msgstr "Omenoiden poiminta"
 
 #: prototype/src/a2_photos.js:267
 msgid "New wine"
-msgstr ""
+msgstr "Uusi viini"
 
 #: prototype/src/a2_photos.js:268
 msgid "Autumn forest"
-msgstr ""
+msgstr "Syksyinen metsä"
 
 #: prototype/src/a2_photos.js:268
 msgid "Flying kites"
-msgstr ""
+msgstr "Leijojen lennätys"
 
 #: prototype/src/a2_photos.js:268
 msgid "Collecting chestnuts"
-msgstr ""
+msgstr "Kastanjoiden keräily"
 
 #: prototype/src/a2_photos.js:269
 msgid "Foggy morning"
-msgstr ""
+msgstr "Sumuinen aamu"
 
 #: prototype/src/a2_photos.js:269
 msgid "Lantern parade"
-msgstr ""
+msgstr "Lyhtykulkue"
 
 #: prototype/src/a2_photos.js:269
 msgid "November light"
-msgstr ""
+msgstr "Marraskuun valo"
 
 #: prototype/src/a2_photos.js:270
 msgid "Baking cookies"
-msgstr ""
+msgstr "Pikkuleipien leivonta"
 
 #: prototype/src/a2_photos.js:270
 msgid "First snow"
-msgstr ""
+msgstr "Ensilumi"
 
 #: prototype/src/a2_photos.js:270
 msgid "Christmas walk"
-msgstr ""
+msgstr "Joulukävely"
 
 #: prototype/src/a2_photos.js:270
 msgid "Opening presents"
-msgstr ""
+msgstr "Lahjojen avaaminen"
 
 #: prototype/src/a2_photos.js:274
 msgid "Preparing sample project"
-msgstr ""
+msgstr "Valmistellaan esimerkkiprojektia"
 
 #: prototype/src/a2_photos.js:274
 msgid "Drawing pictures …"
-msgstr ""
+msgstr "Piirretään kuvia …"
 
 #: prototype/src/a2_photos.js:291 prototype/src/a2_photos.js:291
 msgid "Sample"
-msgstr ""
+msgstr "Esimerkki"
 
 #: prototype/src/a2_photos.js:114
 msgid "{n} photo imported."
 msgid_plural "{n} photos imported."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{n} kuva tuotu."
+msgstr[1] "{n} kuvaa tuotu."
 
 #: prototype/src/a2_photos.js:115
 msgid "{n} was already there."
 msgid_plural "{n} were already there."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{n} kuva oli jo paikallaan."
+msgstr[1] "{n} kuvaa oli jo paikallaan."
 
 #: prototype/src/a2_photos.js:118
 msgid "{n} file couldn’t be opened, see details above."
 msgid_plural "{n} files couldn’t be opened, see details above."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{n} tiedostoa ei voitu avata, katso tiedot yltä."
+msgstr[1] "{n} tiedostoa ei voitu avata, katso tiedot yltä."
 
 #: prototype/src/a3_render.js:88 prototype/src/a3_render.js:108
 #: prototype/src/a3_render.js:109 prototype/src/a4_ui.js:541
 msgid "{d} {name}"
-msgstr ""
+msgstr "{d} {name}"
 
 #: prototype/src/a3_render.js:88
 msgid "{a}–{b} {name}"
-msgstr ""
+msgstr "{a}–{b} {name}"
 
 #: prototype/src/a3_render.js:207
 msgid "Wk {n}"
-msgstr ""
+msgstr "Vk {n}"
 
 #: prototype/src/a3_render.js:264 prototype/src/a3_render.js:297
 msgid "Wk"
-msgstr ""
+msgstr "Vk"
 
 #: prototype/src/a3_render.js:416
 msgid "{month} {d}: {name} (turns {age})"
-msgstr ""
+msgstr "{d}. {month}: {name} (täyttää {age})"
 
 #: prototype/src/a3_render.js:416
 msgid "{month} {d}: {name}"
-msgstr ""
+msgstr "{d}. {month}: {name}"
 
 #: prototype/src/a3_render.js:537 prototype/src/a3_render.js:568
 #: prototype/src/a4_ui.js:124
 msgid "Birthdays"
-msgstr ""
+msgstr "Syntymäpäivät"
 
 #: prototype/src/a3_render.js:591
 msgid "School holidays: {name} ({url}), {license}, as of {date}, no guarantee."
-msgstr ""
+msgstr "Koululomat: {name} ({url}), {license}, tilanne {date}, ei takuuta."
 
 #: prototype/src/a3_render.js:629 prototype/src/a7_export.js:170
 #: prototype/src/b2_print.js:123
 msgid "Family Calendar {year}"
-msgstr ""
+msgstr "Perhekalenteri {year}"
 
 #: prototype/src/a3_render.js:632
 msgid "No text yet. Write it on the right under “Photo index”."
-msgstr ""
+msgstr "Ei vielä tekstiä. Kirjoita se oikealle kohtaan ”Kuvahakemisto”."
 
 #: prototype/src/a3_render.js:632 prototype/src/a4_ui.js:639
 msgid "No photos on the pages yet."
-msgstr ""
+msgstr "Sivuilla ei ole vielä kuvia."
 
 #: prototype/src/a3_render.js:633
 msgid "{title} (continued)"
-msgstr ""
+msgstr "{title} (jatkuu)"
 
 #: prototype/src/a3_render.js:768
 msgid "Drag a photo here"
-msgstr ""
+msgstr "Vedä kuva tähän"
 
 #: prototype/src/a3_render.js:808
 msgid "Face cut off at the edge"
-msgstr ""
+msgstr "Kasvot leikattu reunalta"
 
 #: prototype/src/a4_ui.js:40
 msgid "Normal view"
-msgstr ""
+msgstr "Tavallinen näkymä"
 
 #: prototype/src/a4_ui.js:43
 msgid "Normal view: larger bars and spacing"
-msgstr ""
+msgstr "Tavallinen näkymä: suuremmat palkit ja välit"
 
 #: prototype/src/a4_ui.js:67
 msgid "Rich black for “{profile}”: {cmyk} ({total} % ink coverage), the darkest neutral black the print profile allows. Text stays plain black."
-msgstr ""
+msgstr "Rikas musta kohteelle ”{profile}”: {cmyk} ({total} % mustepeitto), tummin neutraali musta, jonka tulostusprofiili sallii. Teksti pysyy tavallisena mustana."
 
 #: prototype/src/a4_ui.js:68
 msgid "Rich black {cmyk}. With the local service and a print profile, CalenDear uses the darkest neutral black the print shop’s profile allows."
-msgstr ""
+msgstr "Rikas musta {cmyk}. Paikallisen palvelun ja tulostusprofiilin kanssa CalenDear käyttää tumminta neutraalia mustaa, jonka painotalon profiili sallii."
 
 #: prototype/src/a4_ui.js:82
 msgid "{month}, another photo"
-msgstr ""
+msgstr "{month}, toinen kuva"
 
 #: prototype/src/a4_ui.js:86 prototype/src/a4_ui.js:550
 #: prototype/src/a4_ui.js:566
 msgid "Size"
-msgstr ""
+msgstr "Koko"
 
 #: prototype/src/a4_ui.js:86
 msgid "Trim size after cutting. You can change it later; the pages adapt."
-msgstr ""
+msgstr "Leikkauskoko leikkaamisen jälkeen. Voit muuttaa sitä myöhemmin; sivut mukautuvat."
 
 #: prototype/src/a4_ui.js:91
 msgid "Width mm"
-msgstr ""
+msgstr "Leveys mm"
 
 #: prototype/src/a4_ui.js:91
 msgid "Height mm"
-msgstr ""
+msgstr "Korkeus mm"
 
 #: prototype/src/a4_ui.js:93
 msgid "Sheets"
-msgstr ""
+msgstr "Arkit"
 
 #: prototype/src/a4_ui.js:93
 msgid "{sheets} sheets, {pages} printed pages."
-msgstr ""
+msgstr "{sheets} arkkia, {pages} tulostettua sivua."
 
 #: prototype/src/a4_ui.js:94 prototype/src/b1_service.js:727
 msgid "Calendar year"
-msgstr ""
+msgstr "Kalenterivuosi"
 
 #: prototype/src/a4_ui.js:95
 msgid "Printing"
-msgstr ""
+msgstr "Tulostus"
 
 #: prototype/src/a4_ui.js:95
 msgid "Single-sided"
-msgstr ""
+msgstr "Yksipuolinen"
 
 #: prototype/src/a4_ui.js:95
 msgid "Double-sided"
-msgstr ""
+msgstr "Kaksipuolinen"
 
 #: prototype/src/a4_ui.js:96
 msgid "Use the backs for"
-msgstr ""
+msgstr "Käytä takapuolia"
 
 #: prototype/src/a4_ui.js:96 prototype/src/a4_ui.js:262
 msgid "Opened"
-msgstr ""
+msgstr "Avattuna"
 
 #: prototype/src/a4_ui.js:96
 msgid "Second photo"
-msgstr ""
+msgstr "Toinen kuva"
 
 #: prototype/src/a4_ui.js:96
 msgid "Free photo pages"
-msgstr ""
+msgstr "Vapaat kuvasivut"
 
 #: prototype/src/a4_ui.js:97
 msgid "When hung up, the back of the previous sheet is on top and the month page below. One calendar grid for both; the binding is in the middle. This needs the cover, whose back is the upper half of January."
-msgstr ""
+msgstr "Ripustettuna edellisen arkin takapuoli on ylhäällä ja kuukausisivu alla. Molemmille yksi kalenteriruudukko; sidonta on keskellä. Tämä vaatii kannen, jonka takapuoli on tammikuun yläpuolisko."
 
 #: prototype/src/a4_ui.js:97
 msgid "Front and back show two photos of the same month, both with a calendar grid. When hanging it up, you pick the nicer one."
-msgstr ""
+msgstr "Etu- ja takapuoli näyttävät saman kuukauden kaksi kuvaa, molemmissa kalenteriruudukko. Ripustaessasi valitset niistä kivemman."
 
 #: prototype/src/a4_ui.js:97
 msgid "The backs are extra photo pages without a calendar grid."
-msgstr ""
+msgstr "Takapuolet ovat ylimääräisiä kuvasivuja ilman kalenteriruudukkoa."
 
 #: prototype/src/a4_ui.js:98
 msgid "Backs upside down in the PDF (rotated 180°)"
-msgstr ""
+msgstr "Takapuolen ylösalaisin PDF:ssä (kierretty 180°)"
 
 #: prototype/src/a4_ui.js:98
 msgid "Depends on how the print shop turns the sheets. Only turn this on if their spec sheet says so."
-msgstr ""
+msgstr "Riippuu siitä, miten painotalo kääntää arkit. Kytke tämä päälle vain, jos heidän ohjeensa niin sanovat."
 
 #: prototype/src/a4_ui.js:99
 msgid "Separate cover"
-msgstr ""
+msgstr "Erillinen kansi"
 
 #: prototype/src/a4_ui.js:99
 msgid "Before January, with a title instead of a calendar grid."
-msgstr ""
+msgstr "Ennen tammikuuta, otsikko kalenteriruudukon sijaan."
 
 #: prototype/src/a4_ui.js:100
 msgid "Photo index at the end"
-msgstr ""
+msgstr "Kuvahakemisto lopussa"
 
 #: prototype/src/a4_ui.js:100
 msgid "Describes the photos, as a list or free text."
-msgstr ""
+msgstr "Kuvailee kuvat luettelona tai vapaana tekstinä."
 
 #: prototype/src/a4_ui.js:101
 msgid "Additional sheets"
-msgstr ""
+msgstr "Lisäarkit"
 
 #: prototype/src/a4_ui.js:101
 msgid "after {page}"
-msgstr ""
+msgstr "sivun {page} jälkeen"
 
 #: prototype/src/a4_ui.js:101 prototype/src/a4_ui.js:210
 #: prototype/src/a5_actions.js:478 prototype/src/a5_actions.js:566
 #: prototype/src/b2_print.js:188
 msgid "Remove"
-msgstr ""
+msgstr "Poista"
 
 #: prototype/src/a4_ui.js:102
 msgid "Add more sheets, such as a second photo for a month, under Design in the “Layout” tab."
-msgstr ""
+msgstr "Lisää arkkeja, esimerkiksi kuukauden toinen kuva, kohdassa Suunnittelu välilehdellä ”Asettelu”."
 
 #: prototype/src/a4_ui.js:104
 msgid "Photos and spacing"
-msgstr ""
+msgstr "Kuvat ja välit"
 
 #: prototype/src/a4_ui.js:104
 msgid "Applies to all pages."
-msgstr ""
+msgstr "Koskee kaikkia sivuja."
 
 #: prototype/src/a4_ui.js:105
 msgid "Gap between photos"
-msgstr ""
+msgstr "Kuvien välinen rako"
 
 #: prototype/src/a4_ui.js:106
 msgid "Outer margin (0 = full bleed)"
-msgstr ""
+msgstr "Ulkomarginaali (0 = täysleikkaus)"
 
 #: prototype/src/a4_ui.js:107
 msgid "Border around inset photos"
-msgstr ""
+msgstr "Upotettujen kuvien reunus"
 
 #: prototype/src/a4_ui.js:108
 msgid "Paper / background"
-msgstr ""
+msgstr "Paperi / tausta"
 
 #: prototype/src/a4_ui.js:110 prototype/src/a4_ui.js:729
 msgid "Font"
-msgstr ""
+msgstr "Fontti"
 
 #: prototype/src/a4_ui.js:110
 msgid "Applies to the whole calendar: Google Fonts or your own fonts."
-msgstr ""
+msgstr "Koskee koko kalenteria: Google Fonts tai omat fontit."
 
 #: prototype/src/a4_ui.js:113
 msgid "Calendar grid"
-msgstr ""
+msgstr "Kalenteriruudukko"
 
 #: prototype/src/a4_ui.js:113
 msgid "Default for all months. Each page can differ."
-msgstr ""
+msgstr "Oletus kaikille kuukausille. Jokainen sivu voi erota."
 
 #: prototype/src/a4_ui.js:114
 msgid "Style"
-msgstr ""
+msgstr "Tyyli"
 
 #: prototype/src/a4_ui.js:114 prototype/src/a4_ui.js:546
 msgid "Strip"
-msgstr ""
+msgstr "Kaista"
 
 #: prototype/src/a4_ui.js:114 prototype/src/a4_ui.js:546
 msgid "Column"
-msgstr ""
+msgstr "Sarake"
 
 #: prototype/src/a4_ui.js:114 prototype/src/a4_ui.js:546
 msgid "Grid"
-msgstr ""
+msgstr "Ruudukko"
 
 #: prototype/src/a4_ui.js:114 prototype/src/a4_ui.js:546
 msgid "Double grid"
-msgstr ""
+msgstr "Kaksoisruudukko"
 
 #: prototype/src/a4_ui.js:115
 msgid "Calendar language"
-msgstr ""
+msgstr "Kalenterin kieli"
 
 #: prototype/src/a4_ui.js:116
 msgid "Month names, weekdays, public holidays and photo index in the printed calendar."
-msgstr ""
+msgstr "Kuukausien ja viikonpäivien nimet, juhlapäivät ja kuvahakemisto tulostetussa kalenterissa."
 
 #: prototype/src/a4_ui.js:117
 msgid "Public holidays (Germany)"
-msgstr ""
+msgstr "Juhlapäivät (Saksa)"
 
 #: prototype/src/a4_ui.js:118
 msgid "Show holiday names"
-msgstr ""
+msgstr "Näytä juhlapäivien nimet"
 
 #: prototype/src/a4_ui.js:119 prototype/src/a4_ui.js:554
 msgid "Sundays and holidays"
-msgstr ""
+msgstr "Sunnuntait ja juhlapäivät"
 
 #: prototype/src/a4_ui.js:119 prototype/src/a4_ui.js:516
 #: prototype/src/a4_ui.js:524 prototype/src/a4_ui.js:527
 #: prototype/src/a4_ui.js:554
 msgid "Bold"
-msgstr ""
+msgstr "Lihava"
 
 #: prototype/src/a4_ui.js:119 prototype/src/a4_ui.js:527
 #: prototype/src/a4_ui.js:554
 msgid "Regular"
-msgstr ""
+msgstr "Tavallinen"
 
 #: prototype/src/a4_ui.js:120
 msgid "Mark school holidays"
-msgstr ""
+msgstr "Merkitse koululomat"
 
 #: prototype/src/a4_ui.js:120
 msgid "A fine line under the school holidays. Data: {source} ({license}), as of {date}, 2025–2028. Double-check with the state’s ministry of education before printing."
-msgstr ""
+msgstr "Ohut viiva koululomien alla. Tiedot: {source} ({license}), tilanne {date}, 2025–2028. Tarkista osavaltion opetusministeriöstä ennen tulostusta."
 
 #: prototype/src/a4_ui.js:120
 msgid "Choose a German state above first."
-msgstr ""
+msgstr "Valitse ensin Saksan osavaltio yltä."
 
 #: prototype/src/a4_ui.js:121
 msgid "Name the school holidays"
-msgstr ""
+msgstr "Nimeä koululomat"
 
 #: prototype/src/a4_ui.js:121
 msgid "Otherwise the holiday days are only underlined."
-msgstr ""
+msgstr "Muuten lomapäivät vain alleviivataan."
 
 #: prototype/src/a4_ui.js:122
 msgid "Week numbers"
-msgstr ""
+msgstr "Viikkonumerot"
 
 #: prototype/src/a4_ui.js:124
 msgid "Shown subtly in the calendar grid and with names in the photo index."
-msgstr ""
+msgstr "Näytetään hillitysti kalenteriruudukossa ja nimillä kuvahakemistossa."
 
 #: prototype/src/a4_ui.js:126 prototype/src/a4_ui.js:126
 #: prototype/src/a4_ui.js:542 prototype/src/a4_ui.js:542
 #: prototype/src/b2_print.js:145 prototype/src/b6_people.js:99
 #: prototype/src/b6_people.js:99
 msgid "Name"
-msgstr ""
+msgstr "Nimi"
 
 #: prototype/src/a4_ui.js:127 prototype/src/a4_ui.js:127
 #: prototype/src/a4_ui.js:542 prototype/src/a4_ui.js:542
 msgid "Day"
-msgstr ""
+msgstr "Päivä"
 
 #: prototype/src/a4_ui.js:128
 msgid "Month"
-msgstr ""
+msgstr "Kuukausi"
 
 #: prototype/src/a4_ui.js:129
 msgid "Year of birth (optional)"
-msgstr ""
+msgstr "Syntymävuosi (valinnainen)"
 
 #: prototype/src/a4_ui.js:129
 msgid "Year"
-msgstr ""
+msgstr "Vuosi"
 
 #: prototype/src/a4_ui.js:130
 msgid "Remove birthday of {name}"
-msgstr ""
+msgstr "Poista henkilön {name} syntymäpäivä"
 
 #: prototype/src/a4_ui.js:130
 msgid "unnamed"
-msgstr ""
+msgstr "nimetön"
 
 #: prototype/src/a4_ui.js:130
 msgid "No birthdays yet."
-msgstr ""
+msgstr "Ei vielä syntymäpäiviä."
 
 #: prototype/src/a4_ui.js:131
 msgid "Add birthday"
-msgstr ""
+msgstr "Lisää syntymäpäivä"
 
 #: prototype/src/a4_ui.js:131
 msgid "Import birthdays (.vcf, .ics, .txt)"
-msgstr ""
+msgstr "Tuo syntymäpäiviä (.vcf, .ics, .txt)"
 
 #: prototype/src/a4_ui.js:132
 msgid "A plain text file has one event per line: DD/MM Description (for example 24/12 Christmas)."
-msgstr ""
+msgstr "Tekstitiedostossa on yksi tapahtuma rivillä: PP/KK Kuvaus (esimerkiksi 24/12 Joulu)."
 
 #: prototype/src/a4_ui.js:133
 msgid "In the calendar grid"
-msgstr ""
+msgstr "Kalenteriruudukossa"
 
 #: prototype/src/a4_ui.js:133
 msgid "Dot"
-msgstr ""
+msgstr "Piste"
 
 #: prototype/src/a4_ui.js:133
 msgid "With names"
-msgstr ""
+msgstr "Nimineen"
 
 #: prototype/src/a4_ui.js:134
 msgid "Also a dot at the day number"
-msgstr ""
+msgstr "Myös piste päivänumeron kohdalla"
 
 #: prototype/src/a4_ui.js:135
 msgid "List in the photo index"
-msgstr ""
+msgstr "Luettelo kuvahakemistossa"
 
 #: prototype/src/a4_ui.js:135
 msgid "With age, if a year of birth is given."
-msgstr ""
+msgstr "Ikä mukana, jos syntymävuosi on annettu."
 
 #: prototype/src/a4_ui.js:137
 msgid "Binding and bleed"
-msgstr ""
+msgstr "Sidonta ja leikkivaraus"
 
 #: prototype/src/a4_ui.js:137
 msgid "Only shown on screen, not printed. The defaults are general guidelines, not taken from a print shop’s spec sheet."
-msgstr ""
+msgstr "Näytetään vain näytöllä, ei tulosteta. Oletukset ovat yleisiä ohjeita, eivät painotalon ohjeista."
 
 #: prototype/src/a4_ui.js:138
 msgid "Binding at the top"
-msgstr ""
+msgstr "Sidonta ylhäällä"
 
 #: prototype/src/a4_ui.js:139
 msgid "Wire-O 3:1, typical values"
-msgstr ""
+msgstr "Wire-O 3:1, tyypilliset arvot"
 
 #: prototype/src/a4_ui.js:139
 msgid "Wire-O 2:1, typical values"
-msgstr ""
+msgstr "Wire-O 2:1, tyypilliset arvot"
 
 #: prototype/src/a4_ui.js:139
 msgid "Spiral, typical values"
-msgstr ""
+msgstr "Kierresidonta, tyypilliset arvot"
 
 #: prototype/src/a4_ui.js:139
 msgid "Custom values from the spec sheet"
-msgstr ""
+msgstr "Mukautetut arvot ohjeen mukaan"
 
 #: prototype/src/a4_ui.js:139
 msgid "No binding holes"
-msgstr ""
+msgstr "Ei sidontareikiä"
 
 #: prototype/src/a4_ui.js:140
 msgid "Hole pitch mm"
-msgstr ""
+msgstr "Reikien jako mm"
 
 #: prototype/src/a4_ui.js:140
 msgid "Hole width mm"
-msgstr ""
+msgstr "Reiän leveys mm"
 
 #: prototype/src/a4_ui.js:140
 msgid "Hole height mm"
-msgstr ""
+msgstr "Reiän korkeus mm"
 
 #: prototype/src/a4_ui.js:140
 msgid "Hole center from edge mm"
-msgstr ""
+msgstr "Reiän keskipiste reunasta mm"
 
 #: prototype/src/a4_ui.js:141
 msgid "Half-round cutout for the hanger"
-msgstr ""
+msgstr "Puolikierrosleikkaus ripustimelle"
 
 #: prototype/src/a4_ui.js:142
 msgid "Cutout width"
-msgstr ""
+msgstr "Leikkauksen leveys"
 
 #: prototype/src/a4_ui.js:142
 msgid "Cutout depth"
-msgstr ""
+msgstr "Leikkauksen syvyys"
 
 #: prototype/src/a4_ui.js:143 prototype/src/a4_ui.js:259
 #: prototype/src/b2_print.js:77
 msgid "Bleed"
-msgstr ""
+msgstr "Leikkivaraus"
 
 #: prototype/src/a4_ui.js:144
 msgid "Most print shops require 3 mm bleed. Photos at the edge extend into the bleed."
-msgstr ""
+msgstr "Useimmat painotalot vaativat 3 mm leikkivarauksen. Reunan kuvat ulottuvat leikkivaraukseen."
 
 #: prototype/src/a4_ui.js:146
 msgid "Everything is stored only in this browser. With the local service, you work in a project folder with month folders instead (see README)."
-msgstr ""
+msgstr "Kaikki tallennetaan vain tähän selaimeen. Paikallisen palvelun kanssa työskentelet sen sijaan projektikansiossa, jossa on kuukausikansiot (katso README)."
 
 #: prototype/src/a4_ui.js:147
 msgid "Reload sample project"
-msgstr ""
+msgstr "Lataa esimerkkiprojekti uudelleen"
 
 #: prototype/src/a4_ui.js:147
 msgid "Start an empty project"
-msgstr ""
+msgstr "Aloita tyhjä projekti"
 
 #: prototype/src/a4_ui.js:149 prototype/src/i18n.js:131
 #: prototype/src/i18n.js:131
 msgid "Language"
-msgstr ""
+msgstr "Kieli"
 
 #: prototype/src/a4_ui.js:149
 msgid "Language of the app, remembered in this browser. The language of the printed calendar is set under “Calendar grid”."
-msgstr ""
+msgstr "Sovelluksen kieli, muistetaan tässä selaimessa. Tulostettavan kalenterin kieli asetetaan kohdassa ”Kalenteriruudukko”."
 
 #: prototype/src/a4_ui.js:153
 msgid "Preview"
-msgstr ""
+msgstr "Esikatselu"
 
 #: prototype/src/a4_ui.js:155
 msgid "Continue to Design"
-msgstr ""
+msgstr "Jatka suunnitteluun"
 
 #: prototype/src/a4_ui.js:166
 msgid "The file is missing from the project folder"
-msgstr ""
+msgstr "Tiedosto puuttuu projektikansiosta"
 
 #: prototype/src/a4_ui.js:166
 msgid "missing"
-msgstr ""
+msgstr "puuttuu"
 
 #: prototype/src/a4_ui.js:166
 msgid "Low resolution"
-msgstr ""
+msgstr "Matala resoluutio"
 
 #: prototype/src/a4_ui.js:166
 msgid "small"
-msgstr ""
+msgstr "pieni"
 
 #: prototype/src/a4_ui.js:176
 msgid "Not assigned to a month yet"
-msgstr ""
+msgstr "Ei vielä kuukautta"
 
 #: prototype/src/a4_ui.js:176
 msgid "{n} used"
-msgstr ""
+msgstr "{n} käytössä"
 
 #: prototype/src/a4_ui.js:176
 msgid "Sort {photos} by capture date"
-msgstr ""
+msgstr "Lajittele {photos} kuvauspäivän mukaan"
 
 #: prototype/src/a4_ui.js:177
 msgid "Drag photos here"
-msgstr ""
+msgstr "Vedä kuvat tähän"
 
 #: prototype/src/a4_ui.js:183
 msgid "Add photos"
-msgstr ""
+msgstr "Lisää kuvia"
 
 #: prototype/src/a4_ui.js:184
 msgid "Add folder"
-msgstr ""
+msgstr "Lisää kansio"
 
 #: prototype/src/a4_ui.js:185
 msgid "Remove sample photos"
-msgstr ""
+msgstr "Poista esimerkkikuvat"
 
 #: prototype/src/a4_ui.js:186 prototype/src/b1_service.js:592
 msgid "Import Immich album"
-msgstr ""
+msgstr "Tuo Immich-albumi"
 
 #: prototype/src/a4_ui.js:187
 msgid "Pick up new, moved and missing files in the month folders"
-msgstr ""
+msgstr "Hakee kuukausikansioista uudet, siirretyt ja puuttuvat tiedostot"
 
 #: prototype/src/a4_ui.js:187 prototype/src/b1_service.js:693
 msgid "Sync folders"
-msgstr ""
+msgstr "Synkronoi kansiot"
 
 #: prototype/src/a4_ui.js:189
 msgid "{photos} · {n} without a month"
-msgstr ""
+msgstr "{photos} · {n} ilman kuukautta"
 
 #: prototype/src/a4_ui.js:191
 msgid "Could not open {files}"
-msgstr ""
+msgstr "Kohteita {files} ei voitu avata"
 
 #: prototype/src/a4_ui.js:193
 msgid "For HEIC photos, the local service needs its extension: pip install \"calendear[heic]\"."
-msgstr ""
+msgstr "HEIC-kuvia varten paikallinen palvelu tarvitsee laajennuksen: pip install \"calendear[heic]\"."
 
 #: prototype/src/a4_ui.js:193
 msgid "This browser can’t read HEIC photos from an iPhone. With the local service they work directly, usually in Safari too; otherwise go to Settings → Camera → Formats on the iPhone and choose “Most Compatible”, or share the photos as JPEG."
-msgstr ""
+msgstr "Tämä selain ei pysty lukemaan iPhonesta tulevia HEIC-kuvia. Paikallisen palvelun kanssa ne toimivat suoraan, yleensä myös Safarissa; muuten valitse iPhonessa Asetukset → Kamera → Formaatit ja valitse ”Yhteensopivin”, tai jaa kuvat JPEG-muodossa."
 
 #: prototype/src/a4_ui.js:193
 msgid "Other files are probably damaged or not photos."
-msgstr ""
+msgstr "Muut tiedostot ovat todennäköisesti vaurioituneita tai eivät ole kuvia."
 
 #: prototype/src/a4_ui.js:194 prototype/src/b1_service.js:320
 msgid "Got it"
-msgstr ""
+msgstr "Selvä"
 
 #: prototype/src/a4_ui.js:195
 msgid "Put photos on the pages"
-msgstr ""
+msgstr "Aseta kuvat sivuille"
 
 #: prototype/src/a4_ui.js:195
 msgid "The app picks a layout for empty pages, fills in photos from their month and places the calendar grids in calm spots. Everything stays editable afterwards."
-msgstr ""
+msgstr "Sovellus valitsee tyhjille sivuille asettelun, täyttää ne kuukautensa kuvilla ja sijoittaa kalenteriruudukot rauhallisiin kohtiin. Kaiken voi muokata jälkeenpäin."
 
 #: prototype/src/a4_ui.js:196
 msgid "Only photos with {name}"
-msgstr ""
+msgstr "Vain kuvat, joissa on {name}"
 
 #: prototype/src/a4_ui.js:196
 msgid "Show all photos"
-msgstr ""
+msgstr "Näytä kaikki kuvat"
 
 #: prototype/src/a4_ui.js:197
 msgid "Drag photos or whole folders here; they are copied into the project’s month folders."
-msgstr ""
+msgstr "Vedä kuvat tai kokonaiset kansiot tähän; ne kopioidaan projektin kuukausikansioihin."
 
 #: prototype/src/a4_ui.js:197
 msgid "Drag photos or whole folders here."
-msgstr ""
+msgstr "Vedä kuvat tai kokonaiset kansiot tähän."
 
 #: prototype/src/a4_ui.js:197
 msgid "The month is read from the <b>folder name</b> (e.g. “03 March” or “2026-03”), the <b>capture date</b> or the <b>file name</b> (e.g. IMG_20260314)."
-msgstr ""
+msgstr "Kuukausi luetaan <b>kansion nimestä</b> (esim. ”03 March” tai ”2026-03”), <b>kuvauspäivästä</b> tai <b>tiedoston nimestä</b> (esim. IMG_20260314)."
 
 #: prototype/src/a4_ui.js:197
 msgid "You can also put files directly into the month folders and then sync."
-msgstr ""
+msgstr "Voit myös laittaa tiedostot suoraan kuukausikansioihin ja synkronoida sitten."
 
 #: prototype/src/a4_ui.js:200
 msgid "File"
-msgstr ""
+msgstr "Tiedosto"
 
 #: prototype/src/a4_ui.js:200
 msgid "Taken"
-msgstr ""
+msgstr "Kuvattu"
 
 #: prototype/src/a4_ui.js:201
 msgid "Month from"
-msgstr ""
+msgstr "Kuukausi lähteestä"
 
 #: prototype/src/a4_ui.js:201
 msgid "Resolution"
-msgstr ""
+msgstr "Resoluutio"
 
 #: prototype/src/a4_ui.js:202
 msgid "Largest print"
-msgstr ""
+msgstr "Suurin tulostuskoko"
 
 #: prototype/src/a4_ui.js:202
 msgid "{w} × {h} cm at 300 dpi"
-msgstr ""
+msgstr "{w} × {h} cm 300 dpi:n tarkkuudella"
 
 #: prototype/src/a4_ui.js:203 prototype/src/a4_ui.js:397
 msgid "Caption for the photo index"
-msgstr ""
+msgstr "Kuvateksti kuvahakemistoon"
 
 #: prototype/src/a4_ui.js:203
 msgid "e.g. Sledding on the hill"
-msgstr ""
+msgstr "esim. Pulkkamäki"
 
 #: prototype/src/a4_ui.js:207
 msgid "{n} selected"
-msgstr ""
+msgstr "{n} valittu"
 
 #: prototype/src/a4_ui.js:208
 msgid "Move to"
-msgstr ""
+msgstr "Siirrä kohteeseen"
 
 #: prototype/src/a4_ui.js:208
 msgid "Move to …"
-msgstr ""
+msgstr "Siirrä kohteeseen …"
 
 #: prototype/src/a4_ui.js:208 prototype/src/b5_series.js:98
 msgid "No month"
-msgstr ""
+msgstr "Ei kuukautta"
 
 #: prototype/src/a4_ui.js:209 prototype/src/b9_lightbox.js:46
 msgid "★ Favorite"
-msgstr ""
+msgstr "★ Suosikki"
 
 #: prototype/src/a4_ui.js:210
 msgid "Really remove?"
-msgstr ""
+msgstr "Poistetaanko varmasti?"
 
 #: prototype/src/a4_ui.js:211 prototype/src/a4_ui.js:322
 #: prototype/src/b6_people.js:102
 msgid "Done"
-msgstr ""
+msgstr "Valmis"
 
 #: prototype/src/a4_ui.js:217
 msgid "Pages"
-msgstr ""
+msgstr "Sivut"
 
 #: prototype/src/a4_ui.js:231
 msgid "Empty frames"
-msgstr ""
+msgstr "Tyhjät kehykset"
 
 #: prototype/src/a4_ui.js:253
 msgid "Previous page"
-msgstr ""
+msgstr "Edellinen sivu"
 
 #: prototype/src/a4_ui.js:254
 msgid "Next page"
-msgstr ""
+msgstr "Seuraava sivu"
 
 #: prototype/src/a4_ui.js:255
 msgid "Zoom out"
-msgstr ""
+msgstr "Loitonna"
 
 #: prototype/src/a4_ui.js:255
 msgid "Fit to window"
-msgstr ""
+msgstr "Sovita ikkunaan"
 
 #: prototype/src/a4_ui.js:255
 msgid "Zoom in"
-msgstr ""
+msgstr "Lähennä"
 
 #: prototype/src/a4_ui.js:256
 msgid "Fill empty pages with layouts and photos from their month, place calendar grids in calm spots"
-msgstr ""
+msgstr "Täytä tyhjät sivut asetteluilla ja kuukautensa kuvilla, sijoita kalenteriruudukot rauhallisiin kohtiin"
 
 #: prototype/src/a4_ui.js:256
 msgid "Auto design"
-msgstr ""
+msgstr "Automaattinen suunnittelu"
 
 #: prototype/src/a4_ui.js:257 prototype/src/a4_ui.js:257
 msgid "Roll a new variant for this page"
-msgstr ""
+msgstr "Arvo uusi muunnelma tälle sivulle"
 
 #: prototype/src/a4_ui.js:260
 msgid "Binding"
-msgstr ""
+msgstr "Sidonta"
 
 #: prototype/src/a4_ui.js:261
 msgid "Guides"
-msgstr ""
+msgstr "Apulinjat"
 
 #: prototype/src/a4_ui.js:263 prototype/src/a8_wall.js:33
 msgid "Show colors the way they will look printed with the print profile (soft proof)"
-msgstr ""
+msgstr "Näytä värit sellaisina kuin ne tulostuvat tulostusprofiililla (pehmeä vedos)"
 
 #: prototype/src/a4_ui.js:263 prototype/src/a8_wall.js:33
 msgid "Print preview"
-msgstr ""
+msgstr "Tulostuksen esikatselu"
 
 #: prototype/src/a4_ui.js:287
 msgid "{d} dpi · too low"
-msgstr ""
+msgstr "{d} dpi · liian matala"
 
 #: prototype/src/a4_ui.js:287
 msgid "{d} dpi · borderline"
-msgstr ""
+msgstr "{d} dpi · rajoilla"
 
 #: prototype/src/a4_ui.js:290
 msgid "Brightness"
-msgstr ""
+msgstr "Kirkkaus"
 
 #: prototype/src/a4_ui.js:290
 msgid "Contrast"
-msgstr ""
+msgstr "Kontrasti"
 
 #: prototype/src/a4_ui.js:290
 msgid "Warmth"
-msgstr ""
+msgstr "Lämpö"
 
 #: prototype/src/a4_ui.js:290
 msgid "Color"
-msgstr ""
+msgstr "Väri"
 
 #: prototype/src/a4_ui.js:291
 msgid "Highlights"
-msgstr ""
+msgstr "Vaaleat alueet"
 
 #: prototype/src/a4_ui.js:291
 msgid "Shadows"
-msgstr ""
+msgstr "Varjot"
 
 #: prototype/src/a4_ui.js:291
 msgid "Tint"
-msgstr ""
+msgstr "Sävy"
 
 #: prototype/src/a4_ui.js:291
 msgid "Clarity"
-msgstr ""
+msgstr "Selkeys"
 
 #: prototype/src/a4_ui.js:291
 msgid "Texture"
-msgstr ""
+msgstr "Rakenne"
 
 #: prototype/src/a4_ui.js:293
 msgid "Fix backlight"
-msgstr ""
+msgstr "Korjaa vastavalo"
 
 #: prototype/src/a4_ui.js:293 prototype/src/b4_adjust.js:348
 msgid "Reduce noise"
-msgstr ""
+msgstr "Vähennä kohinaa"
 
 #: prototype/src/a4_ui.js:302
 msgid "No look"
-msgstr ""
+msgstr "Ei tyyliä"
 
 #: prototype/src/a4_ui.js:302
 msgid "Vivid"
-msgstr ""
+msgstr "Värikäs"
 
 #: prototype/src/a4_ui.js:302
 msgid "Warm"
-msgstr ""
+msgstr "Lämmin"
 
 #: prototype/src/a4_ui.js:302
 msgid "Soft"
-msgstr ""
+msgstr "Pehmeä"
 
 #: prototype/src/a4_ui.js:302
 msgid "Film"
-msgstr ""
+msgstr "Filmi"
 
 #: prototype/src/a4_ui.js:302
 msgid "Black & white"
-msgstr ""
+msgstr "Musta-valkoinen"
 
 #: prototype/src/a4_ui.js:302
 msgid "B&W strong"
-msgstr ""
+msgstr "MV voimakas"
 
 #: prototype/src/a4_ui.js:314 prototype/src/a4_ui.js:388
 msgid "Enhance photo"
-msgstr ""
+msgstr "Paranna kuvaa"
 
 #: prototype/src/a4_ui.js:315
 msgid "Exposure, white balance, contrast, color, backlight and noise automatically, with priority for faces"
-msgstr ""
+msgstr "Valotus, valkotasapaino, kontrasti, väri, vastavalo ja kohina automaattisesti, kasvot etusijalla"
 
 #: prototype/src/a4_ui.js:315
 msgid "Exposure, white balance, contrast and color automatically, with priority for faces"
-msgstr ""
+msgstr "Valotus, valkotasapaino, kontrasti ja väri automaattisesti, kasvot etusijalla"
 
 #: prototype/src/a4_ui.js:315 prototype/src/a4_ui.js:631
 msgid "Auto"
-msgstr ""
+msgstr "Auto"
 
 #: prototype/src/a4_ui.js:316
 msgid "Strength"
-msgstr ""
+msgstr "Voimakkuus"
 
 #: prototype/src/a4_ui.js:317
 msgid "All photos automatically"
-msgstr ""
+msgstr "Kaikki kuvat automaattisesti"
 
 #: prototype/src/a4_ui.js:318
 msgid "Match months"
-msgstr ""
+msgstr "Sovita kuukaudet"
 
 #: prototype/src/a4_ui.js:319
 msgid "Press and hold to see the original"
-msgstr ""
+msgstr "Pidä painettuna nähdäksesi alkuperäisen"
 
 #: prototype/src/a4_ui.js:319
 msgid "Original"
-msgstr ""
+msgstr "Alkuperäinen"
 
 #: prototype/src/a4_ui.js:321
 msgid "Reset"
-msgstr ""
+msgstr "Palauta"
 
 #: prototype/src/a4_ui.js:323
 msgid "Looks"
-msgstr ""
+msgstr "Tyylit"
 
 #: prototype/src/a4_ui.js:324
 msgid "Look strength"
-msgstr ""
+msgstr "Tyylin voimakkuus"
 
 #: prototype/src/a4_ui.js:326
 msgid "Fewer sliders"
-msgstr ""
+msgstr "Vähemmän liukusäätimiä"
 
 #: prototype/src/a4_ui.js:326
 msgid "Highlights, shadows, backlight …"
-msgstr ""
+msgstr "Vaaleat alueet, varjot, vastavalo …"
 
 #: prototype/src/a4_ui.js:326
 msgid "Highlights, shadows, tint …"
-msgstr ""
+msgstr "Vaaleat alueet, varjot, sävy …"
 
 #: prototype/src/a4_ui.js:335
 msgid "CalenDear suggests the best photo of each series; the other {n} can be set aside with one click."
-msgstr ""
+msgstr "CalenDear ehdottaa sarjan parasta kuvaa; muut {n} voi jättää sivuun yhdellä napsautuksella."
 
 #: prototype/src/a4_ui.js:336
 msgid "Compare"
-msgstr ""
+msgstr "Vertaa"
 
 #: prototype/src/a4_ui.js:342
 msgid "W"
-msgstr ""
+msgstr "L"
 
 #: prototype/src/a4_ui.js:342
 msgid "Width in mm"
-msgstr ""
+msgstr "Leveys millimetreinä"
 
 #: prototype/src/a4_ui.js:342
 msgid "H"
-msgstr ""
+msgstr "K"
 
 #: prototype/src/a4_ui.js:342
 msgid "Height in mm"
-msgstr ""
+msgstr "Korkeus millimetreinä"
 
 #: prototype/src/a4_ui.js:342
 msgid "Distance from the left edge in mm"
-msgstr ""
+msgstr "Etäisyys vasemmasta reunasta millimetreinä"
 
 #: prototype/src/a4_ui.js:342
 msgid "Distance from the top edge in mm"
-msgstr ""
+msgstr "Etäisyys yläreunasta millimetreinä"
 
 #: prototype/src/a4_ui.js:376
 msgid "Tap the frame to swap with."
-msgstr ""
+msgstr "Napauta kehystä, jonka kanssa vaihdetaan."
 
 #: prototype/src/a4_ui.js:376 prototype/src/a5_actions.js:276
 #: prototype/src/a5_actions.js:385 prototype/src/a5_actions.js:403
@@ -1654,3202 +1654,3202 @@ msgstr ""
 #: prototype/src/b2_print.js:202 prototype/src/b4_adjust.js:439
 #: prototype/src/b5_series.js:99 prototype/src/b8_fonts.js:275
 msgid "Cancel"
-msgstr ""
+msgstr "Peruuta"
 
 #: prototype/src/a4_ui.js:378
 msgid "The index is created automatically from all pages. Captions on the right under “Index”, photos behind it under “Background”."
-msgstr ""
+msgstr "Hakemisto luodaan automaattisesti kaikilta sivuilta. Kuvatekstit oikealla kohdassa ”Hakemisto”, kuvat sen takana kohdassa ”Tausta”."
 
 #: prototype/src/a4_ui.js:378
 msgid "Photo selected: tap a frame to place it."
-msgstr ""
+msgstr "Kuva valittu: napauta kehystä ja sijoita se siihen."
 
 #: prototype/src/a4_ui.js:378
 msgid "Tap a frame to select it. Double-tap to edit the crop. Long-press and drag to move a selected frame or swap photos. Double-tap an empty spot to add a frame there."
-msgstr ""
+msgstr "Napauta kehystä valitaksesi sen. Kaksoisnapauta rajataksesi kuvan. Pidä painettuna ja vedä siirtääksesi valittua kehystä tai vaihtaaksesi kuvat. Kaksoisnapauta tyhjää kohtaa lisätäksesi siihen kehyksen."
 
 #: prototype/src/a4_ui.js:378
 msgid "Drag a photo into a frame. Click a frame to select it, then drag it or resize it by its corners and edges. Double-click to edit the crop. Drag a photo onto another frame to swap the two. New frame: double-click an empty spot, or drag with Ctrl (Mac: ⌘)."
-msgstr ""
+msgstr "Vedä kuva kehykseen. Valitse kehys napsauttamalla ja siirrä tai muuta sen kokoa kulmista ja reunoista. Muokkaa rajausta kaksoisnapsauttamalla. Vaihda kaksi kuvaa vetämällä kuva toiseen kehykseen. Uusi kehys: kaksoisnapsauta tyhjää kohtaa tai vedä painamalla Ctrl (Mac: ⌘)."
 
 #: prototype/src/a4_ui.js:387
 msgid "Done cropping"
-msgstr ""
+msgstr "Rajaus valmis"
 
 #: prototype/src/a4_ui.js:387
 msgid "Edit crop"
-msgstr ""
+msgstr "Muokkaa rajausta"
 
 #: prototype/src/a4_ui.js:388
 msgid "Photo enhanced ✓"
-msgstr ""
+msgstr "Kuva parannettu ✓"
 
 #: prototype/src/a4_ui.js:390 prototype/src/a4_ui.js:390
 #: prototype/src/a4_ui.js:390
 msgid "Zoom"
-msgstr ""
+msgstr "Zoomaus"
 
 #: prototype/src/a4_ui.js:391
 msgid "Rotate"
-msgstr ""
+msgstr "Kierrä"
 
 #: prototype/src/a4_ui.js:391 prototype/src/a4_ui.js:391
 msgid "Rotate photo"
-msgstr ""
+msgstr "Kierrä kuvaa"
 
 #: prototype/src/a4_ui.js:392
 msgid "Rotate 90°"
-msgstr ""
+msgstr "Kierrä 90°"
 
 #: prototype/src/a4_ui.js:393 prototype/src/a4_ui.js:655
 msgid "Fill"
-msgstr ""
+msgstr "Täytä"
 
 #: prototype/src/a4_ui.js:393
 msgid "Show whole"
-msgstr ""
+msgstr "Näytä koko kuva"
 
 #: prototype/src/a4_ui.js:394
 msgid "Hold while zooming and moving"
-msgstr ""
+msgstr "Pidä painettuna zoomatessa ja siirtäessä"
 
 #: prototype/src/a4_ui.js:394
 msgid "Always show the whole photo"
-msgstr ""
+msgstr "Näytä aina koko kuva"
 
 #: prototype/src/a4_ui.js:394
 msgid "Always fill the frame"
-msgstr ""
+msgstr "Täytä aina kehys"
 
 #: prototype/src/a4_ui.js:396
 msgid "Drag the photo, pinch to zoom."
-msgstr ""
+msgstr "Vedä kuvaa ja nipistä zoomausta."
 
 #: prototype/src/a4_ui.js:396
 msgid "Drag the photo, scroll to zoom. Esc to finish."
-msgstr ""
+msgstr "Vedä kuvaa ja vieritä zoomataksesi. Lopeta painamalla Esc."
 
 #: prototype/src/a4_ui.js:398 prototype/src/a5_actions.js:896
 msgid "Swap"
-msgstr ""
+msgstr "Vaihda"
 
 #: prototype/src/a4_ui.js:399
 msgid "Remove photo"
-msgstr ""
+msgstr "Poista kuva"
 
 #: prototype/src/a4_ui.js:400
 msgid "Empty frame: tap a photo in the list below to place it here."
-msgstr ""
+msgstr "Tyhjä kehys: napauta kuvaa alla olevasta luettelosta ja sijoita se tähän."
 
 #: prototype/src/a4_ui.js:400
 msgid "Empty frame: drag in a photo from the list on the right, or click one."
-msgstr ""
+msgstr "Tyhjä kehys: vedä kuva oikealla olevasta luettelosta tai napsauta kuvaa."
 
 #: prototype/src/a4_ui.js:401 prototype/src/b1_service.js:592
 msgid "Place Immich photo"
-msgstr ""
+msgstr "Sijoita Immich-kuva"
 
 #: prototype/src/a4_ui.js:402
 msgid "template"
-msgstr ""
+msgstr "malli"
 
 #: prototype/src/a4_ui.js:403
 msgid "Split into two frames side by side"
-msgstr ""
+msgstr "Jaa kahdeksi vierekkäiseksi kehykseksi"
 
 #: prototype/src/a4_ui.js:403
 msgid "Split ◫"
-msgstr ""
+msgstr "Jaa ◫"
 
 #: prototype/src/a4_ui.js:403
 msgid "Split into two frames on top of each other"
-msgstr ""
+msgstr "Jaa kahdeksi päällekkäiseksi kehykseksi"
 
 #: prototype/src/a4_ui.js:403
 msgid "Split ⊟"
-msgstr ""
+msgstr "Jaa ⊟"
 
 #: prototype/src/a4_ui.js:404
 msgid "Duplicate"
-msgstr ""
+msgstr "Kopioi"
 
 #: prototype/src/a4_ui.js:405 prototype/src/a4_ui.js:405
 msgid "Bring forward"
-msgstr ""
+msgstr "Tuo eteenpäin"
 
 #: prototype/src/a4_ui.js:405 prototype/src/a4_ui.js:405
 msgid "Send backward"
-msgstr ""
+msgstr "Lähetä taaksepäin"
 
 #: prototype/src/a4_ui.js:406
 msgid "Border"
-msgstr ""
+msgstr "Reunus"
 
 #: prototype/src/a4_ui.js:406 prototype/src/a4_ui.js:406
 msgid "Border around the frame"
-msgstr ""
+msgstr "Reunus kehyksen ympärillä"
 
 #: prototype/src/a4_ui.js:407
 msgid "only shows when the frame lies on top of another"
-msgstr ""
+msgstr "näkyy vain, kun kehys on toisen päällä"
 
 #: prototype/src/a4_ui.js:408
 msgid "Delete frame"
-msgstr ""
+msgstr "Poista kehys"
 
 #: prototype/src/a4_ui.js:413
 msgid "Index"
-msgstr ""
+msgstr "Hakemisto"
 
 #: prototype/src/a4_ui.js:413 prototype/src/b1_service.js:685
 msgid "Calendar"
-msgstr ""
+msgstr "Kalenteri"
 
 #: prototype/src/a4_ui.js:414
 msgid "Background"
-msgstr ""
+msgstr "Tausta"
 
 #: prototype/src/a4_ui.js:415
 msgid "Layout"
-msgstr ""
+msgstr "Asettelu"
 
 #: prototype/src/a4_ui.js:438
 msgid "Own month ({month})"
-msgstr ""
+msgstr "Oma kuukausi ({month})"
 
 #: prototype/src/a4_ui.js:438 prototype/src/a4_ui.js:444
 #: prototype/src/a4_ui.js:502
 msgid "Favorites"
-msgstr ""
+msgstr "Suosikit"
 
 #: prototype/src/a4_ui.js:439
 msgid "This page automatically"
-msgstr ""
+msgstr "Tämä sivu automaattisesti"
 
 #: prototype/src/a4_ui.js:440 prototype/src/a4_ui.js:500
 msgid "Photos from"
-msgstr ""
+msgstr "Kuvien lähde"
 
 #: prototype/src/a4_ui.js:444 prototype/src/a4_ui.js:502
 msgid "All photos"
-msgstr ""
+msgstr "Kaikki kuvat"
 
 #: prototype/src/a4_ui.js:445
 msgid "🎲 New variant"
-msgstr ""
+msgstr "🎲 Uusi muunnelma"
 
 #: prototype/src/a4_ui.js:446
 msgid "Every roll: another layout, other photos, the calendar grid in a calm spot. Favorites come up more often; Undo brings back the previous variant. In brackets: free photos."
-msgstr ""
+msgstr "Jokaisella arvonnalla: toinen asettelu, toiset kuvat, kalenteriruudukko rauhallisessa kohdassa. Suosikit tulevat useammin; Kumoaminen palauttaa edellisen muunnelman. Hakasulkeissa: vapaat kuvat."
 
 #: prototype/src/a4_ui.js:452
 msgid "Your layouts"
-msgstr ""
+msgstr "Omat asettelusi"
 
 #: prototype/src/a4_ui.js:453 prototype/src/a4_ui.js:545
 msgid "For all months"
-msgstr ""
+msgstr "Kaikille kuukausille"
 
 #: prototype/src/a4_ui.js:453 prototype/src/a5_actions.js:394
 msgid "Rename"
-msgstr ""
+msgstr "Nimeä uudelleen"
 
 #: prototype/src/a4_ui.js:453 prototype/src/a5_actions.js:403
 msgid "Delete"
-msgstr ""
+msgstr "Poista"
 
 #: prototype/src/a4_ui.js:454
 msgid "Page layout"
-msgstr ""
+msgstr "Sivun asettelu"
 
 #: prototype/src/a4_ui.js:455
 msgid "The template is the starting point. Afterwards, frames can be freely moved, resized, overlapped, duplicated and deleted; a deleted frame leaves no gap, its neighbours grow into the space. When you switch layouts, the photos keep their order."
-msgstr ""
+msgstr "Malli on lähtökohta. Sen jälkeen kehyksiä voi siirtää, muuttaa kokoa, asettaa päällekkäin, kopioida ja poistaa vapaasti; poistettu kehys ei jätä aukkoa, vaan viereiset kasvavat sen tilaan. Asettelua vaihdettaessa kuvat säilyttävät järjestyksensä."
 
 #: prototype/src/a4_ui.js:456
 msgid "Add frame"
-msgstr ""
+msgstr "Lisää kehys"
 
 #: prototype/src/a4_ui.js:456
 msgid "Reset frames to template"
-msgstr ""
+msgstr "Palauta kehykset malliin"
 
 #: prototype/src/a4_ui.js:457 prototype/src/a5_actions.js:366
 msgid "Save as your own layout"
-msgstr ""
+msgstr "Tallenna omaksi asetteluksi"
 
 #: prototype/src/a4_ui.js:458
 msgid "Your own layout: arrange the frames on this page – split, move, resize, delete – and save. It is then available on every page."
-msgstr ""
+msgstr "Oma asettelu: järjestä tämän sivun kehykset – jaa, siirrä, muuta kokoa, poista – ja tallenna. Se on sitten käytettävissä kaikilla sivuilla."
 
 #: prototype/src/a4_ui.js:460
 msgid "Gap between photos (all pages)"
-msgstr ""
+msgstr "Kuvien välinen rako (kaikki sivut)"
 
 #: prototype/src/a4_ui.js:461
 msgid "Custom gap for this page only"
-msgstr ""
+msgstr "Oma rako vain tälle sivulle"
 
 #: prototype/src/a4_ui.js:462 prototype/src/a4_ui.js:462
 msgid "Gap on this page"
-msgstr ""
+msgstr "Tämän sivun rako"
 
 #: prototype/src/a4_ui.js:463
 msgid "Outer margin (all pages)"
-msgstr ""
+msgstr "Ulkomarginaali (kaikki sivut)"
 
 #: prototype/src/a4_ui.js:464 prototype/src/a4_ui.js:477
 msgid "Fill empty frames"
-msgstr ""
+msgstr "Täytä tyhjät kehykset"
 
 #: prototype/src/a4_ui.js:464 prototype/src/a4_ui.js:477
 msgid "Clear page"
-msgstr ""
+msgstr "Tyhjennä sivu"
 
 #: prototype/src/a4_ui.js:471
 msgid "Index background"
-msgstr ""
+msgstr "Hakemiston tausta"
 
 #: prototype/src/a4_ui.js:471
 msgid "No photos"
-msgstr ""
+msgstr "Ei kuvia"
 
 #: prototype/src/a4_ui.js:472
 msgid "Photos lie behind the text of the index. The layout applies to all index pages; you choose the photos per page."
-msgstr ""
+msgstr "Kuvat ovat hakemiston tekstin takana. Asettelu koskee kaikkia hakemistosivuja; kuvat valitset sivukohtaisesti."
 
 #: prototype/src/a4_ui.js:473
 msgid "Behind the text"
-msgstr ""
+msgstr "Tekstin takana"
 
 #: prototype/src/a4_ui.js:473 prototype/src/a4_ui.js:552
 #: prototype/src/a4_ui.js:568
 msgid "Light"
-msgstr ""
+msgstr "Vaalea"
 
 #: prototype/src/a4_ui.js:473 prototype/src/a4_ui.js:552
 #: prototype/src/a4_ui.js:568
 msgid "Dark"
-msgstr ""
+msgstr "Tumma"
 
 #: prototype/src/a4_ui.js:473
 msgid "Nothing"
-msgstr ""
+msgstr "Ei mitään"
 
 #: prototype/src/a4_ui.js:474
 msgid "Veil over the page"
-msgstr ""
+msgstr "Verho sivun päällä"
 
 #: prototype/src/a4_ui.js:474
 msgid "Box behind the text"
-msgstr ""
+msgstr "Laatikko tekstin takana"
 
 #: prototype/src/a4_ui.js:475
 msgid "Veil strength"
-msgstr ""
+msgstr "Verhon voimakkuus"
 
 #: prototype/src/a4_ui.js:476
 msgid "Light veil with dark text."
-msgstr ""
+msgstr "Vaalea verho ja tumma teksti."
 
 #: prototype/src/a4_ui.js:476
 msgid "Dark veil with light text."
-msgstr ""
+msgstr "Tumma verho ja vaalea teksti."
 
 #: prototype/src/a4_ui.js:476
 msgid "Below 50 % the text may be hard to read."
-msgstr ""
+msgstr "Alle 50 %:n kohdalla tekstiä voi olla vaikea lukea."
 
 #: prototype/src/a4_ui.js:476
 msgid "Without a veil the text may be hard to read on busy photos."
-msgstr ""
+msgstr "Ilman verhoa tekstiä voi olla vaikea lukea kirjavien kuvien päällä."
 
 #: prototype/src/a4_ui.js:483
 msgid "Sheet"
-msgstr ""
+msgstr "Arkki"
 
 #: prototype/src/a4_ui.js:484
 msgid "Another photo for {month}"
-msgstr ""
+msgstr "Toinen kuva kuukaudelle {month}"
 
 #: prototype/src/a4_ui.js:485
 msgid "Free sheet after this"
-msgstr ""
+msgstr "Tyhjä arkki tämän jälkeen"
 
 #: prototype/src/a4_ui.js:486
 msgid "Remove this sheet"
-msgstr ""
+msgstr "Poista tämä arkki"
 
 #: prototype/src/a4_ui.js:487
 msgid "Move or swap {month} …"
-msgstr ""
+msgstr "Siirrä tai vaihda {month} …"
 
 #: prototype/src/a4_ui.js:488
 msgid "Or long-press it in the page strip and drag it onto another month."
-msgstr ""
+msgstr "Tai pidä sitä painettuna sivunauhassa ja vedä se toiselle kuukaudelle."
 
 #: prototype/src/a4_ui.js:488
 msgid "Or drag it onto another month in the page strip."
-msgstr ""
+msgstr "Tai vedä se toiselle kuukaudelle sivunauhassa."
 
 #: prototype/src/a4_ui.js:489
 msgid "Another photo is an extra sheet with the same calendar grid, so you can pick the nicer one when hanging it up."
-msgstr ""
+msgstr "Toinen kuva on ylimääräinen arkki samalla kalenteriruudukolla, joten voit valita kauniimman ripustettavaksi."
 
 #: prototype/src/a4_ui.js:502
 msgid "Not used yet"
-msgstr ""
+msgstr "Ei vielä käytössä"
 
 #: prototype/src/a4_ui.js:503
 msgid "No photos in this selection. Add some under “Photos”."
-msgstr ""
+msgstr "Tässä valinnassa ei ole kuvia. Lisää kuvia kohdassa ”Kuvat”."
 
 #: prototype/src/a4_ui.js:504
 msgid "Tap a photo, then tap the frame. Or long-press and drag it onto the frame."
-msgstr ""
+msgstr "Napauta kuvaa ja sitten kehystä. Tai pidä kuvaa painettuna ja vedä se kehykseen."
 
 #: prototype/src/a4_ui.js:504
 msgid "Drag a photo into a frame, or click it and then click the frame."
-msgstr ""
+msgstr "Vedä kuva kehykseen tai napsauta kuvaa ja sitten kehystä."
 
 #: prototype/src/a4_ui.js:504
 msgid "A photo from another month will be moved to {month}."
-msgstr ""
+msgstr "Toisen kuukauden kuva siirretään kuukaudelle {month}."
 
 #: prototype/src/a4_ui.js:516
 msgid "Classic"
-msgstr ""
+msgstr "Klassinen"
 
 #: prototype/src/a4_ui.js:516
 msgid "Modern"
-msgstr ""
+msgstr "Moderni"
 
 #: prototype/src/a4_ui.js:516
 msgid "Calm"
-msgstr ""
+msgstr "Rauhallinen"
 
 #: prototype/src/a4_ui.js:523
 msgid "Details"
-msgstr ""
+msgstr "Tiedot"
 
 #: prototype/src/a4_ui.js:524
 msgid "Month name"
-msgstr ""
+msgstr "Kuukauden nimi"
 
 #: prototype/src/a4_ui.js:524
 msgid "Capitals"
-msgstr ""
+msgstr "Isot kirjaimet"
 
 #: prototype/src/a4_ui.js:524
 msgid "With number"
-msgstr ""
+msgstr "Numeron kanssa"
 
 #: prototype/src/a4_ui.js:525
 msgid "Weekdays"
-msgstr ""
+msgstr "Viikonpäivät"
 
 #: prototype/src/a4_ui.js:525 prototype/src/a4_ui.js:546
 msgid "Off"
-msgstr ""
+msgstr "Pois"
 
 #: prototype/src/a4_ui.js:526
 msgid "Separate weeks"
-msgstr ""
+msgstr "Erota viikot"
 
 #: prototype/src/a4_ui.js:526
 msgid "Space"
-msgstr ""
+msgstr "Väli"
 
 #: prototype/src/a4_ui.js:526
 msgid "Line"
-msgstr ""
+msgstr "Viiva"
 
 #: prototype/src/a4_ui.js:526
 msgid "No"
-msgstr ""
+msgstr "Ei"
 
 #: prototype/src/a4_ui.js:527
 msgid "Day numbers"
-msgstr ""
+msgstr "Päivänumerot"
 
 #: prototype/src/a4_ui.js:528
 msgid "Strip width"
-msgstr ""
+msgstr "Nauhan leveys"
 
 #: prototype/src/a4_ui.js:528
 msgid "Fitted"
-msgstr ""
+msgstr "Sovitettu"
 
 #: prototype/src/a4_ui.js:528
 msgid "Full page width"
-msgstr ""
+msgstr "Koko sivun leveys"
 
 #: prototype/src/a4_ui.js:530
 msgid "Applies to all months. The app takes care of spacing, minimum sizes and equal-width figures, so it always looks tidy."
-msgstr ""
+msgstr "Koskee kaikkia kuukausia. Sovellus huolehtii väleistä, vähimmäiskooista ja samanlevyisistä numeroista, joten lopputulos näyttää aina siistiltä."
 
 #: prototype/src/a4_ui.js:536
 msgid "Calendar grid for the {month} view"
-msgstr ""
+msgstr "Kalenteriruudukko {month}-näkymälle"
 
 #: prototype/src/a4_ui.js:536
 msgid "Top"
-msgstr ""
+msgstr "Yläosa"
 
 #: prototype/src/a4_ui.js:536
 msgid "Bottom"
-msgstr ""
+msgstr "Alaosa"
 
 #: prototype/src/a4_ui.js:537
 msgid "Top and bottom together form one month view and share one calendar grid."
-msgstr ""
+msgstr "Ylä- ja alaosa yhdessä muodostavat yhden kuukausinäkymän ja jakavat yhden kalenteriruudukon."
 
 #: prototype/src/a4_ui.js:538
 msgid "This page has no calendar grid because it is on the lower page."
-msgstr ""
+msgstr "Tällä sivulla ei ole kalenteriruudukkoa, koska se on alemmalla sivulla."
 
 #: prototype/src/a4_ui.js:538
 msgid "This page has no calendar grid because it is on the upper page."
-msgstr ""
+msgstr "Tällä sivulla ei ole kalenteriruudukkoa, koska se on ylemmällä sivulla."
 
 #: prototype/src/a4_ui.js:540
 msgid "Birthdays in {month}"
-msgstr ""
+msgstr "Syntymäpäivät ({month})"
 
 #: prototype/src/a4_ui.js:542
 msgid "Add"
-msgstr ""
+msgstr "Lisää"
 
 #: prototype/src/a4_ui.js:543
 msgid "All birthdays and display options …"
-msgstr ""
+msgstr "Kaikki syntymäpäivät ja näyttöasetukset …"
 
 #: prototype/src/a4_ui.js:544
 msgid "Find a spot automatically"
-msgstr ""
+msgstr "Etsi paikka automaattisesti"
 
 #: prototype/src/a4_ui.js:544
 msgid "Looks for a calm area in the photo, like sky, meadow or water, and picks a matching text color. You can change everything by hand afterwards."
-msgstr ""
+msgstr "Etsii kuvasta rauhallisen alueen, kuten taivaan, niityn tai veden, ja valitsee siihen sopivan tekstivärin. Kaiken voi muuttaa jälkeenpäin käsin."
 
 #: prototype/src/a4_ui.js:545
 msgid "For this page"
-msgstr ""
+msgstr "Tälle sivulle"
 
 #: prototype/src/a4_ui.js:546
 msgid "Calendar grid on this page"
-msgstr ""
+msgstr "Kalenteriruudukko tällä sivulla"
 
 #: prototype/src/a4_ui.js:551 prototype/src/a4_ui.js:567
 #: prototype/src/a4_ui.js:596
 msgid "Text color"
-msgstr ""
+msgstr "Tekstin väri"
 
 #: prototype/src/a4_ui.js:552 prototype/src/a4_ui.js:568
 msgid "Backdrop"
-msgstr ""
+msgstr "Taustapohja"
 
 #: prototype/src/a4_ui.js:552 prototype/src/a4_ui.js:568
 msgid "None"
-msgstr ""
+msgstr "Ei mitään"
 
 #: prototype/src/a4_ui.js:552 prototype/src/a4_ui.js:568
 msgid "Paper"
-msgstr ""
+msgstr "Paperi"
 
 #: prototype/src/a4_ui.js:553 prototype/src/a4_ui.js:569
 msgid "Backdrop opacity"
-msgstr ""
+msgstr "Taustapohjan peittävyys"
 
 #: prototype/src/a4_ui.js:555
 msgid "Position"
-msgstr ""
+msgstr "Sijainti"
 
 #: prototype/src/a4_ui.js:556
 msgid "Moved on this page."
-msgstr ""
+msgstr "Siirretty tällä sivulla."
 
 #: prototype/src/a4_ui.js:556
 msgid "At the default position."
-msgstr ""
+msgstr "Oletussijainnissa."
 
 #: prototype/src/a4_ui.js:556
 msgid "Drag it on the image to move it."
-msgstr ""
+msgstr "Siirrä sitä vetämällä kuvassa."
 
 #: prototype/src/a4_ui.js:557
 msgid "Reset position"
-msgstr ""
+msgstr "Palauta sijainti"
 
 #: prototype/src/a4_ui.js:558
 msgid "Set as default for all pages"
-msgstr ""
+msgstr "Aseta oletukseksi kaikille sivuille"
 
 #: prototype/src/a4_ui.js:559
 msgid "Apply these settings to all months"
-msgstr ""
+msgstr "Käytä näitä asetuksia kaikkiin kuukausiin"
 
 #: prototype/src/a4_ui.js:564
 msgid "Subtitle"
-msgstr ""
+msgstr "Alaotsikko"
 
 #: prototype/src/a4_ui.js:570
 msgid "Drag the title to where you want it on the image."
-msgstr ""
+msgstr "Vedä otsikko haluamaasi kohtaan kuvassa."
 
 #: prototype/src/a4_ui.js:580
 msgid "Caption {n}"
-msgstr ""
+msgstr "Kuvateksti {n}"
 
 #: prototype/src/a4_ui.js:580
 msgid "Caption (optional)"
-msgstr ""
+msgstr "Kuvateksti (valinnainen)"
 
 #: prototype/src/a4_ui.js:581
 msgid "Number earlier"
-msgstr ""
+msgstr "Numeroi aiemmaksi"
 
 #: prototype/src/a4_ui.js:581
 msgid "Number later"
-msgstr ""
+msgstr "Numeroi myöhemmäksi"
 
 #: prototype/src/a4_ui.js:594
 msgid "Index type"
-msgstr ""
+msgstr "Hakemiston tyyppi"
 
 #: prototype/src/a4_ui.js:594
 msgid "Photos and texts"
-msgstr ""
+msgstr "Kuvat ja tekstit"
 
 #: prototype/src/a4_ui.js:594
 msgid "Free text"
-msgstr ""
+msgstr "Vapaa teksti"
 
 #: prototype/src/a4_ui.js:595
 msgid "Heading"
-msgstr ""
+msgstr "Otsikko"
 
 #: prototype/src/a4_ui.js:597
 msgid "Automatic"
-msgstr ""
+msgstr "Automaattinen"
 
 #: prototype/src/a4_ui.js:598
 msgid "Applies to all index pages."
-msgstr ""
+msgstr "Koskee kaikkia hakemistosivuja."
 
 #: prototype/src/a4_ui.js:598
 msgid "Automatic: dark on a light background, light on a dark one."
-msgstr ""
+msgstr "Automaattinen: tumma vaalealla taustalla, vaalea tummalla."
 
 #: prototype/src/a4_ui.js:599
 msgid "The fonts apply to the whole calendar."
-msgstr ""
+msgstr "Fontit koskevat koko kalenteria."
 
 #: prototype/src/a4_ui.js:602
 msgid "Margin to the page edge"
-msgstr ""
+msgstr "Marginaali sivun reunaan"
 
 #: prototype/src/a4_ui.js:603
 msgid "The top keeps {mm} mm clear so nothing runs into the binding holes."
-msgstr ""
+msgstr "Yläreunaan jätetään {mm} mm vapaaksi, jotta mikään ei osu sidontareikiin."
 
 #: prototype/src/a4_ui.js:604
 msgid "Text"
-msgstr ""
+msgstr "Teksti"
 
 #: prototype/src/a4_ui.js:604
 msgid "Write freely here.&#10;&#10;A blank line starts a new paragraph.&#10;## at the start of a line makes a subheading."
-msgstr ""
+msgstr "Kirjoita vapaasti tähän.&#10;&#10;Tyhjä rivi aloittaa uuden kappaleen.&#10;## rivin alussa tekee alaotsikon."
 
 #: prototype/src/a4_ui.js:605
 msgid "The text flows into columns and, if needed, onto more index pages."
-msgstr ""
+msgstr "Teksti jatkuu palstoihin ja tarvittaessa useammille hakemistosivuille."
 
 #: prototype/src/a4_ui.js:609
 msgid "Fitted: {pct} % of the base size, text {pt} pt."
-msgstr ""
+msgstr "Sovitettu: {pct} % peruskoosta, teksti {pt} pt."
 
 #: prototype/src/a4_ui.js:610
 msgid "Does not fit on {fit} pages, not even with 6 pt text. At least {n} are needed; less text, more columns or thumbnails above the text help."
-msgstr ""
+msgstr "Ei mahdu {fit} sivulle edes 6 pt:n tekstillä. Tarvitaan vähintään {n}; vähemmän tekstiä, enemmän palstoja tai pikkukuvia tekstin yläpuolelle auttaa."
 
 #: prototype/src/a4_ui.js:612
 msgid "Back"
-msgstr ""
+msgstr "Takakansi"
 
 #: prototype/src/a4_ui.js:612
 msgid "Front"
-msgstr ""
+msgstr "Etukansi"
 
 #: prototype/src/a4_ui.js:613
 msgid "Two photos per month"
-msgstr ""
+msgstr "Kaksi kuvaa kuukaudessa"
 
 #: prototype/src/a4_ui.js:615
 msgid "What follows the month in the photo index. “A” gives “January A” without a comma; an empty field leaves just the month."
-msgstr ""
+msgstr "Kuukauden perässä kuvahakemistossa. ”A” antaa ”January A” ilman pilkkua; tyhjä kenttä jättää vain kuukauden."
 
 #: prototype/src/a4_ui.js:621
 msgid "Order by position"
-msgstr ""
+msgstr "Järjestä sijainnin mukaan"
 
 #: prototype/src/a4_ui.js:622
 msgid "Text for page {page}"
-msgstr ""
+msgstr "Teksti sivulle {page}"
 
 #: prototype/src/a4_ui.js:622
 msgid "Text for the page (optional)"
-msgstr ""
+msgstr "Teksti sivulle (valinnainen)"
 
 #: prototype/src/a4_ui.js:625
 msgid "Texts"
-msgstr ""
+msgstr "Tekstit"
 
 #: prototype/src/a4_ui.js:626
 msgid "Text for the page"
-msgstr ""
+msgstr "Teksti sivulle"
 
 #: prototype/src/a4_ui.js:626
 msgid "Captions"
-msgstr ""
+msgstr "Kuvatekstit"
 
 #: prototype/src/a4_ui.js:627
 msgid "Numbers on photos with a caption"
-msgstr ""
+msgstr "Numerot kuvissa, joilla on kuvateksti"
 
 #: prototype/src/a4_ui.js:627
 msgid "Page thumbnails"
-msgstr ""
+msgstr "Sivujen pikkukuvat"
 
 #: prototype/src/a4_ui.js:628
 msgid "Any combination works: only a text for the page, only captions, a caption for just one of the photos, or both. Empty fields do not appear."
-msgstr ""
+msgstr "Mikä tahansa yhdistelmä toimii: vain sivun teksti, vain kuvatekstit, kuvateksti vain yhdelle kuvista tai molemmat. Tyhjät kentät eivät näy."
 
 #: prototype/src/a4_ui.js:630
 msgid "Arrangement"
-msgstr ""
+msgstr "Järjestely"
 
 #: prototype/src/a4_ui.js:631
 msgid "Columns"
-msgstr ""
+msgstr "Palstat"
 
 #: prototype/src/a4_ui.js:632
 msgid "Thumbnail"
-msgstr ""
+msgstr "Pikkukuva"
 
 #: prototype/src/a4_ui.js:632
 msgid "Left of the text"
-msgstr ""
+msgstr "Tekstin vasemmalla puolella"
 
 #: prototype/src/a4_ui.js:632
 msgid "Above the text"
-msgstr ""
+msgstr "Tekstin yläpuolella"
 
 #: prototype/src/a4_ui.js:633
 msgid "Thumbnail size"
-msgstr ""
+msgstr "Pikkukuvan koko"
 
 #: prototype/src/a4_ui.js:634
 msgid "Text size"
-msgstr ""
+msgstr "Tekstin koko"
 
 #: prototype/src/a4_ui.js:635
 msgid "Space between entries"
-msgstr ""
+msgstr "Merkintöjen väli"
 
 #: prototype/src/a4_ui.js:637
 msgid "Pages for the index"
-msgstr ""
+msgstr "Sivut hakemistolle"
 
 #: prototype/src/a4_ui.js:637
 msgid "As needed"
-msgstr ""
+msgstr "Tarvittaessa"
 
 #: prototype/src/a4_ui.js:653
 msgid "{page}: gap between two frames is {d} mm instead of {gap} mm"
-msgstr ""
+msgstr "{page}: kahden kehyksen rako on {d} mm {gap} mm:n sijaan"
 
 #: prototype/src/a4_ui.js:653
 msgid "{page}: gaps between frames differ (up to {d} mm instead of {gap} mm)"
-msgstr ""
+msgstr "{page}: kehysten raot eroavat toisistaan (jopa {d} mm {gap} mm:n sijaan)"
 
 #: prototype/src/a4_ui.js:653 prototype/src/a4_ui.js:677
 #: prototype/src/b4_adjust.js:437
 msgid "Match"
-msgstr ""
+msgstr "Sovita"
 
 #: prototype/src/a4_ui.js:657
 msgid "{page}: photo “{name}” is missing from the project folder (moved or deleted?)"
-msgstr ""
+msgstr "{page}: kuva ”{name}” puuttuu projektikansiosta (siirretty vai poistettu?)"
 
 #: prototype/src/a4_ui.js:660
 msgid "{page}: a photo does not fill its frame (background shows)"
-msgstr ""
+msgstr "{page}: kuva ei täytä kehystä (tausta näkyy)"
 
 #: prototype/src/a4_ui.js:661
 msgid "{page}: photo at only {dpi} dpi will look blurry"
-msgstr ""
+msgstr "{page}: kuva vain {dpi} dpi:n tarkkuudella näyttää sumealta"
 
 #: prototype/src/a4_ui.js:662
 msgid "{page}: photo at {dpi} dpi is borderline"
-msgstr ""
+msgstr "{page}: kuva {dpi} dpi:n tarkkuudella on rajoilla"
 
 #: prototype/src/a4_ui.js:669
 msgid "{page}: The calendar grid covers a face"
-msgstr ""
+msgstr "{page}: kalenteriruudukko peittää kasvot"
 
 #: prototype/src/a4_ui.js:669
 msgid "{page}: The title covers a face"
-msgstr ""
+msgstr "{page}: otsikko peittää kasvot"
 
 #: prototype/src/a4_ui.js:669
 msgid "Place again"
-msgstr ""
+msgstr "Sijoita uudelleen"
 
 #: prototype/src/a4_ui.js:670
 msgid "{page}: calendar grid is hard to read on the paper (text matches the background)"
-msgstr ""
+msgstr "{page}: kalenteriruudukko on vaikealukuinen paperilta (teksti vastaa taustaa)"
 
 #: prototype/src/a4_ui.js:670
 msgid "{page}: title is hard to read on the paper (text matches the background)"
-msgstr ""
+msgstr "{page}: otsikko on vaikealukuinen paperilta (teksti vastaa taustaa)"
 
 #: prototype/src/a4_ui.js:671
 msgid "{page}: calendar grid reaches into the binding"
-msgstr ""
+msgstr "{page}: kalenteriruudukko ulottuu sidontaan"
 
 #: prototype/src/a4_ui.js:671
 msgid "{page}: title reaches into the binding"
-msgstr ""
+msgstr "{page}: otsikko ulottuu sidontaan"
 
 #: prototype/src/a4_ui.js:672
 msgid "{page}: calendar grid is very close to the trim"
-msgstr ""
+msgstr "{page}: kalenteriruudukko on hyvin lähellä leikkuureunaa"
 
 #: prototype/src/a4_ui.js:672
 msgid "{page}: title is very close to the trim"
-msgstr ""
+msgstr "{page}: otsikko on hyvin lähellä leikkuureunaa"
 
 #: prototype/src/a4_ui.js:677
 msgid "{page} is noticeably darker than the other months"
-msgstr ""
+msgstr "{page} on huomattavasti muita kuukausia tummempi"
 
 #: prototype/src/a4_ui.js:677
 msgid "{page} is noticeably brighter than the other months"
-msgstr ""
+msgstr "{page} on huomattavasti muita kuukausia vaaleampi"
 
 #: prototype/src/a4_ui.js:687
 msgid "The photo index does not fit on {fit} pages; it will have {n}."
-msgstr ""
+msgstr "Kuvahakemisto ei mahdu {fit} sivulle; siinä on {n} sivua."
 
 #: prototype/src/a4_ui.js:688
 msgid "Photo index: no text yet"
-msgstr ""
+msgstr "Kuvahakemisto: ei vielä tekstiä"
 
 #: prototype/src/a4_ui.js:694
 msgid "{pages}: photo “{name}” doesn’t belong to any month"
-msgstr ""
+msgstr "{pages}: kuva “{name}” ei kuulu mihinkään kuukauteen"
 
 #: prototype/src/a4_ui.js:694
 msgid "{pages}: photo “{name}” belongs to {month}"
-msgstr ""
+msgstr "{pages}: kuva “{name}” kuuluu kuukauteen: {month}"
 
 #: prototype/src/a4_ui.js:695
 msgid "Photo “{name}” is used more than once: {pages}"
-msgstr ""
+msgstr "Kuva “{name}” on käytössä useammin kuin kerran: {pages}"
 
 #: prototype/src/a4_ui.js:697
 msgid "Binding holes and hanger use typical values. Enter the measurements from your print shop’s spec sheet."
-msgstr ""
+msgstr "Sidontareiät ja ripustin käyttävät tavanomaisia arvoja. Anna mitat painotalosi teknisestä ohjeesta."
 
 #: prototype/src/a4_ui.js:699
 msgid "Bleed {b} mm, the print profile requires {p} mm"
-msgstr ""
+msgstr "Leikkivaraus {b} mm, tulostusprofiili vaatii {p} mm"
 
 #: prototype/src/a4_ui.js:699
 msgid "Adjust"
-msgstr ""
+msgstr "Säädä"
 
 #: prototype/src/a4_ui.js:700
 msgid "Bleed only {b} mm, 3 mm is usual"
-msgstr ""
+msgstr "Leikkivaraus vain {b} mm, 3 mm on tavallinen"
 
 #: prototype/src/a4_ui.js:718
 msgid "Check"
-msgstr ""
+msgstr "Tarkista"
 
 #: prototype/src/a4_ui.js:718
 msgid "{errors}, {notes}."
-msgstr ""
+msgstr "{errors}, {notes}."
 
 #: prototype/src/a4_ui.js:718
 msgid "No errors, {notes}."
-msgstr ""
+msgstr "Ei virheitä, {notes}."
 
 #: prototype/src/a4_ui.js:718
 msgid "No problems found."
-msgstr ""
+msgstr "Ongelmia ei löytynyt."
 
 #: prototype/src/a4_ui.js:718
 msgid "This check doesn’t replace the print shop’s requirements."
-msgstr ""
+msgstr "Tämä tarkistus ei korvaa painotalon vaatimuksia."
 
 #: prototype/src/a4_ui.js:719
 msgid "Fill all empty frames"
-msgstr ""
+msgstr "Täytä kaikki tyhjät kehykset"
 
 #: prototype/src/a4_ui.js:720
 msgid "All frames filled, resolution sufficient, no duplicate photos."
-msgstr ""
+msgstr "Kaikki kehykset täytetty, tarkkuus riittävä, ei tuplakuvia."
 
 #: prototype/src/a4_ui.js:721
 msgid "… and {n} more"
-msgstr ""
+msgstr "… ja {n} lisää"
 
 #: prototype/src/a4_ui.js:723
 msgid "Draft PDF"
-msgstr ""
+msgstr "Luonnos-PDF"
 
 #: prototype/src/a4_ui.js:723
 msgid "One file with all pages in print order. For viewing and test prints; for the print shop, use the Print PDF above."
-msgstr ""
+msgstr "Yksi tiedosto, jossa kaikki sivut tulostusjärjestyksessä. Katselemiseen ja koetulosteisiin; painotalolle käytä yllä olevaa Tuloste-PDF:ää."
 
 #: prototype/src/a4_ui.js:723
 msgid "One file with all pages in print order. For viewing and test prints, not yet checked against a print shop’s requirements."
-msgstr ""
+msgstr "Yksi tiedosto, jossa kaikki sivut tulostusjärjestyksessä. Katselemiseen ja koetulosteisiin, ei vielä tarkistettu painotalon vaatimuksia vasten."
 
 #: prototype/src/a4_ui.js:724
 msgid "{sheets} sheets, {pages} pages, {w} × {h} cm, double-sided."
-msgstr ""
+msgstr "{sheets} arkkia, {pages} sivua, {w} × {h} cm, kaksipuoleinen."
 
 #: prototype/src/a4_ui.js:724
 msgid "{sheets} sheets, {pages} pages, {w} × {h} cm."
-msgstr ""
+msgstr "{sheets} arkkia, {pages} sivua, {w} × {h} cm."
 
 #: prototype/src/a4_ui.js:725
 msgid "Quality"
-msgstr ""
+msgstr "Laatu"
 
 #: prototype/src/a4_ui.js:726
 msgid "For printing (300 dpi)"
-msgstr ""
+msgstr "Tulostukseen (300 dpi)"
 
 #: prototype/src/a4_ui.js:726
 msgid "Smaller file (200 dpi)"
-msgstr ""
+msgstr "Pienempi tiedosto (200 dpi)"
 
 #: prototype/src/a4_ui.js:726
 msgid "Quick preview (100 dpi)"
-msgstr ""
+msgstr "Pikaesikatselu (100 dpi)"
 
 #: prototype/src/a4_ui.js:727
 msgid "Technical details for the print shop"
-msgstr ""
+msgstr "Tekniset tiedot painotalolle"
 
 #: prototype/src/a4_ui.js:728
 msgid "Trim size"
-msgstr ""
+msgstr "Leikkuukoko"
 
 #: prototype/src/a4_ui.js:728
 msgid "With bleed"
-msgstr ""
+msgstr "Leikkivarauksella"
 
 #: prototype/src/a4_ui.js:728
 msgid "{w} × {h} mm ({b} mm margin that is trimmed off)"
-msgstr ""
+msgstr "{w} × {h} mm ({b} mm marginaali, joka leikataan pois)"
 
 #: prototype/src/a4_ui.js:729
 msgid "Colors"
-msgstr ""
+msgstr "Värit"
 
 #: prototype/src/a4_ui.js:729
 msgid "CMYK, simple conversion without an ICC profile"
-msgstr ""
+msgstr "CMYK, yksinkertainen muunnos ilman ICC-profiilia"
 
 #: prototype/src/a4_ui.js:729
 msgid "{fonts}, embedded, text as vectors"
-msgstr ""
+msgstr "{fonts}, upotettu, teksti vektoreina"
 
 #: prototype/src/a4_ui.js:730
 msgid "Transparency"
-msgstr ""
+msgstr "Läpinäkyvyys"
 
 #: prototype/src/a4_ui.js:730
 msgid "none (backdrops are flattened)"
-msgstr ""
+msgstr "ei mitään (taustat tasoitetaan)"
 
 #: prototype/src/a4_ui.js:730
 msgid "Still missing"
-msgstr ""
+msgstr "Vielä puuttuu"
 
 #: prototype/src/a4_ui.js:730
 msgid "ICC output profile, PDF/X, print shop profile"
-msgstr ""
+msgstr "ICC-tulostusprofiili, PDF/X, painotalon profiili"
 
 #: prototype/src/a4_ui.js:731
 msgid "JPEG quality"
-msgstr ""
+msgstr "JPEG-laatu"
 
 #: prototype/src/a4_ui.js:732
 msgid "Very high"
-msgstr ""
+msgstr "Erittäin korkea"
 
 #: prototype/src/a4_ui.js:732
 msgid "High"
-msgstr ""
+msgstr "Korkea"
 
 #: prototype/src/a4_ui.js:732
 msgid "Medium"
-msgstr ""
+msgstr "Keskitaso"
 
 #: prototype/src/a4_ui.js:733
 msgid "Crop marks"
-msgstr ""
+msgstr "Leikkausmerkit"
 
 #: prototype/src/a4_ui.js:733
 msgid "Only if the print shop asks for them."
-msgstr ""
+msgstr "Vain jos painotalo pyytää niitä."
 
 #: prototype/src/a4_ui.js:735
 msgid "Create draft PDF"
-msgstr ""
+msgstr "Luo luonnos-PDF"
 
 #: prototype/src/a4_ui.js:737
 msgid "Colors are converted to CMYK without an ICC profile; black becomes pure K."
-msgstr ""
+msgstr "Värit muunnetaan CMYK:ksi ilman ICC-profiilia; mustasta tulee puhdas K."
 
 #: prototype/src/a4_ui.js:737
 msgid "Only the Print PDF is color-accurate."
-msgstr ""
+msgstr "Vain Tuloste-PDF on väriltään tarkka."
 
 #: prototype/src/a4_ui.js:737
 msgid "Color accuracy needs the print shop’s profile: start CalenDear with the local service (see README) to get the Print PDF as PDF/X-1a here."
-msgstr ""
+msgstr "Väritarkkuus vaatii painotalon profiilin: käynnistä CalenDear paikallisen palvelun kanssa (katso README), niin saat Tuloste-PDF:n tähän PDF/X-1a-muodossa."
 
 #: prototype/src/a4_ui.js:740
 msgid "Light table"
-msgstr ""
+msgstr "Valopöytä"
 
 #: prototype/src/a4_ui.js:740
 msgid "The print sheets in print order, front and back side by side."
-msgstr ""
+msgstr "Tulostusarkit tulostusjärjestyksessä, etu- ja takapuoli vierekkäin."
 
 #: prototype/src/a4_ui.js:740
 msgid "How the calendar looks when hung up, with binding holes and hanger."
-msgstr ""
+msgstr "Miltä kalenteri näyttää ripustettuna, sidontareikien ja ripustimen kanssa."
 
 #: prototype/src/a4_ui.js:740 prototype/src/a7_export.js:186
 #: prototype/src/b2_print.js:114
 msgid "View on the wall"
-msgstr ""
+msgstr "Näytä seinällä"
 
 #: prototype/src/a4_ui.js:741
 msgid "Month views"
-msgstr ""
+msgstr "Kuukausinäkymät"
 
 #: prototype/src/a4_ui.js:741
 msgid "Print sheets"
-msgstr ""
+msgstr "Tulostusarkit"
 
 #: prototype/src/a4_ui.js:753
 msgid "{month}, photos A and B"
-msgstr ""
+msgstr "{month}, kuvat A ja B"
 
 #: prototype/src/a4_ui.js:755
 msgid "{page} (printed too)"
-msgstr ""
+msgstr "{page} (tulostetaan myös)"
 
 #: prototype/src/a4_ui.js:766
 msgid "Sheet {n}: {pages}"
-msgstr ""
+msgstr "Arkki {n}: {pages}"
 
 #: prototype/src/a4_ui.js:766
 msgid "p. {n} {page}"
-msgstr ""
+msgstr "s. {n} {page}"
 
 #: prototype/src/a4_ui.js:395
 msgctxt "photo in frame"
 msgid "Reset"
-msgstr ""
+msgstr "Palauta"
 
 #: prototype/src/a4_ui.js:524
 msgctxt "font weight"
 msgid "Light"
-msgstr ""
+msgstr "Kevyt"
 
 #: prototype/src/a4_ui.js:174
 msgid "{n} photo"
 msgid_plural "{n} photos"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{n} kuva"
+msgstr[1] "{n} kuvaa"
 
 #: prototype/src/a4_ui.js:187 prototype/src/b1_service.js:693
 msgid "Restore {n} set-aside photo"
 msgid_plural "Restore {n} set-aside photos"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Palauta {n} syrjään jätetty kuva"
+msgstr[1] "Palauta {n} syrjään jätettyä kuvaa"
 
 #: prototype/src/a4_ui.js:191
 msgid "{n} file"
 msgid_plural "{n} files"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{n} tiedosto"
+msgstr[1] "{n} tiedostoa"
 
 #: prototype/src/a4_ui.js:334
 msgid "{n} series of near-identical photos"
 msgid_plural "{n} series of near-identical photos"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{n} sarja lähes identtisiä kuvia"
+msgstr[1] "{n} sarjaa lähes identtisiä kuvia"
 
 #: prototype/src/a4_ui.js:459
 msgid "{n} frame has been changed by hand. If you change the gap, CalenDear asks whether it should follow; it does not take on the outer margin."
 msgid_plural "{n} frames have been changed by hand. If you change the gap, CalenDear asks whether they should follow; they do not take on the outer margin."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{n} kehystä on muutettu käsin. Jos muutat väliä, CalenDear kysyy, pitääkö sen seurata muutosta; se ei ota käyttöön ulkomarginaalia."
+msgstr[1] "{n} kehystä on muutettu käsin. Jos muutat väliä, CalenDear kysyy, pitääkö niiden seurata muutosta; ne eivät ota käyttöön ulkomarginaalia."
 
 #: prototype/src/a4_ui.js:608
 msgid "The index now has {n} page. With a fixed number of pages, CalenDear adjusts thumbnails, text and spacing so the index fills exactly that."
 msgid_plural "The index now has {n} pages. With a fixed number of pages, CalenDear adjusts thumbnails, text and spacing so the index fills exactly that."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Hakemistossa on nyt {n} sivu. Kiinteällä sivumäärällä CalenDear säätää pikkukuvat, tekstin ja rivivälin, jotta hakemisto täyttää juuri sen."
+msgstr[1] "Hakemistossa on nyt {n} sivua. Kiinteällä sivumäärällä CalenDear säätää pikkukuvat, tekstin ja rivivälin, jotta hakemisto täyttää juuri sen."
 
 #: prototype/src/a4_ui.js:655
 msgid "{page}: {n} empty frame (prints white)"
 msgid_plural "{page}: {n} empty frames (print white)"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{page}: {n} tyhjä kehys (tulostuu valkoisena)"
+msgstr[1] "{page}: {n} tyhjää kehystä (tulostuvat valkoisina)"
 
 #: prototype/src/a4_ui.js:666
 msgid "{page}: {n} face is cut off at the edge"
 msgid_plural "{page}: {n} faces are cut off at the edge"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{page}: {n} kasvo leikkautuu reunassa"
+msgstr[1] "{page}: {n} kasvot leikkautuvat reunassa"
 
 #: prototype/src/a4_ui.js:685
 msgid "Photo index: {n} page without any text"
 msgid_plural "Photo index: {n} pages without any text"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Kuvahakemisto: {n} sivu ilman tekstiä"
+msgstr[1] "Kuvahakemisto: {n} sivua ilman tekstiä"
 
 #: prototype/src/a4_ui.js:715
 msgid "{n} error"
 msgid_plural "{n} errors"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{n} virhe"
+msgstr[1] "{n} virhettä"
 
 #: prototype/src/a4_ui.js:715
 msgid "{n} note"
 msgid_plural "{n} notes"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{n} huomio"
+msgstr[1] "{n} huomiota"
 
 #: prototype/src/a5_actions.js:104
 msgid "Also frames with the previous gap ({old} mm)"
-msgstr ""
+msgstr "Myös kehykset aiemmalla välillä ({old} mm)"
 
 #: prototype/src/a5_actions.js:104
 msgid "Also insets with the previous border ({old} mm)"
-msgstr ""
+msgstr "Myös upotukset aiemmalla reunuksella ({old} mm)"
 
 #: prototype/src/a5_actions.js:105
 msgid "All gaps between frames"
-msgstr ""
+msgstr "Kaikki kehysten välit"
 
 #: prototype/src/a5_actions.js:105
 msgid "All insets"
-msgstr ""
+msgstr "Kaikki upotukset"
 
 #: prototype/src/a5_actions.js:106
 msgid "Template frames only"
-msgstr ""
+msgstr "Vain mallin kehykset"
 
 #: prototype/src/a5_actions.js:106
 msgid "Only insets without their own border"
-msgstr ""
+msgstr "Vain upotukset ilman omaa reunusta"
 
 #: prototype/src/a5_actions.js:108
 msgid "Gap {old} → {new} mm"
-msgstr ""
+msgstr "Väli {old} → {new} mm"
 
 #: prototype/src/a5_actions.js:108
 msgid "Border {old} → {new} mm"
-msgstr ""
+msgstr "Reunus {old} → {new} mm"
 
 #: prototype/src/a5_actions.js:109
 msgid "Freely placed frames (moved, split, set by numbers) do not follow the gap by themselves: {same} of {all} frames have the previous gap. How far should the change go?"
-msgstr ""
+msgstr "Vapaasti sijoitetut kehykset (siirretyt, jaetut, numerolla asetetut) eivät seuraa väliä itsestään: {same}/{all} kehyksestä on aiempi väli. Kuinka laajalle muutoksen pitää ulottua?"
 
 #: prototype/src/a5_actions.js:110
 msgid "{same} of {all} insets have their own border with the previous value. How far should the change go?"
-msgstr ""
+msgstr "{same}/{all} upotuksesta on oma reunus aiemmalla arvolla. Kuinka laajalle muutoksen pitää ulottua?"
 
 #: prototype/src/a5_actions.js:238
 msgid "The neighboring frame would become too small."
-msgstr ""
+msgstr "Viereinen kehys tulisi liian pieneksi."
 
 #: prototype/src/a5_actions.js:274
 msgid "Switch to {format}?"
-msgstr ""
+msgstr "Vaihdetaanko muotoon {format}?"
 
 #: prototype/src/a5_actions.js:275
 msgid "Frames and the calendar grid adapt to the new format, and crops are kept as far as possible. Please look through the pages afterwards. You can undo this at any time."
-msgstr ""
+msgstr "Kehykset ja kalenteriruudukko mukautuvat uuteen muotoon, ja rajaukset säilytetään mahdollisimman hyvin. Katso sivut läpi sen jälkeen. Voit kumota tämän milloin tahansa."
 
 #: prototype/src/a5_actions.js:276
 msgid "Switch format"
-msgstr ""
+msgstr "Vaihda muoto"
 
 #: prototype/src/a5_actions.js:338
 msgid "Frames are back to the layout’s defaults."
-msgstr ""
+msgstr "Kehykset palautuivat asettelun oletusarvoihin."
 
 #: prototype/src/a5_actions.js:351
 msgid "Added an empty copy of the frame."
-msgstr ""
+msgstr "Lisättiin tyhjä kopio kehyksestä."
 
 #: prototype/src/a5_actions.js:358
 msgid "The frame is too small to split."
-msgstr ""
+msgstr "Kehys on liian pieni jaettavaksi."
 
 #: prototype/src/a5_actions.js:365
 msgid "There are no frames on this page."
-msgstr ""
+msgstr "Tällä sivulla ei ole kehyksiä."
 
 #: prototype/src/a5_actions.js:366 prototype/src/a5_actions.js:394
 msgid "Layout name"
-msgstr ""
+msgstr "Asettelun nimi"
 
 #: prototype/src/a5_actions.js:366 prototype/src/b1_service.js:565
 msgid "Save"
-msgstr ""
+msgstr "Tallenna"
 
 #: prototype/src/a5_actions.js:367
 msgid "The frames on this page become a template. It then appears in the layout choice on every page, and also works with other formats and gaps."
-msgstr ""
+msgstr "Tämän sivun kehyksistä tulee malli. Se näkyy sitten asetteluvaihtoehdoissa jokaisella sivulla ja toimii myös muilla muodoilla ja väleillä."
 
 #: prototype/src/a5_actions.js:368
 msgid "My layout {n}"
-msgstr ""
+msgstr "Oma asettelu {n}"
 
 #: prototype/src/a5_actions.js:377
 msgid "Layout “{name}” saved. It is now available on every page."
-msgstr ""
+msgstr "Asettelu “{name}” tallennettiin. Se on nyt käytettävissä jokaisella sivulla."
 
 #: prototype/src/a5_actions.js:383
 msgid "Use “{name}” for all months?"
-msgstr ""
+msgstr "Käytetäänkö asettelua “{name}” kaikissa kuukausissa?"
 
 #: prototype/src/a5_actions.js:384
 msgid "{n} more month pages get this layout. Photos keep their order, empty frames are filled with unused photos of the month. You can undo this."
-msgstr ""
+msgstr "{n} muuta kuukausisivua saa tämän asettelun. Kuvat säilyttävät järjestyksensä, tyhjät kehykset täytetään kuukauden käyttämättömillä kuvilla. Voit kumota tämän."
 
 #: prototype/src/a5_actions.js:385 prototype/src/b1_service.js:329
 #: prototype/src/b4_adjust.js:439 prototype/src/b8_fonts.js:275
 msgid "Apply"
-msgstr ""
+msgstr "Käytä"
 
 #: prototype/src/a5_actions.js:390
 msgid "“{name}” now applies to {n} more pages."
-msgstr ""
+msgstr "“{name}” koskee nyt {n} sivua lisää."
 
 #: prototype/src/a5_actions.js:390
 msgid "{n} photos have no frame in the new layout. Switch back to get them back."
-msgstr ""
+msgstr "{n} kuvalle ei ole kehystä uudessa asettelussa. Vaihda takaisin, niin saat ne takaisin."
 
 #: prototype/src/a5_actions.js:390
 msgid "1 photo has no frame in the new layout. Switch back to get it back."
-msgstr ""
+msgstr "1 kuvalle ei ole kehystä uudessa asettelussa. Vaihda takaisin, niin saat sen takaisin."
 
 #: prototype/src/a5_actions.js:394
 msgid "Rename layout"
-msgstr ""
+msgstr "Nimeä asettelu uudelleen"
 
 #: prototype/src/a5_actions.js:401
 msgid "Delete layout “{name}”?"
-msgstr ""
+msgstr "Poistetaanko asettelu “{name}”?"
 
 #: prototype/src/a5_actions.js:402
 msgid "It disappears from the choice. The {n} pages that use it keep their frames."
-msgstr ""
+msgstr "Se poistuu vaihtoehdoista. {n} sivua, jotka käyttävät sitä, säilyttävät kehyksensä."
 
 #: prototype/src/a5_actions.js:402
 msgid "It disappears from the choice. This page keeps its frames."
-msgstr ""
+msgstr "Se poistuu vaihtoehdoista. Tämä sivu säilyttää kehyksensä."
 
 #: prototype/src/a5_actions.js:426
 msgid "No suitable unused photos for this month."
-msgstr ""
+msgstr "Tälle kuukaudelle ei ole sopivia käyttämättömiä kuvia."
 
 #: prototype/src/a5_actions.js:442
 msgid "Set as default position. Pages with their own position stay as they are."
-msgstr ""
+msgstr "Aseta oletussijainniksi. Sivut omalla sijainnillaan pysyvät sellaisinaan."
 
 #: prototype/src/a5_actions.js:449
 msgid "Applied to all months."
-msgstr ""
+msgstr "Käytettiin kaikkiin kuukausiin."
 
 #: prototype/src/a5_actions.js:465
 msgid "Sample removed. Use “Design calendar automatically” to put your photos on the pages."
-msgstr ""
+msgstr "Esimerkkikuvat poistettu. Käytä “Suunnittele kalenteri automaattisesti”, niin kuvasi laitetaan sivuille."
 
 #: prototype/src/a5_actions.js:465
 msgid "Sample removed. Now add your own photos."
-msgstr ""
+msgstr "Esimerkkikuvat poistettu. Lisää nyt omat kuvasi."
 
 #: prototype/src/a5_actions.js:472
 msgid "It is on calendar pages ({pages}) and will be taken out there."
-msgstr ""
+msgstr "Se on kalenterisivuilla ({pages}) ja otetaan niiltä pois."
 
 #: prototype/src/a5_actions.js:473
 msgid "{n} of them are on calendar pages ({pages}) and will be taken out there."
-msgstr ""
+msgstr "{n} niistä on kalenterisivuilla ({pages}) ja otetaan niiltä pois."
 
 #: prototype/src/a5_actions.js:474
 msgid "1 of them is on calendar pages ({pages}) and will be taken out there."
-msgstr ""
+msgstr "1 niistä on kalenterisivuilla ({pages}) ja otetaan siltä pois."
 
 #: prototype/src/a5_actions.js:475
 msgid "The files on your computer stay untouched and can be brought back under “Photos”."
-msgstr ""
+msgstr "Tietokoneesi tiedostot pysyvät koskemattomina, ja ne voi tuoda takaisin kohdasta “Kuvat”."
 
 #: prototype/src/a5_actions.js:475
 msgid "The files on your computer stay untouched. You can undo this."
-msgstr ""
+msgstr "Tietokoneesi tiedostot pysyvät koskemattomina. Voit kumota tämän."
 
 #: prototype/src/a5_actions.js:487
 msgid "Start an empty project?"
-msgstr ""
+msgstr "Aloitetaanko tyhjä projekti?"
 
 #: prototype/src/a5_actions.js:487
 msgid "All pages, photos and settings of this project will be deleted from the browser. This can’t be undone. Your photo files on your computer stay untouched."
-msgstr ""
+msgstr "Tämän projektin kaikki sivut, kuvat ja asetukset poistetaan selaimesta. Tätä ei voi kumota. Tietokoneesi kuvatiedostot pysyvät koskemattomina."
 
 #: prototype/src/a5_actions.js:488
 msgid "Delete everything and start over"
-msgstr ""
+msgstr "Poista kaikki ja aloita alusta"
 
 #: prototype/src/a5_actions.js:496
 msgid "Affected: {pages}. Empty frames stay white in the PDF, and photos that are too small will look blurry."
-msgstr ""
+msgstr "Koskee: {pages}. Tyhjät kehykset jäävät valkoisiksi PDF:ssä, ja liian pienet kuvat näyttävät sumeilta."
 
 #: prototype/src/a5_actions.js:497 prototype/src/b2_print.js:202
 msgid "Go to {page}"
-msgstr ""
+msgstr "Siirry: {page}"
 
 #: prototype/src/a5_actions.js:497
 msgid "Export as draft anyway"
-msgstr ""
+msgstr "Vie luonnoksena kuitenkin"
 
 #: prototype/src/a5_actions.js:508
 msgid "The photo can’t be analyzed right now."
-msgstr ""
+msgstr "Kuvaa ei voi juuri nyt analysoida."
 
 #: prototype/src/a5_actions.js:519
 msgid "Loading the recognition model"
-msgstr ""
+msgstr "Ladataan tunnistusmallia"
 
 #: prototype/src/a5_actions.js:519
 msgid "One-time 10 MB from the OpenCV model zoo"
-msgstr ""
+msgstr "Kertaalleen 10 Mt OpenCV-mallivarastosta"
 
 #: prototype/src/a5_actions.js:522
 msgid "Comparing faces …"
-msgstr ""
+msgstr "Vertaillaan kasvoja …"
 
 #: prototype/src/a5_actions.js:524
 msgid "Nobody appears in more than one photo."
-msgstr ""
+msgstr "Kukaan ei esiinny useammassa kuin yhdessä kuvassa."
 
 #: prototype/src/a5_actions.js:529
 msgid "Enhancing photos"
-msgstr ""
+msgstr "Parannetaan kuvia"
 
 #: prototype/src/a5_actions.js:529 prototype/src/a5_actions.js:936
 #: prototype/src/b3_faces.js:16
 msgid "Looking for faces …"
-msgstr ""
+msgstr "Etsitään kasvoja …"
 
 #: prototype/src/a5_actions.js:557
 msgid "Added an extra photo sheet for {month}."
-msgstr ""
+msgstr "Lisättiin ylimääräinen kuvasivu: {month}."
 
 #: prototype/src/a5_actions.js:557
 msgid "Added a free sheet."
-msgstr ""
+msgstr "Lisättiin vapaa arkki."
 
 #: prototype/src/a5_actions.js:564
 msgid "Remove sheet?"
-msgstr ""
+msgstr "Poistetaanko arkki?"
 
 #: prototype/src/a5_actions.js:597
 msgid "Please enter a name and a day."
-msgstr ""
+msgstr "Anna nimi ja päivä."
 
 #: prototype/src/a5_actions.js:599
 msgid "Added birthday for {name}."
-msgstr ""
+msgstr "Lisättiin syntymäpäivä: {name}."
 
 #: prototype/src/a5_actions.js:603
 msgid "There are no unused photos left for {page}."
-msgstr ""
+msgstr "Kohteelle {page} ei ole jäljellä käyttämättömiä kuvia."
 
 #: prototype/src/a5_actions.js:608
 msgid "Evened out the gaps on {page}."
-msgstr ""
+msgstr "Tasattiin välit sivulla {page}."
 
 #: prototype/src/a5_actions.js:608
 msgid "Nothing on {page} could be evened out without making a frame too small."
-msgstr ""
+msgstr "Sivulla {page} ei voitu tasata mitään ilman, että jokin kehys tulisi liian pieneksi."
 
 #: prototype/src/a5_actions.js:725
 msgid "copy"
-msgstr ""
+msgstr "kopio"
 
 #: prototype/src/a5_actions.js:734 prototype/src/a5_actions.js:744
 #: prototype/src/a5_actions.js:760 prototype/src/a5_actions.js:819
 #: prototype/src/a5_actions.js:860
 msgid "set by hand"
-msgstr ""
+msgstr "käsin asetettu"
 
 #: prototype/src/a5_actions.js:736
 msgid "Moved photo to {to}."
-msgstr ""
+msgstr "Kuva siirrettiin kohteeseen {to}."
 
 #: prototype/src/a5_actions.js:736
 msgid "Moved photo from {from} to {to}."
-msgstr ""
+msgstr "Kuva siirrettiin kohteesta {from} kohteeseen {to}."
 
 #: prototype/src/a5_actions.js:740
 msgid "Photo already in use"
-msgstr ""
+msgstr "Kuva on jo käytössä"
 
 #: prototype/src/a5_actions.js:741
 msgid "This photo has no month and is on: {pages}. Each photo belongs to exactly one month."
-msgstr ""
+msgstr "Tällä kuvalla ei ole kuukautta, ja se on sivuilla: {pages}. Kukin kuva kuuluu täsmälleen yhteen kuukauteen."
 
 #: prototype/src/a5_actions.js:742
 msgid "This photo belongs to {from} and is on: {pages}. Each photo belongs to exactly one month."
-msgstr ""
+msgstr "Tämä kuva kuuluu kuukauteen {from} ja on sivuilla: {pages}. Kukin kuva kuuluu täsmälleen yhteen kuukauteen."
 
 #: prototype/src/a5_actions.js:743
 msgid "Move to {month}, remove it there"
-msgstr ""
+msgstr "Siirrä kuukauteen {month}, poista se sieltä"
 
 #: prototype/src/a5_actions.js:743
 msgid "Make a copy for {month}"
-msgstr ""
+msgstr "Tee kopio kuukaudelle {month}"
 
 #: prototype/src/a5_actions.js:754
 msgid "{n} photos are already on pages"
-msgstr ""
+msgstr "{n} kuvaa on jo sivuilla"
 
 #: prototype/src/a5_actions.js:754
 msgid "1 photo is already on pages"
-msgstr ""
+msgstr "1 kuva on jo sivuilla"
 
 #: prototype/src/a5_actions.js:755
 msgid "Affected: {pages}. Moving them takes them out of their frames there."
-msgstr ""
+msgstr "Koskee: {pages}. Siirtäminen ottaa ne pois kehyksistään siellä."
 
 #: prototype/src/a5_actions.js:755
 msgid "Affected: {pages}. Moving it takes it out of its frame there."
-msgstr ""
+msgstr "Koskee: {pages}. Siirtäminen ottaa sen pois kehyksestään siellä."
 
 #: prototype/src/a5_actions.js:756
 msgid "Move and remove there"
-msgstr ""
+msgstr "Siirrä ja poista sieltä"
 
 #: prototype/src/a5_actions.js:762
 msgid "“No month”"
-msgstr ""
+msgstr "“Ei kuukautta”"
 
 #: prototype/src/a5_actions.js:792
 msgid "No free photos in the chosen source. Pick another one next to the dice."
-msgstr ""
+msgstr "Valitussa lähteessä ei ole vapaita kuvia. Valitse toinen nopan vierestä."
 
 #: prototype/src/a5_actions.js:871 prototype/src/a5_actions.js:872
 msgid "{a} and {b} swapped."
-msgstr ""
+msgstr "{a} ja {b} vaihdettiin keskenään."
 
 #: prototype/src/a5_actions.js:872
 msgid "{a} is now in {b}; {range} move one month {dir}."
-msgstr ""
+msgstr "{a} on nyt kohteessa {b}; {range} siirtyy yhden kuukauden {dir}."
 
 #: prototype/src/a5_actions.js:872 prototype/src/a5_actions.js:895
 msgid "later"
-msgstr ""
+msgstr "myöhemmäksi"
 
 #: prototype/src/a5_actions.js:872 prototype/src/a5_actions.js:895
 msgid "earlier"
-msgstr ""
+msgstr "aiemmaksi"
 
 #: prototype/src/a5_actions.js:877
 msgid "{a} to {b}"
-msgstr ""
+msgstr "{a} → {b}"
 
 #: prototype/src/a5_actions.js:883
 msgid "Move {month}"
-msgstr ""
+msgstr "Siirrä: {month}"
 
 #: prototype/src/a5_actions.js:884
 msgid "New place"
-msgstr ""
+msgstr "Uusi paikka"
 
 #: prototype/src/a5_actions.js:885
 msgid "Move: the months in between shift along"
-msgstr ""
+msgstr "Siirrä: välissä olevat kuukaudet siirtyvät mukana"
 
 #: prototype/src/a5_actions.js:886
 msgid "Swap: only these two months change places"
-msgstr ""
+msgstr "Vaihda: vain nämä kaksi kuukautta vaihtavat paikkaa"
 
 #: prototype/src/a5_actions.js:888
 msgid "The design, extra motifs and the photos of the month move along, with the local service also into the matching month folder. You can undo this."
-msgstr ""
+msgstr "Asettelu, lisäkuviot ja kuukauden kuvat siirtyvät mukana, paikallisen palvelun kanssa myös vastaavaan kuukausikansioon. Voit kumota tämän."
 
 #: prototype/src/a5_actions.js:889 prototype/src/a5_actions.js:896
 msgid "Move"
-msgstr ""
+msgstr "Siirrä"
 
 #: prototype/src/a5_actions.js:894
 msgid "{a} and {b} change places."
-msgstr ""
+msgstr "{a} ja {b} vaihtavat paikkaa."
 
 #: prototype/src/a5_actions.js:895
 msgid "{a} moves to {b}; {range} move one month {dir}."
-msgstr ""
+msgstr "{a} siirtyy kohteeseen {b}; {range} siirtyy yhden kuukauden {dir}."
 
 #: prototype/src/a5_actions.js:934
 msgid "Add photos first, then the app designs your calendar."
-msgstr ""
+msgstr "Lisää ensin kuvia, niin sovellus suunnittelee kalenterisi."
 
 #: prototype/src/a5_actions.js:936 prototype/src/a5_actions.js:953
 msgid "Designing your calendar"
-msgstr ""
+msgstr "Suunnitellaan kalenteriasi"
 
 #: prototype/src/a5_actions.js:952
 msgid "All frames are already filled, or there are no unused photos left."
-msgstr ""
+msgstr "Kaikki kehykset on jo täytetty, tai käyttämättömiä kuvia ei ole jäljellä."
 
 #: prototype/src/a5_actions.js:953
 msgid "Calendar grids are looking for calm spots …"
-msgstr ""
+msgstr "Kalenteriruudukot etsivät rauhallisia kohtia …"
 
 #: prototype/src/a5_actions.js:275
 msgid "There is {n} photo on the pages."
 msgid_plural "There are {n} photos on the pages."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Sivuilla on {n} kuva."
+msgstr[1] "Sivuilla on {n} kuvaa."
 
 #: prototype/src/a5_actions.js:299
 msgid "Added {n} unused photo from this month."
 msgid_plural "Added {n} unused photos from this month."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Lisättiin {n} käyttämätön kuva tältä kuukaudelta."
+msgstr[1] "Lisättiin {n} käyttämätöntä kuvaa tältä kuukaudelta."
 
 #: prototype/src/a5_actions.js:300
 msgid "{n} photo has no frame in the new layout. Switch back to get it back."
 msgid_plural "{n} photos have no frame in the new layout. Switch back to get them back."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{n} kuvalle ei ole kehystä uudessa asettelussa. Vaihda takaisin, niin saat sen takaisin."
+msgstr[1] "{n} kuvalle ei ole kehystä uudessa asettelussa. Vaihda takaisin, niin saat ne takaisin."
 
 #: prototype/src/a5_actions.js:426
 msgid "Added {n} photo."
 msgid_plural "Added {n} photos."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Lisättiin {n} kuva."
+msgstr[1] "Lisättiin {n} kuvaa."
 
 #: prototype/src/a5_actions.js:476
 msgid "Remove {n} photo from the project?"
 msgid_plural "Remove {n} photos from the project?"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Poistetaanko {n} kuva projektista?"
+msgstr[1] "Poistetaanko {n} kuvaa projektista?"
 
 #: prototype/src/a5_actions.js:495
 msgid "{n} problem before export"
 msgid_plural "{n} problems before export"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{n} ongelma ennen vientiä"
+msgstr[1] "{n} ongelmaa ennen vientiä"
 
 #: prototype/src/a5_actions.js:534
 msgid "{n} photo enhanced automatically. Each one can be fine-tuned individually."
 msgid_plural "{n} photos enhanced automatically. Each one can be fine-tuned individually."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{n} kuva parannettiin automaattisesti. Jokaisen voi hienosäätää erikseen."
+msgstr[1] "{n} kuvaa parannettiin automaattisesti. Jokaisen voi hienosäätää erikseen."
 
 #: prototype/src/a5_actions.js:537
 msgid "{n} photo brightened. Fine-tune it under “Enhance photo”."
 msgid_plural "{n} photos brightened. Fine-tune them under “Enhance photo”."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{n} kuvaa kirkastettiin. Hienosäädä sitä kohdasta “Paranna kuva”."
+msgstr[1] "{n} kuvaa kirkastettiin. Hienosäädä niitä kohdasta “Paranna kuva”."
 
 #: prototype/src/a5_actions.js:538
 msgid "Noise is reduced in {n} photo."
 msgid_plural "Noise is reduced in {n} photos."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Kohinaa on vähennetty {n} kuvassa."
+msgstr[1] "Kohinaa on vähennetty {n} kuvassa."
 
 #: prototype/src/a5_actions.js:565
 msgid "There is {n} photo on this sheet. It stays in your photo pool. You can undo this."
 msgid_plural "There are {n} photos on this sheet. They stay in your photo pool. You can undo this."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Tällä arkilla on {n} kuva. Se jää kuvavalikoimaasi. Voit kumota tämän."
+msgstr[1] "Tällä arkilla on {n} kuvaa. Ne jäävät kuvavalikoimaasi. Voit kumota tämän."
 
 #: prototype/src/a5_actions.js:603
 msgid "Added {n} photo to {page}."
 msgid_plural "Added {n} photos to {page}."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Lisättiin {n} kuva kohteeseen {page}."
+msgstr[1] "Lisättiin {n} kuvaa kohteeseen {page}."
 
 #: prototype/src/a5_actions.js:763
 msgid "Moved {n} photo to {to}."
 msgid_plural "Moved {n} photos to {to}."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Siirrettiin {n} kuva kohteeseen {to}."
+msgstr[1] "Siirrettiin {n} kuvaa kohteeseen {to}."
 
 #: prototype/src/a5_actions.js:960
 msgid "Placed {n} photo on the pages ({pages} newly designed) and moved the calendar grids to calm spots."
 msgid_plural "Placed {n} photos on the pages ({pages} newly designed) and moved the calendar grids to calm spots."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Sijoitettiin {n} kuva sivuille ({pages} suunniteltiin uudelleen) ja siirrettiin kalenteriruudukot rauhallisiin kohtiin."
+msgstr[1] "Sijoitettiin {n} kuvaa sivuille ({pages} suunniteltiin uudelleen) ja siirrettiin kalenteriruudukot rauhallisiin kohtiin."
 
 #: prototype/src/a5_actions.js:962
 msgid "Placed {n} photo on the pages and moved the calendar grids to calm spots."
 msgid_plural "Placed {n} photos on the pages and moved the calendar grids to calm spots."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Sijoitettiin {n} kuva sivuille ja siirrettiin kalenteriruudukot rauhallisiin kohtiin."
+msgstr[1] "Sijoitettiin {n} kuvaa sivuille ja siirrettiin kalenteriruudukot rauhallisiin kohtiin."
 
 #: prototype/src/a6_editor.js:214
 msgid "There is no free space for a new frame here."
-msgstr ""
+msgstr "Tässä ei ole vapaata tilaa uudelle kehykselle."
 
 #: prototype/src/a6_editor.js:214
 msgid "There is no free space here. Drag with Ctrl (Mac: ⌘) to add a frame on top of others."
-msgstr ""
+msgstr "Tässä ei ole vapaata tilaa. Vedä Ctrl (Mac: ⌘) pohjassa lisätäksesi kehyksen muiden päälle."
 
 #: prototype/src/a6_editor.js:385
 msgid "Too small for a frame."
-msgstr ""
+msgstr "Liian pieni kehykseksi."
 
 #: prototype/src/a6_editor.js:522
 msgid "Swap photos"
-msgstr ""
+msgstr "Vaihda kuvat"
 
 #: prototype/src/a6_editor.js:522
 msgid "Replaces photo"
-msgstr ""
+msgstr "Korvaa kuvan"
 
 #: prototype/src/a6_editor.js:522
 msgid "Place here"
-msgstr ""
+msgstr "Sijoita tähän"
 
 #: prototype/src/a6_editor.js:603
 msgid "Now tap a frame."
-msgstr ""
+msgstr "Napauta nyt kehystä."
 
 #: prototype/src/a7_export.js:112
 msgid "Creating Print PDF"
-msgstr ""
+msgstr "Luodaan Tuloste-PDF:ää"
 
 #: prototype/src/a7_export.js:112
 msgid "Creating Draft PDF"
-msgstr ""
+msgstr "Luodaan Luonnos-PDF:ää"
 
 #: prototype/src/a7_export.js:112
 msgid "Preparing …"
-msgstr ""
+msgstr "Valmistellaan …"
 
 #: prototype/src/a7_export.js:142
 msgid "Page {n} of {total} · {page} · Converting image"
-msgstr ""
+msgstr "Sivu {n}/{total} · {page} · Muunnetaan kuvaa"
 
 #: prototype/src/a7_export.js:169
 msgid "Family-Calendar-{year}-Print.pdf"
-msgstr ""
+msgstr "Family-Calendar-{year}-Print.pdf"
 
 #: prototype/src/a7_export.js:169
 msgid "Family-Calendar-{year}-Draft.pdf"
-msgstr ""
+msgstr "Family-Calendar-{year}-Draft.pdf"
 
 #: prototype/src/a7_export.js:173
 msgid "Saving to the project folder …"
-msgstr ""
+msgstr "Tallennetaan projektikansioon …"
 
 #: prototype/src/a7_export.js:179
 msgid "The PDF could not be created: {error}"
-msgstr ""
+msgstr "PDF:ää ei voitu luoda: {error}"
 
 #: prototype/src/a7_export.js:184
 msgid "In the project folder: {path}"
-msgstr ""
+msgstr "Projektikansiossa: {path}"
 
 #: prototype/src/a7_export.js:185
 msgid "Done! Your {year} calendar is ready."
-msgstr ""
+msgstr "Valmista! {year} kalenterisi on valmis."
 
 #: prototype/src/a7_export.js:186
 msgid "Also download"
-msgstr ""
+msgstr "Lataa myös"
 
 #: prototype/src/a7_export.js:186
 msgid "Save again"
-msgstr ""
+msgstr "Tallenna uudelleen"
 
 #: prototype/src/a7_export.js:209
 msgid "PDF saved."
-msgstr ""
+msgstr "PDF tallennettiin."
 
 #: prototype/src/a7_export.js:212
 msgid "Save canceled. “Save again” opens the dialog again."
-msgstr ""
+msgstr "Tallennus peruutettiin. “Tallenna uudelleen” avaa valintaikkunan uudelleen."
 
 #: prototype/src/a7_export.js:213
 msgid "Please wait a moment and save again."
-msgstr ""
+msgstr "Odota hetki ja tallenna uudelleen."
 
 #: prototype/src/a7_export.js:295
 msgid "Welcome back. Picking up at {page}."
-msgstr ""
+msgstr "Tervetuloa takaisin. Jatketaan kohdasta {page}."
 
 #: prototype/src/a7_export.js:327
 msgid "No new birthdays found in the file."
-msgstr ""
+msgstr "Tiedostosta ei löytynyt uusia syntymäpäiviä."
 
 #: prototype/src/a7_export.js:327
 msgid "{n} birthday added."
 msgid_plural "{n} birthdays added."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Lisättiin {n} syntymäpäivä."
+msgstr[1] "Lisättiin {n} syntymäpäivää."
 
 #: prototype/src/a8_wall.js:15
 msgid "{month} {year}, extra photo"
-msgstr ""
+msgstr "{month} {year}, ylimääräinen kuva"
 
 #: prototype/src/a8_wall.js:30
 msgid "Calendar on the wall"
-msgstr ""
+msgstr "Kalenteri seinällä"
 
 #: prototype/src/a8_wall.js:32 prototype/src/b9_lightbox.js:15
 msgid "Close"
-msgstr ""
+msgstr "Sulje"
 
 #: prototype/src/a8_wall.js:36
 msgid "Previous month"
-msgstr ""
+msgstr "Edellinen kuukausi"
 
 #: prototype/src/a8_wall.js:38
 msgid "Next month"
-msgstr ""
+msgstr "Seuraava kuukausi"
 
 #: prototype/src/a8_wall.js:40
 msgid "Swipe or tap the sheet to turn the page"
-msgstr ""
+msgstr "Pyyhkäise tai napauta arkkia sivun kääntämiseksi"
 
 #: prototype/src/a8_wall.js:40
 msgid "Click the sheet, swipe or use the arrow keys to turn the page · Esc closes"
-msgstr ""
+msgstr "Napsauta arkkia, pyyhkäise tai käytä nuolinäppäimiä sivun kääntämiseksi · Esc sulkee"
 
 #: prototype/src/a9_place.js:94
 msgid "at the top left"
-msgstr ""
+msgstr "vasemmassa yläkulmassa"
 
 #: prototype/src/a9_place.js:94
 msgid "at the top"
-msgstr ""
+msgstr "ylhäällä"
 
 #: prototype/src/a9_place.js:94
 msgid "at the top right"
-msgstr ""
+msgstr "oikeassa yläkulmassa"
 
 #: prototype/src/a9_place.js:95
 msgid "on the left"
-msgstr ""
+msgstr "vasemmalla"
 
 #: prototype/src/a9_place.js:95
 msgid "in the middle"
-msgstr ""
+msgstr "keskellä"
 
 #: prototype/src/a9_place.js:95
 msgid "on the right"
-msgstr ""
+msgstr "oikealla"
 
 #: prototype/src/a9_place.js:96
 msgid "at the bottom left"
-msgstr ""
+msgstr "vasemmassa alakulmassa"
 
 #: prototype/src/a9_place.js:96
 msgid "at the bottom"
-msgstr ""
+msgstr "alhaalla"
 
 #: prototype/src/a9_place.js:96
 msgid "at the bottom right"
-msgstr ""
+msgstr "oikeassa alakulmassa"
 
 #: prototype/src/a9_place.js:102
 msgid "There’s no suitable spot on this page (calendar grid is off or too large)."
-msgstr ""
+msgstr "Tällä sivulla ei ole sopivaa kohtaa (kalenteriruudukko on pois päältä tai liian suuri)."
 
 #: prototype/src/a9_place.js:108
 msgid "Found a calm spot {where}, with dark text on a backdrop. You can undo this."
-msgstr ""
+msgstr "Löydettiin rauhallinen kohta {where}, tumma teksti taustalla. Voit kumota tämän."
 
 #: prototype/src/a9_place.js:108
 msgid "Found a calm spot {where}, with light text on a backdrop. You can undo this."
-msgstr ""
+msgstr "Löydettiin rauhallinen kohta {where}, vaalea teksti taustalla. Voit kumota tämän."
 
 #: prototype/src/a9_place.js:109
 msgid "Found a calm spot {where}, with dark text. You can undo this."
-msgstr ""
+msgstr "Löydettiin rauhallinen kohta {where}, tumma teksti. Voit kumota tämän."
 
 #: prototype/src/a9_place.js:109
 msgid "Found a calm spot {where}, with light text. You can undo this."
-msgstr ""
+msgstr "Löydettiin rauhallinen kohta {where}, vaalea teksti. Voit kumota tämän."
 
 #: prototype/src/a9_place.js:114
 msgid "{page}: Calendar grid placed again."
-msgstr ""
+msgstr "{page}: kalenteriruudukko sijoitettiin uudelleen."
 
 #: prototype/src/a9_place.js:118
 msgid "Placing calendar grids"
-msgstr ""
+msgstr "Sijoitetaan kalenteriruudukoita"
 
 #: prototype/src/a9_place.js:125
 msgid "Moved {n} calendar grid to a calm spot in the photo. You can still adjust each page by hand."
 msgid_plural "Moved {n} calendar grids to calm spots in the photos. You can still adjust each page by hand."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Siirrettiin {n} kalenteriruudukko rauhalliseen kohtaan kuvassa. Voit silti säätää jokaisen sivun käsin."
+msgstr[1] "Siirrettiin {n} kalenteriruudukkoa rauhallisiin kohtiin kuvissa. Voit silti säätää jokaisen sivun käsin."
 
 #: prototype/src/b1_service.js:33
 msgid "The service reported error {status}."
-msgstr ""
+msgstr "Palvelu ilmoitti virheen {status}."
 
 #: prototype/src/b1_service.js:57
 msgid "device"
-msgstr ""
+msgstr "laite"
 
 #: prototype/src/b1_service.js:59
 msgid "{browser} on {device}"
-msgstr ""
+msgstr "{browser} laitteella {device}"
 
 #: prototype/src/b1_service.js:63 prototype/src/b1_service.js:64
 msgid "{n} s ago"
-msgstr ""
+msgstr "{n} s sitten"
 
 #: prototype/src/b1_service.js:63 prototype/src/b1_service.js:64
 msgid "{n} min ago"
-msgstr ""
+msgstr "{n} min sitten"
 
 #: prototype/src/b1_service.js:63 prototype/src/b1_service.js:64
 msgid "{n} h ago"
-msgstr ""
+msgstr "{n} t sitten"
 
 #: prototype/src/b1_service.js:77
 msgid "Folder “No month”"
-msgstr ""
+msgstr "Kansio “Ei kuukautta”"
 
 #: prototype/src/b1_service.js:77
 msgid "Month folder"
-msgstr ""
+msgstr "Kuukausikansio"
 
 #: prototype/src/b1_service.js:106
 msgid "The access key is missing or wrong. Please open the full address from the terminal, the one that contains “?token=…”."
-msgstr ""
+msgstr "Käyttöavain puuttuu tai on väärä. Avaa terminaalista koko osoite, se jossa on “?token=…”."
 
 #: prototype/src/b1_service.js:140 prototype/src/b1_service.js:245
 #: prototype/src/b1_service.js:316 prototype/src/b1_service.js:530
 msgid "View only"
-msgstr ""
+msgstr "Vain katselu"
 
 #: prototype/src/b1_service.js:140 prototype/src/b1_service.js:215
 #: prototype/src/b1_service.js:443 prototype/src/b1_service.js:512
 msgid "Saved in the project folder"
-msgstr ""
+msgstr "Tallennettu projektikansioon"
 
 #: prototype/src/b1_service.js:141
 msgid "Cleaned up an interrupted file move: {notes}"
-msgstr ""
+msgstr "Siivottiin keskeytynyt tiedostosiirto: {notes}"
 
 #: prototype/src/b1_service.js:194
 msgid "Nextcloud is briefly locked, trying again shortly …"
-msgstr ""
+msgstr "Nextcloud on hetkellisesti lukittu, yritetään pian uudelleen …"
 
 #: prototype/src/b1_service.js:194 prototype/src/b1_service.js:308
 msgid "Service unreachable"
-msgstr ""
+msgstr "Palvelu ei ole tavoitettavissa"
 
 #: prototype/src/b1_service.js:201
 msgid "{name} handed editing over to you. You can work now."
-msgstr ""
+msgstr "{name} luovutti muokkauksen sinulle. Voit työskennellä nyt."
 
 #: prototype/src/b1_service.js:201
 msgid "The project is free now. You can keep working."
-msgstr ""
+msgstr "Projekti on nyt vapaa. Voit jatkaa työskentelyä."
 
 #: prototype/src/b1_service.js:228
 msgid "{name} would like to edit"
-msgstr ""
+msgstr "{name} haluaisi muokata"
 
 #: prototype/src/b1_service.js:228
 msgid "Someone"
-msgstr ""
+msgstr "Joku"
 
 #: prototype/src/b1_service.js:229
 msgid "Handing over saves your work; after that you can only view until you get editing back."
-msgstr ""
+msgstr "Luovuttaminen tallentaa työsi; sen jälkeen voit vain katsella, kunnes saat muokkauksen takaisin."
 
 #: prototype/src/b1_service.js:230
 msgid "Hand over"
-msgstr ""
+msgstr "Luovuta"
 
 #: prototype/src/b1_service.js:230
 msgid "5 more minutes"
-msgstr ""
+msgstr "Vielä 5 minuuttia"
 
 #: prototype/src/b1_service.js:230
 msgid "Decline"
-msgstr ""
+msgstr "Hylkää"
 
 #: prototype/src/b1_service.js:246
 msgid "You were away: editing has been handed over to {name}."
-msgstr ""
+msgstr "Olit poissa: muokkaus luovutettiin käyttäjälle {name}."
 
 #: prototype/src/b1_service.js:246
 msgid "Editing handed over to {name}."
-msgstr ""
+msgstr "Muokkaus luovutettiin käyttäjälle {name}."
 
 #: prototype/src/b1_service.js:247
 msgid "Handing over failed: {error}"
-msgstr ""
+msgstr "Luovuttaminen epäonnistui: {error}"
 
 #: prototype/src/b1_service.js:275 prototype/src/b1_service.js:661
 msgid "The other person"
-msgstr ""
+msgstr "Toinen henkilö"
 
 #: prototype/src/b1_service.js:276
 msgid "Take over without consent?"
-msgstr ""
+msgstr "Otetaanko käyttöön ilman lupaa?"
 
 #: prototype/src/b1_service.js:277
 msgid "{name} has not answered. If you take over, unsaved changes there will not reach the project; they are kept there and offered the next time it is opened. Only do this if the other window really is unreachable."
-msgstr ""
+msgstr "{name} ei ole vastannut. Jos otat käyttöön, siellä tallentamattomat muutokset eivät siirry projektiin; ne säilyvät siellä ja niitä tarjotaan seuraavan avaamisen yhteydessä. Tee tämä vain, jos toinen ikkuna on todella tavoittamattomissa."
 
 #: prototype/src/b1_service.js:278
 msgid "Take over anyway"
-msgstr ""
+msgstr "Ota käyttöön kuitenkin"
 
 #: prototype/src/b1_service.js:280
 msgid "You are now editing the project."
-msgstr ""
+msgstr "Muokkaat nyt projektia."
 
 #: prototype/src/b1_service.js:286
 msgid "What is your name?"
-msgstr ""
+msgstr "Mikä nimesi on?"
 
 #: prototype/src/b1_service.js:286
 msgid "So the other person sees who wants to edit. Stays saved in this browser."
-msgstr ""
+msgstr "Jotta toinen henkilö näkee, kuka haluaa muokata. Säilyy tässä selaimessa."
 
 #: prototype/src/b1_service.js:287 prototype/src/b1_service.js:691
 msgid "Your name"
-msgstr ""
+msgstr "Nimesi"
 
 #: prototype/src/b1_service.js:288
 msgid "Continue"
-msgstr ""
+msgstr "Jatka"
 
 #: prototype/src/b1_service.js:317
 msgid "Being edited elsewhere"
-msgstr ""
+msgstr "Muokataan muualla"
 
 #: prototype/src/b1_service.js:318
 msgid "Another window ({holder}) is now editing the project. Your latest changes are backed up on this computer and will be offered the next time you open it."
-msgstr ""
+msgstr "Toinen ikkuna ({holder}) muokkaa nyt projektia. Viimeisimmät muutoksesi varmuuskopioitiin tälle tietokoneelle, ja niitä tarjotaan seuraavan avaamisen yhteydessä."
 
 #: prototype/src/b1_service.js:319
 msgid "Another window is now editing the project. Your latest changes are backed up on this computer and will be offered the next time you open it."
-msgstr ""
+msgstr "Toinen ikkuna muokkaa nyt projektia. Viimeisimmät muutoksesi varmuuskopioitiin tälle tietokoneelle, ja niitä tarjotaan seuraavan avaamisen yhteydessä."
 
 #: prototype/src/b1_service.js:327
 msgid "Backed-up changes found"
-msgstr ""
+msgstr "Varmuuskopioituja muutoksia löytyi"
 
 #: prototype/src/b1_service.js:328
 msgid "There are changes from {when} that could no longer be saved to the project (it was being edited elsewhere in the meantime). Applying them replaces the current design."
-msgstr ""
+msgstr "On muutoksia ajalta {when}, joita ei voitu enää tallentaa projektiin (sitä muokattiin muualla sillä välin). Niiden käyttö korvaa nykyisen asettelun."
 
 #: prototype/src/b1_service.js:329
 msgid "Discard"
-msgstr ""
+msgstr "Hylkää"
 
 #: prototype/src/b1_service.js:335
 msgid "Backed-up changes applied."
-msgstr ""
+msgstr "Varmuuskopioidut muutokset otettiin käyttöön."
 
 #: prototype/src/b1_service.js:374
 msgid "Someone else"
-msgstr ""
+msgstr "Joku muu"
 
 #: prototype/src/b1_service.js:375
 msgid "View only: your request is pending, {name} is being asked."
-msgstr ""
+msgstr "Vain katselu: pyyntösi on odottamassa, käyttäjältä {name} kysytään."
 
 #: prototype/src/b1_service.js:376
 msgid "View only: {name} is editing right now. You can make changes once editing is yours."
-msgstr ""
+msgstr "Vain katselu: {name} muokkaa juuri nyt. Voit tehdä muutoksia, kun muokkaus on sinulla."
 
 #: prototype/src/b1_service.js:377 prototype/src/b1_service.js:670
 msgid "Ask again"
-msgstr ""
+msgstr "Kysy uudelleen"
 
 #: prototype/src/b1_service.js:377 prototype/src/b1_service.js:670
 msgid "Request editing"
-msgstr ""
+msgstr "Pyydä muokkausoikeutta"
 
 #: prototype/src/b1_service.js:421
 msgid "View only – not saved"
-msgstr ""
+msgstr "Vain katselu – ei tallennettu"
 
 #: prototype/src/b1_service.js:422
 msgid "View only: changes aren’t saved while the project is being edited elsewhere."
-msgstr ""
+msgstr "Vain katselu: muutoksia ei tallenneta, kun projektia muokataan muualla."
 
 #: prototype/src/b1_service.js:449
 msgid "Service unreachable – will retry"
-msgstr ""
+msgstr "Palvelu ei ole tavoitettavissa – yritetään uudelleen"
 
 #: prototype/src/b1_service.js:451
 msgid "Saving failed"
-msgstr ""
+msgstr "Tallennus epäonnistui"
 
 #: prototype/src/b1_service.js:451
 msgid "Saving failed: {error}"
-msgstr ""
+msgstr "Tallennus epäonnistui: {error}"
 
 #: prototype/src/b1_service.js:451
 msgid "Try again"
-msgstr ""
+msgstr "Yritä uudelleen"
 
 #: prototype/src/b1_service.js:467
 msgid "Couldn’t create the copy: {error}"
-msgstr ""
+msgstr "Kopion luonti epäonnistui: {error}"
 
 #: prototype/src/b1_service.js:477
 msgid "Couldn’t move “{name}”: {error}"
-msgstr ""
+msgstr "Kohteen ”{name}” siirto epäonnistui: {error}"
 
 #: prototype/src/b1_service.js:488
 msgid "View only: you can sync once the project is free."
-msgstr ""
+msgstr "Vain katselu: voit synkronoida, kun projekti on vapaa."
 
 #: prototype/src/b1_service.js:492
 msgid "Syncing folders …"
-msgstr ""
+msgstr "Synkronoidaan kansioita …"
 
 #: prototype/src/b1_service.js:514
 msgid "new photo"
-msgstr ""
+msgstr "uusi kuva"
 
 #: prototype/src/b1_service.js:514
 msgid "new photos"
-msgstr ""
+msgstr "uusia kuvia"
 
 #: prototype/src/b1_service.js:516
 msgid "{n} re-sorted"
-msgstr ""
+msgstr "{n} järjestetty uudelleen"
 
 #: prototype/src/b1_service.js:517
 msgid "{n} changed"
-msgstr ""
+msgstr "{n} muuttunut"
 
 #: prototype/src/b1_service.js:518
 msgid "{n} missing"
-msgstr ""
+msgstr "{n} puuttuu"
 
 #: prototype/src/b1_service.js:519
 msgid "Project folder: {changes}."
-msgstr ""
+msgstr "Projektikansio: {changes}."
 
 #: prototype/src/b1_service.js:519 prototype/src/b6_people.js:89
 msgid "View"
-msgstr ""
+msgstr "Katsele"
 
 #: prototype/src/b1_service.js:520
 msgid "All up to date: the month folders and the project match."
-msgstr ""
+msgstr "Kaikki ajan tasalla: kuukausikansiot ja projekti vastaavat toisiaan."
 
 #: prototype/src/b1_service.js:523
 msgid "Sync failed"
-msgstr ""
+msgstr "Synkronointi epäonnistui"
 
 #: prototype/src/b1_service.js:523
 msgid "Sync failed: {error}"
-msgstr ""
+msgstr "Synkronointi epäonnistui: {error}"
 
 #: prototype/src/b1_service.js:555
 msgid "The Immich connection can only be changed on the computer running the service."
-msgstr ""
+msgstr "Immich-yhteyden voi muuttaa vain palvelua käyttävällä tietokoneella."
 
 #: prototype/src/b1_service.js:560 prototype/src/b1_service.js:690
 msgid "Immich connection"
-msgstr ""
+msgstr "Immich-yhteys"
 
 #: prototype/src/b1_service.js:561
 msgid "Applies to all calendars of this CalenDear installation."
-msgstr ""
+msgstr "Koskee kaikkia tämän CalenDear-asennuksen kalentereita."
 
 #: prototype/src/b1_service.js:562
 msgid "Immich address"
-msgstr ""
+msgstr "Immich-osoite"
 
 #: prototype/src/b1_service.js:563
 msgid "Immich API key"
-msgstr ""
+msgstr "Immichin API-avain"
 
 #: prototype/src/b1_service.js:563
 msgid "Leave empty to keep the current key if the address is unchanged."
-msgstr ""
+msgstr "Jätä tyhjäksi, jos haluat säilyttää nykyisen avaimen eikä osoite muutu."
 
 #: prototype/src/b1_service.js:575
 msgid "Immich connection saved."
-msgstr ""
+msgstr "Immich-yhteys tallennettu."
 
 #: prototype/src/b1_service.js:591
 msgid "Please set up the connection under Project → Immich connection."
-msgstr ""
+msgstr "Määritä yhteys kohdassa Projekti → Immich-yhteys."
 
 #: prototype/src/b1_service.js:592
 msgid "Paste the link to the Immich album"
-msgstr ""
+msgstr "Liitä Immich-albumin linkki"
 
 #: prototype/src/b1_service.js:592
 msgid "Paste the link to the Immich photo"
-msgstr ""
+msgstr "Liitä Immich-kuvan linkki"
 
 #: prototype/src/b1_service.js:593
 msgid "The photos go into the month they were taken in."
-msgstr ""
+msgstr "Kuvat menevät siihen kuukauteen, jolloin ne on otettu."
 
 #: prototype/src/b1_service.js:593
 msgid "Open the photo in Immich and paste the link from the address bar here."
-msgstr ""
+msgstr "Avaa kuva Immichissä ja liitä osoiterivin linkki tähän."
 
 #: prototype/src/b1_service.js:593
 msgid "Import"
-msgstr ""
+msgstr "Tuo"
 
 #: prototype/src/b1_service.js:597
 msgid "Please paste the link to the album on your Immich instance."
-msgstr ""
+msgstr "Liitä oman Immich-instanssisi albumin linkki."
 
 #: prototype/src/b1_service.js:598
 msgid "Please open the single photo on your Immich instance and paste its link."
-msgstr ""
+msgstr "Avaa yksittäinen kuva omassa Immich-instanssissasi ja liitä sen linkki."
 
 #: prototype/src/b1_service.js:601
 msgid "Importing Immich photos"
-msgstr ""
+msgstr "Tuodaan Immich-kuvia"
 
 #: prototype/src/b1_service.js:604
 msgid "The active project has changed."
-msgstr ""
+msgstr "Aktiivinen projekti on vaihtunut."
 
 #: prototype/src/b1_service.js:609
 msgid "The Immich album contains no photos that can be imported."
-msgstr ""
+msgstr "Immich-albumissa ei ole tuotavia kuvia."
 
 #: prototype/src/b1_service.js:616
 msgid "The photo could not be opened."
-msgstr ""
+msgstr "Kuvaa ei voitu avata."
 
 #: prototype/src/b1_service.js:634
 msgid "Imported: {n} · Already there: {duplicates} · Failed: {failed}"
-msgstr ""
+msgstr "Tuotu: {n} · Jo olemassa: {duplicates} · Epäonnistui: {failed}"
 
 #: prototype/src/b1_service.js:649
 msgid "Set-aside photos are back."
-msgstr ""
+msgstr "Sivuun siirretyt kuvat palautettiin."
 
 #: prototype/src/b1_service.js:662
 msgid "Last change: {what}, {ago}."
-msgstr ""
+msgstr "Viimeisin muutos: {what}, {ago}."
 
 #: prototype/src/b1_service.js:663
 msgid "You see changes live; as soon as it’s free, you can continue here."
-msgstr ""
+msgstr "Näet muutokset reaaliajassa; heti kun projekti on vapaa, voit jatkaa tässä."
 
 #: prototype/src/b1_service.js:664
 msgid "{name} will hand over in {n} minutes."
-msgstr ""
+msgstr "{name} luovuttaa {n} minuutin kuluttua."
 
 #: prototype/src/b1_service.js:665
 msgid "{name} wants to keep working."
-msgstr ""
+msgstr "{name} haluaa jatkaa työskentelyä."
 
 #: prototype/src/b1_service.js:666
 msgid "Requested – asking {name} …"
-msgstr ""
+msgstr "Pyydetty – kysytään käyttäjältä {name} …"
 
 #: prototype/src/b1_service.js:668
 msgid "View only."
-msgstr ""
+msgstr "Vain katselu."
 
 #: prototype/src/b1_service.js:668
 msgid "{holder} is editing the project in another window (last active {ago})."
-msgstr ""
+msgstr "{holder} muokkaa projektia toisessa ikkunassa (viimeksi aktiivinen {ago})."
 
 #: prototype/src/b1_service.js:668
 msgid "The project is being edited elsewhere right now."
-msgstr ""
+msgstr "Projektia muokataan parhaillaan muualla."
 
 #: prototype/src/b1_service.js:671
 msgid "Take over anyway …"
-msgstr ""
+msgstr "Ota silti haltuun …"
 
 #: prototype/src/b1_service.js:672
 msgid "Check now"
-msgstr ""
+msgstr "Tarkista nyt"
 
 #: prototype/src/b1_service.js:683
 msgid "<b>View only</b>, the project is open elsewhere."
-msgstr ""
+msgstr "<b>Vain katselu</b>, projekti on auki muualla."
 
 #: prototype/src/b1_service.js:683
 msgid "You’re editing the project ({device}). Other windows can only view it in the meantime."
-msgstr ""
+msgstr "Muokkaat projektia ({device}). Muut ikkunat voivat vain katsella sitä sillä välin."
 
 #: prototype/src/b1_service.js:685
 msgid "Project folder"
-msgstr ""
+msgstr "Projektikansio"
 
 #: prototype/src/b1_service.js:687
 msgid "Photos live in {first} through {last}. Syncing picks up new files in these folders; the design is stored in {json}, and PDFs go to {export}."
-msgstr ""
+msgstr "Kuvat ovat kansioissa {first}–{last}. Synkronointi poimii näiden kansioiden uudet tiedostot; asettelu tallennetaan tiedostoon {json} ja PDF-tiedostot menevät kansioon {export}."
 
 #: prototype/src/b1_service.js:692
 msgid "When working together, shows who is editing or asking."
-msgstr ""
+msgstr "Näyttää yhteiskäytössä, kuka muokkaa tai pyytää."
 
 #: prototype/src/b1_service.js:693
 msgid "Other project …"
-msgstr ""
+msgstr "Toinen projekti …"
 
 #: prototype/src/b1_service.js:702
 msgid "No access"
-msgstr ""
+msgstr "Ei pääsyä"
 
 #: prototype/src/b1_service.js:715
 msgid "Choose a project"
-msgstr ""
+msgstr "Valitse projekti"
 
 #: prototype/src/b1_service.js:718
 msgid "Which calendar?"
-msgstr ""
+msgstr "Mikä kalenteri?"
 
 #: prototype/src/b1_service.js:718
 msgid "Your first calendar"
-msgstr ""
+msgstr "Ensimmäinen kalenterisi"
 
 #: prototype/src/b1_service.js:719
 msgid "A project is a folder on this computer or in your Nextcloud, with one subfolder per month. Drop photos in there whenever you like."
-msgstr ""
+msgstr "Projekti on kansio tällä tietokoneella tai Nextcloudissa, ja siinä on yksi alikansio jokaista kuukautta varten. Voit laittaa kuvia sinne milloin haluat."
 
 #: prototype/src/b1_service.js:720
 msgid "Recent"
-msgstr ""
+msgstr "Viimeisimmät"
 
 #: prototype/src/b1_service.js:720
 msgid "Create new"
-msgstr ""
+msgstr "Luo uusi"
 
 #: prototype/src/b1_service.js:720
 msgid "Open existing"
-msgstr ""
+msgstr "Avaa olemassa oleva"
 
 #: prototype/src/b1_service.js:723
 msgid "This computer"
-msgstr ""
+msgstr "Tämä tietokone"
 
 #: prototype/src/b1_service.js:723
 msgid "Nextcloud / WebDAV"
-msgstr ""
+msgstr "Nextcloud / WebDAV"
 
 #: prototype/src/b1_service.js:725
 msgid "Folder"
-msgstr ""
+msgstr "Kansio"
 
 #: prototype/src/b1_service.js:725 prototype/src/b1_service.js:730
 msgid "~/Pictures/Calendar-{year}"
-msgstr ""
+msgstr "~/Pictures/Calendar-{year}"
 
 #: prototype/src/b1_service.js:725
 msgid "Created if it doesn’t exist yet. {tilde} is your home folder."
-msgstr ""
+msgstr "Luodaan, jos sitä ei vielä ole. {tilde} on kotikansiosi."
 
 #: prototype/src/b1_service.js:728
 msgid "Create project"
-msgstr ""
+msgstr "Luo projekti"
 
 #: prototype/src/b1_service.js:730
 msgid "Folder containing {file}"
-msgstr ""
+msgstr "Kansio, jossa on {file}"
 
 #: prototype/src/b1_service.js:730
 msgid "Also works for a folder you share via Syncthing or a network drive."
-msgstr ""
+msgstr "Toimii myös kansiossa, jonka jaat Syncthingillä tai verkkoasemalla."
 
 #: prototype/src/b1_service.js:731
 msgid "Open"
-msgstr ""
+msgstr "Avaa"
 
 #: prototype/src/b1_service.js:732
 msgid "Try it in the browser without a project folder"
-msgstr ""
+msgstr "Kokeile selaimessa ilman projektikansiota"
 
 #: prototype/src/b1_service.js:771
 msgid "This folder already had a calendar. It is open now; nothing new was created."
-msgstr ""
+msgstr "Tässä kansiossa oli jo kalenteri. Se avattiin; uutta ei luotu."
 
 #: prototype/src/b1_service.js:784
 msgid "https://cloud.example.org/remote.php/dav/files/NAME/Calendar-{year}"
-msgstr ""
+msgstr "https://cloud.example.org/remote.php/dav/files/NAME/Calendar-{year}"
 
 #: prototype/src/b1_service.js:785
 msgid "WebDAV address of the project folder"
-msgstr ""
+msgstr "Projektikansion WebDAV-osoite"
 
 #: prototype/src/b1_service.js:786
 msgid "For a shared folder use your own WebDAV address (Files → Settings, bottom left) and append the name the folder has in your files. The share needs edit permission."
-msgstr ""
+msgstr "Käytä jaettua kansiota varten omaa WebDAV-osoitettasi (Tiedostot → Asetukset, vasemmalla alhaalla) ja lisää loppuun sen kansion nimi, joka sinulla on tiedostoissa. Jaolla on oltava muokkausoikeus."
 
 #: prototype/src/b1_service.js:786
 msgid "In Nextcloud, the WebDAV address is under Files → Settings (bottom left). Add the folder name at the end; a new folder is created if needed."
-msgstr ""
+msgstr "Nextcloudissa WebDAV-osoite on kohdassa Tiedostot → Asetukset (vasemmalla alhaalla). Lisää loppuun kansion nimi; uusi kansio luodaan tarvittaessa."
 
 #: prototype/src/b1_service.js:787
 msgid "User name"
-msgstr ""
+msgstr "Käyttäjätunnus"
 
 #: prototype/src/b1_service.js:788
 msgid "App password"
-msgstr ""
+msgstr "Sovellussalasana"
 
 #: prototype/src/b1_service.js:789
 msgid "Create an app password in Nextcloud under Settings → Security; you can revoke it at any time. The service stores it only on this computer, never in the project or the browser."
-msgstr ""
+msgstr "Luo sovellussalasana Nextcloudissa kohdassa Asetukset → Turvallisuus; voit peruuttaa sen milloin tahansa. Palvelu tallentaa sen vain tälle tietokoneelle, ei koskaan projektiin tai selaimeen."
 
 #: prototype/src/b1_service.js:835
 msgid "Capture date"
-msgstr ""
+msgstr "Kuvauspäivä"
 
 #: prototype/src/b1_service.js:684
 msgid "<b>{n} photo is missing</b> from the folder."
 msgid_plural "<b>{n} photos are missing</b> from the folder."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "<b>{n} kuva puuttuu</b> kansiosta."
+msgstr[1] "<b>{n} kuvaa puuttuu</b> kansiosta."
 
 #: prototype/src/b1_service.js:837
 msgid "Sorted {n} photo by capture date; the file moves into its month folder."
 msgid_plural "Sorted {n} photos by capture date; the files move into the month folders."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{n} kuva järjestettiin kuvauspäivän mukaan; tiedosto siirtyy omaan kuukausikansioonsa."
+msgstr[1] "{n} kuvaa järjestettiin kuvauspäivän mukaan; tiedostot siirtyvät omiin kuukausikansioihinsa."
 
 #: prototype/src/b2_print.js:30
 msgid "Print preview: {profile}"
-msgstr ""
+msgstr "Tulostusvedos: {profile}"
 
 #: prototype/src/b2_print.js:30
 msgid "paper white"
-msgstr ""
+msgstr "paperin valkoinen"
 
 #: prototype/src/b2_print.js:54
 msgid "Print preview on: photos and colors as they will look printed with “{profile}”."
-msgstr ""
+msgstr "Tulostusvedos päällä: kuvat ja värit sellaisina kuin ne näyttävät tulostettuina profiililla ”{profile}”."
 
 #: prototype/src/b2_print.js:57
 msgid "Perceptual"
-msgstr ""
+msgstr "Perceptiivinen"
 
 #: prototype/src/b2_print.js:57
 msgid "Relative colorimetric with black point compensation"
-msgstr ""
+msgstr "Suhteellinen kolorimetrinen ja mustan pisteen korjaus"
 
 #: prototype/src/b2_print.js:60 prototype/src/b2_print.js:63
 msgid "Print PDF"
-msgstr ""
+msgstr "Tulostus-PDF"
 
 #: prototype/src/b2_print.js:60
 msgid "Loading print profiles …"
-msgstr ""
+msgstr "Ladataan tulostusprofiileja …"
 
 #: prototype/src/b2_print.js:63
 msgid "For the print shop: photos converted to CMYK with its color profile, checked as PDF/X and saved in {folder}."
-msgstr ""
+msgstr "Painotalolle: kuvat muunnettu CMYK:ksi painotalon väriprofiililla, tarkistettu PDF/X-muotoon ja tallennettu kansioon {folder}."
 
 #: prototype/src/b2_print.js:65
 msgid "For this, CalenDear needs your print shop’s ICC color profile. You’ll usually find it on their website under “print data” or “color profiles”; it’s often called {pso} (FOGRA51) or {iso} (FOGRA39)."
-msgstr ""
+msgstr "Tätä varten CalenDear tarvitsee painotalosi ICC-väriprofiilin. Löydät sen yleensä painotalon verkkosivuilta kohdasta ”tulostustiedot” tai ”väriprofiilit”; sen nimi on usein {pso} (FOGRA51) tai {iso} (FOGRA39)."
 
 #: prototype/src/b2_print.js:66
 msgid "Add ICC profile"
-msgstr ""
+msgstr "Lisää ICC-profiili"
 
 #: prototype/src/b2_print.js:69
 msgid "Print profile"
-msgstr ""
+msgstr "Tulostusprofiili"
 
 #: prototype/src/b2_print.js:71
 msgid "Add your own ICC profile …"
-msgstr ""
+msgstr "Lisää oma ICC-profiili …"
 
 #: prototype/src/b2_print.js:73
 msgid "Printing condition"
-msgstr ""
+msgstr "Tulostusolosuhde"
 
 #: prototype/src/b2_print.js:74 prototype/src/b2_print.js:148
 msgid "Conversion"
-msgstr ""
+msgstr "Muunnos"
 
 #: prototype/src/b2_print.js:75
 msgid "Ink coverage"
-msgstr ""
+msgstr "Väripeitto"
 
 #: prototype/src/b2_print.js:75
 msgid "max. {tac}%"
-msgstr ""
+msgstr "enint. {tac} %"
 
 #: prototype/src/b2_print.js:76
 msgid "L* {l} instead of {k} with plain black"
-msgstr ""
+msgstr "L* {l} arvon {k} sijaan puhtaalla mustalla"
 
 #: prototype/src/b2_print.js:77
 msgid "(currently set: {bleed} mm)"
-msgstr ""
+msgstr "(tällä hetkellä: {bleed} mm)"
 
 #: prototype/src/b2_print.js:80
 msgid "Standard"
-msgstr ""
+msgstr "Standardi"
 
 #: prototype/src/b2_print.js:83
 msgid "The profile is ICC version 4, which needs PDF/X-4."
-msgstr ""
+msgstr "Profiili on ICC versiota 4, mikä vaatii PDF/X-4:n."
 
 #: prototype/src/b2_print.js:83
 msgid "Newer standard with XMP metadata; also takes ICC version 4 profiles. Best to ask first whether your print shop accepts it."
-msgstr ""
+msgstr "Uudempi standardi, jossa on XMP-metatiedot; hyväksyy myös ICC version 4 profiilit. Kysy ensin painotaloltasi, hyväksyykö se sen."
 
 #: prototype/src/b2_print.js:83
 msgid "Accepted by almost every print shop."
-msgstr ""
+msgstr "Lähes kaikki painotalot hyväksyvät sen."
 
 #: prototype/src/b2_print.js:84
 msgid "For print"
-msgstr ""
+msgstr "Tulostusta varten"
 
 #: prototype/src/b2_print.js:85
 msgid "Adapt photos to paper and print"
-msgstr ""
+msgstr "Sovita kuvat paperille ja tulostukseen"
 
 #: prototype/src/b2_print.js:86
 msgid "Check on screen"
-msgstr ""
+msgstr "Tarkista näytöllä"
 
 #: prototype/src/b2_print.js:87
 msgid "Print preview (soft proof)"
-msgstr ""
+msgstr "Tulostusvedos (pehmeä vedos)"
 
 #: prototype/src/b2_print.js:87
 msgid "The editor, light table and wall show photos and colors the way they will look printed with this profile."
-msgstr ""
+msgstr "Muokkain, valopöytä ja seinä näyttävät kuvat ja värit sellaisina kuin ne näyttävät tulostettuina tällä profiililla."
 
 #: prototype/src/b2_print.js:88
 msgid "Simulate paper white"
-msgstr ""
+msgstr "Jäljittele paperin valkoista"
 
 #: prototype/src/b2_print.js:88
 msgid "White takes on the tone of the paper and contrast gets slightly flatter, as on the printed sheet."
-msgstr ""
+msgstr "Valkoinen saa paperin sävyn ja kontrasti hieman laimenee, kuten painetulla arkilla."
 
 #: prototype/src/b2_print.js:89
 msgid "Mark colors outside the printable range"
-msgstr ""
+msgstr "Merkitse tulostusalueen ulkopuoliset värit"
 
 #: prototype/src/b2_print.js:89
 msgid "Gray hatching marks areas that will look noticeably different in print, such as vivid blue or neon colors."
-msgstr ""
+msgstr "Harmaa viivoitus merkitsee alueet, jotka näyttävät tulosteessa selvästi erilaisilta, kuten kirkkaan sininen tai neonvärit."
 
 #: prototype/src/b2_print.js:91
 msgid "Create Print PDF"
-msgstr ""
+msgstr "Luo tulostus-PDF"
 
 #: prototype/src/b2_print.js:91
 msgid "Remove profile"
-msgstr ""
+msgstr "Poista profiili"
 
 #: prototype/src/b2_print.js:100
 msgid "Paper doesn’t glow like a screen. So midtones get a little lighter, shadows are opened up and the photos are sharpened for print, matched to the profile. The print preview shows the result; better switch off any automatic image correction at the print shop then."
-msgstr ""
+msgstr "Paperi ei hehku kuten näyttö. Siksi keskisävyt vaalenevat hieman, varjot avautuvat ja kuvat terävöitetään tulostusta varten profiilin mukaan. Tulostusvedos näyttää lopputuloksen; painotalossa kannattaa silloin sammuttaa automaattinen kuvankorjaus."
 
 #: prototype/src/b2_print.js:101
 msgid "For this profile: midtones {mid}% lighter."
-msgstr ""
+msgstr "Tälle profiilille: keskisävyt {mid} % vaaleammat."
 
 #: prototype/src/b2_print.js:109
 msgid "Check passed: {pdfx}"
-msgstr ""
+msgstr "Tarkistus läpäisty: {pdfx}"
 
 #: prototype/src/b2_print.js:109
 msgid "Check failed"
-msgstr ""
+msgstr "Tarkistus epäonnistui"
 
 #: prototype/src/b2_print.js:112
 msgid "Page {n}: {text}"
-msgstr ""
+msgstr "Sivu {n}: {text}"
 
 #: prototype/src/b2_print.js:113
 msgid "Please double-check the format, page count and binding against your print shop’s requirements."
-msgstr ""
+msgstr "Tarkista vielä muoto, sivumäärä ja sidonta painotalosi vaatimusten mukaan."
 
 #: prototype/src/b2_print.js:114
 msgid "Download"
-msgstr ""
+msgstr "Lataa"
 
 #: prototype/src/b2_print.js:120
 msgid "Converting colors with the profile and checking …"
-msgstr ""
+msgstr "Muunnetaan värejä profiililla ja tarkistetaan …"
 
 #: prototype/src/b2_print.js:131
 msgid "Print PDF ready, check passed: {path}"
-msgstr ""
+msgstr "Tulostus-PDF valmis, tarkistus läpäisty: {path}"
 
 #: prototype/src/b2_print.js:131
 msgid "Print PDF created, but the check report still lists problems."
-msgstr ""
+msgstr "Tulostus-PDF luotiin, mutta tarkistusraportissa on yhä ongelmia."
 
 #: prototype/src/b2_print.js:135
 msgid "Print PDF failed: {error}"
-msgstr ""
+msgstr "Tulostus-PDF epäonnistui: {error}"
 
 #: prototype/src/b2_print.js:143
 msgid "Create print profile"
-msgstr ""
+msgstr "Luo tulostusprofiili"
 
 #: prototype/src/b2_print.js:144
 msgid "From {file}. You’ll find the values on your print shop’s data sheet; if in doubt, the defaults usually fit."
-msgstr ""
+msgstr "Tiedostosta {file}. Arvot löytyvät painotalosi tietolomakkeelta; jos epäröit, oletusarvot sopivat yleensä."
 
 #: prototype/src/b2_print.js:145
 msgid "(optional)"
-msgstr ""
+msgstr "(valinnainen)"
 
 #: prototype/src/b2_print.js:145
 msgid "e.g. print shop, paper – otherwise taken from the profile"
-msgstr ""
+msgstr "esim. painotalo, paperi – muuten otetaan profiilista"
 
 #: prototype/src/b2_print.js:146
 msgid "Max. ink coverage %"
-msgstr ""
+msgstr "Väripeiton enimmäisarvo %"
 
 #: prototype/src/b2_print.js:147
 msgid "Bleed mm"
-msgstr ""
+msgstr "Leikkivaraus mm"
 
 #: prototype/src/b2_print.js:148
 msgid "Perceptual (usual for photos)"
-msgstr ""
+msgstr "Perceptiivinen (tavallinen kuville)"
 
 #: prototype/src/b2_print.js:148
 msgid "Relative colorimetric"
-msgstr ""
+msgstr "Suhteellinen kolorimetrinen"
 
 #: prototype/src/b2_print.js:149
 msgid "Create"
-msgstr ""
+msgstr "Luo"
 
 #: prototype/src/b2_print.js:169
 msgid "Print profile “{name}” created ({condition})."
-msgstr ""
+msgstr "Tulostusprofiili ”{name}” luotu ({condition})."
 
 #: prototype/src/b2_print.js:170
 msgid "Profile not added: {error}"
-msgstr ""
+msgstr "Profiilia ei lisätty: {error}"
 
 #: prototype/src/b2_print.js:188
 msgid "Remove print profile “{name}”?"
-msgstr ""
+msgstr "Poistetaanko tulostusprofiili ”{name}”?"
 
 #: prototype/src/b2_print.js:188
 msgid "The ICC file will be removed from CalenDear. The project and any PDFs you created stay untouched."
-msgstr ""
+msgstr "ICC-tiedosto poistetaan CalenDearista. Projekti ja luomasi PDF-tiedostot jäävät ennalleen."
 
 #: prototype/src/b2_print.js:194
 msgid "Bleed set to {mm} mm."
-msgstr ""
+msgstr "Leikkivaraukseksi asetettu {mm} mm."
 
 #: prototype/src/b2_print.js:196
 msgid "View only: you can export once the project is free."
-msgstr ""
+msgstr "Vain katselu: voit viedä, kun projekti on vapaa."
 
 #: prototype/src/b2_print.js:202
 msgid "Create anyway"
-msgstr ""
+msgstr "Luo silti"
 
 #: prototype/src/b2_print.js:110
 msgid "{n} page"
 msgid_plural "{n} pages"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{n} sivu"
+msgstr[1] "{n} sivua"
 
 #: prototype/src/b2_print.js:112
 msgid "{n} detail"
 msgid_plural "{n} details"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{n} yksityiskohta"
+msgstr[1] "{n} yksityiskohtaa"
 
 #: prototype/src/b2_print.js:200
 msgid "{n} problem before printing"
 msgid_plural "{n} problems before printing"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{n} ongelma ennen tulostusta"
+msgstr[1] "{n} ongelmaa ennen tulostusta"
 
 #: prototype/src/b4_adjust.js:347
 msgid "Brighten"
-msgstr ""
+msgstr "Kirkasta"
 
 #: prototype/src/b4_adjust.js:424
 msgid "Comparing months"
-msgstr ""
+msgstr "Verrataan kuukausia"
 
 #: prototype/src/b4_adjust.js:429
 msgid "This needs photos on at least two month pages."
-msgstr ""
+msgstr "Tämä vaatii kuvia vähintään kahdella kuukausisivulla."
 
 #: prototype/src/b4_adjust.js:434
 msgid "Match all months"
-msgstr ""
+msgstr "Sovita kaikki kuukaudet"
 
 #: prototype/src/b4_adjust.js:435
 msgid "Exposure and color mood of the months are brought closer together. The seasons stay recognizable, and the calendar looks all of a piece."
-msgstr ""
+msgstr "Kuukausien valotus ja väritunnelma tuodaan lähemmäs toisiaan. Vuodenajat pysyvät tunnistettavina ja kalenteri näyttää yhtenäiseltä."
 
 #: prototype/src/b4_adjust.js:438
 msgid "Before"
-msgstr ""
+msgstr "Ennen"
 
 #: prototype/src/b4_adjust.js:445
 msgid "Months matched. Each photo can still be fine-tuned individually."
-msgstr ""
+msgstr "Kuukaudet sovitettu. Jokaista kuvaa voi yhä hienosäätää erikseen."
 
 #: prototype/src/b4_adjust.js:347
 msgid "{n} photo is backlit: the subject is too dark"
 msgid_plural "{n} photos are backlit: the subject is too dark"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{n} kuva on vastavalossa: kohde on liian tumma"
+msgstr[1] "{n} kuvaa on vastavalossa: kohde on liian tumma"
 
 #: prototype/src/b4_adjust.js:348
 msgid "{n} photo is very noisy"
 msgid_plural "{n} photos are very noisy"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{n} kuva on hyvin kohinainen"
+msgstr[1] "{n} kuvaa on hyvin kohinaisia"
 
 #: prototype/src/b5_series.js:89
 msgid "Looking for similar photos"
-msgstr ""
+msgstr "Etsitään samankaltaisia kuvia"
 
 #: prototype/src/b5_series.js:91
 msgid "No series of near-identical photos found."
-msgstr ""
+msgstr "Lähes samanlaisia kuvasarjoja ei löytynyt."
 
 #: prototype/src/b5_series.js:96
 msgid "Similar photos"
-msgstr ""
+msgstr "Samankaltaiset kuvat"
 
 #: prototype/src/b5_series.js:97
 msgid "CalenDear suggests the sharpest, well-exposed photo of each. Tap to choose which ones stay."
-msgstr ""
+msgstr "CalenDear ehdottaa jokaisesta sarjasta terävintä ja hyvin valotettua kuvaa. Valitse napauttamalla, mitkä jäävät."
 
 #: prototype/src/b5_series.js:98
 msgid "Suggested"
-msgstr ""
+msgstr "Ehdotettu"
 
 #: prototype/src/b5_series.js:99
 msgid "Set the rest aside ({n})"
-msgstr ""
+msgstr "Siirrä loput sivuun ({n})"
 
 #: prototype/src/b5_series.js:97
 msgid "{n} series of near-identical photos."
 msgid_plural "{n} series of near-identical photos."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{n} lähes samanlaisten kuvien sarja."
+msgstr[1] "{n} lähes samanlaisten kuvien sarjaa."
 
 #: prototype/src/b5_series.js:116
 msgid "{n} photo set aside. You can undo this."
 msgid_plural "{n} photos set aside. You can undo this."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{n} kuva siirretty sivuun. Voit kumota tämän."
+msgstr[1] "{n} kuvaa siirretty sivuun. Voit kumota tämän."
 
 #: prototype/src/b6_people.js:82
 msgid "Who appears how often in the photos?"
-msgstr ""
+msgstr "Kuka esiintyy kuinka usein kuvissa?"
 
 #: prototype/src/b6_people.js:83
 msgid "CalenDear can recognize faces and count who appears how often – entirely on this computer, nothing leaves it. This needs a one-time download of the recognition model (10 MB)."
-msgstr ""
+msgstr "CalenDear voi tunnistaa kasvoja ja laskea, kuka esiintyy kuinka usein – kokonaan tällä tietokoneella, mitään ei poistu siltä. Tätä varten tunnistusmalli ladataan kerran (10 MB)."
 
 #: prototype/src/b6_people.js:84
 msgid "Download and count"
-msgstr ""
+msgstr "Lataa ja laske"
 
 #: prototype/src/b6_people.js:84
 msgid "Not now"
-msgstr ""
+msgstr "Ei nyt"
 
 #: prototype/src/b6_people.js:88
 msgid "Everyone is in the calendar."
-msgstr ""
+msgstr "Kaikki ovat kalenterissa."
 
 #: prototype/src/b6_people.js:95
 msgid "Who appears how often in the photos"
-msgstr ""
+msgstr "Kuka esiintyy kuinka usein kuvissa"
 
 #: prototype/src/b6_people.js:96
 msgid "Counted on this computer; only the names are stored in the project. Anyone missing from the calendar is listed first."
-msgstr ""
+msgstr "Laskettu tällä tietokoneella; projektiin tallennetaan vain nimet. Kalenterista puuttuvat luetellaan ensin."
 
 #: prototype/src/b6_people.js:100 prototype/src/b9_lightbox.js:43
 msgid "not in the calendar yet"
-msgstr ""
+msgstr "ei vielä kalenterissa"
 
 #: prototype/src/b6_people.js:101
 msgid "Show photos"
-msgstr ""
+msgstr "Näytä kuvat"
 
 #: prototype/src/b6_people.js:108
 msgid "this person"
-msgstr ""
+msgstr "tämä henkilö"
 
 #: prototype/src/b6_people.js:117
 msgid "{name} isn’t in the calendar yet (in {n} photos)"
-msgstr ""
+msgstr "{name} ei ole vielä kalenterissa ({n} kuvassa)"
 
 #: prototype/src/b6_people.js:87
 msgid "{n} person appears in several photos"
 msgid_plural "{n} people appear in several photos"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{n} henkilö esiintyy useissa kuvissa"
+msgstr[1] "{n} henkilöä esiintyy useissa kuvissa"
 
 #: prototype/src/b6_people.js:88
 msgid "{n} of them isn’t in the calendar yet."
 msgid_plural "{n} of them aren’t in the calendar yet."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{n} heistä ei ole vielä kalenterissa."
+msgstr[1] "{n} heistä ei ole vielä kalenterissa."
 
 #: prototype/src/b6_people.js:100
 msgid "in {n} photo"
 msgid_plural "in {n} photos"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{n} kuvassa"
+msgstr[1] "{n} kuvassa"
 
 #: prototype/src/b6_people.js:100
 msgid "{n}× in the calendar"
 msgid_plural "{n}× in the calendar"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{n}× kalenterissa"
+msgstr[1] "{n}× kalenterissa"
 
 #: prototype/src/b7_loupe.js:17
 msgid "Print loupe: tap a photo or slide your finger over it."
-msgstr ""
+msgstr "Tulostusluuppi: napauta kuvaa tai liu’uta sormea sen päällä."
 
 #: prototype/src/b7_loupe.js:17
 msgid "Print loupe: move the mouse over a photo. Esc closes it."
-msgstr ""
+msgstr "Tulostusluuppi: vie hiiri kuvan päälle. Esc sulkee sen."
 
 #: prototype/src/b7_loupe.js:20
 msgid "Shows a spot as it will be printed: print resolution, sharpness, noise"
-msgstr ""
+msgstr "Näyttää kohdan sellaisena kuin se tulostetaan: tulostustarkkuus, terävyys, kohina"
 
 #: prototype/src/b7_loupe.js:20 prototype/src/b7_loupe.js:29
 msgid "Print loupe"
-msgstr ""
+msgstr "Tulostusluuppi"
 
 #: prototype/src/b7_loupe.js:38
 msgid "Paper size"
-msgstr ""
+msgstr "Paperikoko"
 
 #: prototype/src/b7_loupe.js:39
 msgid "Close print loupe"
-msgstr ""
+msgstr "Sulje tulostusluuppi"
 
 #: prototype/src/b7_loupe.js:87
 msgid "{dpi} dpi · shows {w} × {h} mm"
-msgstr ""
+msgstr "{dpi} dpi · näyttää {w} × {h} mm"
 
 #: prototype/src/b8_fonts.js:100
 msgid "This file has PostScript outlines (OpenType/CFF). Without the local service only TrueType files (.ttf) work; with the service it is converted."
-msgstr ""
+msgstr "Tässä tiedostossa on PostScript-ääriviivat (OpenType/CFF). Ilman paikallista palvelua vain TrueType-tiedostot (.ttf) toimivat; palvelun kanssa tiedosto muunnetaan."
 
 #: prototype/src/b8_fonts.js:101
 msgid "Web fonts (WOFF) don’t work without the local service. Please use the TTF file."
-msgstr ""
+msgstr "Verkkofontit (WOFF) eivät toimi ilman paikallista palvelua. Käytä TTF-tiedostoa."
 
 #: prototype/src/b8_fonts.js:102
 msgid "The license of this font does not allow embedding it in a PDF."
-msgstr ""
+msgstr "Tämän fontin lisenssi ei salli sen upottamista PDF-tiedostoon."
 
 #: prototype/src/b8_fonts.js:103
 msgid "Not a readable font file (TrueType, OpenType or WOFF expected)."
-msgstr ""
+msgstr "Ei luettava fonttitiedosto (odotettiin TrueType-, OpenType- tai WOFF-tiedostoa)."
 
 #: prototype/src/b8_fonts.js:112
 msgid "The font file is missing from the project folder."
-msgstr ""
+msgstr "Fonttitiedosto puuttuu projektikansiosta."
 
 #: prototype/src/b8_fonts.js:116
 msgid "The font file is missing in this browser."
-msgstr ""
+msgstr "Fonttitiedosto puuttuu tästä selaimesta."
 
 #: prototype/src/b8_fonts.js:138
 msgid "Font “{family}” could not be loaded, using Jost instead: {error}"
-msgstr ""
+msgstr "Fonttia ”{family}” ei voitu ladata, käytetään sen sijaan Jostia: {error}"
 
 #: prototype/src/b8_fonts.js:191
 msgid "The Google Fonts directory cannot be reached right now. Please check your internet connection."
-msgstr ""
+msgstr "Google Fonts -hakemistoon ei saada juuri nyt yhteyttä. Tarkista internetyhteys."
 
 #: prototype/src/b8_fonts.js:202
 msgid "The font “{family}” could not be loaded. Please check your internet connection."
-msgstr ""
+msgstr "Fonttia ”{family}” ei voitu ladata. Tarkista internetyhteys."
 
 #: prototype/src/b8_fonts.js:210
 msgid "“{family}” is not (or no longer) available on Google Fonts."
-msgstr ""
+msgstr "”{family}” ei ole (enää) saatavilla Google Fontsissa."
 
 #: prototype/src/b8_fonts.js:264
 msgid "All"
-msgstr ""
+msgstr "Kaikki"
 
 #: prototype/src/b8_fonts.js:264
 msgid "Serif"
-msgstr ""
+msgstr "Päätteelliset"
 
 #: prototype/src/b8_fonts.js:264
 msgid "Sans serif"
-msgstr ""
+msgstr "Päätteettömät"
 
 #: prototype/src/b8_fonts.js:264
 msgid "Display"
-msgstr ""
+msgstr "Otsikkofontit"
 
 #: prototype/src/b8_fonts.js:264
 msgid "Handwriting"
-msgstr ""
+msgstr "Käsinkirjoitus"
 
 #: prototype/src/b8_fonts.js:264
 msgid "Monospace"
-msgstr ""
+msgstr "Tasaleveät"
 
 #: prototype/src/b8_fonts.js:267
 msgid "In the project"
-msgstr ""
+msgstr "Projektissa"
 
 #: prototype/src/b8_fonts.js:267
 msgid "Own file"
-msgstr ""
+msgstr "Oma tiedosto"
 
 #: prototype/src/b8_fonts.js:268
 msgid "Font for headings"
-msgstr ""
+msgstr "Otsikoiden fontti"
 
 #: prototype/src/b8_fonts.js:268
 msgid "Font for calendar grid and texts"
-msgstr ""
+msgstr "Kalenteriruudukon ja tekstien fontti"
 
 #: prototype/src/b8_fonts.js:269
 msgid "Titles, month names and headings in the index."
-msgstr ""
+msgstr "Otsikot, kuukausien nimet ja hakemiston otsikot."
 
 #: prototype/src/b8_fonts.js:269
 msgid "Day numbers, weekdays, holidays, captions."
-msgstr ""
+msgstr "Päivänumerot, viikonpäivät, juhlapäivät, kuvatekstit."
 
 #: prototype/src/b8_fonts.js:280
 msgid "Loading font …"
-msgstr ""
+msgstr "Ladataan fonttia …"
 
 #: prototype/src/b8_fonts.js:282
 msgid "Choose a font: the preview shows it on this page right away."
-msgstr ""
+msgstr "Valitse fontti: esikatselu näyttää sen heti tällä sivulla."
 
 #: prototype/src/b8_fonts.js:284
 msgid "no bold weight"
-msgstr ""
+msgstr "ei lihavaa fonttileikkausta"
 
 #: prototype/src/b8_fonts.js:285
 msgid "Missing characters: {chars}"
-msgstr ""
+msgstr "Puuttuvat merkit: {chars}"
 
 #: prototype/src/b8_fonts.js:290
 msgid "included"
-msgstr ""
+msgstr "sisältyy"
 
 #: prototype/src/b8_fonts.js:290
 msgid "own file"
-msgstr ""
+msgstr "oma tiedosto"
 
 #: prototype/src/b8_fonts.js:292
 msgid "Fonts in the project live in the project folder, so everyone working on the calendar has them."
-msgstr ""
+msgstr "Projektin fontit ovat projektikansiossa, jotta kaikilla kalenterin parissa työskentelevillä on ne."
 
 #: prototype/src/b8_fonts.js:295 prototype/src/b8_fonts.js:295
 msgid "Search fonts"
-msgstr ""
+msgstr "Hae fontteja"
 
 #: prototype/src/b8_fonts.js:297
 msgid "Loading the directory …"
-msgstr ""
+msgstr "Ladataan hakemistoa …"
 
 #: prototype/src/b8_fonts.js:298
 msgid "Free fonts from Google Fonts (mostly SIL Open Font License). The service only downloads the font you pick; it goes into the project when you apply it."
-msgstr ""
+msgstr "Ilmaisia fontteja Google Fontsista (pääosin SIL Open Font License). Palvelu lataa vain valitsemasi fontin; se menee projektiin, kun otat sen käyttöön."
 
 #: prototype/src/b8_fonts.js:299
 msgid "Free fonts from Google Fonts (mostly SIL Open Font License), loaded via Fontsource. Only the font you pick is downloaded, and it stays in this browser. Western European characters are included; for characters such as Š or Ž, use the local service."
-msgstr ""
+msgstr "Ilmaisia fontteja Google Fontsista (pääosin SIL Open Font License), ladattu Fontsourcen kautta. Vain valitsemasi fontti ladataan, ja se jää tähän selaimeen. Länsieurooppalaiset merkit sisältyvät; merkkeihin kuten Š tai Ž käytä paikallista palvelua."
 
 #: prototype/src/b8_fonts.js:301
 msgid "Font file"
-msgstr ""
+msgstr "Fonttitiedosto"
 
 #: prototype/src/b8_fonts.js:302
 msgid "TTF, OTF or WOFF. One file for the regular weight, optionally a second for bold; variable fonts provide both. Only fonts whose license allows embedding."
-msgstr ""
+msgstr "TTF, OTF tai WOFF. Yksi tiedosto tavalliselle leikkaukselle, halutessasi toinen lihavalle; muuttuvat fontit tarjoavat molemmat. Vain fontit, joiden lisenssi sallii upottamisen."
 
 #: prototype/src/b8_fonts.js:302
 msgid "TrueType file (.ttf). One file for the regular weight, optionally a second for bold. Only fonts whose license allows embedding."
-msgstr ""
+msgstr "TrueType-tiedosto (.ttf). Yksi tiedosto tavalliselle leikkaukselle, halutessasi toinen lihavalle. Vain fontit, joiden lisenssi sallii upottamisen."
 
 #: prototype/src/b8_fonts.js:312
 msgid "{n} more – narrow the search."
-msgstr ""
+msgstr "{n} lisää – tarkenna hakua."
 
 #: prototype/src/b8_fonts.js:312
 msgid "No font found."
-msgstr ""
+msgstr "Fonttia ei löytynyt."
 
 #: prototype/src/b8_fonts.js:379
 msgid "Font for {slot}: {family}"
-msgstr ""
+msgstr "Fontti kohteelle {slot}: {family}"
 
 #: prototype/src/b8_fonts.js:379 prototype/src/b8_fonts.js:382
 msgid "Headings"
-msgstr ""
+msgstr "Otsikot"
 
 #: prototype/src/b8_fonts.js:379 prototype/src/b8_fonts.js:382
 msgid "Calendar grid and texts"
-msgstr ""
+msgstr "Kalenteriruudukko ja tekstit"
 
 #: prototype/src/b8_fonts.js:383
 msgid "Change …"
-msgstr ""
+msgstr "Vaihda …"
 
 #: prototype/src/b8_fonts.js:388
 msgid "Matching pairs"
-msgstr ""
+msgstr "Sopivat parit"
 
 #: prototype/src/b8_fonts.js:391
 msgid "Heading · text. One click loads both fonts and uses them throughout the calendar."
-msgstr ""
+msgstr "Otsikko · teksti. Yksi napsautus lataa molemmat fontit ja ottaa ne käyttöön koko kalenterissa."
 
 #: prototype/src/b8_fonts.js:393
 msgid "Loading fonts"
-msgstr ""
+msgstr "Ladataan fontteja"
 
 #: prototype/src/b8_fonts.js:399
 msgid "Fonts: {head} for headings, {text} for the calendar grid and texts."
-msgstr ""
+msgstr "Fontit: {head} otsikoihin, {text} kalenteriruudukkoon ja teksteihin."
 
 #: prototype/src/b8_fonts.js:399
 msgid "Back to Jost for everything."
-msgstr ""
+msgstr "Palaa kaikessa Jostiin."
 
 #: prototype/src/b9_lightbox.js:7
 msgid "View large (space bar)"
-msgstr ""
+msgstr "Näytä suurena (välilyönti)"
 
 #: prototype/src/b9_lightbox.js:14
 msgid "View photo large"
-msgstr ""
+msgstr "Näytä kuva suurena"
 
 #: prototype/src/b9_lightbox.js:16
 msgid "Previous photo"
-msgstr ""
+msgstr "Edellinen kuva"
 
 #: prototype/src/b9_lightbox.js:18
 msgid "Next photo"
-msgstr ""
+msgstr "Seuraava kuva"
 
 #: prototype/src/b9_lightbox.js:42
 msgid "no month"
-msgstr ""
+msgstr "ei kuukautta"
 
 #: prototype/src/b9_lightbox.js:43
 msgid "on {pages}"
-msgstr ""
+msgstr "sivuilla {pages}"
 
 #: prototype/src/b9_lightbox.js:46
 msgid "Key F"
-msgstr ""
+msgstr "Näppäin F"
 
 #: prototype/src/b9_lightbox.js:46
 msgid "☆ Favorite"
-msgstr ""
+msgstr "☆ Suosikki"
 
 #: prototype/src/b9_lightbox.js:47
 msgid "Key X"
-msgstr ""
+msgstr "Näppäin X"
 
 #: prototype/src/b9_lightbox.js:47
 msgid "Set aside"
-msgstr ""
+msgstr "Siirrä sivuun"
 
 #: prototype/src/b9_lightbox.js:59
 msgid "The photo is in the calendar; take it out there first."
-msgstr ""
+msgstr "Kuva on kalenterissa; poista se ensin sieltä."
 
 #: prototype/src/b9_lightbox.js:63
 msgid "“{name}” set aside."
-msgstr ""
+msgstr "”{name}” siirretty sivuun."
 
 #: prototype/src/i18n.js:95
 msgctxt "month"
 msgid "January"
-msgstr ""
+msgstr "tammikuu"
 
 #: prototype/src/i18n.js:95
 msgctxt "month"
 msgid "February"
-msgstr ""
+msgstr "helmikuu"
 
 #: prototype/src/i18n.js:95
 msgctxt "month"
 msgid "March"
-msgstr ""
+msgstr "maaliskuu"
 
 #: prototype/src/i18n.js:95
 msgctxt "month"
 msgid "April"
-msgstr ""
+msgstr "huhtikuu"
 
 #: prototype/src/i18n.js:96
 msgctxt "month"
 msgid "May"
-msgstr ""
+msgstr "toukokuu"
 
 #: prototype/src/i18n.js:96
 msgctxt "month"
 msgid "June"
-msgstr ""
+msgstr "kesäkuu"
 
 #: prototype/src/i18n.js:96
 msgctxt "month"
 msgid "July"
-msgstr ""
+msgstr "heinäkuu"
 
 #: prototype/src/i18n.js:96
 msgctxt "month"
 msgid "August"
-msgstr ""
+msgstr "elokuu"
 
 #: prototype/src/i18n.js:97
 msgctxt "month"
 msgid "September"
-msgstr ""
+msgstr "syyskuu"
 
 #: prototype/src/i18n.js:97
 msgctxt "month"
 msgid "October"
-msgstr ""
+msgstr "lokakuu"
 
 #: prototype/src/i18n.js:97
 msgctxt "month"
 msgid "November"
-msgstr ""
+msgstr "marraskuu"
 
 #: prototype/src/i18n.js:97
 msgctxt "month"
 msgid "December"
-msgstr ""
+msgstr "joulukuu"
 
 #: prototype/src/i18n.js:101
 msgctxt "month abbreviation"
 msgid "Jan"
-msgstr ""
+msgstr "tammi"
 
 #: prototype/src/i18n.js:101
 msgctxt "month abbreviation"
 msgid "Feb"
-msgstr ""
+msgstr "helmi"
 
 #: prototype/src/i18n.js:101
 msgctxt "month abbreviation"
 msgid "Mar"
-msgstr ""
+msgstr "maalis"
 
 #: prototype/src/i18n.js:102
 msgctxt "month abbreviation"
 msgid "Apr"
-msgstr ""
+msgstr "huhti"
 
 #: prototype/src/i18n.js:102
 msgctxt "month abbreviation"
 msgid "May"
-msgstr ""
+msgstr "touko"
 
 #: prototype/src/i18n.js:102
 msgctxt "month abbreviation"
 msgid "Jun"
-msgstr ""
+msgstr "kesä"
 
 #: prototype/src/i18n.js:103
 msgctxt "month abbreviation"
 msgid "Jul"
-msgstr ""
+msgstr "heinä"
 
 #: prototype/src/i18n.js:103
 msgctxt "month abbreviation"
 msgid "Aug"
-msgstr ""
+msgstr "elo"
 
 #: prototype/src/i18n.js:103
 msgctxt "month abbreviation"
 msgid "Sep"
-msgstr ""
+msgstr "syys"
 
 #: prototype/src/i18n.js:104
 msgctxt "month abbreviation"
 msgid "Oct"
-msgstr ""
+msgstr "loka"
 
 #: prototype/src/i18n.js:104
 msgctxt "month abbreviation"
 msgid "Nov"
-msgstr ""
+msgstr "marras"
 
 #: prototype/src/i18n.js:104
 msgctxt "month abbreviation"
 msgid "Dec"
-msgstr ""
+msgstr "joulu"
 
 #: prototype/src/i18n.js:109
 msgctxt "two-letter weekday"
 msgid "Su"
-msgstr ""
+msgstr "Su"
 
 #: prototype/src/i18n.js:109
 msgctxt "two-letter weekday"
 msgid "Mo"
-msgstr ""
+msgstr "Ma"
 
 #: prototype/src/i18n.js:109
 msgctxt "two-letter weekday"
 msgid "Tu"
-msgstr ""
+msgstr "Ti"
 
 #: prototype/src/i18n.js:110
 msgctxt "two-letter weekday"
 msgid "We"
-msgstr ""
+msgstr "Ke"
 
 #: prototype/src/i18n.js:110
 msgctxt "two-letter weekday"
 msgid "Th"
-msgstr ""
+msgstr "To"
 
 #: prototype/src/i18n.js:110
 msgctxt "two-letter weekday"
 msgid "Fr"
-msgstr ""
+msgstr "Pe"
 
 #: prototype/src/i18n.js:111
 msgctxt "two-letter weekday"
 msgid "Sa"
-msgstr ""
+msgstr "La"
 
 #: prototype/src/schoolholidays.js:7
 msgid "Christmas break"
-msgstr ""
+msgstr "joululoma"
 
 #: prototype/src/schoolholidays.js:7
 msgid "Winter break"
-msgstr ""
+msgstr "talviloma"
 
 #: prototype/src/schoolholidays.js:7
 msgid "Easter break"
-msgstr ""
+msgstr "pääsiäisloma"
 
 #: prototype/src/schoolholidays.js:7
 msgid "Flexible day off"
-msgstr ""
+msgstr "joustava vapaapäivä"
 
 #: prototype/src/schoolholidays.js:7
 msgid "Whitsun break"
-msgstr ""
+msgstr "helluntaivapaa"
 
 #: prototype/src/schoolholidays.js:7
 msgid "Summer break"
-msgstr ""
+msgstr "kesäloma"
 
 #: prototype/src/schoolholidays.js:7
 msgid "Fall break"
-msgstr ""
+msgstr "syysloma"
 
 #: prototype/src/schoolholidays.js:7
 msgid "No school"
-msgstr ""
+msgstr "ei koulua"
 
 #: prototype/src/schoolholidays.js:7
 msgid "Maundy Thursday"
-msgstr ""
+msgstr "kiirastorstai"
 
 #: prototype/src/schoolholidays.js:7
 msgid "Spring break"
-msgstr ""
+msgstr "hiihtoloma"
 
 #: prototype/src/schoolholidays.js:7
 msgid "Mid-year break"
-msgstr ""
+msgstr "keskivuoden loma"
 
 #: prototype/src/schoolholidays.js:7
 msgid "Church congress and day after May 1"
-msgstr ""
+msgstr "kirkkopäivät ja vapun jälkeinen päivä"
 
 #: prototype/src/schoolholidays.js:7
 msgid "Day after Ascension"
-msgstr ""
+msgstr "helatorstain jälkeinen päivä"
 
 #: prototype/src/schoolholidays.js:7
 msgid "Day before October 3"
-msgstr ""
+msgstr "päivä ennen lokakuun 3. päivää"
 
 #: prototype/src/schoolholidays.js:7
 msgid "Bridge day"
-msgstr ""
+msgstr "välipäivä"
 
 #: prototype/src/schoolholidays.js:7
 msgid "Extra day off"
-msgstr ""
+msgstr "ylimääräinen vapaapäivä"
 
 #: prototype/src/schoolholidays.js:7
 msgid "Church congress"
-msgstr ""
+msgstr "kirkkopäivät"
 
 #: prototype/src/schoolholidays.js:7
 msgid "Day after May 1"
-msgstr ""
+msgstr "vapun jälkeinen päivä"
 
 #: prototype/src/schoolholidays.js:7
 msgid "Carnival break"
-msgstr ""
+msgstr "laskiaisloma"
 
 #: prototype/src/schoolholidays.js:7
 msgid "Day off"
-msgstr ""
+msgstr "vapaapäivä"

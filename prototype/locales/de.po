@@ -16,12 +16,12 @@ msgid "Project"
 msgstr "Projekt"
 
 #: prototype/src/body.html:5 prototype/src/a4_ui.js:414
-#: prototype/src/a4_ui.js:415 prototype/src/b1_service.js:391
+#: prototype/src/a4_ui.js:415 prototype/src/b1_service.js:394
 msgid "Photos"
 msgstr "Fotos"
 
 #: prototype/src/body.html:6 prototype/src/a4_ui.js:522
-#: prototype/src/b1_service.js:391
+#: prototype/src/b1_service.js:394
 msgid "Design"
 msgstr "Gestalten"
 
@@ -41,11 +41,11 @@ msgstr "Kompakte Ansicht"
 msgid "Compact view: smaller bars and spacing, more room for the page"
 msgstr "Kompakte Ansicht: kleinere Leisten und Abstände, mehr Platz für die Seite"
 
-#: prototype/src/body.html:14 prototype/src/a5_actions.js:532
-#: prototype/src/a5_actions.js:535 prototype/src/a5_actions.js:536
-#: prototype/src/a5_actions.js:962 prototype/src/a7_export.js:325
-#: prototype/src/a9_place.js:114 prototype/src/b1_service.js:332
-#: prototype/src/b1_service.js:646 prototype/src/b1_service.js:835
+#: prototype/src/body.html:14 prototype/src/a5_actions.js:534
+#: prototype/src/a5_actions.js:537 prototype/src/a5_actions.js:538
+#: prototype/src/a5_actions.js:964 prototype/src/a7_export.js:327
+#: prototype/src/a9_place.js:114 prototype/src/b1_service.js:335
+#: prototype/src/b1_service.js:649 prototype/src/b1_service.js:837
 #: prototype/src/b4_adjust.js:445 prototype/src/b5_series.js:116
 #: prototype/src/b9_lightbox.js:63
 msgid "Undo"
@@ -463,7 +463,7 @@ msgid "Index back"
 msgstr "Reg. R"
 
 #: prototype/src/a1_core.js:263 prototype/src/a4_ui.js:413
-#: prototype/src/a4_ui.js:563 prototype/src/b1_service.js:723
+#: prototype/src/a4_ui.js:563 prototype/src/b1_service.js:726
 msgid "Title"
 msgstr "Titel"
 
@@ -475,8 +475,8 @@ msgstr "Frei"
 msgid "{page} back"
 msgstr "{page} R"
 
-#: prototype/src/a1_core.js:301 prototype/src/b1_service.js:723
-#: prototype/src/b1_service.js:765
+#: prototype/src/a1_core.js:301 prototype/src/b1_service.js:726
+#: prototype/src/b1_service.js:767
 msgid "Family Calendar"
 msgstr "Familienkalender"
 
@@ -504,8 +504,8 @@ msgstr "Rückgängig gemacht: Einstellungen"
 msgid "Redone: settings"
 msgstr "Wiederholt: Einstellungen"
 
-#: prototype/src/a1_core.js:413 prototype/src/b1_service.js:422
-#: prototype/src/b1_service.js:440
+#: prototype/src/a1_core.js:413 prototype/src/b1_service.js:425
+#: prototype/src/b1_service.js:443
 msgid "Unsaved …"
 msgstr "Ungespeichert …"
 
@@ -535,7 +535,7 @@ msgid "Importing photos"
 msgstr "Fotos werden eingelesen"
 
 #: prototype/src/a2_photos.js:102 prototype/src/a2_photos.js:107
-#: prototype/src/a2_photos.js:293 prototype/src/a5_actions.js:530
+#: prototype/src/a2_photos.js:293 prototype/src/a5_actions.js:532
 #: prototype/src/b6_people.js:17
 msgid "{n} of {total}"
 msgstr "{n} von {total}"
@@ -862,7 +862,7 @@ msgstr "Blätter"
 msgid "{sheets} sheets, {pages} printed pages."
 msgstr "{sheets} Blätter, {pages} Druckseiten."
 
-#: prototype/src/a4_ui.js:94 prototype/src/b1_service.js:724
+#: prototype/src/a4_ui.js:94 prototype/src/b1_service.js:727
 msgid "Calendar year"
 msgstr "Kalenderjahr"
 
@@ -939,7 +939,7 @@ msgid "after {page}"
 msgstr "nach {page}"
 
 #: prototype/src/a4_ui.js:101 prototype/src/a4_ui.js:210
-#: prototype/src/a5_actions.js:476 prototype/src/a5_actions.js:564
+#: prototype/src/a5_actions.js:478 prototype/src/a5_actions.js:566
 #: prototype/src/b2_print.js:188
 msgid "Remove"
 msgstr "Entfernen"
@@ -1220,8 +1220,8 @@ msgstr "Beispielprojekt neu laden"
 msgid "Start an empty project"
 msgstr "Leeres Projekt beginnen"
 
-#: prototype/src/a4_ui.js:149 prototype/src/i18n.js:111
-#: prototype/src/i18n.js:111
+#: prototype/src/a4_ui.js:149 prototype/src/i18n.js:131
+#: prototype/src/i18n.js:131
 msgid "Language"
 msgstr "Sprache"
 
@@ -1281,7 +1281,7 @@ msgstr "Ordner hinzufügen"
 msgid "Remove sample photos"
 msgstr "Beispielbilder entfernen"
 
-#: prototype/src/a4_ui.js:186 prototype/src/b1_service.js:589
+#: prototype/src/a4_ui.js:186 prototype/src/b1_service.js:592
 msgid "Import Immich album"
 msgstr "Immich-Album importieren"
 
@@ -1289,7 +1289,7 @@ msgstr "Immich-Album importieren"
 msgid "Pick up new, moved and missing files in the month folders"
 msgstr "Neue, verschobene und fehlende Dateien in den Monatsordnern übernehmen"
 
-#: prototype/src/a4_ui.js:187 prototype/src/b1_service.js:690
+#: prototype/src/a4_ui.js:187 prototype/src/b1_service.js:693
 msgid "Sync folders"
 msgstr "Ordner abgleichen"
 
@@ -1313,7 +1313,7 @@ msgstr "HEIC-Fotos vom iPhone kann dieser Browser nicht lesen. Mit dem lokalen D
 msgid "Other files are probably damaged or not photos."
 msgstr "Andere Dateien sind vermutlich beschädigt oder keine Fotos."
 
-#: prototype/src/a4_ui.js:194 prototype/src/b1_service.js:318
+#: prototype/src/a4_ui.js:194 prototype/src/b1_service.js:320
 msgid "Got it"
 msgstr "Verstanden"
 
@@ -1642,14 +1642,14 @@ msgstr "Abstand vom oberen Rand in mm"
 msgid "Tap the frame to swap with."
 msgstr "Tippe auf den Rahmen, mit dem getauscht werden soll."
 
-#: prototype/src/a4_ui.js:376 prototype/src/a5_actions.js:274
-#: prototype/src/a5_actions.js:383 prototype/src/a5_actions.js:401
-#: prototype/src/a5_actions.js:476 prototype/src/a5_actions.js:486
-#: prototype/src/a5_actions.js:495 prototype/src/a5_actions.js:564
-#: prototype/src/a5_actions.js:690 prototype/src/a5_actions.js:741
-#: prototype/src/a5_actions.js:754 prototype/src/a5_actions.js:887
-#: prototype/src/b1_service.js:276 prototype/src/b1_service.js:286
-#: prototype/src/b1_service.js:562 prototype/src/b1_service.js:729
+#: prototype/src/a4_ui.js:376 prototype/src/a5_actions.js:276
+#: prototype/src/a5_actions.js:385 prototype/src/a5_actions.js:403
+#: prototype/src/a5_actions.js:478 prototype/src/a5_actions.js:488
+#: prototype/src/a5_actions.js:497 prototype/src/a5_actions.js:566
+#: prototype/src/a5_actions.js:692 prototype/src/a5_actions.js:743
+#: prototype/src/a5_actions.js:756 prototype/src/a5_actions.js:889
+#: prototype/src/b1_service.js:278 prototype/src/b1_service.js:288
+#: prototype/src/b1_service.js:565 prototype/src/b1_service.js:732
 #: prototype/src/b2_print.js:149 prototype/src/b2_print.js:188
 #: prototype/src/b2_print.js:202 prototype/src/b4_adjust.js:439
 #: prototype/src/b5_series.js:99 prototype/src/b8_fonts.js:275
@@ -1729,7 +1729,7 @@ msgstr "Foto ziehen, mit zwei Fingern zoomen."
 msgid "Drag the photo, scroll to zoom. Esc to finish."
 msgstr "Foto ziehen, mit dem Mausrad zoomen. Esc beendet."
 
-#: prototype/src/a4_ui.js:398 prototype/src/a5_actions.js:894
+#: prototype/src/a4_ui.js:398 prototype/src/a5_actions.js:896
 msgid "Swap"
 msgstr "Tauschen"
 
@@ -1745,7 +1745,7 @@ msgstr "Leerer Rahmen: Foto unten in der Liste antippen, dann landet es hier."
 msgid "Empty frame: drag in a photo from the list on the right, or click one."
 msgstr "Leerer Rahmen: Foto aus der Liste rechts hineinziehen oder anklicken."
 
-#: prototype/src/a4_ui.js:401 prototype/src/b1_service.js:589
+#: prototype/src/a4_ui.js:401 prototype/src/b1_service.js:592
 msgid "Place Immich photo"
 msgstr "Immich-Foto einsetzen"
 
@@ -1801,7 +1801,7 @@ msgstr "Rahmen löschen"
 msgid "Index"
 msgstr "Reg."
 
-#: prototype/src/a4_ui.js:413 prototype/src/b1_service.js:682
+#: prototype/src/a4_ui.js:413 prototype/src/b1_service.js:685
 msgid "Calendar"
 msgstr "Kalender"
 
@@ -1850,11 +1850,11 @@ msgstr "Eigene Layouts"
 msgid "For all months"
 msgstr "Für alle Monate"
 
-#: prototype/src/a4_ui.js:453 prototype/src/a5_actions.js:392
+#: prototype/src/a4_ui.js:453 prototype/src/a5_actions.js:394
 msgid "Rename"
 msgstr "Umbenennen"
 
-#: prototype/src/a4_ui.js:453 prototype/src/a5_actions.js:401
+#: prototype/src/a4_ui.js:453 prototype/src/a5_actions.js:403
 msgid "Delete"
 msgstr "Löschen"
 
@@ -1874,7 +1874,7 @@ msgstr "Rahmen hinzufügen"
 msgid "Reset frames to template"
 msgstr "Rahmen wie Vorlage"
 
-#: prototype/src/a4_ui.js:457 prototype/src/a5_actions.js:364
+#: prototype/src/a4_ui.js:457 prototype/src/a5_actions.js:366
 msgid "Save as your own layout"
 msgstr "Als eigenes Layout speichern"
 
@@ -2683,7 +2683,7 @@ msgid_plural "{n} photos"
 msgstr[0] "{n} Foto"
 msgstr[1] "{n} Fotos"
 
-#: prototype/src/a4_ui.js:187 prototype/src/b1_service.js:690
+#: prototype/src/a4_ui.js:187 prototype/src/b1_service.js:693
 msgid "Restore {n} set-aside photo"
 msgid_plural "Restore {n} set-aside photos"
 msgstr[0] "{n} aussortiertes Foto zurückholen"
@@ -2783,437 +2783,437 @@ msgstr "Frei gesetzte Rahmen (verschoben, geteilt, per Zahl gesetzt) folgen dem 
 msgid "{same} of {all} insets have their own border with the previous value. How far should the change go?"
 msgstr "{same} von {all} Einlegern haben einen eigenen Rand mit dem bisherigen Wert. Wie weit soll die Änderung gehen?"
 
-#: prototype/src/a5_actions.js:236
+#: prototype/src/a5_actions.js:238
 msgid "The neighboring frame would become too small."
 msgstr "Der Nachbarrahmen würde dafür zu klein."
 
-#: prototype/src/a5_actions.js:272
+#: prototype/src/a5_actions.js:274
 msgid "Switch to {format}?"
 msgstr "Auf {format} wechseln?"
 
-#: prototype/src/a5_actions.js:273
+#: prototype/src/a5_actions.js:275
 msgid "Frames and the calendar grid adapt to the new format, and crops are kept as far as possible. Please look through the pages afterwards. You can undo this at any time."
 msgstr "Rahmen und Kalendarium passen sich dem neuen Format an, Bildausschnitte bleiben so weit wie möglich erhalten. Danach die Seiten bitte einmal durchsehen. Rückgängig ist jederzeit möglich."
 
-#: prototype/src/a5_actions.js:274
+#: prototype/src/a5_actions.js:276
 msgid "Switch format"
 msgstr "Format wechseln"
 
-#: prototype/src/a5_actions.js:336
+#: prototype/src/a5_actions.js:338
 msgid "Frames are back to the layout’s defaults."
 msgstr "Rahmen stehen wieder wie in der Vorlage."
 
-#: prototype/src/a5_actions.js:349
+#: prototype/src/a5_actions.js:351
 msgid "Added an empty copy of the frame."
 msgstr "Leere Kopie des Rahmens angelegt."
 
-#: prototype/src/a5_actions.js:356
+#: prototype/src/a5_actions.js:358
 msgid "The frame is too small to split."
 msgstr "Der Rahmen ist zu klein zum Teilen."
 
-#: prototype/src/a5_actions.js:363
+#: prototype/src/a5_actions.js:365
 msgid "There are no frames on this page."
 msgstr "Auf dieser Seite sind keine Rahmen."
 
-#: prototype/src/a5_actions.js:364 prototype/src/a5_actions.js:392
+#: prototype/src/a5_actions.js:366 prototype/src/a5_actions.js:394
 msgid "Layout name"
 msgstr "Name des Layouts"
 
-#: prototype/src/a5_actions.js:364 prototype/src/b1_service.js:562
+#: prototype/src/a5_actions.js:366 prototype/src/b1_service.js:565
 msgid "Save"
 msgstr "Speichern"
 
-#: prototype/src/a5_actions.js:365
+#: prototype/src/a5_actions.js:367
 msgid "The frames on this page become a template. It then appears in the layout choice on every page, and also works with other formats and gaps."
 msgstr "Die Rahmen dieser Seite werden zur Vorlage. Sie steht dann auf allen Seiten in der Layout-Auswahl, auch für andere Formate und Abstände."
 
-#: prototype/src/a5_actions.js:366
+#: prototype/src/a5_actions.js:368
 msgid "My layout {n}"
 msgstr "Eigenes Layout {n}"
 
-#: prototype/src/a5_actions.js:375
+#: prototype/src/a5_actions.js:377
 msgid "Layout “{name}” saved. It is now available on every page."
 msgstr "Layout „{name}“ gespeichert. Es steht jetzt auf allen Seiten zur Auswahl."
 
-#: prototype/src/a5_actions.js:381
+#: prototype/src/a5_actions.js:383
 msgid "Use “{name}” for all months?"
 msgstr "„{name}“ für alle Monate?"
 
-#: prototype/src/a5_actions.js:382
+#: prototype/src/a5_actions.js:384
 msgid "{n} more month pages get this layout. Photos keep their order, empty frames are filled with unused photos of the month. You can undo this."
 msgstr "{n} weitere Monatsseiten bekommen dieses Layout. Fotos bleiben in ihrer Reihenfolge, leere Rahmen werden mit freien Fotos des Monats gefüllt. Rückgängig ist möglich."
 
-#: prototype/src/a5_actions.js:383 prototype/src/b1_service.js:327
+#: prototype/src/a5_actions.js:385 prototype/src/b1_service.js:329
 #: prototype/src/b4_adjust.js:439 prototype/src/b8_fonts.js:275
 msgid "Apply"
 msgstr "Übernehmen"
 
-#: prototype/src/a5_actions.js:388
+#: prototype/src/a5_actions.js:390
 msgid "“{name}” now applies to {n} more pages."
 msgstr "„{name}“ gilt jetzt für {n} weitere Seiten."
 
-#: prototype/src/a5_actions.js:388
+#: prototype/src/a5_actions.js:390
 msgid "{n} photos have no frame in the new layout. Switch back to get them back."
 msgstr "{n} Fotos haben im neuen Layout keinen Rahmen. Ein Wechsel zurück holt sie wieder."
 
-#: prototype/src/a5_actions.js:388
+#: prototype/src/a5_actions.js:390
 msgid "1 photo has no frame in the new layout. Switch back to get it back."
 msgstr "1 Foto hat im neuen Layout keinen Rahmen. Ein Wechsel zurück holt es wieder."
 
-#: prototype/src/a5_actions.js:392
+#: prototype/src/a5_actions.js:394
 msgid "Rename layout"
 msgstr "Layout umbenennen"
 
-#: prototype/src/a5_actions.js:399
+#: prototype/src/a5_actions.js:401
 msgid "Delete layout “{name}”?"
 msgstr "Layout „{name}“ löschen?"
 
-#: prototype/src/a5_actions.js:400
+#: prototype/src/a5_actions.js:402
 msgid "It disappears from the choice. The {n} pages that use it keep their frames."
 msgstr "Es verschwindet aus der Auswahl. Die {n} Seiten, die es benutzen, behalten ihre Rahmen."
 
-#: prototype/src/a5_actions.js:400
+#: prototype/src/a5_actions.js:402
 msgid "It disappears from the choice. This page keeps its frames."
 msgstr "Es verschwindet aus der Auswahl. Diese Seite behält ihre Rahmen."
 
-#: prototype/src/a5_actions.js:424
+#: prototype/src/a5_actions.js:426
 msgid "No suitable unused photos for this month."
 msgstr "Keine passenden freien Fotos für diesen Monat."
 
-#: prototype/src/a5_actions.js:440
+#: prototype/src/a5_actions.js:442
 msgid "Set as default position. Pages with their own position stay as they are."
 msgstr "Standardposition übernommen. Seiten mit eigener Position bleiben, wie sie sind."
 
-#: prototype/src/a5_actions.js:447
+#: prototype/src/a5_actions.js:449
 msgid "Applied to all months."
 msgstr "Für alle Monate übernommen."
 
-#: prototype/src/a5_actions.js:463
+#: prototype/src/a5_actions.js:465
 msgid "Sample removed. Use “Design calendar automatically” to put your photos on the pages."
 msgstr "Beispiel entfernt. Mit „Kalender automatisch gestalten“ kommen deine Fotos auf die Seiten."
 
-#: prototype/src/a5_actions.js:463
+#: prototype/src/a5_actions.js:465
 msgid "Sample removed. Now add your own photos."
 msgstr "Beispiel entfernt. Jetzt eigene Fotos hinzufügen."
 
-#: prototype/src/a5_actions.js:470
+#: prototype/src/a5_actions.js:472
 msgid "It is on calendar pages ({pages}) and will be taken out there."
 msgstr "Es steht auf Kalenderseiten ({pages}) und wird dort herausgenommen."
 
-#: prototype/src/a5_actions.js:471
+#: prototype/src/a5_actions.js:473
 msgid "{n} of them are on calendar pages ({pages}) and will be taken out there."
 msgstr "{n} davon stehen auf Kalenderseiten ({pages}) und werden dort herausgenommen."
 
-#: prototype/src/a5_actions.js:472
+#: prototype/src/a5_actions.js:474
 msgid "1 of them is on calendar pages ({pages}) and will be taken out there."
 msgstr "1 davon steht auf Kalenderseiten ({pages}) und wird dort herausgenommen."
 
-#: prototype/src/a5_actions.js:473
+#: prototype/src/a5_actions.js:475
 msgid "The files on your computer stay untouched and can be brought back under “Photos”."
 msgstr "Die Dateien auf deinem Rechner bleiben unberührt und lassen sich unter „Fotos“ wieder zurückholen."
 
-#: prototype/src/a5_actions.js:473
+#: prototype/src/a5_actions.js:475
 msgid "The files on your computer stay untouched. You can undo this."
 msgstr "Die Dateien auf deinem Rechner bleiben unberührt. Rückgängig ist möglich."
 
-#: prototype/src/a5_actions.js:485
+#: prototype/src/a5_actions.js:487
 msgid "Start an empty project?"
 msgstr "Leeres Projekt beginnen?"
 
-#: prototype/src/a5_actions.js:485
+#: prototype/src/a5_actions.js:487
 msgid "All pages, photos and settings of this project will be deleted from the browser. This can’t be undone. Your photo files on your computer stay untouched."
 msgstr "Alle Seiten, Fotos und Einstellungen dieses Projekts werden aus dem Browser gelöscht. Das lässt sich nicht rückgängig machen. Deine Fotodateien auf dem Rechner bleiben unberührt."
 
-#: prototype/src/a5_actions.js:486
+#: prototype/src/a5_actions.js:488
 msgid "Delete everything and start over"
 msgstr "Alles löschen und neu beginnen"
 
-#: prototype/src/a5_actions.js:494
+#: prototype/src/a5_actions.js:496
 msgid "Affected: {pages}. Empty frames stay white in the PDF, and photos that are too small will look blurry."
 msgstr "Betroffen: {pages}. Leere Rahmen bleiben im PDF weiß, zu kleine Fotos werden unscharf."
 
-#: prototype/src/a5_actions.js:495 prototype/src/b2_print.js:202
+#: prototype/src/a5_actions.js:497 prototype/src/b2_print.js:202
 msgid "Go to {page}"
 msgstr "Zu {page}"
 
-#: prototype/src/a5_actions.js:495
+#: prototype/src/a5_actions.js:497
 msgid "Export as draft anyway"
 msgstr "Trotzdem als Entwurf exportieren"
 
-#: prototype/src/a5_actions.js:506
+#: prototype/src/a5_actions.js:508
 msgid "The photo can’t be analyzed right now."
 msgstr "Das Foto lässt sich gerade nicht analysieren."
 
-#: prototype/src/a5_actions.js:517
+#: prototype/src/a5_actions.js:519
 msgid "Loading the recognition model"
 msgstr "Erkennungsmodell wird geladen"
 
-#: prototype/src/a5_actions.js:517
+#: prototype/src/a5_actions.js:519
 msgid "One-time 10 MB from the OpenCV model zoo"
 msgstr "Einmalig 10 MB aus dem OpenCV-Modellkatalog"
 
-#: prototype/src/a5_actions.js:520
+#: prototype/src/a5_actions.js:522
 msgid "Comparing faces …"
 msgstr "Gesichter werden verglichen …"
 
-#: prototype/src/a5_actions.js:522
+#: prototype/src/a5_actions.js:524
 msgid "Nobody appears in more than one photo."
 msgstr "Niemand ist auf mehreren Fotos zu sehen."
 
-#: prototype/src/a5_actions.js:527
+#: prototype/src/a5_actions.js:529
 msgid "Enhancing photos"
 msgstr "Fotos werden verbessert"
 
-#: prototype/src/a5_actions.js:527 prototype/src/a5_actions.js:934
+#: prototype/src/a5_actions.js:529 prototype/src/a5_actions.js:936
 #: prototype/src/b3_faces.js:16
 msgid "Looking for faces …"
 msgstr "Gesichter werden gesucht …"
 
-#: prototype/src/a5_actions.js:555
+#: prototype/src/a5_actions.js:557
 msgid "Added an extra photo sheet for {month}."
 msgstr "Weiteres Motiv für {month} eingefügt."
 
-#: prototype/src/a5_actions.js:555
+#: prototype/src/a5_actions.js:557
 msgid "Added a free sheet."
 msgstr "Freies Blatt eingefügt."
 
-#: prototype/src/a5_actions.js:562
+#: prototype/src/a5_actions.js:564
 msgid "Remove sheet?"
 msgstr "Blatt entfernen?"
 
-#: prototype/src/a5_actions.js:595
+#: prototype/src/a5_actions.js:597
 msgid "Please enter a name and a day."
 msgstr "Bitte Name und Tag eintragen."
 
-#: prototype/src/a5_actions.js:597
+#: prototype/src/a5_actions.js:599
 msgid "Added birthday for {name}."
 msgstr "Geburtstag von {name} eingetragen."
 
-#: prototype/src/a5_actions.js:601
+#: prototype/src/a5_actions.js:603
 msgid "There are no unused photos left for {page}."
 msgstr "Für {page} gibt es keine freien Fotos mehr."
 
-#: prototype/src/a5_actions.js:606
+#: prototype/src/a5_actions.js:608
 msgid "Evened out the gaps on {page}."
 msgstr "Abstände auf {page} angeglichen."
 
-#: prototype/src/a5_actions.js:606
+#: prototype/src/a5_actions.js:608
 msgid "Nothing on {page} could be evened out without making a frame too small."
 msgstr "Auf {page} ließ sich nichts angleichen, ohne einen Rahmen zu klein zu machen."
 
-#: prototype/src/a5_actions.js:723
+#: prototype/src/a5_actions.js:725
 msgid "copy"
 msgstr "Kopie"
 
-#: prototype/src/a5_actions.js:732 prototype/src/a5_actions.js:742
-#: prototype/src/a5_actions.js:758 prototype/src/a5_actions.js:817
-#: prototype/src/a5_actions.js:858
+#: prototype/src/a5_actions.js:734 prototype/src/a5_actions.js:744
+#: prototype/src/a5_actions.js:760 prototype/src/a5_actions.js:819
+#: prototype/src/a5_actions.js:860
 msgid "set by hand"
 msgstr "von Hand"
 
-#: prototype/src/a5_actions.js:734
+#: prototype/src/a5_actions.js:736
 msgid "Moved photo to {to}."
 msgstr "Foto nach {to} verschoben."
 
-#: prototype/src/a5_actions.js:734
+#: prototype/src/a5_actions.js:736
 msgid "Moved photo from {from} to {to}."
 msgstr "Foto von {from} nach {to} verschoben."
 
-#: prototype/src/a5_actions.js:738
+#: prototype/src/a5_actions.js:740
 msgid "Photo already in use"
 msgstr "Foto wird schon verwendet"
 
-#: prototype/src/a5_actions.js:739
+#: prototype/src/a5_actions.js:741
 msgid "This photo has no month and is on: {pages}. Each photo belongs to exactly one month."
 msgstr "Das Foto gehört zu keinem Monat und steht auf: {pages}. Jedes Foto gehört zu genau einem Monat."
 
-#: prototype/src/a5_actions.js:740
+#: prototype/src/a5_actions.js:742
 msgid "This photo belongs to {from} and is on: {pages}. Each photo belongs to exactly one month."
 msgstr "Das Foto gehört zu {from} und steht auf: {pages}. Jedes Foto gehört zu genau einem Monat."
 
-#: prototype/src/a5_actions.js:741
+#: prototype/src/a5_actions.js:743
 msgid "Move to {month}, remove it there"
 msgstr "Nach {month} verschieben, dort entfernen"
 
-#: prototype/src/a5_actions.js:741
+#: prototype/src/a5_actions.js:743
 msgid "Make a copy for {month}"
 msgstr "Kopie für {month} anlegen"
 
-#: prototype/src/a5_actions.js:752
+#: prototype/src/a5_actions.js:754
 msgid "{n} photos are already on pages"
 msgstr "{n} Fotos stehen schon auf Seiten"
 
-#: prototype/src/a5_actions.js:752
+#: prototype/src/a5_actions.js:754
 msgid "1 photo is already on pages"
 msgstr "1 Foto steht schon auf Seiten"
 
-#: prototype/src/a5_actions.js:753
+#: prototype/src/a5_actions.js:755
 msgid "Affected: {pages}. Moving them takes them out of their frames there."
 msgstr "Betroffen: {pages}. Beim Verschieben werden sie dort aus den Rahmen genommen."
 
-#: prototype/src/a5_actions.js:753
+#: prototype/src/a5_actions.js:755
 msgid "Affected: {pages}. Moving it takes it out of its frame there."
 msgstr "Betroffen: {pages}. Beim Verschieben wird es dort aus dem Rahmen genommen."
 
-#: prototype/src/a5_actions.js:754
+#: prototype/src/a5_actions.js:756
 msgid "Move and remove there"
 msgstr "Verschieben und dort entfernen"
 
-#: prototype/src/a5_actions.js:760
+#: prototype/src/a5_actions.js:762
 msgid "“No month”"
 msgstr "„Ohne Monat“"
 
-#: prototype/src/a5_actions.js:790
+#: prototype/src/a5_actions.js:792
 msgid "No free photos in the chosen source. Pick another one next to the dice."
 msgstr "Keine freien Fotos in der gewählten Quelle. Unter „Fotos aus“ eine andere wählen."
 
-#: prototype/src/a5_actions.js:869 prototype/src/a5_actions.js:870
+#: prototype/src/a5_actions.js:871 prototype/src/a5_actions.js:872
 msgid "{a} and {b} swapped."
 msgstr "{a} und {b} getauscht."
 
-#: prototype/src/a5_actions.js:870
+#: prototype/src/a5_actions.js:872
 msgid "{a} is now in {b}; {range} move one month {dir}."
 msgstr "{a} steht jetzt im {b}; {range} rücken einen Monat {dir}."
 
-#: prototype/src/a5_actions.js:870 prototype/src/a5_actions.js:893
+#: prototype/src/a5_actions.js:872 prototype/src/a5_actions.js:895
 msgid "later"
 msgstr "nach hinten"
 
-#: prototype/src/a5_actions.js:870 prototype/src/a5_actions.js:893
+#: prototype/src/a5_actions.js:872 prototype/src/a5_actions.js:895
 msgid "earlier"
 msgstr "nach vorn"
 
-#: prototype/src/a5_actions.js:875
+#: prototype/src/a5_actions.js:877
 msgid "{a} to {b}"
 msgstr "{a} bis {b}"
 
-#: prototype/src/a5_actions.js:881
+#: prototype/src/a5_actions.js:883
 msgid "Move {month}"
 msgstr "{month} verschieben"
 
-#: prototype/src/a5_actions.js:882
+#: prototype/src/a5_actions.js:884
 msgid "New place"
 msgstr "Neuer Platz"
 
-#: prototype/src/a5_actions.js:883
+#: prototype/src/a5_actions.js:885
 msgid "Move: the months in between shift along"
 msgstr "Verschieben: die Monate dazwischen rücken nach"
 
-#: prototype/src/a5_actions.js:884
+#: prototype/src/a5_actions.js:886
 msgid "Swap: only these two months change places"
 msgstr "Tauschen: nur diese beiden Monate wechseln"
 
-#: prototype/src/a5_actions.js:886
+#: prototype/src/a5_actions.js:888
 msgid "The design, extra motifs and the photos of the month move along, with the local service also into the matching month folder. You can undo this."
 msgstr "Gestaltung, weitere Motive und die Fotos des Monats wandern mit, mit dem lokalen Dienst auch in den passenden Monatsordner. Rückgängig ist möglich."
 
-#: prototype/src/a5_actions.js:887 prototype/src/a5_actions.js:894
+#: prototype/src/a5_actions.js:889 prototype/src/a5_actions.js:896
 msgid "Move"
 msgstr "Verschieben"
 
-#: prototype/src/a5_actions.js:892
+#: prototype/src/a5_actions.js:894
 msgid "{a} and {b} change places."
 msgstr "{a} und {b} wechseln die Plätze."
 
-#: prototype/src/a5_actions.js:893
+#: prototype/src/a5_actions.js:895
 msgid "{a} moves to {b}; {range} move one month {dir}."
 msgstr "{a} kommt in den {b}; {range} rücken einen Monat {dir}."
 
-#: prototype/src/a5_actions.js:932
+#: prototype/src/a5_actions.js:934
 msgid "Add photos first, then the app designs your calendar."
 msgstr "Zuerst Fotos hinzufügen, dann gestaltet die App den Kalender."
 
-#: prototype/src/a5_actions.js:934 prototype/src/a5_actions.js:951
+#: prototype/src/a5_actions.js:936 prototype/src/a5_actions.js:953
 msgid "Designing your calendar"
 msgstr "Kalender wird gestaltet"
 
-#: prototype/src/a5_actions.js:950
+#: prototype/src/a5_actions.js:952
 msgid "All frames are already filled, or there are no unused photos left."
 msgstr "Alle Rahmen sind schon gefüllt oder es gibt keine freien Fotos mehr."
 
-#: prototype/src/a5_actions.js:951
+#: prototype/src/a5_actions.js:953
 msgid "Calendar grids are looking for calm spots …"
 msgstr "Kalendarien suchen ruhige Stellen …"
 
-#: prototype/src/a5_actions.js:273
+#: prototype/src/a5_actions.js:275
 msgid "There is {n} photo on the pages."
 msgid_plural "There are {n} photos on the pages."
 msgstr[0] "Auf den Seiten steht {n} Foto."
 msgstr[1] "Auf den Seiten stehen {n} Fotos."
 
-#: prototype/src/a5_actions.js:297
+#: prototype/src/a5_actions.js:299
 msgid "Added {n} unused photo from this month."
 msgid_plural "Added {n} unused photos from this month."
 msgstr[0] "{n} freies Foto des Monats eingesetzt."
 msgstr[1] "{n} freie Fotos des Monats eingesetzt."
 
-#: prototype/src/a5_actions.js:298
+#: prototype/src/a5_actions.js:300
 msgid "{n} photo has no frame in the new layout. Switch back to get it back."
 msgid_plural "{n} photos have no frame in the new layout. Switch back to get them back."
 msgstr[0] "{n} Foto hat im neuen Layout keinen Rahmen. Ein Wechsel zurück holt es wieder."
 msgstr[1] "{n} Fotos haben im neuen Layout keinen Rahmen. Ein Wechsel zurück holt sie wieder."
 
-#: prototype/src/a5_actions.js:424
+#: prototype/src/a5_actions.js:426
 msgid "Added {n} photo."
 msgid_plural "Added {n} photos."
 msgstr[0] "{n} Foto eingesetzt."
 msgstr[1] "{n} Fotos eingesetzt."
 
-#: prototype/src/a5_actions.js:474
+#: prototype/src/a5_actions.js:476
 msgid "Remove {n} photo from the project?"
 msgid_plural "Remove {n} photos from the project?"
 msgstr[0] "{n} Foto aus dem Projekt entfernen?"
 msgstr[1] "{n} Fotos aus dem Projekt entfernen?"
 
-#: prototype/src/a5_actions.js:493
+#: prototype/src/a5_actions.js:495
 msgid "{n} problem before export"
 msgid_plural "{n} problems before export"
 msgstr[0] "{n} Problem vor dem Export"
 msgstr[1] "{n} Probleme vor dem Export"
 
-#: prototype/src/a5_actions.js:532
+#: prototype/src/a5_actions.js:534
 msgid "{n} photo enhanced automatically. Each one can be fine-tuned individually."
 msgid_plural "{n} photos enhanced automatically. Each one can be fine-tuned individually."
 msgstr[0] "{n} Foto automatisch verbessert. Jedes lässt sich einzeln nachregeln."
 msgstr[1] "{n} Fotos automatisch verbessert. Jedes lässt sich einzeln nachregeln."
 
-#: prototype/src/a5_actions.js:535
+#: prototype/src/a5_actions.js:537
 msgid "{n} photo brightened. Fine-tune it under “Enhance photo”."
 msgid_plural "{n} photos brightened. Fine-tune them under “Enhance photo”."
 msgstr[0] "{n} Foto aufgehellt. Feinabstimmung unter „Bild verbessern“."
 msgstr[1] "{n} Fotos aufgehellt. Feinabstimmung unter „Bild verbessern“."
 
-#: prototype/src/a5_actions.js:536
+#: prototype/src/a5_actions.js:538
 msgid "Noise is reduced in {n} photo."
 msgid_plural "Noise is reduced in {n} photos."
 msgstr[0] "Bei {n} Foto wird das Rauschen gemindert."
 msgstr[1] "Bei {n} Fotos wird das Rauschen gemindert."
 
-#: prototype/src/a5_actions.js:563
+#: prototype/src/a5_actions.js:565
 msgid "There is {n} photo on this sheet. It stays in your photo pool. You can undo this."
 msgid_plural "There are {n} photos on this sheet. They stay in your photo pool. You can undo this."
 msgstr[0] "Auf dem Blatt steht {n} Foto. Es bleibt im Fotopool erhalten. Rückgängig ist möglich."
 msgstr[1] "Auf dem Blatt stehen {n} Fotos. Sie bleiben im Fotopool erhalten. Rückgängig ist möglich."
 
-#: prototype/src/a5_actions.js:601
+#: prototype/src/a5_actions.js:603
 msgid "Added {n} photo to {page}."
 msgid_plural "Added {n} photos to {page}."
 msgstr[0] "{n} Foto auf {page} eingesetzt."
 msgstr[1] "{n} Fotos auf {page} eingesetzt."
 
-#: prototype/src/a5_actions.js:761
+#: prototype/src/a5_actions.js:763
 msgid "Moved {n} photo to {to}."
 msgid_plural "Moved {n} photos to {to}."
 msgstr[0] "{n} Foto nach {to} verschoben."
 msgstr[1] "{n} Fotos nach {to} verschoben."
 
-#: prototype/src/a5_actions.js:958
+#: prototype/src/a5_actions.js:960
 msgid "Placed {n} photo on the pages ({pages} newly designed) and moved the calendar grids to calm spots."
 msgid_plural "Placed {n} photos on the pages ({pages} newly designed) and moved the calendar grids to calm spots."
 msgstr[0] "{n} Foto auf {pages} neu gestaltete und weitere Seiten verteilt, Kalendarien an ruhige Stellen gesetzt."
 msgstr[1] "{n} Fotos auf {pages} neu gestaltete und weitere Seiten verteilt, Kalendarien an ruhige Stellen gesetzt."
 
-#: prototype/src/a5_actions.js:960
+#: prototype/src/a5_actions.js:962
 msgid "Placed {n} photo on the pages and moved the calendar grids to calm spots."
 msgid_plural "Placed {n} photos on the pages and moved the calendar grids to calm spots."
 msgstr[0] "{n} Foto auf Seiten verteilt, Kalendarien an ruhige Stellen gesetzt."
@@ -3307,15 +3307,15 @@ msgstr "Speichern abgebrochen. „Erneut speichern“ öffnet den Dialog wieder.
 msgid "Please wait a moment and save again."
 msgstr "Bitte einen Moment warten und erneut speichern."
 
-#: prototype/src/a7_export.js:293
+#: prototype/src/a7_export.js:295
 msgid "Welcome back. Picking up at {page}."
 msgstr "Willkommen zurück. Weiter bei {page}."
 
-#: prototype/src/a7_export.js:325
+#: prototype/src/a7_export.js:327
 msgid "No new birthdays found in the file."
 msgstr "In der Datei wurden keine neuen Geburtstage gefunden."
 
-#: prototype/src/a7_export.js:325
+#: prototype/src/a7_export.js:327
 msgid "{n} birthday added."
 msgid_plural "{n} birthdays added."
 msgstr[0] "{n} Geburtstag übernommen."
@@ -3455,499 +3455,499 @@ msgstr "Monatsordner"
 msgid "The access key is missing or wrong. Please open the full address from the terminal, the one that contains “?token=…”."
 msgstr "Zugriffsschlüssel fehlt oder ist falsch. Bitte die vollständige Adresse aus dem Terminal öffnen, in der „?token=…“ steht."
 
-#: prototype/src/b1_service.js:139 prototype/src/b1_service.js:243
-#: prototype/src/b1_service.js:314 prototype/src/b1_service.js:527
+#: prototype/src/b1_service.js:140 prototype/src/b1_service.js:245
+#: prototype/src/b1_service.js:316 prototype/src/b1_service.js:530
 msgid "View only"
 msgstr "Nur ansehen"
 
-#: prototype/src/b1_service.js:139 prototype/src/b1_service.js:213
-#: prototype/src/b1_service.js:440 prototype/src/b1_service.js:509
+#: prototype/src/b1_service.js:140 prototype/src/b1_service.js:215
+#: prototype/src/b1_service.js:443 prototype/src/b1_service.js:512
 msgid "Saved in the project folder"
 msgstr "Im Projektordner gespeichert"
 
-#: prototype/src/b1_service.js:140
+#: prototype/src/b1_service.js:141
 msgid "Cleaned up an interrupted file move: {notes}"
 msgstr "Unterbrochene Dateiverschiebung aufgeräumt: {notes}"
 
-#: prototype/src/b1_service.js:193
+#: prototype/src/b1_service.js:194
 msgid "Nextcloud is briefly locked, trying again shortly …"
 msgstr "Nextcloud sperrt gerade kurz, nächster Versuch gleich …"
 
-#: prototype/src/b1_service.js:193 prototype/src/b1_service.js:306
+#: prototype/src/b1_service.js:194 prototype/src/b1_service.js:308
 msgid "Service unreachable"
 msgstr "Dienst nicht erreichbar"
 
-#: prototype/src/b1_service.js:200
+#: prototype/src/b1_service.js:201
 msgid "{name} handed editing over to you. You can work now."
 msgstr "{name} hat dir die Bearbeitung übergeben. Du kannst jetzt arbeiten."
 
-#: prototype/src/b1_service.js:200
+#: prototype/src/b1_service.js:201
 msgid "The project is free now. You can keep working."
 msgstr "Das Projekt ist jetzt frei. Du kannst weiterarbeiten."
 
-#: prototype/src/b1_service.js:226
+#: prototype/src/b1_service.js:228
 msgid "{name} would like to edit"
 msgstr "{name} möchte bearbeiten"
 
-#: prototype/src/b1_service.js:226
+#: prototype/src/b1_service.js:228
 msgid "Someone"
 msgstr "Jemand"
 
-#: prototype/src/b1_service.js:227
+#: prototype/src/b1_service.js:229
 msgid "Handing over saves your work; after that you can only view until you get editing back."
 msgstr "Übergeben speichert deinen Stand; danach kannst du nur noch ansehen, bis du die Bearbeitung zurückbekommst."
 
-#: prototype/src/b1_service.js:228
+#: prototype/src/b1_service.js:230
 msgid "Hand over"
 msgstr "Übergeben"
 
-#: prototype/src/b1_service.js:228
+#: prototype/src/b1_service.js:230
 msgid "5 more minutes"
 msgstr "Noch 5 Minuten"
 
-#: prototype/src/b1_service.js:228
+#: prototype/src/b1_service.js:230
 msgid "Decline"
 msgstr "Ablehnen"
 
-#: prototype/src/b1_service.js:244
+#: prototype/src/b1_service.js:246
 msgid "You were away: editing has been handed over to {name}."
 msgstr "Du warst nicht aktiv: die Bearbeitung ist an {name} übergeben."
 
-#: prototype/src/b1_service.js:244
+#: prototype/src/b1_service.js:246
 msgid "Editing handed over to {name}."
 msgstr "Bearbeitung an {name} übergeben."
 
-#: prototype/src/b1_service.js:245
+#: prototype/src/b1_service.js:247
 msgid "Handing over failed: {error}"
 msgstr "Übergeben ging nicht: {error}"
 
-#: prototype/src/b1_service.js:273 prototype/src/b1_service.js:658
+#: prototype/src/b1_service.js:275 prototype/src/b1_service.js:661
 msgid "The other person"
 msgstr "Die andere Person"
 
-#: prototype/src/b1_service.js:274
+#: prototype/src/b1_service.js:276
 msgid "Take over without consent?"
 msgstr "Ohne Zustimmung übernehmen?"
 
-#: prototype/src/b1_service.js:275
+#: prototype/src/b1_service.js:277
 msgid "{name} has not answered. If you take over, unsaved changes there will not reach the project; they are kept there and offered the next time it is opened. Only do this if the other window really is unreachable."
 msgstr "{name} hat nicht geantwortet. Wenn du übernimmst, gehen Änderungen dort, die noch nicht gespeichert sind, nicht ins Projekt; sie werden dort gesichert und beim nächsten Öffnen angeboten. Nur tun, wenn das andere Fenster wirklich nicht mehr erreichbar ist."
 
-#: prototype/src/b1_service.js:276
+#: prototype/src/b1_service.js:278
 msgid "Take over anyway"
 msgstr "Trotzdem übernehmen"
 
-#: prototype/src/b1_service.js:278
+#: prototype/src/b1_service.js:280
 msgid "You are now editing the project."
 msgstr "Du bearbeitest das Projekt jetzt."
 
-#: prototype/src/b1_service.js:284
+#: prototype/src/b1_service.js:286
 msgid "What is your name?"
 msgstr "Wie heißt du?"
 
-#: prototype/src/b1_service.js:284
+#: prototype/src/b1_service.js:286
 msgid "So the other person sees who wants to edit. Stays saved in this browser."
 msgstr "Damit die andere Person sieht, wer bearbeiten möchte. Bleibt in diesem Browser gespeichert."
 
-#: prototype/src/b1_service.js:285 prototype/src/b1_service.js:688
+#: prototype/src/b1_service.js:287 prototype/src/b1_service.js:691
 msgid "Your name"
 msgstr "Dein Name"
 
-#: prototype/src/b1_service.js:286
+#: prototype/src/b1_service.js:288
 msgid "Continue"
 msgstr "Weiter"
 
-#: prototype/src/b1_service.js:315
+#: prototype/src/b1_service.js:317
 msgid "Being edited elsewhere"
 msgstr "Bearbeitung an anderer Stelle"
 
-#: prototype/src/b1_service.js:316
+#: prototype/src/b1_service.js:318
 msgid "Another window ({holder}) is now editing the project. Your latest changes are backed up on this computer and will be offered the next time you open it."
 msgstr "Ein anderes Fenster ({holder}) bearbeitet das Projekt jetzt. Dein letzter Stand ist auf diesem Rechner gesichert und wird beim nächsten Öffnen angeboten."
 
-#: prototype/src/b1_service.js:317
+#: prototype/src/b1_service.js:319
 msgid "Another window is now editing the project. Your latest changes are backed up on this computer and will be offered the next time you open it."
 msgstr "Ein anderes Fenster bearbeitet das Projekt jetzt. Dein letzter Stand ist auf diesem Rechner gesichert und wird beim nächsten Öffnen angeboten."
 
-#: prototype/src/b1_service.js:325
+#: prototype/src/b1_service.js:327
 msgid "Backed-up changes found"
 msgstr "Gesicherten Stand gefunden"
 
-#: prototype/src/b1_service.js:326
+#: prototype/src/b1_service.js:328
 msgid "There are changes from {when} that could no longer be saved to the project (it was being edited elsewhere in the meantime). Applying them replaces the current design."
 msgstr "Vom {when} gibt es einen Stand, der nicht mehr ins Projekt gespeichert werden konnte (die Bearbeitung lief zwischenzeitlich woanders). Übernehmen ersetzt die aktuelle Gestaltung."
 
-#: prototype/src/b1_service.js:327
+#: prototype/src/b1_service.js:329
 msgid "Discard"
 msgstr "Verwerfen"
 
-#: prototype/src/b1_service.js:332
+#: prototype/src/b1_service.js:335
 msgid "Backed-up changes applied."
 msgstr "Gesicherter Stand übernommen."
 
-#: prototype/src/b1_service.js:371
+#: prototype/src/b1_service.js:374
 msgid "Someone else"
 msgstr "Jemand anderes"
 
-#: prototype/src/b1_service.js:372
+#: prototype/src/b1_service.js:375
 msgid "View only: your request is pending, {name} is being asked."
 msgstr "Nur ansehen: Deine Anfrage läuft, {name} wird gefragt."
 
-#: prototype/src/b1_service.js:373
+#: prototype/src/b1_service.js:376
 msgid "View only: {name} is editing right now. You can make changes once editing is yours."
 msgstr "Nur ansehen: {name} bearbeitet gerade. Ändern geht, sobald du die Bearbeitung hast."
 
-#: prototype/src/b1_service.js:374 prototype/src/b1_service.js:667
+#: prototype/src/b1_service.js:377 prototype/src/b1_service.js:670
 msgid "Ask again"
 msgstr "Erneut anfragen"
 
-#: prototype/src/b1_service.js:374 prototype/src/b1_service.js:667
+#: prototype/src/b1_service.js:377 prototype/src/b1_service.js:670
 msgid "Request editing"
 msgstr "Bearbeitung anfragen"
 
-#: prototype/src/b1_service.js:418
+#: prototype/src/b1_service.js:421
 msgid "View only – not saved"
 msgstr "Nur ansehen – nicht gespeichert"
 
-#: prototype/src/b1_service.js:419
+#: prototype/src/b1_service.js:422
 msgid "View only: changes aren’t saved while the project is being edited elsewhere."
 msgstr "Nur ansehen: Änderungen werden nicht gespeichert, solange das Projekt woanders bearbeitet wird."
 
-#: prototype/src/b1_service.js:446
+#: prototype/src/b1_service.js:449
 msgid "Service unreachable – will retry"
 msgstr "Dienst nicht erreichbar – wird nachgeholt"
 
-#: prototype/src/b1_service.js:448
+#: prototype/src/b1_service.js:451
 msgid "Saving failed"
 msgstr "Speichern fehlgeschlagen"
 
-#: prototype/src/b1_service.js:448
+#: prototype/src/b1_service.js:451
 msgid "Saving failed: {error}"
 msgstr "Speichern fehlgeschlagen: {error}"
 
-#: prototype/src/b1_service.js:448
+#: prototype/src/b1_service.js:451
 msgid "Try again"
 msgstr "Noch einmal"
 
-#: prototype/src/b1_service.js:464
+#: prototype/src/b1_service.js:467
 msgid "Couldn’t create the copy: {error}"
 msgstr "Kopie konnte nicht angelegt werden: {error}"
 
-#: prototype/src/b1_service.js:474
+#: prototype/src/b1_service.js:477
 msgid "Couldn’t move “{name}”: {error}"
 msgstr "„{name}“ konnte nicht verschoben werden: {error}"
 
-#: prototype/src/b1_service.js:485
+#: prototype/src/b1_service.js:488
 msgid "View only: you can sync once the project is free."
 msgstr "Nur ansehen: Abgleichen geht erst, wenn das Projekt frei ist."
 
-#: prototype/src/b1_service.js:489
+#: prototype/src/b1_service.js:492
 msgid "Syncing folders …"
 msgstr "Ordner wird abgeglichen …"
 
-#: prototype/src/b1_service.js:511
+#: prototype/src/b1_service.js:514
 msgid "new photo"
 msgstr "neues Foto"
 
-#: prototype/src/b1_service.js:511
+#: prototype/src/b1_service.js:514
 msgid "new photos"
 msgstr "neue Fotos"
 
-#: prototype/src/b1_service.js:513
+#: prototype/src/b1_service.js:516
 msgid "{n} re-sorted"
 msgstr "{n} umsortiert"
 
-#: prototype/src/b1_service.js:514
+#: prototype/src/b1_service.js:517
 msgid "{n} changed"
 msgstr "{n} geändert"
 
-#: prototype/src/b1_service.js:515
+#: prototype/src/b1_service.js:518
 msgid "{n} missing"
 msgstr "{n} fehlen"
 
-#: prototype/src/b1_service.js:516
+#: prototype/src/b1_service.js:519
 msgid "Project folder: {changes}."
 msgstr "Projektordner: {changes}."
 
-#: prototype/src/b1_service.js:516 prototype/src/b6_people.js:89
+#: prototype/src/b1_service.js:519 prototype/src/b6_people.js:89
 msgid "View"
 msgstr "Ansehen"
 
-#: prototype/src/b1_service.js:517
+#: prototype/src/b1_service.js:520
 msgid "All up to date: the month folders and the project match."
 msgstr "Alles aktuell: Die Monatsordner und das Projekt stimmen überein."
 
-#: prototype/src/b1_service.js:520
+#: prototype/src/b1_service.js:523
 msgid "Sync failed"
 msgstr "Abgleich fehlgeschlagen"
 
-#: prototype/src/b1_service.js:520
+#: prototype/src/b1_service.js:523
 msgid "Sync failed: {error}"
 msgstr "Abgleich fehlgeschlagen: {error}"
 
-#: prototype/src/b1_service.js:552
+#: prototype/src/b1_service.js:555
 msgid "The Immich connection can only be changed on the computer running the service."
 msgstr "Die Immich-Verbindung kann nur am Rechner mit dem Dienst geändert werden."
 
-#: prototype/src/b1_service.js:557 prototype/src/b1_service.js:687
+#: prototype/src/b1_service.js:560 prototype/src/b1_service.js:690
 msgid "Immich connection"
 msgstr "Immich-Verbindung"
 
-#: prototype/src/b1_service.js:558
+#: prototype/src/b1_service.js:561
 msgid "Applies to all calendars of this CalenDear installation."
 msgstr "Gilt für alle Kalender dieser CalenDear-Installation."
 
-#: prototype/src/b1_service.js:559
+#: prototype/src/b1_service.js:562
 msgid "Immich address"
 msgstr "Immich-Adresse"
 
-#: prototype/src/b1_service.js:560
+#: prototype/src/b1_service.js:563
 msgid "Immich API key"
 msgstr "Immich-API-Schlüssel"
 
-#: prototype/src/b1_service.js:560
+#: prototype/src/b1_service.js:563
 msgid "Leave empty to keep the current key if the address is unchanged."
 msgstr "Bei unveränderter Adresse leer lassen, um den bisherigen Schlüssel zu behalten."
 
-#: prototype/src/b1_service.js:572
+#: prototype/src/b1_service.js:575
 msgid "Immich connection saved."
 msgstr "Immich-Verbindung gespeichert."
 
-#: prototype/src/b1_service.js:588
+#: prototype/src/b1_service.js:591
 msgid "Please set up the connection under Project → Immich connection."
 msgstr "Bitte unter Projekt → Immich-Verbindung die Verbindung einrichten."
 
-#: prototype/src/b1_service.js:589
+#: prototype/src/b1_service.js:592
 msgid "Paste the link to the Immich album"
 msgstr "Link zum Immich-Album einfügen"
 
-#: prototype/src/b1_service.js:589
+#: prototype/src/b1_service.js:592
 msgid "Paste the link to the Immich photo"
 msgstr "Link zum Immich-Foto einfügen"
 
-#: prototype/src/b1_service.js:590
+#: prototype/src/b1_service.js:593
 msgid "The photos go into the month they were taken in."
 msgstr "Die Fotos kommen in den Monat, in dem sie aufgenommen wurden."
 
-#: prototype/src/b1_service.js:590
+#: prototype/src/b1_service.js:593
 msgid "Open the photo in Immich and paste the link from the address bar here."
 msgstr "Das Foto in Immich öffnen und den Link aus der Adresszeile hier einfügen."
 
-#: prototype/src/b1_service.js:590
+#: prototype/src/b1_service.js:593
 msgid "Import"
 msgstr "Importieren"
 
-#: prototype/src/b1_service.js:594
+#: prototype/src/b1_service.js:597
 msgid "Please paste the link to the album on your Immich instance."
 msgstr "Bitte den Link zum Album auf deiner Immich-Instanz einfügen."
 
-#: prototype/src/b1_service.js:595
+#: prototype/src/b1_service.js:598
 msgid "Please open the single photo on your Immich instance and paste its link."
 msgstr "Bitte das einzelne Foto auf deiner Immich-Instanz öffnen und dessen Link einfügen."
 
-#: prototype/src/b1_service.js:598
+#: prototype/src/b1_service.js:601
 msgid "Importing Immich photos"
 msgstr "Immich-Fotos werden eingelesen"
 
-#: prototype/src/b1_service.js:601
+#: prototype/src/b1_service.js:604
 msgid "The active project has changed."
 msgstr "Das aktive Projekt hat sich geändert."
 
-#: prototype/src/b1_service.js:606
+#: prototype/src/b1_service.js:609
 msgid "The Immich album contains no photos that can be imported."
 msgstr "Das Immich-Album enthält keine importierbaren Fotos."
 
-#: prototype/src/b1_service.js:613
+#: prototype/src/b1_service.js:616
 msgid "The photo could not be opened."
 msgstr "Das Foto konnte nicht geöffnet werden."
 
-#: prototype/src/b1_service.js:631
+#: prototype/src/b1_service.js:634
 msgid "Imported: {n} · Already there: {duplicates} · Failed: {failed}"
 msgstr "Importiert: {n} · Schon vorhanden: {duplicates} · Fehlgeschlagen: {failed}"
 
-#: prototype/src/b1_service.js:646
+#: prototype/src/b1_service.js:649
 msgid "Set-aside photos are back."
 msgstr "Aussortierte Fotos sind wieder da."
 
-#: prototype/src/b1_service.js:659
+#: prototype/src/b1_service.js:662
 msgid "Last change: {what}, {ago}."
 msgstr "Zuletzt geändert: {what}, {ago}."
 
-#: prototype/src/b1_service.js:660
+#: prototype/src/b1_service.js:663
 msgid "You see changes live; as soon as it’s free, you can continue here."
 msgstr "Du siehst Änderungen live; sobald es frei ist, kannst du hier weiterarbeiten."
 
-#: prototype/src/b1_service.js:661
+#: prototype/src/b1_service.js:664
 msgid "{name} will hand over in {n} minutes."
 msgstr "{name} gibt in {n} Minuten ab."
 
-#: prototype/src/b1_service.js:662
+#: prototype/src/b1_service.js:665
 msgid "{name} wants to keep working."
 msgstr "{name} möchte noch weiterarbeiten."
 
-#: prototype/src/b1_service.js:663
+#: prototype/src/b1_service.js:666
 msgid "Requested – asking {name} …"
 msgstr "Angefragt – {name} wird gefragt …"
 
-#: prototype/src/b1_service.js:665
+#: prototype/src/b1_service.js:668
 msgid "View only."
 msgstr "Nur ansehen."
 
-#: prototype/src/b1_service.js:665
+#: prototype/src/b1_service.js:668
 msgid "{holder} is editing the project in another window (last active {ago})."
 msgstr "{holder} bearbeitet das Projekt in einem anderen Fenster (zuletzt aktiv {ago})."
 
-#: prototype/src/b1_service.js:665
+#: prototype/src/b1_service.js:668
 msgid "The project is being edited elsewhere right now."
 msgstr "Das Projekt wird gerade woanders bearbeitet."
 
-#: prototype/src/b1_service.js:668
+#: prototype/src/b1_service.js:671
 msgid "Take over anyway …"
 msgstr "Trotzdem übernehmen …"
 
-#: prototype/src/b1_service.js:669
+#: prototype/src/b1_service.js:672
 msgid "Check now"
 msgstr "Jetzt prüfen"
 
-#: prototype/src/b1_service.js:680
+#: prototype/src/b1_service.js:683
 msgid "<b>View only</b>, the project is open elsewhere."
 msgstr "<b>Nur ansehen</b>, das Projekt ist woanders geöffnet."
 
-#: prototype/src/b1_service.js:680
+#: prototype/src/b1_service.js:683
 msgid "You’re editing the project ({device}). Other windows can only view it in the meantime."
 msgstr "Du bearbeitest das Projekt ({device}). Andere Fenster können es so lange nur ansehen."
 
-#: prototype/src/b1_service.js:682
+#: prototype/src/b1_service.js:685
 msgid "Project folder"
 msgstr "Projektordner"
 
-#: prototype/src/b1_service.js:684
+#: prototype/src/b1_service.js:687
 msgid "Photos live in {first} through {last}. Syncing picks up new files in these folders; the design is stored in {json}, and PDFs go to {export}."
 msgstr "Fotos liegen in {first} bis {last}. Neue Dateien in diesen Ordnern übernimmt der Abgleich; die Gestaltung steht in {json}, PDFs landen in {export}."
 
-#: prototype/src/b1_service.js:689
+#: prototype/src/b1_service.js:692
 msgid "When working together, shows who is editing or asking."
 msgstr "Zeigt beim gemeinsamen Arbeiten, wer gerade bearbeitet oder anfragt."
 
-#: prototype/src/b1_service.js:690
+#: prototype/src/b1_service.js:693
 msgid "Other project …"
 msgstr "Anderes Projekt …"
 
-#: prototype/src/b1_service.js:699
+#: prototype/src/b1_service.js:702
 msgid "No access"
 msgstr "Kein Zugriff"
 
-#: prototype/src/b1_service.js:712
+#: prototype/src/b1_service.js:715
 msgid "Choose a project"
 msgstr "Projekt wählen"
 
-#: prototype/src/b1_service.js:715
+#: prototype/src/b1_service.js:718
 msgid "Which calendar?"
 msgstr "Welcher Kalender?"
 
-#: prototype/src/b1_service.js:715
+#: prototype/src/b1_service.js:718
 msgid "Your first calendar"
 msgstr "Dein erster Kalender"
 
-#: prototype/src/b1_service.js:716
+#: prototype/src/b1_service.js:719
 msgid "A project is a folder on this computer or in your Nextcloud, with one subfolder per month. Drop photos in there whenever you like."
 msgstr "Ein Projekt ist ein Ordner auf diesem Rechner oder in deiner Nextcloud, mit einem Unterordner je Monat. Fotos kannst du dort hineinlegen, wann immer du willst."
 
-#: prototype/src/b1_service.js:717
+#: prototype/src/b1_service.js:720
 msgid "Recent"
 msgstr "Zuletzt"
 
-#: prototype/src/b1_service.js:717
+#: prototype/src/b1_service.js:720
 msgid "Create new"
 msgstr "Neu anlegen"
 
-#: prototype/src/b1_service.js:717
+#: prototype/src/b1_service.js:720
 msgid "Open existing"
 msgstr "Vorhandenes öffnen"
 
-#: prototype/src/b1_service.js:720
+#: prototype/src/b1_service.js:723
 msgid "This computer"
 msgstr "Dieser Rechner"
 
-#: prototype/src/b1_service.js:720
+#: prototype/src/b1_service.js:723
 msgid "Nextcloud / WebDAV"
 msgstr "Nextcloud / WebDAV"
 
-#: prototype/src/b1_service.js:722
+#: prototype/src/b1_service.js:725
 msgid "Folder"
 msgstr "Ordner"
 
-#: prototype/src/b1_service.js:722 prototype/src/b1_service.js:727
+#: prototype/src/b1_service.js:725 prototype/src/b1_service.js:730
 msgid "~/Pictures/Calendar-{year}"
 msgstr "~/Bilder/Kalender-{year}"
 
-#: prototype/src/b1_service.js:722
+#: prototype/src/b1_service.js:725
 msgid "Created if it doesn’t exist yet. {tilde} is your home folder."
 msgstr "Wird angelegt, falls es ihn noch nicht gibt. {tilde} ist dein Benutzerordner."
 
-#: prototype/src/b1_service.js:725
+#: prototype/src/b1_service.js:728
 msgid "Create project"
 msgstr "Projekt anlegen"
 
-#: prototype/src/b1_service.js:727
+#: prototype/src/b1_service.js:730
 msgid "Folder containing {file}"
 msgstr "Ordner mit {file}"
 
-#: prototype/src/b1_service.js:727
+#: prototype/src/b1_service.js:730
 msgid "Also works for a folder you share via Syncthing or a network drive."
 msgstr "Auch ein Ordner, den ihr über Syncthing oder ein Netzlaufwerk teilt."
 
-#: prototype/src/b1_service.js:728
+#: prototype/src/b1_service.js:731
 msgid "Open"
 msgstr "Öffnen"
 
-#: prototype/src/b1_service.js:729
+#: prototype/src/b1_service.js:732
 msgid "Try it in the browser without a project folder"
 msgstr "Ohne Projektordner im Browser ausprobieren"
 
-#: prototype/src/b1_service.js:769
+#: prototype/src/b1_service.js:771
 msgid "This folder already had a calendar. It is open now; nothing new was created."
 msgstr "In diesem Ordner gab es schon einen Kalender. Er ist jetzt geöffnet; neu angelegt wurde nichts."
 
-#: prototype/src/b1_service.js:782
+#: prototype/src/b1_service.js:784
 msgid "https://cloud.example.org/remote.php/dav/files/NAME/Calendar-{year}"
 msgstr "https://cloud.example.org/remote.php/dav/files/NAME/Kalender-{year}"
 
-#: prototype/src/b1_service.js:783
+#: prototype/src/b1_service.js:785
 msgid "WebDAV address of the project folder"
 msgstr "WebDAV-Adresse des Projektordners"
 
-#: prototype/src/b1_service.js:784
+#: prototype/src/b1_service.js:786
 msgid "For a shared folder use your own WebDAV address (Files → Settings, bottom left) and append the name the folder has in your files. The share needs edit permission."
 msgstr "Für einen geteilten Ordner die eigene WebDAV-Adresse nehmen (Dateien → Einstellungen, unten links) und den Namen anhängen, unter dem der Ordner bei dir erscheint. Die Freigabe braucht das Recht zum Bearbeiten."
 
-#: prototype/src/b1_service.js:784
+#: prototype/src/b1_service.js:786
 msgid "In Nextcloud, the WebDAV address is under Files → Settings (bottom left). Add the folder name at the end; a new folder is created if needed."
 msgstr "In Nextcloud steht die WebDAV-Adresse unter Dateien → Einstellungen (unten links). Den Ordnernamen hinten anhängen; ein neuer Ordner wird angelegt."
 
-#: prototype/src/b1_service.js:785
+#: prototype/src/b1_service.js:787
 msgid "User name"
 msgstr "Benutzername"
 
-#: prototype/src/b1_service.js:786
+#: prototype/src/b1_service.js:788
 msgid "App password"
 msgstr "App-Passwort"
 
-#: prototype/src/b1_service.js:787
+#: prototype/src/b1_service.js:789
 msgid "Create an app password in Nextcloud under Settings → Security; you can revoke it at any time. The service stores it only on this computer, never in the project or the browser."
 msgstr "Ein App-Passwort legst du in Nextcloud unter Einstellungen → Sicherheit an; du kannst es jederzeit widerrufen. Der Dienst speichert es nur auf diesem Rechner, nie im Projekt oder im Browser."
 
-#: prototype/src/b1_service.js:833
+#: prototype/src/b1_service.js:835
 msgid "Capture date"
 msgstr "Aufnahmedatum"
 
-#: prototype/src/b1_service.js:681
+#: prototype/src/b1_service.js:684
 msgid "<b>{n} photo is missing</b> from the folder."
 msgid_plural "<b>{n} photos are missing</b> from the folder."
 msgstr[0] "<b>{n} Foto fehlt</b> im Ordner."
 msgstr[1] "<b>{n} Fotos fehlen</b> im Ordner."
 
-#: prototype/src/b1_service.js:835
+#: prototype/src/b1_service.js:837
 msgid "Sorted {n} photo by capture date; the file moves into its month folder."
 msgid_plural "Sorted {n} photos by capture date; the files move into the month folders."
 msgstr[0] "{n} Foto nach Aufnahmedatum einsortiert; die Datei wandert in den Monatsordner."
@@ -4619,157 +4619,157 @@ msgstr "Das Foto steht im Kalender; erst dort herausnehmen."
 msgid "“{name}” set aside."
 msgstr "„{name}“ aussortiert."
 
-#: prototype/src/i18n.js:77
+#: prototype/src/i18n.js:95
 msgctxt "month"
 msgid "January"
 msgstr "Januar"
 
-#: prototype/src/i18n.js:77
+#: prototype/src/i18n.js:95
 msgctxt "month"
 msgid "February"
 msgstr "Februar"
 
-#: prototype/src/i18n.js:77
+#: prototype/src/i18n.js:95
 msgctxt "month"
 msgid "March"
 msgstr "März"
 
-#: prototype/src/i18n.js:77
+#: prototype/src/i18n.js:95
 msgctxt "month"
 msgid "April"
 msgstr "April"
 
-#: prototype/src/i18n.js:78
+#: prototype/src/i18n.js:96
 msgctxt "month"
 msgid "May"
 msgstr "Mai"
 
-#: prototype/src/i18n.js:78
+#: prototype/src/i18n.js:96
 msgctxt "month"
 msgid "June"
 msgstr "Juni"
 
-#: prototype/src/i18n.js:78
+#: prototype/src/i18n.js:96
 msgctxt "month"
 msgid "July"
 msgstr "Juli"
 
-#: prototype/src/i18n.js:78
+#: prototype/src/i18n.js:96
 msgctxt "month"
 msgid "August"
 msgstr "August"
 
-#: prototype/src/i18n.js:79
+#: prototype/src/i18n.js:97
 msgctxt "month"
 msgid "September"
 msgstr "September"
 
-#: prototype/src/i18n.js:79
+#: prototype/src/i18n.js:97
 msgctxt "month"
 msgid "October"
 msgstr "Oktober"
 
-#: prototype/src/i18n.js:79
+#: prototype/src/i18n.js:97
 msgctxt "month"
 msgid "November"
 msgstr "November"
 
-#: prototype/src/i18n.js:79
+#: prototype/src/i18n.js:97
 msgctxt "month"
 msgid "December"
 msgstr "Dezember"
 
-#: prototype/src/i18n.js:83
+#: prototype/src/i18n.js:101
 msgctxt "month abbreviation"
 msgid "Jan"
 msgstr "Jan"
 
-#: prototype/src/i18n.js:83
+#: prototype/src/i18n.js:101
 msgctxt "month abbreviation"
 msgid "Feb"
 msgstr "Feb"
 
-#: prototype/src/i18n.js:83
+#: prototype/src/i18n.js:101
 msgctxt "month abbreviation"
 msgid "Mar"
 msgstr "Mär"
 
-#: prototype/src/i18n.js:84
+#: prototype/src/i18n.js:102
 msgctxt "month abbreviation"
 msgid "Apr"
 msgstr "Apr"
 
-#: prototype/src/i18n.js:84
+#: prototype/src/i18n.js:102
 msgctxt "month abbreviation"
 msgid "May"
 msgstr "Mai"
 
-#: prototype/src/i18n.js:84
+#: prototype/src/i18n.js:102
 msgctxt "month abbreviation"
 msgid "Jun"
 msgstr "Jun"
 
-#: prototype/src/i18n.js:85
+#: prototype/src/i18n.js:103
 msgctxt "month abbreviation"
 msgid "Jul"
 msgstr "Jul"
 
-#: prototype/src/i18n.js:85
+#: prototype/src/i18n.js:103
 msgctxt "month abbreviation"
 msgid "Aug"
 msgstr "Aug"
 
-#: prototype/src/i18n.js:85
+#: prototype/src/i18n.js:103
 msgctxt "month abbreviation"
 msgid "Sep"
 msgstr "Sep"
 
-#: prototype/src/i18n.js:86
+#: prototype/src/i18n.js:104
 msgctxt "month abbreviation"
 msgid "Oct"
 msgstr "Okt"
 
-#: prototype/src/i18n.js:86
+#: prototype/src/i18n.js:104
 msgctxt "month abbreviation"
 msgid "Nov"
 msgstr "Nov"
 
-#: prototype/src/i18n.js:86
+#: prototype/src/i18n.js:104
 msgctxt "month abbreviation"
 msgid "Dec"
 msgstr "Dez"
 
-#: prototype/src/i18n.js:91
+#: prototype/src/i18n.js:109
 msgctxt "two-letter weekday"
 msgid "Su"
 msgstr "So"
 
-#: prototype/src/i18n.js:91
+#: prototype/src/i18n.js:109
 msgctxt "two-letter weekday"
 msgid "Mo"
 msgstr "Mo"
 
-#: prototype/src/i18n.js:91
+#: prototype/src/i18n.js:109
 msgctxt "two-letter weekday"
 msgid "Tu"
 msgstr "Di"
 
-#: prototype/src/i18n.js:92
+#: prototype/src/i18n.js:110
 msgctxt "two-letter weekday"
 msgid "We"
 msgstr "Mi"
 
-#: prototype/src/i18n.js:92
+#: prototype/src/i18n.js:110
 msgctxt "two-letter weekday"
 msgid "Th"
 msgstr "Do"
 
-#: prototype/src/i18n.js:92
+#: prototype/src/i18n.js:110
 msgctxt "two-letter weekday"
 msgid "Fr"
 msgstr "Fr"
 
-#: prototype/src/i18n.js:93
+#: prototype/src/i18n.js:111
 msgctxt "two-letter weekday"
 msgid "Sa"
 msgstr "Sa"

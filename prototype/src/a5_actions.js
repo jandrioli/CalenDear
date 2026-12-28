@@ -624,6 +624,7 @@ document.addEventListener('click', (e) => {
 });
 
 async function resetProject(demo) {
+  saveBlocked = false;                         // the user asked for a new project
   for (const id of Object.keys(S.photos)) DB.del('blobs', id);
   for (const id in RT.prev) { URL.revokeObjectURL(RT.prev[id]); URL.revokeObjectURL(RT.thumb[id]); }
   RT.prev = {}; RT.thumb = {}; RT.file = {};

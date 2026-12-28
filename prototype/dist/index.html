@@ -1416,14 +1416,33 @@ const DB = {
     });
   },
   get(store, key) { return this.tx(store, 'readonly', st => st.get(key)); },
+  // Like get, but a failed read rejects instead of looking like "nothing stored"
+  read(store, key) {
+    if (!this.db) return Promise.resolve(null);
+    return new Promise((res, rej) => {
+      try {
+        const t = this.db.transaction(store, 'readonly'), r = t.objectStore(store).get(key);
+        t.oncomplete = () => res(r.result ?? null);
+        t.onerror = t.onabort = () => rej(t.error);
+      } catch (e) { rej(e); }
+    });
+  },
   put(store, key, val) { return this.tx(store, 'readwrite', st => st.put(val, key)); },
   del(store, key) { return this.tx(store, 'readwrite', st => st.delete(key)); },
   keys(store) { return this.tx(store, 'readonly', st => st.getAllKeys()); },
 };
 let saveTimer = null;
+let saveBlocked = false;   // the stored project must not be overwritten by this window
+function blockSaving(text) {
+  saveBlocked = true; clearTimeout(saveTimer);
+  const s = $('#saveState'); if (s) s.textContent = _t('Can\'t save');
+  ask({ title: _t('Can\'t save'), text, buttons: [{ label: _t('Reload'), value: true, primary: true }, { label: _t('Cancel'), value: false }] })
+    .then(v => { if (v) location.reload(); });
+}
 function scheduleSave() {
   if (SVC.on) { scheduleServiceSave(); return; }      // project folder via the local service
   clearTimeout(saveTimer);
+  if (saveBlocked) return;
   const s = $('#saveState'); if (s) s.textContent = _t('Unsaved …');
   saveTimer = setTimeout(async () => {
     const ok = await DB.put('kv', 'state', snap());    // null if the write failed
@@ -4047,6 +4066,7 @@ document.addEventListener('click', (e) => {
 });
 
 async function resetProject(demo) {
+  saveBlocked = false;                         // the user asked for a new project
   for (const id of Object.keys(S.photos)) DB.del('blobs', id);
   for (const id in RT.prev) { URL.revokeObjectURL(RT.prev[id]); URL.revokeObjectURL(RT.thumb[id]); }
   RT.prev = {}; RT.thumb = {}; RT.file = {};
@@ -5286,7 +5306,8 @@ function fallbackSave() {
 /* ---------- Startup ---------- */
 const PDF_FONT = { regular: 'F1', bold: 'F2', hregular: 'F3', hbold: 'F4' };
 async function loadSaved() {
-  const json = await DB.get('kv', 'state');
+  let json;
+  try { json = await DB.read('kv', 'state'); } catch (e) { saveBlocked = true; return false; }
   if (!json) return false;
   try {
     const o = JSON.parse(json);
@@ -5298,7 +5319,10 @@ async function loadSaved() {
     // State from the time when there was only German: the calendar stays German
     if (o.doc && !o.doc.calLang) S.doc.calLang = 'de';
     for (const [k, p] of Object.entries(S.pages)) if (isBack(k) && p.cal && p.cal.style === 'off' && Object.keys(p.cal).length === 1) p.cal = {};
-  } catch (e) { return false; }
+  } catch (e) {
+    saveBlocked = true; S = { doc: defaultDoc(), pages: {}, photos: {}, demo: false };
+    return false;
+  }
   // Saved history: photos it still knows are kept (undo after reloading)
   let past = []; try { past = JSON.parse(await DB.get('kv', 'hist') || '[]'); } catch (e) { past = []; }
   const keep = new Set();
@@ -5348,7 +5372,7 @@ async function init() {
   await ensureCatalog(calLang());                 // the printed calendar may use another language
   ensurePages();
   if (SVC.on) { try { const v = localStorage.getItem('cd-view'); if (v) ui.view = v; } catch (e) { /* ignore */ } if (!Object.keys(S.photos).length) ui.view = 'photos'; }
-  else if (!had) { await setupDemo(); ui.view = 'design'; }
+  else if (!had && !saveBlocked) { await setupDemo(); ui.view = 'design'; }
   else { try { const v = localStorage.getItem('cd-view'); if (v) ui.view = v; } catch (e) { /* ignore */ } }
   if (!SVC.on) { hist.last = snap(); scheduleSave(); }
   updateUndo();
@@ -5358,6 +5382,7 @@ async function init() {
   const hv = Object.keys(VIEW_HASH).find(k => '#' + VIEW_HASH[k] === location.hash); if (hv) ui.view = hv;   // direct link to a step
   try { history.replaceState({ view: ui.view }, '', '#' + VIEW_HASH[ui.view]); } catch (e) { /* ignore */ }
   renderAll();
+  if (saveBlocked) blockSaving(_t('The saved project couldn’t be read. Nothing has been changed or overwritten; reload the page to try again.'));
   window.addEventListener('resize', () => { if (ui.view === 'design') { renderFrameBar(); renderEditor(); } });
 }
 

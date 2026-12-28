@@ -4853,3 +4853,11 @@ msgstr "Fastnachtsferien"
 #: prototype/src/schoolholidays.js:7
 msgid "Day off"
 msgstr "Ferientag"
+
+#: prototype/src/a1_core.js
+msgid "Reload"
+msgstr "Neu laden"
+
+#: prototype/src/a7_export.js
+msgid "The saved project couldn’t be read. Nothing has been changed or overwritten; reload the page to try again."
+msgstr "Das gespeicherte Projekt konnte nicht gelesen werden. Nichts wurde geändert oder überschrieben; lade die Seite neu, um es noch einmal zu versuchen."

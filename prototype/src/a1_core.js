@@ -402,14 +402,33 @@ const DB = {
     });
   },
   get(store, key) { return this.tx(store, 'readonly', st => st.get(key)); },
+  // Like get, but a failed read rejects instead of looking like "nothing stored"
+  read(store, key) {
+    if (!this.db) return Promise.resolve(null);
+    return new Promise((res, rej) => {
+      try {
+        const t = this.db.transaction(store, 'readonly'), r = t.objectStore(store).get(key);
+        t.oncomplete = () => res(r.result ?? null);
+        t.onerror = t.onabort = () => rej(t.error);
+      } catch (e) { rej(e); }
+    });
+  },
   put(store, key, val) { return this.tx(store, 'readwrite', st => st.put(val, key)); },
   del(store, key) { return this.tx(store, 'readwrite', st => st.delete(key)); },
   keys(store) { return this.tx(store, 'readonly', st => st.getAllKeys()); },
 };
 let saveTimer = null;
+let saveBlocked = false;   // the stored project must not be overwritten by this window
+function blockSaving(text) {
+  saveBlocked = true; clearTimeout(saveTimer);
+  const s = $('#saveState'); if (s) s.textContent = _t('Can\'t save');
+  ask({ title: _t('Can\'t save'), text, buttons: [{ label: _t('Reload'), value: true, primary: true }, { label: _t('Cancel'), value: false }] })
+    .then(v => { if (v) location.reload(); });
+}
 function scheduleSave() {
   if (SVC.on) { scheduleServiceSave(); return; }      // project folder via the local service
   clearTimeout(saveTimer);
+  if (saveBlocked) return;
   const s = $('#saveState'); if (s) s.textContent = _t('Unsaved …');
   saveTimer = setTimeout(async () => {
     const ok = await DB.put('kv', 'state', snap());    // null if the write failed

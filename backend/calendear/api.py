@@ -37,7 +37,7 @@ from .lock import Handover, Locked, LockError, LockLost, new_session
 from .media import BROWSER_EXT, browser_copy
 from .printing import (STANDARDS, PrinterRegistry, PrintError, apply_adjust, compose_lut, make_print_pdf, parse_adjust,
                        print_tune, proof_colors, proof_image, rich_black, sharpen_for_print)
-from .project import Project, ProjectError, ProjectExists, RevisionConflict
+from .project import Project, ProjectError, ProjectExists, RevisionConflict, separate_copy
 from .schema import EXPORT_DIR, Manifest
 from .storage import LocalStorage, NotFound, StorageError
 from .storage.webdav import ServerLocked, WebDavStorage
@@ -256,6 +256,7 @@ def create_app(settings: Settings | None = None, static_dir: str | None = None) 
     @app.post("/api/projects/open")
     def open_project(req: OpenProject):
         p = Project.open(storage_for(req), "")
+        separate_copy(p, registry.get(p.load()[0].id))
         man, _ = p.load()
         p.cache_dir = cache_for(man.id)
         projects[man.id] = p

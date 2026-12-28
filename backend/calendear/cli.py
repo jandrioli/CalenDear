@@ -175,10 +175,12 @@ def cmd_serve(args: argparse.Namespace) -> int:
     query = {}
     if args.path:                                    # open the project right away: add it to the list
         from .config import Registry
-        from .project import Project, ProjectError
+        from .project import Project, ProjectError, separate_copy
         from .storage import LocalStorage
         try:
-            s = Project.open(LocalStorage(args.path), "").summary()
+            p = Project.open(LocalStorage(args.path), "")
+            separate_copy(p, Registry(settings).get(p.load()[0].id))
+            s = p.summary()
         except ProjectError as e:
             print(_t("{path}: {error}  Create a new project with “calendear init {path}”.", path=args.path, error=e), file=sys.stderr)
             return 1

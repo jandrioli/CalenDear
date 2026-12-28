@@ -84,6 +84,26 @@ def unique_name(storage: Storage, folder: str, name: str, taken: set[str] = froz
     return candidate
 
 
+def separate_copy(p: "Project", known: dict | None) -> None:
+    """A copied project folder still carries the original's ID, and would replace it in the list and
+    share its cache and drafts. If the original is still there, the copy gets its own ID."""
+    if not known or p.storage.kind != "local" or known["storage"].get("kind") != "local":
+        return
+    old = os.path.join(known["storage"]["location"], MANIFEST)
+    new = os.path.join(p.storage.root, MANIFEST)
+    if not os.path.isfile(old) or os.path.samefile(old, new):      # moved, or the same folder
+        return
+    man, etag = p.load()
+    try:
+        with open(old, encoding="utf-8") as fh:
+            if json.load(fh).get("id") != man.id:
+                return
+    except (OSError, ValueError):
+        return
+    man.id = Manifest.model_fields["id"].default_factory()
+    p.storage.replace(MANIFEST, man.model_dump_json(indent=2).encode(), if_match=etag)
+
+
 def _display(location: str) -> str:
     """Path for display: home folder as ``~`` (shorter and without the user name)."""
     home = os.path.expanduser("~")

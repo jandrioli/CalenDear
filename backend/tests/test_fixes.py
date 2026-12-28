@@ -53,3 +53,15 @@ def test_cmyk_profile_is_not_attached_to_rgb_pixels():
     Image.new("CMYK", (16, 16), (0, 0, 0, 0)).save(buf, "JPEG", icc_profile=profile)
     with Image.open(io.BytesIO(browser_copy(buf.getvalue()))) as im:
         assert im.mode == "RGB" and "icc_profile" not in im.info and min(im.getpixel((8, 8))) > 200
+
+
+def test_copied_project_folder_gets_its_own_id(tmp_path):
+    import shutil
+    from fastapi.testclient import TestClient
+    from calendear.api import create_app
+    from calendear.config import Settings
+    c = TestClient(create_app(Settings(data_dir=str(tmp_path / "d"), cache_dir=str(tmp_path / "c"))), base_url="http://localhost")
+    first = c.post("/api/projects", json={"path": str(tmp_path / "2027"), "calendarYear": 2027}).json()["id"]
+    shutil.copytree(tmp_path / "2027", tmp_path / "2028")
+    second = c.post("/api/projects/open", json={"path": str(tmp_path / "2028")}).json()["id"]
+    assert second != first and len(c.get("/api/projects").json()) == 2

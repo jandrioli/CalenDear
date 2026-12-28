@@ -322,11 +322,12 @@ async function lockLost() {
 async function offerDraft(man) {
   let d = null;
   try { d = await api(PP('/draft')); } catch (e) { return; }
-  if (!d || !d.savedAt || !d.editor || Date.parse(d.savedAt) <= Date.parse(man.updated)) return;
+  if (!d || !d.savedAt || !d.editor) return;   // a draft stays until it is applied or discarded
   const when = new Date(d.savedAt).toLocaleString(locale(), { dateStyle: 'medium', timeStyle: 'short' });
   const r = await ask({ title: _t('Backed-up changes found'),
     text: _t('There are changes from {when} that could no longer be saved to the project (it was being edited elsewhere in the meantime). Applying them replaces the current design.', { when }),
-    buttons: [{ label: _t('Apply'), value: true, primary: true }, { label: _t('Discard'), value: false }] });
+    buttons: [{ label: _t('Apply'), value: true, primary: true }, { label: _t('Discard'), value: false }, { label: _t('Cancel'), value: null }] });
+  if (r === null) return;                      // Cancel or Escape: ask again next time
   if (r) {
     S.doc = withDefaults(d.editor.doc); S.pages = d.editor.pages || {}; migrateFill();
     if (!(d.editor.doc || {}).calLang) S.doc.calLang = 'de';

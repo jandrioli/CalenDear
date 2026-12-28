@@ -221,8 +221,8 @@ def create_app(settings: Settings | None = None, static_dir: str | None = None) 
                 st.check()
             except StorageError as e:                 # wrong address or login: plain text instead of "storage error"
                 raise HTTPException(400, str(e)) from e
-            if req.username:
-                credentials.set(st.describe(), req.username, req.password or "")
+            if st.username:                            # also when given inside the address
+                credentials.set(st.describe(), st.username, st.password)
             return st
         if not req.path:
             raise HTTPException(400, _t("Please enter a folder or a WebDAV address."))

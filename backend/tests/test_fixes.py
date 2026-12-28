@@ -70,3 +70,16 @@ def test_copied_project_folder_gets_its_own_id(tmp_path):
 def test_upload_with_leading_dot_stays_visible(project, session):
     a, _ = project.add_file(session, ".trashed-1.jpg", photo_bytes(), 0)
     assert not project.scan(session).missing and project.storage.exists(a.path)
+
+
+def test_credentials_given_in_the_address_are_remembered(tmp_path, dav):
+    from fastapi.testclient import TestClient
+    from calendear.api import create_app
+    from calendear.config import Credentials, Settings
+    from davserver import PASSWORD, USER
+    s = Settings(data_dir=str(tmp_path / "d"), cache_dir=str(tmp_path / "c"))
+    c = TestClient(create_app(s), base_url="http://localhost")
+    url = dav.url(tmp_path.name + "-cred")
+    r = c.post("/api/projects", json={"url": url.replace("://", f"://{USER}:{PASSWORD}@"), "calendarYear": 2027})
+    assert r.status_code == 200
+    assert Credentials(s).get(r.json()["storage"]["location"]) == {"username": USER, "password": PASSWORD}

@@ -32,3 +32,13 @@ def test_path_of_a_missing_photo_is_not_reused(project, session):
     project.scan(session)
     b, _ = project.add_file(session, "a.jpg", photo_bytes(color=(200, 2, 3)), 2)
     assert b.path != a.path
+
+
+def test_transparent_wide_gamut_photo_is_printed_over_the_background():
+    from calendear import printing
+    from iccgen import rgb_profile
+    buf = io.BytesIO()
+    Image.new("RGBA", (40, 40), (0, 0, 0, 0)).save(buf, "PNG", icc_profile=rgb_profile("Display P3"))
+    spec = {"m": [1, 0, 0, 0, 1, 0], "photo": [40, 40], "bg": (255, 255, 255), "panels": [], "adjM": None, "adjL": None, "fx": ""}
+    out, _, _ = printing.render_wide(buf.getvalue(), spec, (20, 20))
+    assert min(out.getpixel((10, 10))) > 240

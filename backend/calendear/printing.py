@@ -407,7 +407,14 @@ def render_wide(original: bytes, spec: dict, size: tuple[int, int], tune_lut=Non
         step = math.sqrt(abs(a * e - b * d)) or 1.0       # photo pixels per target pixel
         if step > 2:                                      # decode JPEG downscaled right away (fast)
             im.draft("RGB", (math.ceil(im.width / step), math.ceil(im.height / step)))
-        im = ImageOps.exif_transpose(im).convert("RGB")
+        im = ImageOps.exif_transpose(im)
+        if im.has_transparency_data:                      # over the page background, as in the user interface
+            back = ImageCms.applyTransform(Image.new("RGB", (1, 1), tuple(int(v) for v in spec["bg"])),
+                                           ImageCms.buildTransform(_rgb_source(None), _rgb_source(icc), "RGB", "RGB"))
+            top = im.convert("RGBA")
+            im = Image.new("RGB", top.size, back.getpixel((0, 0)))
+            im.paste(top, mask=top.getchannel("A"))
+        im = im.convert("RGB")
         sx, sy = im.width / pw, im.height / ph
         a, b, c, d, e, f = a * sx, b * sx, c * sx, d * sy, e * sy, f * sy
         r = int(math.sqrt(abs(a * e - b * d)))            # shrink further so that bicubic does not flicker

@@ -74,11 +74,12 @@ def folder_month(path: str) -> int | None:
     return month_from_folder(parts[1])
 
 
-def unique_name(storage: Storage, folder: str, name: str) -> str:
-    """``photo.jpg`` → ``photo (2).jpg`` if the name is already taken in the folder. Never overwrite."""
+def unique_name(storage: Storage, folder: str, name: str, taken: set[str] = frozenset()) -> str:
+    """``photo.jpg`` → ``photo (2).jpg`` if the name is already taken in the folder. Never overwrite.
+    ``taken``: paths the project still refers to, even if the file is gone."""
     base, ext = os.path.splitext(name)
     candidate, n = f"{folder}/{name}", 2
-    while storage.exists(candidate):
+    while candidate in taken or storage.exists(candidate):
         candidate, n = f"{folder}/{base} ({n}){ext}", n + 1
     return candidate
 
@@ -270,8 +271,9 @@ class Project:
             return man.asset(twin.id) or twin, True  # type: ignore[return-value]
         safe = posixpath.basename(name.replace("\\", "/")).strip() or "photo.jpg"
         folder = month_dir(month)
+        taken = {a.path for a in man.assets if a.contentHash != digest}
         while True:
-            target = unique_name(self.storage, folder, safe)
+            target = unique_name(self.storage, folder, safe, taken)
             try:
                 self.storage.create_exclusive(target, data)
                 break
@@ -323,7 +325,7 @@ class Project:
         src = a.path
         if not self.storage.exists(src):                # deleted or moved outside the app: don't record anything
             raise NotFound(src)
-        dst = unique_name(self.storage, month_dir(month), posixpath.basename(src))
+        dst = unique_name(self.storage, month_dir(month), posixpath.basename(src), {x.path for x in man.assets if x.id != a.id})
         op = {"op": "move", "id": asset_id, "src": src, "dst": dst, "month": month}
         self._journal({**op, "state": "planned"})
         self.storage.move(src, dst)
@@ -347,7 +349,7 @@ class Project:
         a = man.asset(asset_id)
         if not a:
             raise ProjectError(_t("Photo not found."))
-        dst = unique_name(self.storage, month_dir(month), posixpath.basename(a.path))
+        dst = unique_name(self.storage, month_dir(month), posixpath.basename(a.path), {x.path for x in man.assets})
         self.storage.copy(a.path, dst)
         st = self.storage.stat(dst)
         holder: dict = {}

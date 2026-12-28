@@ -24,3 +24,11 @@ def test_upload_restores_a_photo_deleted_outside_the_app(project, session):
     os.remove(os.path.join(project.fs_root, *a.path.split("/")))
     b, duplicate = project.add_file(session, "a.jpg", data, 2)
     assert b.id == a.id and not duplicate and project.storage.exists(b.path)
+
+
+def test_path_of_a_missing_photo_is_not_reused(project, session):
+    a, _ = project.add_file(session, "a.jpg", photo_bytes(color=(1, 2, 3)), 2)
+    os.remove(os.path.join(project.fs_root, *a.path.split("/")))
+    project.scan(session)
+    b, _ = project.add_file(session, "a.jpg", photo_bytes(color=(200, 2, 3)), 2)
+    assert b.path != a.path

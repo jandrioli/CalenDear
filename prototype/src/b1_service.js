@@ -173,8 +173,13 @@ function applyManifest(man) {
   ensurePages();
   hist.past = []; hist.future = []; hist.last = snap(); updateUndo();
 }
+const saveDraft = () => api(PP('/draft'), { method: 'PUT', body: { savedAt: new Date().toISOString(), editor: editorState(), assets: photoMeta(true) } });
 async function leaveProject() {
   await flushSave();
+  if (SVC.pending && !SVC.readOnly) {          // the save failed: back up first; if that fails too, stay
+    await saveDraft();
+    clearTimeout(SVC.timer); SVC.pending = false;
+  }
   clearInterval(SVC.beat); stopViewing();
   if (SVC.session && !SVC.readOnly) { try { await api(PP('/lock'), { method: 'DELETE' }); } catch (e) { /* expires anyway */ } }
   try { sessionStorage.removeItem('cd-session-' + SVC.pid); } catch (e) { /* ignore */ }
@@ -238,6 +243,7 @@ async function handoverAsked(req) {
 }
 async function giveAway(req, auto) {
   await flushSave();
+  if (SVC.pending && !SVC.readOnly) { toast(_t('Handing over failed: {error}', { error: _t('Saving failed') }), 6000); return; }
   try {
     const r = await api(PP('/lock/handover'), { method: 'POST' });
     SVC.readOnly = true; SVC.lock = r.lock; SVC.request = null; clearTimeout(SVC.timer); SVC.pending = false;
@@ -310,7 +316,7 @@ async function lockLost() {
   }
   SVC.readOnly = true; clearTimeout(SVC.timer); SVC.pending = false;
   // Save the latest state on this computer; it is offered on the next open
-  try { await api(PP('/draft'), { method: 'PUT', body: { savedAt: new Date().toISOString(), editor: editorState(), assets: photoMeta(true) } }); } catch (e) { /* ignore */ }
+  try { await saveDraft(); } catch (e) { /* ignore */ }
   try { const r = await api(PP('/lock')); SVC.lock = r.lock; } catch (e) { /* ignore */ }
   startViewing(); renderAll();
   renderServiceBanner(); setSaveState(_t('View only'));

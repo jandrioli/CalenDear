@@ -418,6 +418,7 @@ const DB = {
   keys(store) { return this.tx(store, 'readonly', st => st.getAllKeys()); },
 };
 let saveTimer = null;
+let savedRev = null;       // stamp of the stored state this tab is based on
 let saveBlocked = false;   // the stored project must not be overwritten by this window
 function blockSaving(text) {
   saveBlocked = true; clearTimeout(saveTimer);
@@ -431,6 +432,11 @@ function scheduleSave() {
   if (saveBlocked) return;
   const s = $('#saveState'); if (s) s.textContent = _t('Unsaved …');
   saveTimer = setTimeout(async () => {
+    if ((await DB.get('kv', 'rev') ?? null) !== savedRev) {   // another tab saved since we last did
+      blockSaving(_t('This project was changed in another tab. Reload the page to continue; further changes here aren’t saved.'));
+      return;
+    }
+    savedRev = uid(); DB.put('kv', 'rev', savedRev);
     const ok = await DB.put('kv', 'state', snap());    // null if the write failed
     // The last steps survive a reload so undo still works afterwards
     await DB.put('kv', 'hist', JSON.stringify(hist.past.slice(-15)));

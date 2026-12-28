@@ -4861,3 +4861,7 @@ msgstr "Recargar"
 #: prototype/src/a7_export.js
 msgid "The saved project couldn’t be read. Nothing has been changed or overwritten; reload the page to try again."
 msgstr "No se pudo leer el proyecto guardado. No se ha cambiado ni sobrescrito nada; recarga la página para volver a intentarlo."
+
+#: prototype/src/a1_core.js
+msgid "This project was changed in another tab. Reload the page to continue; further changes here aren’t saved."
+msgstr "Este proyecto se ha modificado en otra pestaña. Recarga la página para continuar; los demás cambios hechos aquí no se guardan."

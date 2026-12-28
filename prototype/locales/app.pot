@@ -4860,3 +4860,7 @@ msgstr ""
 #: prototype/src/a7_export.js
 msgid "The saved project couldn’t be read. Nothing has been changed or overwritten; reload the page to try again."
 msgstr ""
+
+#: prototype/src/a1_core.js
+msgid "This project was changed in another tab. Reload the page to continue; further changes here aren’t saved."
+msgstr ""

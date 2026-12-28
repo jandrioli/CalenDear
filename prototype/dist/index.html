@@ -1432,6 +1432,7 @@ const DB = {
   keys(store) { return this.tx(store, 'readonly', st => st.getAllKeys()); },
 };
 let saveTimer = null;
+let savedRev = null;       // stamp of the stored state this tab is based on
 let saveBlocked = false;   // the stored project must not be overwritten by this window
 function blockSaving(text) {
   saveBlocked = true; clearTimeout(saveTimer);
@@ -1445,6 +1446,11 @@ function scheduleSave() {
   if (saveBlocked) return;
   const s = $('#saveState'); if (s) s.textContent = _t('Unsaved …');
   saveTimer = setTimeout(async () => {
+    if ((await DB.get('kv', 'rev') ?? null) !== savedRev) {   // another tab saved since we last did
+      blockSaving(_t('This project was changed in another tab. Reload the page to continue; further changes here aren’t saved.'));
+      return;
+    }
+    savedRev = uid(); DB.put('kv', 'rev', savedRev);
     const ok = await DB.put('kv', 'state', snap());    // null if the write failed
     // The last steps survive a reload so undo still works afterwards
     await DB.put('kv', 'hist', JSON.stringify(hist.past.slice(-15)));
@@ -4067,6 +4073,7 @@ document.addEventListener('click', (e) => {
 
 async function resetProject(demo) {
   saveBlocked = false;                         // the user asked for a new project
+  savedRev = await DB.get('kv', 'rev') ?? null;   // and it replaces whatever is stored
   for (const id of Object.keys(S.photos)) DB.del('blobs', id);
   for (const id in RT.prev) { URL.revokeObjectURL(RT.prev[id]); URL.revokeObjectURL(RT.thumb[id]); }
   RT.prev = {}; RT.thumb = {}; RT.file = {};
@@ -5309,6 +5316,7 @@ async function loadSaved() {
   let json;
   try { json = await DB.read('kv', 'state'); } catch (e) { saveBlocked = true; return false; }
   if (!json) return false;
+  savedRev = await DB.get('kv', 'rev') ?? null;
   try {
     const o = JSON.parse(json);
     S = { doc: withDefaults(o.doc), pages: o.pages || {}, photos: o.photos || {}, demo: !!o.demo };
@@ -5674,10 +5682,26 @@ async function serviceStart() {
   }
   return projectPicker(list);
 }
+// A duplicated tab copies sessionStorage and would count as the same editor. Ask the other tabs
+// whether one of them is using the session; if so, this tab gets its own.
+const SVC_TABS = window.BroadcastChannel ? new BroadcastChannel('calendear-session') : null;
+if (SVC_TABS) SVC_TABS.addEventListener('message', (e) => { if (e.data && e.data.ask && e.data.ask === SVC.session) SVC_TABS.postMessage({ taken: e.data.ask }); });
+function sessionInUse(id) {
+  if (!SVC_TABS || !id) return Promise.resolve(false);
+  return new Promise((res) => {
+    const done = (v) => { clearTimeout(t); SVC_TABS.removeEventListener('message', hear); res(v); };
+    const hear = (e) => { if (e.data && e.data.taken === id) done(true); };
+    const t = setTimeout(() => done(false), 300);
+    SVC_TABS.addEventListener('message', hear); SVC_TABS.postMessage({ ask: id });
+  });
+}
 async function openProject(pid) {
   if (SVC.pid && SVC.pid !== pid) await leaveProject();
   SVC.pid = pid; SVC.readOnly = false; SVC.lock = null; SVC.assets = {}; SVC.warnedRO = false;
-  try { SVC.session = sessionStorage.getItem('cd-session-' + pid); } catch (e) { SVC.session = null; }
+  let stored = null;
+  try { stored = sessionStorage.getItem('cd-session-' + pid); } catch (e) { /* ignore */ }
+  SVC.session = null;                          // not before the check: we would answer ourselves as "in use"
+  SVC.session = await sessionInUse(stored) ? null : stored;
   let notes, man;
   try {
     SVC.info = await api(PP());

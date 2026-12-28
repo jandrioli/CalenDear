@@ -112,10 +112,26 @@ async function serviceStart() {
   }
   return projectPicker(list);
 }
+// A duplicated tab copies sessionStorage and would count as the same editor. Ask the other tabs
+// whether one of them is using the session; if so, this tab gets its own.
+const SVC_TABS = window.BroadcastChannel ? new BroadcastChannel('calendear-session') : null;
+if (SVC_TABS) SVC_TABS.addEventListener('message', (e) => { if (e.data && e.data.ask && e.data.ask === SVC.session) SVC_TABS.postMessage({ taken: e.data.ask }); });
+function sessionInUse(id) {
+  if (!SVC_TABS || !id) return Promise.resolve(false);
+  return new Promise((res) => {
+    const done = (v) => { clearTimeout(t); SVC_TABS.removeEventListener('message', hear); res(v); };
+    const hear = (e) => { if (e.data && e.data.taken === id) done(true); };
+    const t = setTimeout(() => done(false), 300);
+    SVC_TABS.addEventListener('message', hear); SVC_TABS.postMessage({ ask: id });
+  });
+}
 async function openProject(pid) {
   if (SVC.pid && SVC.pid !== pid) await leaveProject();
   SVC.pid = pid; SVC.readOnly = false; SVC.lock = null; SVC.assets = {}; SVC.warnedRO = false;
-  try { SVC.session = sessionStorage.getItem('cd-session-' + pid); } catch (e) { SVC.session = null; }
+  let stored = null;
+  try { stored = sessionStorage.getItem('cd-session-' + pid); } catch (e) { /* ignore */ }
+  SVC.session = null;                          // not before the check: we would answer ourselves as "in use"
+  SVC.session = await sessionInUse(stored) ? null : stored;
   let notes, man;
   try {
     SVC.info = await api(PP());

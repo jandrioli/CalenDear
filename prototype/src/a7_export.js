@@ -229,6 +229,7 @@ async function loadSaved() {
   let json;
   try { json = await DB.read('kv', 'state'); } catch (e) { saveBlocked = true; return false; }
   if (!json) return false;
+  savedRev = await DB.get('kv', 'rev') ?? null;
   try {
     const o = JSON.parse(json);
     S = { doc: withDefaults(o.doc), pages: o.pages || {}, photos: o.photos || {}, demo: !!o.demo };

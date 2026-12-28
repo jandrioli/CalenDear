@@ -4864,3 +4864,7 @@ msgstr ""
 #: prototype/src/a1_core.js
 msgid "This project was changed in another tab. Reload the page to continue; further changes here aren’t saved."
 msgstr ""
+
+#: prototype/src/a7_export.js
+msgid "The photo “{name}” can’t be read."
+msgstr ""

@@ -4865,3 +4865,7 @@ msgstr "No se pudo leer el proyecto guardado. No se ha cambiado ni sobrescrito n
 #: prototype/src/a1_core.js
 msgid "This project was changed in another tab. Reload the page to continue; further changes here aren’t saved."
 msgstr "Este proyecto se ha modificado en otra pestaña. Recarga la página para continuar; los demás cambios hechos aquí no se guardan."
+
+#: prototype/src/a7_export.js
+msgid "The photo “{name}” can’t be read."
+msgstr "No se puede leer la foto «{name}»."

@@ -9,7 +9,8 @@ async function sourceFor(ph) {
   let blob = fx ? null : RT.file[ph.id];
   if (!blob && SVC.pid) blob = await serviceOriginal(ph, fx);
   if (!blob) { const rec = await DB.get('blobs', blobId(ph)); blob = rec && (rec.file || rec.prev); }
-  srcCache.id = key; srcCache.bmp = blob ? await decodeImage(blob) : null;
+  srcCache.id = null; srcCache.bmp = blob ? await decodeImage(blob) : null;
+  if (srcCache.bmp) srcCache.id = key;             // a failed fetch is tried again next time
   return srcCache.bmp;
 }
 // Render frame content at print resolution: photo with zoom, offset and rotation as in the editor.
@@ -40,7 +41,8 @@ async function renderCrop(it, dpi, panels = [], rgb = false) {
   if (ph.demo) drawScene(tx, ph.w, ph.h, ph.demo.seed, ph.demo.m);
   else {
     const bmp = await sourceFor(ph);
-    if (bmp) tx.drawImage(srcOf(bmp), 0, 0, ph.w, ph.h);   // this way the preview fallback also lands correctly
+    if (!bmp) throw new Error(_t('The photo “{name}” can’t be read.', { name: ph.name }));
+    tx.drawImage(srcOf(bmp), 0, 0, ph.w, ph.h);        // this way the preview fallback also lands correctly
   }
   x.setTransform(1, 0, 0, 1, 0, 0);
   if (pc) {

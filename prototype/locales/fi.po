@@ -4865,3 +4865,7 @@ msgstr "Tallennettua projektia ei voitu lukea. Mitään ei ole muutettu tai korv
 #: prototype/src/a1_core.js
 msgid "This project was changed in another tab. Reload the page to continue; further changes here aren’t saved."
 msgstr "Projektia on muutettu toisessa välilehdessä. Jatka lataamalla sivu uudelleen; tässä tehtäviä uusia muutoksia ei tallenneta."
+
+#: prototype/src/a7_export.js
+msgid "The photo “{name}” can’t be read."
+msgstr "Kuvaa ”{name}” ei voi lukea."

@@ -4865,3 +4865,7 @@ msgstr "Das gespeicherte Projekt konnte nicht gelesen werden. Nichts wurde geän
 #: prototype/src/a1_core.js
 msgid "This project was changed in another tab. Reload the page to continue; further changes here aren’t saved."
 msgstr "Dieses Projekt wurde in einem anderen Tab geändert. Lade die Seite neu, um weiterzuarbeiten; weitere Änderungen hier werden nicht gespeichert."
+
+#: prototype/src/a7_export.js
+msgid "The photo “{name}” can’t be read."
+msgstr "Das Foto „{name}“ kann nicht gelesen werden."

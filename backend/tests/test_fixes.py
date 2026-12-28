@@ -83,3 +83,13 @@ def test_credentials_given_in_the_address_are_remembered(tmp_path, dav):
     r = c.post("/api/projects", json={"url": url.replace("://", f"://{USER}:{PASSWORD}@"), "calendarYear": 2027})
     assert r.status_code == 200
     assert Credentials(s).get(r.json()["storage"]["location"]) == {"username": USER, "password": PASSWORD}
+
+
+def test_pdf_download_with_non_latin_name(tmp_path, monkeypatch):
+    from test_robustness import locked, setup
+    from calendear.storage.local import LocalStorage
+    c, pid, _ = setup(tmp_path)
+    c.post(f"/api/projects/{pid}/export", headers=locked(c, pid), files={"file": ("Łódź.pdf", b"%PDF-1.4 x", "application/pdf")})
+    monkeypatch.setattr(LocalStorage, "local_path", lambda self, path: None)       # as with WebDAV
+    r = c.get(f"/api/projects/{pid}/export/Łódź.pdf")
+    assert r.status_code == 200 and "filename*=UTF-8''%C5%81" in r.headers["content-disposition"]

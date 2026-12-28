@@ -414,7 +414,9 @@ def create_app(settings: Settings | None = None, static_dir: str | None = None) 
             data, _ = p.storage.read(f"{EXPORT_DIR}/{safe}")
         except NotFound:
             raise HTTPException(404, _t("File not found."))
-        return Response(data, media_type="application/pdf", headers={"Content-Disposition": f'attachment; filename="{safe}"'})
+        plain = safe.encode("ascii", "replace").decode().replace('"', "'")     # headers are latin-1 only
+        return Response(data, media_type="application/pdf", headers={
+            "Content-Disposition": f"attachment; filename=\"{plain}\"; filename*=UTF-8''{quote(safe)}"})
 
     # -- Print profiles -------------------------------------------------------------------
     @app.get("/api/printers")

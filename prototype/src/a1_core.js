@@ -412,11 +412,12 @@ function scheduleSave() {
   clearTimeout(saveTimer);
   const s = $('#saveState'); if (s) s.textContent = _t('Unsaved …');
   saveTimer = setTimeout(async () => {
-    const ok = await DB.put('kv', 'state', snap());
+    const ok = await DB.put('kv', 'state', snap());    // null if the write failed
     // The last steps survive a reload so undo still works afterwards
     await DB.put('kv', 'hist', JSON.stringify(hist.past.slice(-15)));
     try { localStorage.setItem('cd-page', ui.page); } catch (e) { /* ignore */ }
-    if (s) s.textContent = DB.db ? _t('Saved in browser') : _t('Can\'t save');
+    if (s) s.textContent = ok !== null ? _t('Saved in browser') : _t('Can\'t save');
+    if (ok === null) toast(_t('Can\'t save'), 8000);
     return ok;
   }, 700);
 }

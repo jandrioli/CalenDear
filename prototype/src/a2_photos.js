@@ -138,7 +138,10 @@ async function importOne(file) {
   bmp.close && bmp.close();
   setUrls(id, prev, thumb); RT.file[id] = file;
   S.photos[id] = { id, name: file.name, size: file.size, path, w, h, month, src, date: date ? isoDate(date) : null, caption: '', fav: false, demo: null };
-  await DB.put('blobs', id, { file, prev, thumb });
+  if (await DB.put('blobs', id, { file, prev, thumb }) === null && DB.db) {   // e.g. storage full: count it as failed
+    delete S.photos[id]; delete RT.file[id];
+    throw new Error(_t('Can\'t save'));
+  }
 }
 const isoDate = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 

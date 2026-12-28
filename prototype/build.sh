@@ -1,4 +1,5 @@
 #!/bin/sh
+set -eu
 cd "$(dirname "$0")"
 
 # The app script, shared by both builds. $1 is the value of I18N_CATALOG_DIR:
@@ -10,7 +11,8 @@ app_script() {
   echo "const I18N_CATALOG_DIR = $1;"
   node ../tools/i18n.cjs langs
   if [ "$1" = "null" ]; then
-    node ../tools/i18n.cjs js | tail -n +2
+    all=$(node ../tools/i18n.cjs js)                   # separate step: a pipe would hide a failure
+    printf '%s\n' "$all" | tail -n +2
   else
     echo 'const I18N_DATA = {};'
   fi

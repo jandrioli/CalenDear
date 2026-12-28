@@ -93,3 +93,12 @@ def test_pdf_download_with_non_latin_name(tmp_path, monkeypatch):
     monkeypatch.setattr(LocalStorage, "local_path", lambda self, path: None)       # as with WebDAV
     r = c.get(f"/api/projects/{pid}/export/Łódź.pdf")
     assert r.status_code == 200 and "filename*=UTF-8''%C5%81" in r.headers["content-disposition"]
+
+
+def test_old_font_directory_is_used_when_the_reply_is_not_json(tmp_path):
+    from calendear import fonts
+    cache = tmp_path / "fonts" / "google-catalog.json"
+    cache.parent.mkdir()
+    cache.write_text('[{"family": "Old"}]')
+    os.utime(cache, (0, 0))
+    assert fonts.catalog(str(tmp_path), fetch=lambda: "<html>portal</html>") == [{"family": "Old"}]

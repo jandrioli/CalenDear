@@ -183,25 +183,36 @@ class Project:
                     continue
                 fresh.append((e.path, e.size, e.mtime_ns))
             vanished = [a for a in man.assets if a.path not in seen]
-            for path, size, mtime in fresh:
-                digest = self._hash(path)
+            hashed = [(path, size, mtime, self._hash(path)) for path, size, mtime in fresh]
+            # An asset whose path now holds other content may have been moved away: its content decides
+            replaced = [by_path[path] for path, _, _, digest in hashed if path in by_path and by_path[path].contentHash != digest]
+            moved: set[str] = set()
+            rest = []
+            for path, size, mtime, digest in hashed:
                 a = by_path.get(path)
-                if a:                                            # same path, different content
-                    if a.contentHash != digest:
-                        a.contentHash = digest
-                        a.status = "changed"
-                        report.changed.append(a.id)
-                        for k, v in self._meta(path).items():
-                            setattr(a, k, v)
+                if a and a.contentHash == digest:
                     a.size, a.mtimeNs = size, mtime
                     self._sync_month(a, report)
                     continue
-                twin = next((v for v in vanished if v.contentHash == digest), None)
+                twin = next((v for v in vanished + replaced if v.contentHash == digest and v.id not in moved), None)
                 if twin:                                         # moved outside the app
-                    vanished.remove(twin)
+                    moved.add(twin.id)
                     twin.path, twin.size, twin.mtimeNs, twin.status = path, size, mtime, "ok"
                     report.moved.append(twin.id)
                     self._sync_month(twin, report)
+                    continue
+                rest.append((path, size, mtime, digest))
+            vanished = [a for a in vanished if a.id not in moved]
+            for path, size, mtime, digest in rest:
+                a = by_path.get(path)
+                if a and a.id not in moved:                      # same path, edited content
+                    a.contentHash = digest
+                    a.status = "changed"
+                    report.changed.append(a.id)
+                    for k, v in self._meta(path).items():
+                        setattr(a, k, v)
+                    a.size, a.mtimeNs = size, mtime
+                    self._sync_month(a, report)
                     continue
                 meta = self._meta(path)
                 asset = Asset(path=path, contentHash=digest, size=size, mtimeNs=mtime, month=folder_month(path), **meta)

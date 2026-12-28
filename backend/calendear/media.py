@@ -22,11 +22,25 @@ except ImportError:
 BROWSER_EXT = {".jpg", ".jpeg", ".png", ".webp", ".gif"}            # formats every browser displays by itself
 
 
+def to_rgb(im: Image.Image, icc: bytes | None) -> tuple[Image.Image, bytes | None]:
+    """RGB version and the color profile that still describes it. A CMYK (or gray) profile must not
+    stay attached to RGB pixels: CMYK is converted to sRGB with it, otherwise it is dropped."""
+    if im.mode == "CMYK" and icc:
+        try:
+            return ImageCms.profileToProfile(im, ImageCms.ImageCmsProfile(io.BytesIO(icc)), ImageCms.createProfile("sRGB"),
+                                             outputMode="RGB"), None
+        except (OSError, ImageCms.PyCMSError):
+            return im.convert("RGB"), None
+    if im.mode in ("CMYK", "L", "LA", "1"):
+        icc = None
+    return im.convert("RGB"), icc
+
+
 def browser_copy(data: bytes) -> bytes:
     """For formats browsers can't read (HEIC, TIFF): full-size JPEG, rotated as displayed, with color profile."""
     with Image.open(io.BytesIO(data)) as im:
         icc = im.info.get("icc_profile")
-        im = ImageOps.exif_transpose(im).convert("RGB")
+        im, icc = to_rgb(ImageOps.exif_transpose(im), icc)
         out = io.BytesIO()
         im.save(out, "JPEG", quality=95, subsampling=0, **({"icc_profile": icc} if icc else {}))
         return out.getvalue()

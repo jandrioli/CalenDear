@@ -28,7 +28,7 @@ from pydantic import ValidationError
 from . import detail
 from . import faces as facedet
 from .lock import ProjectLock
-from .media import HEIF, date_from_name, inspect, is_photo, make_thumbnail, month_from_folder, sha256_stream
+from .media import HEIF, date_from_name, inspect, is_photo, make_thumbnail, month_from_folder, sha256_stream, to_rgb
 from .i18n import _t
 from .schema import (EXPORT_DIR, MANIFEST, META_DIR, MONTHS, NO_MONTH_DIR, PHOTO_DIR, SCHEMA_VERSION,
                      Asset, Format, Manifest, folders, month_dir, now_iso)
@@ -496,7 +496,7 @@ class Project:
                 data = fh.read()
             with Image.open(io.BytesIO(data)) as im:
                 icc = im.info.get("icc_profile")
-                im = ImageOps.exif_transpose(im).convert("RGB")
+                im, icc = to_rgb(ImageOps.exif_transpose(im), icc)
                 if icc:
                     im.info["icc_profile"] = icc
                 self._save_image(detail.apply(im, fx), path, 95)
@@ -523,8 +523,8 @@ class Project:
             with self.storage.open_read(asset.path) as fh:
                 data = fh.read()
             with Image.open(io.BytesIO(data)) as im:
-                icc = im.info.get("icc_profile")
-                out = ImageOps.exif_transpose(im).convert("RGB")
+                out, icc = to_rgb(ImageOps.exif_transpose(im), im.info.get("icc_profile"))
+        out.info.pop("icc_profile", None)
         if icc:
             out.info["icc_profile"] = icc
         with self._masters_lock:

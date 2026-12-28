@@ -42,3 +42,14 @@ def test_transparent_wide_gamut_photo_is_printed_over_the_background():
     spec = {"m": [1, 0, 0, 0, 1, 0], "photo": [40, 40], "bg": (255, 255, 255), "panels": [], "adjM": None, "adjL": None, "fx": ""}
     out, _, _ = printing.render_wide(buf.getvalue(), spec, (20, 20))
     assert min(out.getpixel((10, 10))) > 240
+
+
+def test_cmyk_profile_is_not_attached_to_rgb_pixels():
+    from calendear.media import browser_copy
+    icc_dir = os.path.join(os.path.dirname(__file__), "..", "calendear", "icc")
+    with open(os.path.join(icc_dir, "PSO_Uncoated_ISO12647_bas.icc"), "rb") as fh:
+        profile = fh.read()
+    buf = io.BytesIO()
+    Image.new("CMYK", (16, 16), (0, 0, 0, 0)).save(buf, "JPEG", icc_profile=profile)
+    with Image.open(io.BytesIO(browser_copy(buf.getvalue()))) as im:
+        assert im.mode == "RGB" and "icc_profile" not in im.info and min(im.getpixel((8, 8))) > 200

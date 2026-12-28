@@ -456,6 +456,7 @@ def make_print_pdf(data: bytes, profile: PrinterProfile, title: str = "Calendar"
     tuned = print_tune(profile) if tune else None          # the user interface already applied the curve; sharpen here
     wide: dict[str, set] = {}                              # color space → photos that came from the original
     originals: dict = {}
+    failed: set = set()                                    # originals that could not be used
     for idx, (_, xo) in enumerate(images):
         if progress:
             progress(idx / max(1, len(images)))
@@ -471,12 +472,14 @@ def make_print_pdf(data: bytes, profile: PrinterProfile, title: str = "Calendar"
                         originals[spec["asset"]] = original(spec["asset"])
                     except Exception:                      # original not readable: take the user interface's version
                         originals[spec["asset"]] = None
+                        failed.add(spec["asset"])
                 src = originals[spec["asset"]]
                 if src:
                     try:
                         rendered = render_wide(src, spec, (int(xo.Width), int(xo.Height)), tuned and tuned["lut"])
                     except (OSError, ValueError, ImageCms.PyCMSError):
                         rendered = None
+                        failed.add(spec["asset"])
             if rendered:
                 rgb, icc, name = rendered
                 if tuned:
@@ -542,6 +545,9 @@ def make_print_pdf(data: bytes, profile: PrinterProfile, title: str = "Calendar"
              compress_streams=True, qdf=False)
     result = out.getvalue()
     report = preflight(result, profile, image_tac=list(tacs.values()), standard=standard)
+    if failed:
+        report["summary"].insert(2, {"level": "warn", "code": "original", "text": _t(
+            "Originals not readable for {n} photos: converted from the preview, wide colors may be clipped", n=len(failed))})
     if wide:
         n = len(set().union(*wide.values()))
         names = ", ".join(sorted(wide))

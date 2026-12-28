@@ -491,7 +491,9 @@ class Project:
         """Original in full size with detail editing, as JPEG with the photo's color profile."""
         from PIL import Image, ImageOps
         path = self._cache_file("detail", asset, f"{asset.contentHash}_full_{detail.fx_key(fx)}_{detail.VERSION}.jpg")
-        if not os.path.exists(path):
+        with self._heavy:                      # one full-size edit at a time; others then find it cached
+            if os.path.exists(path):
+                return path
             with self.storage.open_read(asset.path) as fh:
                 data = fh.read()
             with Image.open(io.BytesIO(data)) as im:
@@ -504,12 +506,17 @@ class Project:
 
     _masters: dict = {}                                  # recently used print versions in memory (for the magnifier)
     _masters_lock = threading.Lock()
+    _heavy = threading.RLock()                           # full-size images need gigabytes while being edited
 
     def master(self, asset: Asset, fx: dict | None):
         """Photo in full size as it goes to print (upright, with detail editing, color profile kept).
         The last two stay in memory: the magnifier requests many crops of the same photo in a row."""
-        from PIL import Image, ImageOps
         key = (self.cache_dir, asset.contentHash, detail.fx_key(fx), detail.VERSION)
+        with self._heavy:                               # parallel requests for one photo compute it once
+            return self._master(key, asset, fx)
+
+    def _master(self, key: tuple, asset: Asset, fx: dict | None):
+        from PIL import Image, ImageOps
         with self._masters_lock:
             if key in self._masters:
                 self._masters[key] = self._masters.pop(key)         # most recently used to the back

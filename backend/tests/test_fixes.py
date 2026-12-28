@@ -65,3 +65,8 @@ def test_copied_project_folder_gets_its_own_id(tmp_path):
     shutil.copytree(tmp_path / "2027", tmp_path / "2028")
     second = c.post("/api/projects/open", json={"path": str(tmp_path / "2028")}).json()["id"]
     assert second != first and len(c.get("/api/projects").json()) == 2
+
+
+def test_upload_with_leading_dot_stays_visible(project, session):
+    a, _ = project.add_file(session, ".trashed-1.jpg", photo_bytes(), 0)
+    assert not project.scan(session).missing and project.storage.exists(a.path)

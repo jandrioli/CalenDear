@@ -289,7 +289,8 @@ class Project:
                         a.excluded = False
                 man = self.update(session, include)
             return man.asset(twin.id) or twin, True  # type: ignore[return-value]
-        safe = posixpath.basename(name.replace("\\", "/")).strip() or "photo.jpg"
+        # no leading dot: hidden files are skipped by the folder scan and would count as missing
+        safe = posixpath.basename(name.replace("\\", "/")).strip().lstrip(".") or "photo.jpg"
         folder = month_dir(month)
         taken = {a.path for a in man.assets if a.contentHash != digest}
         while True:

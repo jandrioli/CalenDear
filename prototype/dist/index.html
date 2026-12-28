@@ -3901,7 +3901,11 @@ const ACTIONS = {
     ui.photoSel.clear(); commit(); renderPhotos();
   },
   clearsel: () => { ui.photoSel.clear(); renderPhotos(); },
-  newdemo: async () => { await resetProject(true); },
+  newdemo: async () => {
+    const ok = await ask({ title: _t('Reload sample project'), text: _t('All pages, photos and settings of this project will be deleted from the browser. This can’t be undone. Your photo files on your computer stay untouched.'),
+      buttons: [{ label: _t('Delete everything and start over'), value: true }, { label: _t('Cancel'), value: false, primary: true }] });
+    if (ok) await resetProject(true);
+  },
   reset: async () => {
     const ok = await ask({ title: _t('Start an empty project?'), text: _t('All pages, photos and settings of this project will be deleted from the browser. This can’t be undone. Your photo files on your computer stay untouched.'),
       buttons: [{ label: _t('Delete everything and start over'), value: true }, { label: _t('Cancel'), value: false, primary: true }] });

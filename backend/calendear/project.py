@@ -258,7 +258,8 @@ class Project:
                                ("" if HEIF or not name.lower().endswith((".heic", ".heif")) else " " + _t("For HEIC, install the extension: pip install 'calendear[heic]'")))
         digest = hashlib.sha256(data).hexdigest()
         man, _ = self.load()
-        twin = next((a for a in man.assets if a.contentHash == digest and a.status != "missing"), None)
+        same = [a for a in man.assets if a.contentHash == digest]
+        twin = next((a for a in same if a.status != "missing" and self.storage.exists(a.path)), None)
         if twin:
             if twin.excluded:
                 def include(m: Manifest) -> None:
@@ -279,7 +280,14 @@ class Project:
         st = self.storage.stat(target)
         holder: dict = {}
 
+        lost = next((a for a in same if a.path == target or not self.storage.exists(a.path)), None)
+
         def apply(man: Manifest) -> None:
+            a = man.asset(lost.id) if lost else None
+            if a:                                    # its file had gone: caption and placement stay with the photo
+                a.path, a.size, a.mtimeNs, a.month, a.status, a.excluded = target, st.size, st.mtime_ns, month, "ok", False
+                holder["a"] = a
+                return
             a = Asset(path=target, contentHash=self._hash(target), size=st.size, mtimeNs=st.mtime_ns, month=month, **self._meta(target))
             man.assets.append(a)
             holder["a"] = a

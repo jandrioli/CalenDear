@@ -16,3 +16,11 @@ def test_identity_follows_content_when_a_name_is_reused(project, session):
     report = project.scan(session)
     assert report.moved == [old] and len(report.added) == 1 and not report.missing
     assert project.load()[0].asset(old).path == "Photos/04 April/IMG_1.jpg"
+
+
+def test_upload_restores_a_photo_deleted_outside_the_app(project, session):
+    data = photo_bytes()
+    a, _ = project.add_file(session, "a.jpg", data, 2)
+    os.remove(os.path.join(project.fs_root, *a.path.split("/")))
+    b, duplicate = project.add_file(session, "a.jpg", data, 2)
+    assert b.id == a.id and not duplicate and project.storage.exists(b.path)

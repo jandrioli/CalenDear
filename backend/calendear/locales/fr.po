@@ -654,3 +654,7 @@ msgstr "Erreur WebDAV {status} sur {path}"
 #: backend/calendear/storage/webdav.py:354
 msgid "There is no WebDAV folder at this address ({status})."
 msgstr "Il n’y a pas de dossier WebDAV à cette adresse ({status})."
+
+#: backend/calendear/printing.py
+msgid "Originals not readable for {n} photos: converted from the preview, wide colors may be clipped"
+msgstr "Originaux illisibles pour {n} photos : converties depuis l’aperçu, les couleurs étendues peuvent être écrêtées"

@@ -1416,21 +1416,47 @@ const DB = {
     });
   },
   get(store, key) { return this.tx(store, 'readonly', st => st.get(key)); },
+  // Like get, but a failed read rejects instead of looking like "nothing stored"
+  read(store, key) {
+    if (!this.db) return Promise.resolve(null);
+    return new Promise((res, rej) => {
+      try {
+        const t = this.db.transaction(store, 'readonly'), r = t.objectStore(store).get(key);
+        t.oncomplete = () => res(r.result ?? null);
+        t.onerror = t.onabort = () => rej(t.error);
+      } catch (e) { rej(e); }
+    });
+  },
   put(store, key, val) { return this.tx(store, 'readwrite', st => st.put(val, key)); },
   del(store, key) { return this.tx(store, 'readwrite', st => st.delete(key)); },
   keys(store) { return this.tx(store, 'readonly', st => st.getAllKeys()); },
 };
 let saveTimer = null;
+let savedRev = null;       // stamp of the stored state this tab is based on
+let saveBlocked = false;   // the stored project must not be overwritten by this window
+function blockSaving(text) {
+  saveBlocked = true; clearTimeout(saveTimer);
+  const s = $('#saveState'); if (s) s.textContent = _t('Can\'t save');
+  ask({ title: _t('Can\'t save'), text, buttons: [{ label: _t('Reload'), value: true, primary: true }, { label: _t('Cancel'), value: false }] })
+    .then(v => { if (v) location.reload(); });
+}
 function scheduleSave() {
   if (SVC.on) { scheduleServiceSave(); return; }      // project folder via the local service
   clearTimeout(saveTimer);
+  if (saveBlocked) return;
   const s = $('#saveState'); if (s) s.textContent = _t('Unsaved …');
   saveTimer = setTimeout(async () => {
-    const ok = await DB.put('kv', 'state', snap());
+    if ((await DB.get('kv', 'rev') ?? null) !== savedRev) {   // another tab saved since we last did
+      blockSaving(_t('This project was changed in another tab. Reload the page to continue; further changes here aren’t saved.'));
+      return;
+    }
+    savedRev = uid(); DB.put('kv', 'rev', savedRev);
+    const ok = await DB.put('kv', 'state', snap());    // null if the write failed
     // The last steps survive a reload so undo still works afterwards
     await DB.put('kv', 'hist', JSON.stringify(hist.past.slice(-15)));
     try { localStorage.setItem('cd-page', ui.page); } catch (e) { /* ignore */ }
-    if (s) s.textContent = DB.db ? _t('Saved in browser') : _t('Can\'t save');
+    if (s) s.textContent = ok !== null ? _t('Saved in browser') : _t('Can\'t save');
+    if (ok === null) toast(_t('Can\'t save'), 8000);
     return ok;
   }, 700);
 }
@@ -1574,7 +1600,10 @@ async function importOne(file) {
   bmp.close && bmp.close();
   setUrls(id, prev, thumb); RT.file[id] = file;
   S.photos[id] = { id, name: file.name, size: file.size, path, w, h, month, src, date: date ? isoDate(date) : null, caption: '', fav: false, demo: null };
-  await DB.put('blobs', id, { file, prev, thumb });
+  if (await DB.put('blobs', id, { file, prev, thumb }) === null && DB.db) {   // e.g. storage full: count it as failed
+    delete S.photos[id]; delete RT.file[id];
+    throw new Error(_t('Can\'t save'));
+  }
 }
 const isoDate = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 
@@ -3901,7 +3930,11 @@ const ACTIONS = {
     ui.photoSel.clear(); commit(); renderPhotos();
   },
   clearsel: () => { ui.photoSel.clear(); renderPhotos(); },
-  newdemo: async () => { await resetProject(true); },
+  newdemo: async () => {
+    const ok = await ask({ title: _t('Reload sample project'), text: _t('All pages, photos and settings of this project will be deleted from the browser. This can’t be undone. Your photo files on your computer stay untouched.'),
+      buttons: [{ label: _t('Delete everything and start over'), value: true }, { label: _t('Cancel'), value: false, primary: true }] });
+    if (ok) await resetProject(true);
+  },
   reset: async () => {
     const ok = await ask({ title: _t('Start an empty project?'), text: _t('All pages, photos and settings of this project will be deleted from the browser. This can’t be undone. Your photo files on your computer stay untouched.'),
       buttons: [{ label: _t('Delete everything and start over'), value: true }, { label: _t('Cancel'), value: false, primary: true }] });
@@ -4039,6 +4072,8 @@ document.addEventListener('click', (e) => {
 });
 
 async function resetProject(demo) {
+  saveBlocked = false;                         // the user asked for a new project
+  savedRev = await DB.get('kv', 'rev') ?? null;   // and it replaces whatever is stored
   for (const id of Object.keys(S.photos)) DB.del('blobs', id);
   for (const id in RT.prev) { URL.revokeObjectURL(RT.prev[id]); URL.revokeObjectURL(RT.thumb[id]); }
   RT.prev = {}; RT.thumb = {}; RT.file = {};
@@ -5061,7 +5096,8 @@ async function sourceFor(ph) {
   let blob = fx ? null : RT.file[ph.id];
   if (!blob && SVC.pid) blob = await serviceOriginal(ph, fx);
   if (!blob) { const rec = await DB.get('blobs', blobId(ph)); blob = rec && (rec.file || rec.prev); }
-  srcCache.id = key; srcCache.bmp = blob ? await decodeImage(blob) : null;
+  srcCache.id = null; srcCache.bmp = blob ? await decodeImage(blob) : null;
+  if (srcCache.bmp) srcCache.id = key;             // a failed fetch is tried again next time
   return srcCache.bmp;
 }
 // Render frame content at print resolution: photo with zoom, offset and rotation as in the editor.
@@ -5092,7 +5128,8 @@ async function renderCrop(it, dpi, panels = [], rgb = false) {
   if (ph.demo) drawScene(tx, ph.w, ph.h, ph.demo.seed, ph.demo.m);
   else {
     const bmp = await sourceFor(ph);
-    if (bmp) tx.drawImage(srcOf(bmp), 0, 0, ph.w, ph.h);   // this way the preview fallback also lands correctly
+    if (!bmp) throw new Error(_t('The photo “{name}” can’t be read.', { name: ph.name }));
+    tx.drawImage(srcOf(bmp), 0, 0, ph.w, ph.h);        // this way the preview fallback also lands correctly
   }
   x.setTransform(1, 0, 0, 1, 0, 0);
   if (pc) {
@@ -5278,8 +5315,10 @@ function fallbackSave() {
 /* ---------- Startup ---------- */
 const PDF_FONT = { regular: 'F1', bold: 'F2', hregular: 'F3', hbold: 'F4' };
 async function loadSaved() {
-  const json = await DB.get('kv', 'state');
+  let json;
+  try { json = await DB.read('kv', 'state'); } catch (e) { saveBlocked = true; return false; }
   if (!json) return false;
+  savedRev = await DB.get('kv', 'rev') ?? null;
   try {
     const o = JSON.parse(json);
     S = { doc: withDefaults(o.doc), pages: o.pages || {}, photos: o.photos || {}, demo: !!o.demo };
@@ -5290,7 +5329,10 @@ async function loadSaved() {
     // State from the time when there was only German: the calendar stays German
     if (o.doc && !o.doc.calLang) S.doc.calLang = 'de';
     for (const [k, p] of Object.entries(S.pages)) if (isBack(k) && p.cal && p.cal.style === 'off' && Object.keys(p.cal).length === 1) p.cal = {};
-  } catch (e) { return false; }
+  } catch (e) {
+    saveBlocked = true; S = { doc: defaultDoc(), pages: {}, photos: {}, demo: false };
+    return false;
+  }
   // Saved history: photos it still knows are kept (undo after reloading)
   let past = []; try { past = JSON.parse(await DB.get('kv', 'hist') || '[]'); } catch (e) { past = []; }
   const keep = new Set();
@@ -5340,7 +5382,7 @@ async function init() {
   await ensureCatalog(calLang());                 // the printed calendar may use another language
   ensurePages();
   if (SVC.on) { try { const v = localStorage.getItem('cd-view'); if (v) ui.view = v; } catch (e) { /* ignore */ } if (!Object.keys(S.photos).length) ui.view = 'photos'; }
-  else if (!had) { await setupDemo(); ui.view = 'design'; }
+  else if (!had && !saveBlocked) { await setupDemo(); ui.view = 'design'; }
   else { try { const v = localStorage.getItem('cd-view'); if (v) ui.view = v; } catch (e) { /* ignore */ } }
   if (!SVC.on) { hist.last = snap(); scheduleSave(); }
   updateUndo();
@@ -5350,6 +5392,7 @@ async function init() {
   const hv = Object.keys(VIEW_HASH).find(k => '#' + VIEW_HASH[k] === location.hash); if (hv) ui.view = hv;   // direct link to a step
   try { history.replaceState({ view: ui.view }, '', '#' + VIEW_HASH[ui.view]); } catch (e) { /* ignore */ }
   renderAll();
+  if (saveBlocked) blockSaving(_t('The saved project couldn’t be read. Nothing has been changed or overwritten; reload the page to try again.'));
   window.addEventListener('resize', () => { if (ui.view === 'design') { renderFrameBar(); renderEditor(); } });
 }
 
@@ -5641,10 +5684,26 @@ async function serviceStart() {
   }
   return projectPicker(list);
 }
+// A duplicated tab copies sessionStorage and would count as the same editor. Ask the other tabs
+// whether one of them is using the session; if so, this tab gets its own.
+const SVC_TABS = window.BroadcastChannel ? new BroadcastChannel('calendear-session') : null;
+if (SVC_TABS) SVC_TABS.addEventListener('message', (e) => { if (e.data && e.data.ask && e.data.ask === SVC.session) SVC_TABS.postMessage({ taken: e.data.ask }); });
+function sessionInUse(id) {
+  if (!SVC_TABS || !id) return Promise.resolve(false);
+  return new Promise((res) => {
+    const done = (v) => { clearTimeout(t); SVC_TABS.removeEventListener('message', hear); res(v); };
+    const hear = (e) => { if (e.data && e.data.taken === id) done(true); };
+    const t = setTimeout(() => done(false), 300);
+    SVC_TABS.addEventListener('message', hear); SVC_TABS.postMessage({ ask: id });
+  });
+}
 async function openProject(pid) {
   if (SVC.pid && SVC.pid !== pid) await leaveProject();
   SVC.pid = pid; SVC.readOnly = false; SVC.lock = null; SVC.assets = {}; SVC.warnedRO = false;
-  try { SVC.session = sessionStorage.getItem('cd-session-' + pid); } catch (e) { SVC.session = null; }
+  let stored = null;
+  try { stored = sessionStorage.getItem('cd-session-' + pid); } catch (e) { /* ignore */ }
+  SVC.session = null;                          // not before the check: we would answer ourselves as "in use"
+  SVC.session = await sessionInUse(stored) ? null : stored;
   let notes, man;
   try {
     SVC.info = await api(PP());
@@ -5702,8 +5761,13 @@ function applyManifest(man) {
   ensurePages();
   hist.past = []; hist.future = []; hist.last = snap(); updateUndo();
 }
+const saveDraft = () => api(PP('/draft'), { method: 'PUT', body: { savedAt: new Date().toISOString(), editor: editorState(), assets: photoMeta(true) } });
 async function leaveProject() {
   await flushSave();
+  if (SVC.pending && !SVC.readOnly) {          // the save failed: back up first; if that fails too, stay
+    await saveDraft();
+    clearTimeout(SVC.timer); SVC.pending = false;
+  }
   clearInterval(SVC.beat); stopViewing();
   if (SVC.session && !SVC.readOnly) { try { await api(PP('/lock'), { method: 'DELETE' }); } catch (e) { /* expires anyway */ } }
   try { sessionStorage.removeItem('cd-session-' + SVC.pid); } catch (e) { /* ignore */ }
@@ -5767,6 +5831,7 @@ async function handoverAsked(req) {
 }
 async function giveAway(req, auto) {
   await flushSave();
+  if (SVC.pending && !SVC.readOnly) { toast(_t('Handing over failed: {error}', { error: _t('Saving failed') }), 6000); return; }
   try {
     const r = await api(PP('/lock/handover'), { method: 'POST' });
     SVC.readOnly = true; SVC.lock = r.lock; SVC.request = null; clearTimeout(SVC.timer); SVC.pending = false;
@@ -5839,7 +5904,7 @@ async function lockLost() {
   }
   SVC.readOnly = true; clearTimeout(SVC.timer); SVC.pending = false;
   // Save the latest state on this computer; it is offered on the next open
-  try { await api(PP('/draft'), { method: 'PUT', body: { savedAt: new Date().toISOString(), editor: editorState(), assets: photoMeta(true) } }); } catch (e) { /* ignore */ }
+  try { await saveDraft(); } catch (e) { /* ignore */ }
   try { const r = await api(PP('/lock')); SVC.lock = r.lock; } catch (e) { /* ignore */ }
   startViewing(); renderAll();
   renderServiceBanner(); setSaveState(_t('View only'));
@@ -5851,11 +5916,12 @@ async function lockLost() {
 async function offerDraft(man) {
   let d = null;
   try { d = await api(PP('/draft')); } catch (e) { return; }
-  if (!d || !d.savedAt || !d.editor || Date.parse(d.savedAt) <= Date.parse(man.updated)) return;
+  if (!d || !d.savedAt || !d.editor) return;   // a draft stays until it is applied or discarded
   const when = new Date(d.savedAt).toLocaleString(locale(), { dateStyle: 'medium', timeStyle: 'short' });
   const r = await ask({ title: _t('Backed-up changes found'),
     text: _t('There are changes from {when} that could no longer be saved to the project (it was being edited elsewhere in the meantime). Applying them replaces the current design.', { when }),
-    buttons: [{ label: _t('Apply'), value: true, primary: true }, { label: _t('Discard'), value: false }] });
+    buttons: [{ label: _t('Apply'), value: true, primary: true }, { label: _t('Discard'), value: false }, { label: _t('Cancel'), value: null }] });
+  if (r === null) return;                      // Cancel or Escape: ask again next time
   if (r) {
     S.doc = withDefaults(d.editor.doc); S.pages = d.editor.pages || {}; migrateFill();
     if (!(d.editor.doc || {}).calLang) S.doc.calLang = 'de';

@@ -72,6 +72,7 @@ class WebDavStorage:
             password = password or unquote(parts.password or "")
             host = parts.hostname + (f":{parts.port}" if parts.port else "")
             url = parts._replace(netloc=host).geturl()
+        self.username, self.password = username, password
         self.url = url.rstrip("/") + "/"
         self._base_path = urlsplit(self.url).path
         self.client = httpx.Client(auth=(username, password) if username else None, timeout=timeout,

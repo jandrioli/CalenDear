@@ -4853,3 +4853,19 @@ msgstr "laskiaisloma"
 #: prototype/src/schoolholidays.js:7
 msgid "Day off"
 msgstr "vapaapäivä"
+
+#: prototype/src/a1_core.js
+msgid "Reload"
+msgstr "Lataa uudelleen"
+
+#: prototype/src/a7_export.js
+msgid "The saved project couldn’t be read. Nothing has been changed or overwritten; reload the page to try again."
+msgstr "Tallennettua projektia ei voitu lukea. Mitään ei ole muutettu tai korvattu; lataa sivu uudelleen ja yritä uudelleen."
+
+#: prototype/src/a1_core.js
+msgid "This project was changed in another tab. Reload the page to continue; further changes here aren’t saved."
+msgstr "Projektia on muutettu toisessa välilehdessä. Jatka lataamalla sivu uudelleen; tässä tehtäviä uusia muutoksia ei tallenneta."
+
+#: prototype/src/a7_export.js
+msgid "The photo “{name}” can’t be read."
+msgstr "Kuvaa ”{name}” ei voi lukea."

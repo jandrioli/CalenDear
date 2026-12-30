@@ -28,7 +28,7 @@ from pydantic import ValidationError
 from . import detail
 from . import faces as facedet
 from .lock import ProjectLock
-from .media import HEIF, date_from_name, inspect, is_photo, make_thumbnail, month_from_folder, sha256_stream
+from .media import HEIF, date_from_name, inspect, is_photo, make_thumbnail, month_from_folder, sha256_stream, to_rgb
 from .i18n import _t
 from .schema import (EXPORT_DIR, MANIFEST, META_DIR, MONTHS, NO_MONTH_DIR, PHOTO_DIR, SCHEMA_VERSION,
                      Asset, Format, Manifest, folders, month_dir, now_iso)
@@ -74,13 +74,34 @@ def folder_month(path: str) -> int | None:
     return month_from_folder(parts[1])
 
 
-def unique_name(storage: Storage, folder: str, name: str) -> str:
-    """``photo.jpg`` → ``photo (2).jpg`` if the name is already taken in the folder. Never overwrite."""
+def unique_name(storage: Storage, folder: str, name: str, taken: set[str] = frozenset()) -> str:
+    """``photo.jpg`` → ``photo (2).jpg`` if the name is already taken in the folder. Never overwrite.
+    ``taken``: paths the project still refers to, even if the file is gone."""
     base, ext = os.path.splitext(name)
     candidate, n = f"{folder}/{name}", 2
-    while storage.exists(candidate):
+    while candidate in taken or storage.exists(candidate):
         candidate, n = f"{folder}/{base} ({n}){ext}", n + 1
     return candidate
+
+
+def separate_copy(p: "Project", known: dict | None) -> None:
+    """A copied project folder still carries the original's ID, and would replace it in the list and
+    share its cache and drafts. If the original is still there, the copy gets its own ID."""
+    if not known or p.storage.kind != "local" or known["storage"].get("kind") != "local":
+        return
+    old = os.path.join(known["storage"]["location"], MANIFEST)
+    new = os.path.join(p.storage.root, MANIFEST)
+    if not os.path.isfile(old) or os.path.samefile(old, new):      # moved, or the same folder
+        return
+    man, etag = p.load()
+    try:
+        with open(old, encoding="utf-8") as fh:
+            if json.load(fh).get("id") != man.id:
+                return
+    except (OSError, ValueError):
+        return
+    man.id = Manifest.model_fields["id"].default_factory()
+    p.storage.replace(MANIFEST, man.model_dump_json(indent=2).encode(), if_match=etag)
 
 
 def _display(location: str) -> str:
@@ -183,25 +204,36 @@ class Project:
                     continue
                 fresh.append((e.path, e.size, e.mtime_ns))
             vanished = [a for a in man.assets if a.path not in seen]
-            for path, size, mtime in fresh:
-                digest = self._hash(path)
+            hashed = [(path, size, mtime, self._hash(path)) for path, size, mtime in fresh]
+            # An asset whose path now holds other content may have been moved away: its content decides
+            replaced = [by_path[path] for path, _, _, digest in hashed if path in by_path and by_path[path].contentHash != digest]
+            moved: set[str] = set()
+            rest = []
+            for path, size, mtime, digest in hashed:
                 a = by_path.get(path)
-                if a:                                            # same path, different content
-                    if a.contentHash != digest:
-                        a.contentHash = digest
-                        a.status = "changed"
-                        report.changed.append(a.id)
-                        for k, v in self._meta(path).items():
-                            setattr(a, k, v)
+                if a and a.contentHash == digest:
                     a.size, a.mtimeNs = size, mtime
                     self._sync_month(a, report)
                     continue
-                twin = next((v for v in vanished if v.contentHash == digest), None)
+                twin = next((v for v in vanished + replaced if v.contentHash == digest and v.id not in moved), None)
                 if twin:                                         # moved outside the app
-                    vanished.remove(twin)
+                    moved.add(twin.id)
                     twin.path, twin.size, twin.mtimeNs, twin.status = path, size, mtime, "ok"
                     report.moved.append(twin.id)
                     self._sync_month(twin, report)
+                    continue
+                rest.append((path, size, mtime, digest))
+            vanished = [a for a in vanished if a.id not in moved]
+            for path, size, mtime, digest in rest:
+                a = by_path.get(path)
+                if a and a.id not in moved:                      # same path, edited content
+                    a.contentHash = digest
+                    a.status = "changed"
+                    report.changed.append(a.id)
+                    for k, v in self._meta(path).items():
+                        setattr(a, k, v)
+                    a.size, a.mtimeNs = size, mtime
+                    self._sync_month(a, report)
                     continue
                 meta = self._meta(path)
                 asset = Asset(path=path, contentHash=digest, size=size, mtimeNs=mtime, month=folder_month(path), **meta)
@@ -247,7 +279,8 @@ class Project:
                                ("" if HEIF or not name.lower().endswith((".heic", ".heif")) else " " + _t("For HEIC, install the extension: pip install 'calendear[heic]'")))
         digest = hashlib.sha256(data).hexdigest()
         man, _ = self.load()
-        twin = next((a for a in man.assets if a.contentHash == digest and a.status != "missing"), None)
+        same = [a for a in man.assets if a.contentHash == digest]
+        twin = next((a for a in same if a.status != "missing" and self.storage.exists(a.path)), None)
         if twin:
             if twin.excluded:
                 def include(m: Manifest) -> None:
@@ -256,10 +289,12 @@ class Project:
                         a.excluded = False
                 man = self.update(session, include)
             return man.asset(twin.id) or twin, True  # type: ignore[return-value]
-        safe = posixpath.basename(name.replace("\\", "/")).strip() or "photo.jpg"
+        # no leading dot: hidden files are skipped by the folder scan and would count as missing
+        safe = posixpath.basename(name.replace("\\", "/")).strip().lstrip(".") or "photo.jpg"
         folder = month_dir(month)
+        taken = {a.path for a in man.assets if a.contentHash != digest}
         while True:
-            target = unique_name(self.storage, folder, safe)
+            target = unique_name(self.storage, folder, safe, taken)
             try:
                 self.storage.create_exclusive(target, data)
                 break
@@ -268,7 +303,14 @@ class Project:
         st = self.storage.stat(target)
         holder: dict = {}
 
+        lost = next((a for a in same if a.path == target or not self.storage.exists(a.path)), None)
+
         def apply(man: Manifest) -> None:
+            a = man.asset(lost.id) if lost else None
+            if a:                                    # its file had gone: caption and placement stay with the photo
+                a.path, a.size, a.mtimeNs, a.month, a.status, a.excluded = target, st.size, st.mtime_ns, month, "ok", False
+                holder["a"] = a
+                return
             a = Asset(path=target, contentHash=self._hash(target), size=st.size, mtimeNs=st.mtime_ns, month=month, **self._meta(target))
             man.assets.append(a)
             holder["a"] = a
@@ -304,7 +346,7 @@ class Project:
         src = a.path
         if not self.storage.exists(src):                # deleted or moved outside the app: don't record anything
             raise NotFound(src)
-        dst = unique_name(self.storage, month_dir(month), posixpath.basename(src))
+        dst = unique_name(self.storage, month_dir(month), posixpath.basename(src), {x.path for x in man.assets if x.id != a.id})
         op = {"op": "move", "id": asset_id, "src": src, "dst": dst, "month": month}
         self._journal({**op, "state": "planned"})
         self.storage.move(src, dst)
@@ -328,7 +370,7 @@ class Project:
         a = man.asset(asset_id)
         if not a:
             raise ProjectError(_t("Photo not found."))
-        dst = unique_name(self.storage, month_dir(month), posixpath.basename(a.path))
+        dst = unique_name(self.storage, month_dir(month), posixpath.basename(a.path), {x.path for x in man.assets})
         self.storage.copy(a.path, dst)
         st = self.storage.stat(dst)
         holder: dict = {}
@@ -470,12 +512,14 @@ class Project:
         """Original in full size with detail editing, as JPEG with the photo's color profile."""
         from PIL import Image, ImageOps
         path = self._cache_file("detail", asset, f"{asset.contentHash}_full_{detail.fx_key(fx)}_{detail.VERSION}.jpg")
-        if not os.path.exists(path):
+        with self._heavy:                      # one full-size edit at a time; others then find it cached
+            if os.path.exists(path):
+                return path
             with self.storage.open_read(asset.path) as fh:
                 data = fh.read()
             with Image.open(io.BytesIO(data)) as im:
                 icc = im.info.get("icc_profile")
-                im = ImageOps.exif_transpose(im).convert("RGB")
+                im, icc = to_rgb(ImageOps.exif_transpose(im), icc)
                 if icc:
                     im.info["icc_profile"] = icc
                 self._save_image(detail.apply(im, fx), path, 95)
@@ -483,12 +527,17 @@ class Project:
 
     _masters: dict = {}                                  # recently used print versions in memory (for the magnifier)
     _masters_lock = threading.Lock()
+    _heavy = threading.RLock()                           # full-size images need gigabytes while being edited
 
     def master(self, asset: Asset, fx: dict | None):
         """Photo in full size as it goes to print (upright, with detail editing, color profile kept).
         The last two stay in memory: the magnifier requests many crops of the same photo in a row."""
-        from PIL import Image, ImageOps
         key = (self.cache_dir, asset.contentHash, detail.fx_key(fx), detail.VERSION)
+        with self._heavy:                               # parallel requests for one photo compute it once
+            return self._master(key, asset, fx)
+
+    def _master(self, key: tuple, asset: Asset, fx: dict | None):
+        from PIL import Image, ImageOps
         with self._masters_lock:
             if key in self._masters:
                 self._masters[key] = self._masters.pop(key)         # most recently used to the back
@@ -502,8 +551,8 @@ class Project:
             with self.storage.open_read(asset.path) as fh:
                 data = fh.read()
             with Image.open(io.BytesIO(data)) as im:
-                icc = im.info.get("icc_profile")
-                out = ImageOps.exif_transpose(im).convert("RGB")
+                out, icc = to_rgb(ImageOps.exif_transpose(im), im.info.get("icc_profile"))
+        out.info.pop("icc_profile", None)
         if icc:
             out.info["icc_profile"] = icc
         with self._masters_lock:

@@ -482,7 +482,11 @@ const ACTIONS = {
     ui.photoSel.clear(); commit(); renderPhotos();
   },
   clearsel: () => { ui.photoSel.clear(); renderPhotos(); },
-  newdemo: async () => { await resetProject(true); },
+  newdemo: async () => {
+    const ok = await ask({ title: _t('Reload sample project'), text: _t('All pages, photos and settings of this project will be deleted from the browser. This can’t be undone. Your photo files on your computer stay untouched.'),
+      buttons: [{ label: _t('Delete everything and start over'), value: true }, { label: _t('Cancel'), value: false, primary: true }] });
+    if (ok) await resetProject(true);
+  },
   reset: async () => {
     const ok = await ask({ title: _t('Start an empty project?'), text: _t('All pages, photos and settings of this project will be deleted from the browser. This can’t be undone. Your photo files on your computer stay untouched.'),
       buttons: [{ label: _t('Delete everything and start over'), value: true }, { label: _t('Cancel'), value: false, primary: true }] });
@@ -620,6 +624,8 @@ document.addEventListener('click', (e) => {
 });
 
 async function resetProject(demo) {
+  saveBlocked = false;                         // the user asked for a new project
+  savedRev = await DB.get('kv', 'rev') ?? null;   // and it replaces whatever is stored
   for (const id of Object.keys(S.photos)) DB.del('blobs', id);
   for (const id in RT.prev) { URL.revokeObjectURL(RT.prev[id]); URL.revokeObjectURL(RT.thumb[id]); }
   RT.prev = {}; RT.thumb = {}; RT.file = {};

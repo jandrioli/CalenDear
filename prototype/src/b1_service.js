@@ -112,10 +112,26 @@ async function serviceStart() {
   }
   return projectPicker(list);
 }
+// A duplicated tab copies sessionStorage and would count as the same editor. Ask the other tabs
+// whether one of them is using the session; if so, this tab gets its own.
+const SVC_TABS = window.BroadcastChannel ? new BroadcastChannel('calendear-session') : null;
+if (SVC_TABS) SVC_TABS.addEventListener('message', (e) => { if (e.data && e.data.ask && e.data.ask === SVC.session) SVC_TABS.postMessage({ taken: e.data.ask }); });
+function sessionInUse(id) {
+  if (!SVC_TABS || !id) return Promise.resolve(false);
+  return new Promise((res) => {
+    const done = (v) => { clearTimeout(t); SVC_TABS.removeEventListener('message', hear); res(v); };
+    const hear = (e) => { if (e.data && e.data.taken === id) done(true); };
+    const t = setTimeout(() => done(false), 300);
+    SVC_TABS.addEventListener('message', hear); SVC_TABS.postMessage({ ask: id });
+  });
+}
 async function openProject(pid) {
   if (SVC.pid && SVC.pid !== pid) await leaveProject();
   SVC.pid = pid; SVC.readOnly = false; SVC.lock = null; SVC.assets = {}; SVC.warnedRO = false;
-  try { SVC.session = sessionStorage.getItem('cd-session-' + pid); } catch (e) { SVC.session = null; }
+  let stored = null;
+  try { stored = sessionStorage.getItem('cd-session-' + pid); } catch (e) { /* ignore */ }
+  SVC.session = null;                          // not before the check: we would answer ourselves as "in use"
+  SVC.session = await sessionInUse(stored) ? null : stored;
   let notes, man;
   try {
     SVC.info = await api(PP());
@@ -173,8 +189,13 @@ function applyManifest(man) {
   ensurePages();
   hist.past = []; hist.future = []; hist.last = snap(); updateUndo();
 }
+const saveDraft = () => api(PP('/draft'), { method: 'PUT', body: { savedAt: new Date().toISOString(), editor: editorState(), assets: photoMeta(true) } });
 async function leaveProject() {
   await flushSave();
+  if (SVC.pending && !SVC.readOnly) {          // the save failed: back up first; if that fails too, stay
+    await saveDraft();
+    clearTimeout(SVC.timer); SVC.pending = false;
+  }
   clearInterval(SVC.beat); stopViewing();
   if (SVC.session && !SVC.readOnly) { try { await api(PP('/lock'), { method: 'DELETE' }); } catch (e) { /* expires anyway */ } }
   try { sessionStorage.removeItem('cd-session-' + SVC.pid); } catch (e) { /* ignore */ }
@@ -238,6 +259,7 @@ async function handoverAsked(req) {
 }
 async function giveAway(req, auto) {
   await flushSave();
+  if (SVC.pending && !SVC.readOnly) { toast(_t('Handing over failed: {error}', { error: _t('Saving failed') }), 6000); return; }
   try {
     const r = await api(PP('/lock/handover'), { method: 'POST' });
     SVC.readOnly = true; SVC.lock = r.lock; SVC.request = null; clearTimeout(SVC.timer); SVC.pending = false;
@@ -310,7 +332,7 @@ async function lockLost() {
   }
   SVC.readOnly = true; clearTimeout(SVC.timer); SVC.pending = false;
   // Save the latest state on this computer; it is offered on the next open
-  try { await api(PP('/draft'), { method: 'PUT', body: { savedAt: new Date().toISOString(), editor: editorState(), assets: photoMeta(true) } }); } catch (e) { /* ignore */ }
+  try { await saveDraft(); } catch (e) { /* ignore */ }
   try { const r = await api(PP('/lock')); SVC.lock = r.lock; } catch (e) { /* ignore */ }
   startViewing(); renderAll();
   renderServiceBanner(); setSaveState(_t('View only'));
@@ -322,11 +344,12 @@ async function lockLost() {
 async function offerDraft(man) {
   let d = null;
   try { d = await api(PP('/draft')); } catch (e) { return; }
-  if (!d || !d.savedAt || !d.editor || Date.parse(d.savedAt) <= Date.parse(man.updated)) return;
+  if (!d || !d.savedAt || !d.editor) return;   // a draft stays until it is applied or discarded
   const when = new Date(d.savedAt).toLocaleString(locale(), { dateStyle: 'medium', timeStyle: 'short' });
   const r = await ask({ title: _t('Backed-up changes found'),
     text: _t('There are changes from {when} that could no longer be saved to the project (it was being edited elsewhere in the meantime). Applying them replaces the current design.', { when }),
-    buttons: [{ label: _t('Apply'), value: true, primary: true }, { label: _t('Discard'), value: false }] });
+    buttons: [{ label: _t('Apply'), value: true, primary: true }, { label: _t('Discard'), value: false }, { label: _t('Cancel'), value: null }] });
+  if (r === null) return;                      // Cancel or Escape: ask again next time
   if (r) {
     S.doc = withDefaults(d.editor.doc); S.pages = d.editor.pages || {}; migrateFill();
     if (!(d.editor.doc || {}).calLang) S.doc.calLang = 'de';

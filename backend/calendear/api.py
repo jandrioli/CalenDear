@@ -37,7 +37,7 @@ from .lock import Handover, Locked, LockError, LockLost, new_session
 from .media import BROWSER_EXT, browser_copy
 from .printing import (STANDARDS, PrinterRegistry, PrintError, apply_adjust, compose_lut, make_print_pdf, parse_adjust,
                        print_tune, proof_colors, proof_image, rich_black, sharpen_for_print)
-from .project import Project, ProjectError, ProjectExists, RevisionConflict
+from .project import Project, ProjectError, ProjectExists, RevisionConflict, separate_copy
 from .schema import EXPORT_DIR, Manifest
 from .storage import LocalStorage, NotFound, StorageError
 from .storage.webdav import ServerLocked, WebDavStorage
@@ -221,8 +221,8 @@ def create_app(settings: Settings | None = None, static_dir: str | None = None) 
                 st.check()
             except StorageError as e:                 # wrong address or login: plain text instead of "storage error"
                 raise HTTPException(400, str(e)) from e
-            if req.username:
-                credentials.set(st.describe(), req.username, req.password or "")
+            if st.username:                            # also when given inside the address
+                credentials.set(st.describe(), st.username, st.password)
             return st
         if not req.path:
             raise HTTPException(400, _t("Please enter a folder or a WebDAV address."))
@@ -256,6 +256,7 @@ def create_app(settings: Settings | None = None, static_dir: str | None = None) 
     @app.post("/api/projects/open")
     def open_project(req: OpenProject):
         p = Project.open(storage_for(req), "")
+        separate_copy(p, registry.get(p.load()[0].id))
         man, _ = p.load()
         p.cache_dir = cache_for(man.id)
         projects[man.id] = p
@@ -413,7 +414,9 @@ def create_app(settings: Settings | None = None, static_dir: str | None = None) 
             data, _ = p.storage.read(f"{EXPORT_DIR}/{safe}")
         except NotFound:
             raise HTTPException(404, _t("File not found."))
-        return Response(data, media_type="application/pdf", headers={"Content-Disposition": f'attachment; filename="{safe}"'})
+        plain = safe.encode("ascii", "replace").decode().replace('"', "'")     # headers are latin-1 only
+        return Response(data, media_type="application/pdf", headers={
+            "Content-Disposition": f"attachment; filename=\"{plain}\"; filename*=UTF-8''{quote(safe)}"})
 
     # -- Print profiles -------------------------------------------------------------------
     @app.get("/api/printers")

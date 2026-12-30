@@ -63,16 +63,17 @@ def catalog(cache_dir: str, fetch=None) -> list[dict]:
         pass
     try:
         raw = fetch() if fetch else _get(CATALOG_URL).decode("utf-8")
+        if raw.startswith(")]}'"):
+            raw = raw.split("\n", 1)[1]
+        families = json.loads(raw).get("familyMetadataList", [])     # e.g. a login page instead of JSON
     except Exception as e:
         try:
             with open(path, encoding="utf-8") as fh:
                 return json.load(fh)
         except (OSError, ValueError):
             raise FontError(_t("The Google Fonts directory can’t be reached right now: {error}", error=e)) from e
-    if raw.startswith(")]}'"):
-        raw = raw.split("\n", 1)[1]
     out = []
-    for f in json.loads(raw).get("familyMetadataList", []):
+    for f in families:
         weights = sorted({int(k) for k in (f.get("fonts") or {}) if k.isdigit()})
         if "latin" not in (f.get("subsets") or []) or (REGULAR not in weights and not f.get("axes")):
             continue

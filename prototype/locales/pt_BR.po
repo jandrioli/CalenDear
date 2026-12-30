@@ -4853,3 +4853,19 @@ msgstr "Recesso de carnaval"
 #: prototype/src/schoolholidays.js:7
 msgid "Day off"
 msgstr "Folga"
+
+#: prototype/src/a1_core.js
+msgid "Reload"
+msgstr "Recarregar"
+
+#: prototype/src/a7_export.js
+msgid "The saved project couldn’t be read. Nothing has been changed or overwritten; reload the page to try again."
+msgstr "Não foi possível ler o projeto salvo. Nada foi alterado ou substituído; recarregue a página para tentar novamente."
+
+#: prototype/src/a1_core.js
+msgid "This project was changed in another tab. Reload the page to continue; further changes here aren’t saved."
+msgstr "Este projeto foi alterado em outra aba. Recarregue a página para continuar; outras alterações feitas aqui não são salvas."
+
+#: prototype/src/a7_export.js
+msgid "The photo “{name}” can’t be read."
+msgstr "Não é possível ler a foto “{name}”."
